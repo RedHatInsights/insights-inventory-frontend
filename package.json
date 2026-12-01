@@ -51,7 +51,8 @@
     "brace-expansion": ">=5.0.12",
     "nanoid": ">=3.3.18",
     "browserslist": ">=4.28.7",
-    "postcss": ">=8.5.18"
+    "postcss": ">=8.5.18",
+    "follow-redirects": ">=1.16.1"
   },
   "jest": {
     "testEnvironment": "jsdom",
