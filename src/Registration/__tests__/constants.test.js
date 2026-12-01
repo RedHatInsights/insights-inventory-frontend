@@ -66,9 +66,24 @@ describe('rhcConnect', () => {
     );
   });
 
-  it('tolerates a missing activation key object', () => {
-    expect(rhcConnect(undefined, '123456')).toBe(
-      'rhc connect --activation-key undefined --organization 123456',
+  it('safely quotes an orgId containing shell metacharacters', () => {
+    expect(rhcConnect({ name: 'activation-key-1' }, '123 456')).toBe(
+      "rhc connect --activation-key activation-key-1 --organization '123 456'",
+    );
+    expect(rhcConnect({ name: 'activation-key-1' }, '123; reboot')).toBe(
+      "rhc connect --activation-key activation-key-1 --organization '123; reboot'",
+    );
+  });
+
+  it('throws when the activation key is missing or has no name', () => {
+    expect(() => rhcConnect(undefined, '123456')).toThrow(
+      'rhcConnect requires an activation key with a name',
+    );
+    expect(() => rhcConnect({}, '123456')).toThrow(
+      'rhcConnect requires an activation key with a name',
+    );
+    expect(() => rhcConnect({ name: '' }, '123456')).toThrow(
+      'rhcConnect requires an activation key with a name',
     );
   });
 });
@@ -89,6 +104,26 @@ describe('subManagerRegister', () => {
   it('safely quotes an activation key name containing backticks', () => {
     expect(subManagerRegister({ name: 'key-`reboot`' }, '123456')).toBe(
       "subscription-manager register --activationkey 'key-`reboot`' --org 123456",
+    );
+  });
+
+  it('safely quotes an orgId containing shell metacharacters', () => {
+    expect(subManagerRegister({ name: 'activation-key-1' }, '123 456')).toBe(
+      "subscription-manager register --activationkey activation-key-1 --org '123 456'",
+    );
+    expect(
+      subManagerRegister({ name: 'activation-key-1' }, '123; reboot'),
+    ).toBe(
+      "subscription-manager register --activationkey activation-key-1 --org '123; reboot'",
+    );
+  });
+
+  it('throws when the activation key is missing or has no name', () => {
+    expect(() => subManagerRegister(undefined, '123456')).toThrow(
+      'subManagerRegister requires an activation key with a name',
+    );
+    expect(() => subManagerRegister({ name: '' }, '123456')).toThrow(
+      'subManagerRegister requires an activation key with a name',
     );
   });
 });

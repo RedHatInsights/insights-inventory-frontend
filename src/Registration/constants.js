@@ -95,13 +95,21 @@ export const shellQuote = (value) => {
 };
 
 export const rhcConnect = (activationKey, orgId) => {
-  return `rhc connect --activation-key ${shellQuote(activationKey?.name)} --organization ${shellQuote(orgId)}`;
+  if (!activationKey?.name) {
+    throw new Error('rhcConnect requires an activation key with a name');
+  }
+  return `rhc connect --activation-key ${shellQuote(activationKey.name)} --organization ${shellQuote(orgId)}`;
 };
 
 export const installWorkerPlaybook = 'dnf install -y rhc-worker-playbook';
 
 export const subManagerRegister = (activationKey, orgId) => {
-  return `subscription-manager register --activationkey ${shellQuote(activationKey?.name)} --org ${shellQuote(orgId)}`;
+  if (!activationKey?.name) {
+    throw new Error(
+      'subManagerRegister requires an activation key with a name',
+    );
+  }
+  return `subscription-manager register --activationkey ${shellQuote(activationKey.name)} --org ${shellQuote(orgId)}`;
 };
 
 export const loadingActivationKeys = [
