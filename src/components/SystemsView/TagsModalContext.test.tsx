@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -39,14 +39,16 @@ const testSystem = {
 function OpenTagsModalButton({
   systems = [testSystem],
   options,
+  label = 'Open tags modal',
 }: {
   systems?: System[];
   options?: OpenTagsModalOptions;
+  label?: string;
 }) {
   const { openTagsModal } = useTagsModalContext();
   return (
     <button type="button" onClick={() => openTagsModal(systems, options)}>
-      Open tags modal
+      {label}
     </button>
   );
 }
@@ -106,6 +108,62 @@ describe('TagsModalProvider (single-host tags modal)', () => {
     expect(
       screen.getByRole('heading', { name: 'Test Host (0)' }),
     ).toBeInTheDocument();
+  });
+
+  it('resets the search when another system opens the modal', async () => {
+    const secondSystem = {
+      id: 'host-2',
+      display_name: 'Second Host',
+    } as System;
+    renderWithProvider(
+      <>
+        <OpenTagsModalButton label="Open first system" />
+        <OpenTagsModalButton
+          systems={[secondSystem]}
+          label="Open second system"
+        />
+      </>,
+    );
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Open first system' }),
+    );
+    const searchInput = screen.getByRole('textbox', {
+      name: /tags search input/i,
+    });
+    await userEvent.type(searchInput, 'production');
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Open second system',
+        hidden: true,
+      }),
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'Second Host (0)' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('textbox', { name: /tags search input/i }),
+    ).toHaveValue('');
+  });
+
+  it('does not render an undefined name when display_name is missing', async () => {
+    const systemWithoutDisplayName = {
+      id: 'host-without-name',
+      display_name: undefined,
+      tags: [],
+    } as unknown as System;
+    renderWithProvider(
+      <OpenTagsModalButton systems={[systemWithoutDisplayName]} />,
+    );
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Open tags modal' }),
+    );
+
+    expect(screen.getByRole('heading', { name: '(0)' })).toBeInTheDocument();
+    expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
   });
 });
 
