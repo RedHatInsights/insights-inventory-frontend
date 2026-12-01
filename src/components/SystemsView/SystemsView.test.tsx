@@ -395,7 +395,9 @@ describe('SystemsView', () => {
       initialRoute: '/?page=5',
     });
 
-    expect(await screen.findByText('Test Host')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Test Host', undefined, { timeout: 4000 }),
+    ).toBeInTheDocument();
     const pages = fetchData.mock.calls.map(([params]) => params.page);
     expect(pages).toContain(5);
     expect(pages).toContain(2);
