@@ -71,6 +71,8 @@ function renderWithProvider(
         clearAllFilters: jest.fn(),
         filtersDifferFromDefaults: false,
         filtersHydrated: true,
+        customDateRanges: {},
+        setCustomDateRange: jest.fn(),
         lastSeenCustomRange: null,
         lastScanCustomRange: null,
         setLastScanCustomRange: jest.fn(),

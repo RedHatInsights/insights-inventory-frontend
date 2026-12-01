@@ -4,8 +4,6 @@ import { useDataViewFiltersContext } from '../DataViewFiltersContext';
 import { getFilterComponent } from './getFilterComponent';
 import GroupedDataViewFilters from './GroupedDataViewFilters';
 import { toDataViewFilterGroups } from './filterGroups';
-import LastSeenFilterExtension from './inventory/components/LastSeenFilterExtension';
-import LastScanFilterExtension from './malware/components/LastScanFilterExtension';
 
 export { isToolbarLabel } from './types';
 
@@ -31,28 +29,20 @@ export const SystemsViewFilters = ({
     onSetFilters(values);
   };
 
-  return (
-    <>
-      {showFilterGroups ? (
-        <GroupedDataViewFilters
-          groups={toDataViewFilterGroups(resolvedFilters)}
-          onChange={onChange}
-          values={filters}
-        >
-          {filterChildren}
-        </GroupedDataViewFilters>
-      ) : (
-        <DataViewFilters onChange={onChange} values={filters}>
-          {filterChildren}
-        </DataViewFilters>
-      )}
-      {resolvedFilters.some((spec) => spec.filterId === 'last_seen') && (
-        <LastSeenFilterExtension />
-      )}
-      {resolvedFilters.some((spec) => spec.filterId === 'last_scan') && (
-        <LastScanFilterExtension />
-      )}
-    </>
+  // Date filters render their own range picker, so nothing here is special-cased
+  // per filter: each control appears only while it is the selected attribute.
+  return showFilterGroups ? (
+    <GroupedDataViewFilters
+      groups={toDataViewFilterGroups(resolvedFilters)}
+      onChange={onChange}
+      values={filters}
+    >
+      {filterChildren}
+    </GroupedDataViewFilters>
+  ) : (
+    <DataViewFilters onChange={onChange} values={filters}>
+      {filterChildren}
+    </DataViewFilters>
   );
 };
 

@@ -152,7 +152,13 @@ export type SystemsViewProps<
    */
   showFilterGroups?: boolean;
   initialSort?: { sortBy: Column['sortBy']; direction: SortDirection };
+  /**
+   * Custom `Last seen` dates the view is configured with. Seeds the toolbar,
+   * and is what "Reset filters" restores — so pass the saved configuration as
+   * it stands, not a snapshot frozen at mount.
+   */
   initialLastSeenCustomRange?: LastSeenCustomRange;
+  /** `Last scan` counterpart of `initialLastSeenCustomRange`. */
   initialLastScanCustomRange?: LastScanCustomRange;
   /**
    * Observers for various events

@@ -25,6 +25,12 @@ export type LastSeenCustomRange = {
 
 export type LastScanCustomRange = LastSeenCustomRange;
 
+/**
+ * Custom date ranges for every date filter in the toolbar, keyed by `filterId`.
+ * The URL carries only the preset key, so the dates themselves live here.
+ */
+export type CustomDateRanges = Readonly<Record<string, LastSeenCustomRange>>;
+
 export type SystemsViewFilterState = Record<string, unknown>;
 
 /** Debounced toolbar filters passed to `onFiltersSettled`. */

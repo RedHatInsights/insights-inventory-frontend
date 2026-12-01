@@ -344,18 +344,20 @@ const InventoryViews = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
   }, [activeViewId, viewsLoaded]);
 
-  const initialLastSeenCustomRange = useMemo(
+  // The ranges the active view currently holds. Unlike `initialSort`, these are
+  // not frozen at mount: a save clears `currentLast*CustomRange`, and both the
+  // next save and "Reset filters" have to fall back to what that save wrote
+  // rather than replaying the configuration from before it.
+  const savedLastSeenCustomRange = useMemo(
     () =>
       parseViewConfigLastSeenCustomRange(activeView?.configuration?.filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
-    [activeViewId, viewsLoaded],
+    [activeView?.configuration?.filters],
   );
 
-  const initialLastScanCustomRange = useMemo(
+  const savedLastScanCustomRange = useMemo(
     () =>
       parseViewConfigLastScanCustomRange(activeView?.configuration?.filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
-    [activeViewId, viewsLoaded],
+    [activeView?.configuration?.filters],
   );
 
   const isViewDirty = useViewDirtyState({
@@ -455,10 +457,10 @@ const InventoryViews = () => {
       searchParams,
       filterSpecs,
       currentLastSeenCustomRange === undefined
-        ? (initialLastSeenCustomRange ?? undefined)
+        ? (savedLastSeenCustomRange ?? undefined)
         : currentLastSeenCustomRange,
       currentLastScanCustomRange === undefined
-        ? (initialLastScanCustomRange ?? undefined)
+        ? (savedLastScanCustomRange ?? undefined)
         : currentLastScanCustomRange,
     );
 
@@ -548,8 +550,8 @@ const InventoryViews = () => {
               filters={filterSelector}
               showFilterGroups
               initialSort={initialSort}
-              initialLastSeenCustomRange={initialLastSeenCustomRange}
-              initialLastScanCustomRange={initialLastScanCustomRange}
+              initialLastSeenCustomRange={savedLastSeenCustomRange}
+              initialLastScanCustomRange={savedLastScanCustomRange}
               events={{
                 onColumnsChange: handleColumnsChange,
                 onLastSeenCustomRangeChange: setCurrentLastSeenCustomRange,

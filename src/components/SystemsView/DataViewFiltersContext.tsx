@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { useDataViewFilters } from '@patternfly/react-data-view';
@@ -21,12 +22,17 @@ import { useConditionalRBAC } from '../../Utilities/hooks/useConditionalRBAC';
 import { GENERAL_GROUPS_READ_PERMISSION } from '../../constants';
 import { useUngroupedWorkspaceId } from '../../hooks/useUngroupedWorkspaceId';
 import type {
+  CustomDateRanges,
   LastScanCustomRange,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from './types';
 
-export type { LastScanCustomRange, LastSeenCustomRange } from './types';
+export type {
+  CustomDateRanges,
+  LastScanCustomRange,
+  LastSeenCustomRange,
+} from './types';
 
 export interface DataViewFiltersContextValue {
   filters: SystemsViewFilterState;
@@ -37,6 +43,13 @@ export interface DataViewFiltersContextValue {
   filtersDifferFromDefaults: boolean;
   /** True after this mount has written missing spec defaults. */
   filtersHydrated: boolean;
+  /** Every date filter's custom range, keyed by `filterId`. */
+  customDateRanges: CustomDateRanges;
+  /** Writes one date filter's custom range; `null` drops it. */
+  setCustomDateRange: (
+    filterId: string,
+    range: React.SetStateAction<LastSeenCustomRange>,
+  ) => void;
   lastSeenCustomRange: LastSeenCustomRange;
   setLastSeenCustomRange: React.Dispatch<
     React.SetStateAction<LastSeenCustomRange>
@@ -48,6 +61,9 @@ export interface DataViewFiltersContextValue {
   /** Kessel ungrouped workspace UUID when `/groups?group_type=ungrouped-hosts` returns it */
   ungroupedWorkspaceId: string | undefined;
 }
+
+export const LAST_SEEN_FILTER_ID = 'last_seen';
+export const LAST_SCAN_FILTER_ID = 'last_scan';
 
 const DataViewFiltersContext =
   createContext<DataViewFiltersContextValue | null>(null);
@@ -86,10 +102,66 @@ export const DataViewFiltersProvider = ({
   initialLastSeenCustomRange,
   initialLastScanCustomRange,
 }: DataViewFiltersProviderProps) => {
-  const [lastSeenCustomRange, setLastSeenCustomRange] =
-    useState<LastSeenCustomRange>(initialLastSeenCustomRange ?? null);
-  const [lastScanCustomRange, setLastScanCustomRange] =
-    useState<LastScanCustomRange>(initialLastScanCustomRange ?? null);
+  /**
+   * Seeds the ranges on mount, and is what "Reset filters" restores them to.
+   *
+   * The spec `defaultValue`s that reset the rest of the toolbar come from the
+   * active view, and for a view saved on a custom range that default is the
+   * bare key `custom` — resetting to no dates would leave the filter reading
+   * `Custom` with nothing behind it. Tracks the props rather than freezing at
+   * mount, so a save during the session resets to what that save wrote.
+   */
+  const defaultCustomDateRanges = useMemo<CustomDateRanges>(
+    () => ({
+      ...(initialLastSeenCustomRange && {
+        [LAST_SEEN_FILTER_ID]: initialLastSeenCustomRange,
+      }),
+      ...(initialLastScanCustomRange && {
+        [LAST_SCAN_FILTER_ID]: initialLastScanCustomRange,
+      }),
+    }),
+    [initialLastSeenCustomRange, initialLastScanCustomRange],
+  );
+
+  const [customDateRanges, setCustomDateRanges] = useState<CustomDateRanges>(
+    () => defaultCustomDateRanges,
+  );
+
+  const setCustomDateRange = useCallback(
+    (filterId: string, range: React.SetStateAction<LastSeenCustomRange>) =>
+      setCustomDateRanges((previous) => {
+        const next =
+          typeof range === 'function'
+            ? range(previous[filterId] ?? null)
+            : range;
+        if ((previous[filterId] ?? null) === next) {
+          return previous;
+        }
+        if (!next) {
+          if (!(filterId in previous)) {
+            return previous;
+          }
+          const { [filterId]: _dropped, ...rest } = previous;
+          return rest;
+        }
+        return { ...previous, [filterId]: next };
+      }),
+    [],
+  );
+
+  const lastSeenCustomRange = customDateRanges[LAST_SEEN_FILTER_ID] ?? null;
+  const lastScanCustomRange = customDateRanges[LAST_SCAN_FILTER_ID] ?? null;
+
+  const setLastSeenCustomRange = useCallback(
+    (range: React.SetStateAction<LastSeenCustomRange>) =>
+      setCustomDateRange(LAST_SEEN_FILTER_ID, range),
+    [setCustomDateRange],
+  );
+  const setLastScanCustomRange = useCallback(
+    (range: React.SetStateAction<LastScanCustomRange>) =>
+      setCustomDateRange(LAST_SCAN_FILTER_ID, range),
+    [setCustomDateRange],
+  );
 
   const { hasAccess } = useConditionalRBAC(
     [GENERAL_GROUPS_READ_PERMISSION],
@@ -100,11 +172,12 @@ export const DataViewFiltersProvider = ({
   const hasWorkspaceFilter = resolvedFilters.some(
     (spec) => spec.filterId === SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
   );
-  const hasLastSeenFilter = resolvedFilters.some(
-    (spec) => spec.filterId === 'last_seen',
-  );
-  const hasLastScanFilter = resolvedFilters.some(
-    (spec) => spec.filterId === 'last_scan',
+  const dateRangeFilterIds = useMemo(
+    () =>
+      resolvedFilters
+        .filter((spec) => spec.type === 'date-range')
+        .map((spec) => spec.filterId),
+    [resolvedFilters],
   );
 
   const specDefaultValues = useMemo(
@@ -127,31 +200,35 @@ export const DataViewFiltersProvider = ({
 
   const workspaceFilterIds = rawFilters[SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM];
 
-  // Last scan reuses the Last seen preset keys, so the same normalizer guards both.
+  // Every date filter shares the Last seen preset keys, so one normalizer
+  // guards them all — a junk key from the URL must not reach the toolbar.
   const filters = useMemo(() => {
-    if (!hasLastSeenFilter && !hasLastScanFilter) return rawFilters;
-    return {
-      ...rawFilters,
-      ...(hasLastSeenFilter && {
-        last_seen: normalizeLastSeenFilterValue(rawFilters.last_seen),
-      }),
-      ...(hasLastScanFilter && {
-        last_scan: normalizeLastSeenFilterValue(rawFilters.last_scan),
-      }),
-    };
-  }, [hasLastSeenFilter, hasLastScanFilter, rawFilters]);
-
-  useEffect(() => {
-    if (normalizeLastSeenFilterValue(rawFilters.last_seen) !== 'custom') {
-      setLastSeenCustomRange(null);
+    if (dateRangeFilterIds.length === 0) return rawFilters;
+    const normalized = { ...rawFilters };
+    for (const filterId of dateRangeFilterIds) {
+      normalized[filterId] = normalizeLastSeenFilterValue(rawFilters[filterId]);
     }
-  }, [rawFilters.last_seen]);
+    return normalized;
+  }, [dateRangeFilterIds, rawFilters]);
 
+  // A range only means something while its filter is on `custom`; drop it as
+  // soon as the preset moves, so a stale range cannot leak into a saved view.
   useEffect(() => {
-    if (normalizeLastSeenFilterValue(rawFilters.last_scan) !== 'custom') {
-      setLastScanCustomRange(null);
-    }
-  }, [rawFilters.last_scan]);
+    setCustomDateRanges((previous) => {
+      const stale = Object.keys(previous).filter(
+        (filterId) =>
+          normalizeLastSeenFilterValue(rawFilters[filterId]) !== 'custom',
+      );
+      if (stale.length === 0) {
+        return previous;
+      }
+      const next: Record<string, LastSeenCustomRange> = { ...previous };
+      for (const filterId of stale) {
+        delete next[filterId];
+      }
+      return next;
+    });
+  }, [rawFilters]);
 
   useEffect(() => {
     if (!hasWorkspaceFilter || !ungroupedWorkspaceId) {
@@ -198,10 +275,9 @@ export const DataViewFiltersProvider = ({
   }, [hasHydratedDefaults, searchParams, resolvedFilters, onSetFilters]);
 
   const clearAllFilters = useCallback(() => {
-    setLastSeenCustomRange(null);
-    setLastScanCustomRange(null);
+    setCustomDateRanges(defaultCustomDateRanges);
     onSetFilters({ ...specDefaultValues });
-  }, [specDefaultValues, onSetFilters]);
+  }, [defaultCustomDateRanges, specDefaultValues, onSetFilters]);
 
   const filtersDifferFromDefaults = useMemo(
     () => hasHydratedDefaults && specFiltersDiffer(filters, resolvedFilters),
@@ -216,6 +292,8 @@ export const DataViewFiltersProvider = ({
       clearAllFilters,
       filtersDifferFromDefaults,
       filtersHydrated: hasHydratedDefaults,
+      customDateRanges,
+      setCustomDateRange,
       lastSeenCustomRange,
       setLastSeenCustomRange,
       lastScanCustomRange,
@@ -229,6 +307,8 @@ export const DataViewFiltersProvider = ({
       clearAllFilters,
       filtersDifferFromDefaults,
       hasHydratedDefaults,
+      customDateRanges,
+      setCustomDateRange,
       lastSeenCustomRange,
       setLastSeenCustomRange,
       lastScanCustomRange,
