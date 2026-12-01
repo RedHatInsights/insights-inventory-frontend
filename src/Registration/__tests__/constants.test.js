@@ -33,6 +33,12 @@ describe('shellQuote', () => {
   it('quotes values containing newlines', () => {
     expect(shellQuote('foo\nbar')).toBe("'foo\nbar'");
   });
+
+  it('quotes values ending with a line terminator', () => {
+    expect(shellQuote('foo\n')).toBe("'foo\n'");
+    expect(shellQuote('foo\r')).toBe("'foo\r'");
+    expect(shellQuote('foo\r\n')).toBe("'foo\r\n'");
+  });
 });
 
 describe('rhcConnect', () => {

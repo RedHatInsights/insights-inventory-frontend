@@ -84,7 +84,7 @@ curl -o /etc/yum.repos.d/client-tools-for-rhel-7-server.repo https://cdn-public.
 
 yum install -y subscription-manager subscription-manager-rhsm-certificates insights-client rhc rhc-worker-script`;
 
-const SAFE_SHELL_TOKEN = /^[A-Za-z0-9_@%+=:,./-]+$/;
+const SAFE_SHELL_TOKEN = /^[A-Za-z0-9_@%+=:,./-]+(?![\s\S])/;
 
 export const shellQuote = (value) => {
   const str = String(value);
