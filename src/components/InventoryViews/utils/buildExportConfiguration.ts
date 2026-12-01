@@ -4,6 +4,7 @@ import { normalizeViewColumns } from '../normalizeViewColumns';
 
 import type { Column } from '../../SystemsView/columns/types';
 import type {
+  LastScanCustomRange,
   LastSeenCustomRange,
   SortDirection,
   SystemsViewFilterState,
@@ -42,6 +43,7 @@ const normalizeSort = (
  *  @param root0                     Current table state
  *  @param root0.filters             Toolbar filter state (DataViewFiltersContext)
  *  @param root0.lastSeenCustomRange Custom "Last seen" date range, when active
+ *  @param root0.lastScanCustomRange Custom Malware "Last scan" date range, when active
  *  @param root0.columns             Runtime table columns (visible flags applied)
  *  @param root0.sortBy              Active sort column key
  *  @param root0.direction           Active sort direction
@@ -50,12 +52,14 @@ const normalizeSort = (
 export const buildExportConfiguration = <TItem extends SystemsViewItem>({
   filters,
   lastSeenCustomRange,
+  lastScanCustomRange,
   columns,
   sortBy,
   direction,
 }: {
   filters: SystemsViewFilterState;
   lastSeenCustomRange?: LastSeenCustomRange;
+  lastScanCustomRange?: LastScanCustomRange;
   columns: readonly Column<TItem>[];
   sortBy: string | undefined;
   direction: SortDirection | undefined;
@@ -63,6 +67,7 @@ export const buildExportConfiguration = <TItem extends SystemsViewItem>({
   const configFilters = buildViewConfigFilters(
     filters,
     lastSeenCustomRange ?? undefined,
+    lastScanCustomRange ?? undefined,
   );
   const sort = normalizeSort(sortBy, direction);
 

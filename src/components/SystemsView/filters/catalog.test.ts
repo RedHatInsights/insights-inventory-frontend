@@ -102,7 +102,7 @@ describe('filterCatalog.custom', () => {
       buildFilterParams(
         filters,
         { hostname_or_id: 'host-a', tags: ['a', 'b'] },
-        { lastSeenCustomRange: null },
+        { lastSeenCustomRange: null, lastScanCustomRange: null },
       ),
     ).toEqual({ hostnameOrId: 'host-a', extra: 'a,b' });
   });

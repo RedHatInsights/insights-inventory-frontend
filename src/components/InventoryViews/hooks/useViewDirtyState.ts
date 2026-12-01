@@ -8,8 +8,14 @@ import {
 import { INITIAL_SORT } from '../../SystemsView/hooks/useColumns';
 import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import { isTagColumnKey } from '../tagKeys';
-import { parseViewConfigLastSeenCustomRange } from '../utils/viewConfigFilters';
-import type { LastSeenCustomRange } from '../../SystemsView/types';
+import {
+  parseViewConfigLastScanCustomRange,
+  parseViewConfigLastSeenCustomRange,
+} from '../utils/viewConfigFilters';
+import type {
+  LastScanCustomRange,
+  LastSeenCustomRange,
+} from '../../SystemsView/types';
 
 export const FILTER_PARAM_KEYS = inventoryViewsFilterSpecs.map(
   (spec) => spec.filterId,
@@ -24,7 +30,7 @@ interface UseViewDirtyStateParams {
   baselineColumns?: readonly ColumnVisibility[];
   currentColumns?: readonly ColumnVisibility[];
   currentLastSeenCustomRange?: LastSeenCustomRange;
-  /** Resolved spec `defaultValue` bag (view / Ansible stamps). */
+  currentLastScanCustomRange?: LastScanCustomRange;
   defaultValues?: Record<string, unknown>;
   filterParamKeys?: readonly string[];
 }
@@ -52,18 +58,24 @@ export const areFiltersDirty = (
   defaultValues?: Record<string, unknown>,
   effectiveLastSeenCustomRange?: LastSeenCustomRange,
   filterParamKeys: readonly string[] = FILTER_PARAM_KEYS,
+  effectiveLastScanCustomRange?: LastScanCustomRange,
 ): boolean => {
   const defaults = (defaultValues ?? {}) as Record<string, unknown>;
-  const hasEffectiveCustomRange = Boolean(
-    effectiveLastSeenCustomRange?.start || effectiveLastSeenCustomRange?.end,
-  );
+  const hasEffectiveCustomRange: Record<string, boolean> = {
+    last_seen: Boolean(
+      effectiveLastSeenCustomRange?.start || effectiveLastSeenCustomRange?.end,
+    ),
+    last_scan: Boolean(
+      effectiveLastScanCustomRange?.start || effectiveLastScanCustomRange?.end,
+    ),
+  };
 
   for (const key of filterParamKeys) {
     let current = searchParams.getAll(key).sort();
 
     if (
-      key === 'last_seen' &&
-      !hasEffectiveCustomRange &&
+      key in hasEffectiveCustomRange &&
+      !hasEffectiveCustomRange[key] &&
       current.length === 1 &&
       current[0] === 'custom'
     ) {
@@ -113,6 +125,20 @@ export const isLastSeenCustomRangeDirty = (
   );
 };
 
+/** Malware counterpart of `isLastSeenCustomRangeDirty`. */
+export const isLastScanCustomRangeDirty = (
+  savedConfiguration: ViewConfiguration | undefined,
+  currentRange: LastScanCustomRange | undefined,
+): boolean => {
+  if (currentRange === undefined) return false;
+
+  const saved = parseViewConfigLastScanCustomRange(savedConfiguration?.filters);
+  return (
+    (currentRange?.start ?? '') !== (saved?.start ?? '') ||
+    (currentRange?.end ?? '') !== (saved?.end ?? '')
+  );
+};
+
 /** Shown columns, plus every tag column even when it is unchecked. */
 const persistedColumnSignature = (
   columns: readonly ColumnVisibility[],
@@ -144,6 +170,7 @@ export const useViewDirtyState = ({
   baselineColumns,
   currentColumns,
   currentLastSeenCustomRange,
+  currentLastScanCustomRange,
   defaultValues,
   filterParamKeys = FILTER_PARAM_KEYS,
 }: UseViewDirtyStateParams) =>
@@ -152,6 +179,10 @@ export const useViewDirtyState = ({
       currentLastSeenCustomRange === undefined
         ? parseViewConfigLastSeenCustomRange(savedConfiguration?.filters)
         : currentLastSeenCustomRange;
+    const effectiveLastScanCustomRange =
+      currentLastScanCustomRange === undefined
+        ? parseViewConfigLastScanCustomRange(savedConfiguration?.filters)
+        : currentLastScanCustomRange;
 
     const sortIsDirty = isSortDirty(searchParams, savedConfiguration?.sort);
     const filtersAreDirty = areFiltersDirty(
@@ -159,15 +190,24 @@ export const useViewDirtyState = ({
       defaultValues,
       effectiveLastSeenCustomRange,
       filterParamKeys,
+      effectiveLastScanCustomRange,
     );
     const columnsAreDirty = areColumnsDirty(baselineColumns, currentColumns);
     const lastSeenRangeIsDirty = isLastSeenCustomRangeDirty(
       savedConfiguration,
       currentLastSeenCustomRange,
     );
+    const lastScanRangeIsDirty = isLastScanCustomRangeDirty(
+      savedConfiguration,
+      currentLastScanCustomRange,
+    );
 
     return (
-      sortIsDirty || filtersAreDirty || columnsAreDirty || lastSeenRangeIsDirty
+      sortIsDirty ||
+      filtersAreDirty ||
+      columnsAreDirty ||
+      lastSeenRangeIsDirty ||
+      lastScanRangeIsDirty
     );
   }, [
     savedConfiguration,
@@ -175,6 +215,7 @@ export const useViewDirtyState = ({
     baselineColumns,
     currentColumns,
     currentLastSeenCustomRange,
+    currentLastScanCustomRange,
     defaultValues,
     filterParamKeys,
   ]);

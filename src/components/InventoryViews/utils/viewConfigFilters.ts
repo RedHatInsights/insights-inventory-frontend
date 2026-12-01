@@ -6,6 +6,7 @@ import {
 import { serializeOperatingSystemFilterValue } from '../../SystemsView/utils/operatingSystemSelectOptions';
 import { resolveLastSeenKeyFromBounds } from '../../SystemsView/constants';
 import type {
+  LastScanCustomRange,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
@@ -43,14 +44,21 @@ const parseHostTypeFilter = (hostType: unknown): string[] | undefined => {
  *  @param filters             - Toolbar filter state
  *  @param lastSeenCustomRange - Custom date range when last_seen is 'custom'.
  *                             Get from DataViewFiltersContext.lastSeenCustomRange in SystemsView.
+ *  @param lastScanCustomRange - Custom date range when last_scan is 'custom'.
+ *                             Get from DataViewFiltersContext.lastScanCustomRange in SystemsView.
  *  @returns                   ViewConfiguration filters object or undefined when empty
  */
 export const buildViewConfigFilters = (
   filters: SystemsViewFilterState,
   lastSeenCustomRange?: LastSeenCustomRange,
+  lastScanCustomRange?: LastScanCustomRange,
 ): ViewFilters | undefined => {
   const systemProfile = buildSystemProfileFilters(filters);
-  const hostFilters = buildHostFilters(filters, lastSeenCustomRange);
+  const hostFilters = buildHostFilters(
+    filters,
+    lastSeenCustomRange,
+    lastScanCustomRange,
+  );
 
   const combined: Record<string, unknown> = {
     ...(systemProfile ?? {}),
@@ -170,12 +178,24 @@ export const parseViewConfigFilters = (
       result.template = [hostFilters.template];
     }
 
+    if (hostFilters.last_scan_result?.length) {
+      result.last_scan_result = hostFilters.last_scan_result;
+    }
+
     const lastSeenKey = resolveLastSeenKeyFromBounds(
       hostFilters.last_check_in_start,
       hostFilters.last_check_in_end,
     );
     if (lastSeenKey) {
       result.last_seen = lastSeenKey;
+    }
+
+    const lastScanKey = resolveLastSeenKeyFromBounds(
+      hostFilters.last_scan_start,
+      hostFilters.last_scan_end,
+    );
+    if (lastScanKey) {
+      result.last_scan = lastScanKey;
     }
   }
 
@@ -197,6 +217,26 @@ export const parseViewConfigLastSeenCustomRange = (
   const hostFilters = viewFilters.host;
   const start = hostFilters?.last_check_in_start;
   const end = hostFilters?.last_check_in_end;
+
+  if (resolveLastSeenKeyFromBounds(start, end) !== 'custom') return null;
+
+  return { start, end };
+};
+
+/**
+ * Malware counterpart of `parseViewConfigLastSeenCustomRange`, seeding
+ * DataViewFiltersProvider's `lastScanCustomRange` from a saved view.
+ *  @param viewFilters - ViewConfiguration filters to parse
+ *  @returns           Start/end range, or null when no custom scan bounds are saved
+ */
+export const parseViewConfigLastScanCustomRange = (
+  viewFilters: ViewFilters | undefined,
+): LastScanCustomRange => {
+  if (!viewFilters) return null;
+
+  const hostFilters = viewFilters.host;
+  const start = hostFilters?.last_scan_start;
+  const end = hostFilters?.last_scan_end;
 
   if (resolveLastSeenKeyFromBounds(start, end) !== 'custom') return null;
 

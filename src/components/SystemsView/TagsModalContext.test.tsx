@@ -72,6 +72,8 @@ function renderWithProvider(
         filtersDifferFromDefaults: false,
         filtersHydrated: true,
         lastSeenCustomRange: null,
+        lastScanCustomRange: null,
+        setLastScanCustomRange: jest.fn(),
         setLastSeenCustomRange: jest.fn(),
         ungroupedWorkspaceId: undefined,
       }}

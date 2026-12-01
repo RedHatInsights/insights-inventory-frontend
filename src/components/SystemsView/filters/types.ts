@@ -2,6 +2,7 @@ import type { ToolbarLabel } from '@patternfly/react-core';
 import type { LastSeenKey } from '../constants';
 import type {
   ConsumerAppName,
+  LastScanCustomRange,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from '../types';
@@ -21,6 +22,7 @@ export type FilterOption = {
  */
 export type FilterSelectContext = {
   lastSeenCustomRange: LastSeenCustomRange;
+  lastScanCustomRange: LastScanCustomRange;
 };
 
 /**
@@ -30,6 +32,12 @@ export type FilterSelectContext = {
 export type LastSeenSelectValue = {
   key: LastSeenKey | '';
   range: LastSeenCustomRange;
+};
+
+/** Fold value for the Malware Last scan filter; mirrors `LastSeenSelectValue`. */
+export type LastScanSelectValue = {
+  key: LastSeenKey | '';
+  range: LastScanCustomRange;
 };
 
 type FilterIdentity = {

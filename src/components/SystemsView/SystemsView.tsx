@@ -56,6 +56,7 @@ import useInventoryViewsFeatureFlag from '../../Utilities/useInventoryViewsFeatu
 import type { Column } from './columns/types';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import type {
+  LastScanCustomRange,
   LastSeenCustomRange,
   SortDirection,
   SystemsViewFetchData,
@@ -152,6 +153,7 @@ export type SystemsViewProps<
   showFilterGroups?: boolean;
   initialSort?: { sortBy: Column['sortBy']; direction: SortDirection };
   initialLastSeenCustomRange?: LastSeenCustomRange;
+  initialLastScanCustomRange?: LastScanCustomRange;
   /**
    * Observers for various events
    */
@@ -198,6 +200,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     filtersDifferFromDefaults,
     filtersHydrated,
     lastSeenCustomRange,
+    lastScanCustomRange,
   } = useDataViewFiltersContext();
 
   const hasFilterChips = useMemo(
@@ -223,6 +226,11 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     onLastSeenCustomRangeChange?.(lastSeenCustomRange);
   }, [lastSeenCustomRange, onLastSeenCustomRangeChange]);
 
+  const onLastScanCustomRangeChange = events?.onLastScanCustomRangeChange;
+  useEffect(() => {
+    onLastScanCustomRangeChange?.(lastScanCustomRange);
+  }, [lastScanCustomRange, onLastScanCustomRangeChange]);
+
   const pagination = useDataViewPagination({
     perPage: PER_PAGE,
     page: INITIAL_PAGE,
@@ -231,16 +239,18 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     setSearchParams,
   });
 
-  useResetPage(filters, setSearchParams, lastSeenCustomRange);
+  const customRanges = useMemo(
+    () => ({ lastSeenCustomRange, lastScanCustomRange }),
+    [lastSeenCustomRange, lastScanCustomRange],
+  );
+
+  useResetPage(filters, setSearchParams, customRanges);
 
   const debouncedFilters = useDebouncedFilters(filters, resolvedFilters);
 
   const filterParams = useMemo(
-    () =>
-      buildFilterParams(resolvedFilters, debouncedFilters, {
-        lastSeenCustomRange,
-      }),
-    [resolvedFilters, debouncedFilters, lastSeenCustomRange],
+    () => buildFilterParams(resolvedFilters, debouncedFilters, customRanges),
+    [resolvedFilters, debouncedFilters, customRanges],
   );
 
   const selection = useDataViewSelection<SystemsViewTableRow<TItem>>({
@@ -356,6 +366,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     () => ({
       filters: debouncedFilters,
       lastSeenCustomRange,
+      lastScanCustomRange,
       columns,
       sortBy,
       direction,
@@ -365,6 +376,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     [
       debouncedFilters,
       lastSeenCustomRange,
+      lastScanCustomRange,
       columns,
       sortBy,
       direction,
@@ -549,6 +561,7 @@ export function SystemsView<
   showFilterGroups = false,
   initialSort,
   initialLastSeenCustomRange,
+  initialLastScanCustomRange,
   events,
   exportConfig,
 }: SystemsViewProps<TItem, TFilterParams>) {
@@ -568,6 +581,7 @@ export function SystemsView<
       setSearchParams={setSearchParams}
       resolvedFilters={resolvedFilters}
       initialLastSeenCustomRange={initialLastSeenCustomRange}
+      initialLastScanCustomRange={initialLastScanCustomRange}
     >
       <SystemsViewInner
         searchParams={searchParams}

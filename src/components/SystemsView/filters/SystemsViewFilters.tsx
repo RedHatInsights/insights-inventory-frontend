@@ -5,6 +5,7 @@ import { getFilterComponent } from './getFilterComponent';
 import GroupedDataViewFilters from './GroupedDataViewFilters';
 import { toDataViewFilterGroups } from './filterGroups';
 import LastSeenFilterExtension from './inventory/components/LastSeenFilterExtension';
+import LastScanFilterExtension from './malware/components/LastScanFilterExtension';
 
 export { isToolbarLabel } from './types';
 
@@ -47,6 +48,9 @@ export const SystemsViewFilters = ({
       )}
       {resolvedFilters.some((spec) => spec.filterId === 'last_seen') && (
         <LastSeenFilterExtension />
+      )}
+      {resolvedFilters.some((spec) => spec.filterId === 'last_scan') && (
+        <LastScanFilterExtension />
       )}
     </>
   );

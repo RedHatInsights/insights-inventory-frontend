@@ -53,6 +53,8 @@ describe('selectInventoryViewsFilters', () => {
       'known_exploit',
       'installable_advisory_type',
       'template',
+      'last_scan_result',
+      'last_scan',
     ]);
   });
 
@@ -108,7 +110,7 @@ describe('selectInventoryViewsFilters', () => {
       installable_advisory_type: ['security'],
       template: ['present'],
     };
-    const ctx = { lastSeenCustomRange: null };
+    const ctx = { lastSeenCustomRange: null, lastScanCustomRange: null };
 
     expect(buildFilterParams(full, ui, ctx)).toEqual(
       expect.objectContaining({
@@ -133,7 +135,7 @@ describe('selectInventoryViewsFilters', () => {
       ...defaultValuesFrom(full),
       tags: ['namespace/key=value'],
     };
-    const ctx = { lastSeenCustomRange: null };
+    const ctx = { lastSeenCustomRange: null, lastScanCustomRange: null };
 
     expect(withoutTags.map((filter) => filter.filterId)).not.toContain('tags');
     expect(defaultValuesFrom(withoutTags)).not.toHaveProperty('tags');

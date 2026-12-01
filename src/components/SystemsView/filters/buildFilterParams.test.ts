@@ -5,7 +5,7 @@ import type { BoundFilter } from './types';
 
 type Params = { value?: unknown };
 
-const ctx = { lastSeenCustomRange: null };
+const ctx = { lastSeenCustomRange: null, lastScanCustomRange: null };
 
 const recordValue = (
   getValue?: BoundFilter<Params>['getValue'],

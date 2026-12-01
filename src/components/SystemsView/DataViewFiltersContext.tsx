@@ -20,9 +20,13 @@ import {
 import { useConditionalRBAC } from '../../Utilities/hooks/useConditionalRBAC';
 import { GENERAL_GROUPS_READ_PERMISSION } from '../../constants';
 import { useUngroupedWorkspaceId } from '../../hooks/useUngroupedWorkspaceId';
-import type { LastSeenCustomRange, SystemsViewFilterState } from './types';
+import type {
+  LastScanCustomRange,
+  LastSeenCustomRange,
+  SystemsViewFilterState,
+} from './types';
 
-export type { LastSeenCustomRange } from './types';
+export type { LastScanCustomRange, LastSeenCustomRange } from './types';
 
 export interface DataViewFiltersContextValue {
   filters: SystemsViewFilterState;
@@ -36,6 +40,10 @@ export interface DataViewFiltersContextValue {
   lastSeenCustomRange: LastSeenCustomRange;
   setLastSeenCustomRange: React.Dispatch<
     React.SetStateAction<LastSeenCustomRange>
+  >;
+  lastScanCustomRange: LastScanCustomRange;
+  setLastScanCustomRange: React.Dispatch<
+    React.SetStateAction<LastScanCustomRange>
   >;
   /** Kessel ungrouped workspace UUID when `/groups?group_type=ungrouped-hosts` returns it */
   ungroupedWorkspaceId: string | undefined;
@@ -67,6 +75,7 @@ interface DataViewFiltersProviderProps {
   searchParams: SearchParamsTuple[0];
   setSearchParams: SearchParamsTuple[1];
   initialLastSeenCustomRange?: LastSeenCustomRange;
+  initialLastScanCustomRange?: LastScanCustomRange;
 }
 
 export const DataViewFiltersProvider = ({
@@ -75,9 +84,12 @@ export const DataViewFiltersProvider = ({
   searchParams,
   setSearchParams,
   initialLastSeenCustomRange,
+  initialLastScanCustomRange,
 }: DataViewFiltersProviderProps) => {
   const [lastSeenCustomRange, setLastSeenCustomRange] =
     useState<LastSeenCustomRange>(initialLastSeenCustomRange ?? null);
+  const [lastScanCustomRange, setLastScanCustomRange] =
+    useState<LastScanCustomRange>(initialLastScanCustomRange ?? null);
 
   const { hasAccess } = useConditionalRBAC(
     [GENERAL_GROUPS_READ_PERMISSION],
@@ -90,6 +102,9 @@ export const DataViewFiltersProvider = ({
   );
   const hasLastSeenFilter = resolvedFilters.some(
     (spec) => spec.filterId === 'last_seen',
+  );
+  const hasLastScanFilter = resolvedFilters.some(
+    (spec) => spec.filterId === 'last_scan',
   );
 
   const specDefaultValues = useMemo(
@@ -112,22 +127,31 @@ export const DataViewFiltersProvider = ({
 
   const workspaceFilterIds = rawFilters[SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM];
 
-  const filters = useMemo(
-    () =>
-      hasLastSeenFilter
-        ? {
-            ...rawFilters,
-            last_seen: normalizeLastSeenFilterValue(rawFilters.last_seen),
-          }
-        : rawFilters,
-    [hasLastSeenFilter, rawFilters],
-  );
+  // Last scan reuses the Last seen preset keys, so the same normalizer guards both.
+  const filters = useMemo(() => {
+    if (!hasLastSeenFilter && !hasLastScanFilter) return rawFilters;
+    return {
+      ...rawFilters,
+      ...(hasLastSeenFilter && {
+        last_seen: normalizeLastSeenFilterValue(rawFilters.last_seen),
+      }),
+      ...(hasLastScanFilter && {
+        last_scan: normalizeLastSeenFilterValue(rawFilters.last_scan),
+      }),
+    };
+  }, [hasLastSeenFilter, hasLastScanFilter, rawFilters]);
 
   useEffect(() => {
     if (normalizeLastSeenFilterValue(rawFilters.last_seen) !== 'custom') {
       setLastSeenCustomRange(null);
     }
   }, [rawFilters.last_seen]);
+
+  useEffect(() => {
+    if (normalizeLastSeenFilterValue(rawFilters.last_scan) !== 'custom') {
+      setLastScanCustomRange(null);
+    }
+  }, [rawFilters.last_scan]);
 
   useEffect(() => {
     if (!hasWorkspaceFilter || !ungroupedWorkspaceId) {
@@ -175,6 +199,7 @@ export const DataViewFiltersProvider = ({
 
   const clearAllFilters = useCallback(() => {
     setLastSeenCustomRange(null);
+    setLastScanCustomRange(null);
     onSetFilters({ ...specDefaultValues });
   }, [specDefaultValues, onSetFilters]);
 
@@ -193,6 +218,8 @@ export const DataViewFiltersProvider = ({
       filtersHydrated: hasHydratedDefaults,
       lastSeenCustomRange,
       setLastSeenCustomRange,
+      lastScanCustomRange,
+      setLastScanCustomRange,
       ungroupedWorkspaceId,
     }),
     [
@@ -204,6 +231,8 @@ export const DataViewFiltersProvider = ({
       hasHydratedDefaults,
       lastSeenCustomRange,
       setLastSeenCustomRange,
+      lastScanCustomRange,
+      setLastScanCustomRange,
       ungroupedWorkspaceId,
     ],
   );

@@ -62,6 +62,7 @@ import type { FilterSpec } from '../SystemsView/filters/types';
 import {
   buildViewConfigFilters,
   parseViewConfigFilters,
+  parseViewConfigLastScanCustomRange,
   parseViewConfigLastSeenCustomRange,
 } from './utils/viewConfigFilters';
 import { useWysiwygExportConfig } from './hooks/useWysiwygExportConfig';
@@ -69,6 +70,7 @@ import { useViewDirtyState } from './hooks/useViewDirtyState';
 import { useUpdateViewMutation } from './hooks/useUpdateViewMutation';
 import { useSetDefaultViewMutation } from './hooks/useSetDefaultViewMutation';
 import type {
+  LastScanCustomRange,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from '../SystemsView/types';
@@ -111,6 +113,7 @@ const getFiltersFromSearchParams = (
   searchParams: URLSearchParams,
   filterSpecs: readonly FilterSpec[],
   lastSeenCustomRange?: LastSeenCustomRange,
+  lastScanCustomRange?: LastScanCustomRange,
 ): ViewConfiguration['filters'] | undefined => {
   const filters: SystemsViewFilterState = {};
 
@@ -120,7 +123,11 @@ const getFiltersFromSearchParams = (
       : (searchParams.get(spec.filterId) ?? '');
   }
 
-  return buildViewConfigFilters(filters, lastSeenCustomRange ?? undefined);
+  return buildViewConfigFilters(
+    filters,
+    lastSeenCustomRange ?? undefined,
+    lastScanCustomRange ?? undefined,
+  );
 };
 
 const InventoryViews = () => {
@@ -137,6 +144,9 @@ const InventoryViews = () => {
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
   const [currentLastSeenCustomRange, setCurrentLastSeenCustomRange] = useState<
     LastSeenCustomRange | undefined
+  >(undefined);
+  const [currentLastScanCustomRange, setCurrentLastScanCustomRange] = useState<
+    LastScanCustomRange | undefined
   >(undefined);
 
   // WYSIWYG export: serialize the live table state into a ViewConfiguration
@@ -314,6 +324,7 @@ const InventoryViews = () => {
     prevViewKeyRef.current = viewKey;
     setCurrentColumns(undefined);
     setCurrentLastSeenCustomRange(undefined);
+    setCurrentLastScanCustomRange(undefined);
   }
 
   const handleColumnsChange = useCallback(
@@ -340,6 +351,13 @@ const InventoryViews = () => {
     [activeViewId, viewsLoaded],
   );
 
+  const initialLastScanCustomRange = useMemo(
+    () =>
+      parseViewConfigLastScanCustomRange(activeView?.configuration?.filters),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
+    [activeViewId, viewsLoaded],
+  );
+
   const isViewDirty = useViewDirtyState({
     activeViewId,
     savedConfiguration: activeView?.configuration,
@@ -347,6 +365,7 @@ const InventoryViews = () => {
     baselineColumns,
     currentColumns,
     currentLastSeenCustomRange,
+    currentLastScanCustomRange,
     defaultValues: filterDefaultValues,
     filterParamKeys,
   });
@@ -382,6 +401,7 @@ const InventoryViews = () => {
         onSuccess: () => {
           setCurrentColumns(undefined);
           setCurrentLastSeenCustomRange(undefined);
+          setCurrentLastScanCustomRange(undefined);
         },
       },
     );
@@ -437,6 +457,9 @@ const InventoryViews = () => {
       currentLastSeenCustomRange === undefined
         ? (initialLastSeenCustomRange ?? undefined)
         : currentLastSeenCustomRange,
+      currentLastScanCustomRange === undefined
+        ? (initialLastScanCustomRange ?? undefined)
+        : currentLastScanCustomRange,
     );
 
     const normalizedColumns = currentColumns
@@ -526,9 +549,11 @@ const InventoryViews = () => {
               showFilterGroups
               initialSort={initialSort}
               initialLastSeenCustomRange={initialLastSeenCustomRange}
+              initialLastScanCustomRange={initialLastScanCustomRange}
               events={{
                 onColumnsChange: handleColumnsChange,
                 onLastSeenCustomRangeChange: setCurrentLastSeenCustomRange,
+                onLastScanCustomRangeChange: setCurrentLastScanCustomRange,
               }}
               queryKeyPrefix={INVENTORY_VIEWS_QUERY_KEY}
               fetchData={fetchInventoryViews}
