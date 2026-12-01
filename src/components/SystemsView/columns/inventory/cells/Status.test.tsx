@@ -127,12 +127,24 @@ describe('Status cell', () => {
 
 describe('Status cell tooltips', () => {
   it.each([
-    ['Fresh', STALENESS_DESCRIPTIONS.fresh],
-    ['Stale', STALENESS_DESCRIPTIONS.stale],
-    ['Stale warning', STALENESS_DESCRIPTIONS.stale_warning],
+    [
+      'Fresh',
+      'fresh',
+      'The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations.',
+    ],
+    [
+      'Stale',
+      'stale',
+      'The system has not been reported to the inventory application for some time. This can occur due to inactivity, lack of updates, disconnection, or decommissioning without proper retirement.',
+    ],
+    [
+      'Stale warning',
+      'stale_warning',
+      'The system has not been reported to the inventory application and is flagged for automatic deletion. Once deleted, the system will no longer appear in inventory and analysis results will no longer be available.',
+    ],
   ] as const)(
     'shows the lifecycle description for %s',
-    async (label, description) => {
+    async (label, descriptionKey, description) => {
       const now = Date.now();
       const date = (offset: number) => new Date(now + offset).toISOString();
       const statusValues: Record<HostStalenessStatus, StatusTimestamps> = {
@@ -159,6 +171,7 @@ describe('Status cell tooltips', () => {
         </TestWrapper>,
       );
 
+      expect(STALENESS_DESCRIPTIONS[descriptionKey]).toBe(description);
       await user.hover(screen.getByText(label));
 
       await waitFor(() => {
@@ -186,7 +199,7 @@ describe('Status cell tooltips', () => {
 
     expect(screen.getByText('Fresh')).toHaveFocus();
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
-      STALENESS_DESCRIPTIONS.fresh,
+      'The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations.',
     );
   });
 });
