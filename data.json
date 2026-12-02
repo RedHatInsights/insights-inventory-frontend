@@ -60,37 +60,37 @@
     },
     "Q4": {
       "quarter": "Q4",
-      "updated": "2026-12-01",
-      "collected_at": "2026-12-01T14:08:34Z",
+      "updated": "2026-12-02",
+      "collected_at": "2026-12-02T14:09:36Z",
       "stale": {
-        "period": "2026-10-01 to 2026-12-01",
+        "period": "2026-10-01 to 2026-12-02",
         "data": {
-          "total": 55,
-          "merged": 46,
+          "total": 58,
+          "merged": 50,
           "closed_no_merge": 3,
-          "still_open": 6,
-          "bot_closed": 9,
-          "median_ttm": 70.45,
-          "median_ttfr": 18.2,
-          "avg_ttfr": 52.6,
-          "pct_reviewed_24h": 60.41,
-          "no_review_24h": 7,
+          "still_open": 5,
+          "bot_closed": 10,
+          "median_ttm": 60.15,
+          "median_ttfr": 19,
+          "avg_ttfr": 51.9,
+          "pct_reviewed_24h": 61.22,
+          "no_review_24h": 9,
           "open_15d": 5
         }
       },
       "review": {
-        "period": "2026-10-01 to 2026-12-01",
+        "period": "2026-10-01 to 2026-12-02",
         "data": {
-          "total": 55,
-          "merged": 46,
+          "total": 58,
+          "merged": 50,
           "closed_no_merge": 3,
-          "still_open": 6,
+          "still_open": 5,
           "bot_closed": 8,
-          "median_ttm": 70.45,
-          "median_ttfr": 18.2,
-          "avg_ttfr": 52.6,
-          "pct_reviewed_24h": 60.41,
-          "no_review_24h": 7,
+          "median_ttm": 60.15,
+          "median_ttfr": 19,
+          "avg_ttfr": 51.9,
+          "pct_reviewed_24h": 61.22,
+          "no_review_24h": 9,
           "open_15d": 5
         }
       }
