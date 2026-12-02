@@ -359,11 +359,10 @@ const InventoryViews = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
   }, [activeViewId, viewsLoaded]);
 
-  const initialLastSeenCustomRange = useMemo(
+  const savedLastSeenCustomRange = useMemo(
     () =>
       parseViewConfigLastSeenCustomRange(activeView?.configuration?.filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
-    [activeViewId, viewsLoaded],
+    [activeView?.configuration?.filters],
   );
 
   const isViewDirty = useViewDirtyState({
@@ -461,7 +460,7 @@ const InventoryViews = () => {
       searchParams,
       filterSpecs,
       currentLastSeenCustomRange === undefined
-        ? (initialLastSeenCustomRange ?? undefined)
+        ? (savedLastSeenCustomRange ?? undefined)
         : currentLastSeenCustomRange,
     );
 
@@ -551,7 +550,7 @@ const InventoryViews = () => {
               filters={filterSelector}
               showFilterGroups
               initialSort={initialSort}
-              initialLastSeenCustomRange={initialLastSeenCustomRange}
+              initialLastSeenCustomRange={savedLastSeenCustomRange}
               events={{
                 onColumnsChange: handleColumnsChange,
                 onColumnsSettled: trackColumnsUsage,

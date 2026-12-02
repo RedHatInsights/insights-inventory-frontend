@@ -23,6 +23,8 @@ export type LastSeenCustomRange = {
   end?: string;
 } | null;
 
+export type CustomDateRanges = Readonly<Record<string, LastSeenCustomRange>>;
+
 export type SystemsViewFilterState = Record<string, unknown>;
 
 /** Debounced toolbar filters passed to `onFiltersSettled`. */
