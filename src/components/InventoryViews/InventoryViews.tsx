@@ -70,6 +70,7 @@ import { useViewDirtyState } from './hooks/useViewDirtyState';
 import { useUpdateViewMutation } from './hooks/useUpdateViewMutation';
 import { useSetDefaultViewMutation } from './hooks/useSetDefaultViewMutation';
 import type {
+  CustomDateRanges,
   LastSeenCustomRange,
   SettledColumn,
   SystemsViewFiltersSlice,
@@ -365,6 +366,11 @@ const InventoryViews = () => {
     [activeView?.configuration?.filters],
   );
 
+  const savedCustomDateRanges = useMemo((): CustomDateRanges => {
+    if (!savedLastSeenCustomRange) return {};
+    return { last_seen: savedLastSeenCustomRange };
+  }, [savedLastSeenCustomRange]);
+
   const isViewDirty = useViewDirtyState({
     activeViewId,
     savedConfiguration: activeView?.configuration,
@@ -550,7 +556,7 @@ const InventoryViews = () => {
               filters={filterSelector}
               showFilterGroups
               initialSort={initialSort}
-              initialLastSeenCustomRange={savedLastSeenCustomRange}
+              initialCustomDateRanges={savedCustomDateRanges}
               events={{
                 onColumnsChange: handleColumnsChange,
                 onColumnsSettled: trackColumnsUsage,

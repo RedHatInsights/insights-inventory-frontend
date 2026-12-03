@@ -54,6 +54,8 @@ export interface DataViewFiltersContextValue {
 
 export const LAST_SEEN_FILTER_ID = 'last_seen';
 
+const EMPTY_DATE_RANGES: CustomDateRanges = {};
+
 const DataViewFiltersContext =
   createContext<DataViewFiltersContextValue | null>(null);
 
@@ -79,7 +81,12 @@ interface DataViewFiltersProviderProps {
   resolvedFilters: readonly FilterSpec[];
   searchParams: SearchParamsTuple[0];
   setSearchParams: SearchParamsTuple[1];
-  initialLastSeenCustomRange?: LastSeenCustomRange;
+  /**
+   * Custom date ranges the active view is configured with, keyed by `filterId`.
+   * Seeds the toolbar and is what "Reset filters" restores, so pass the saved
+   * configuration as it stands rather than a snapshot frozen at mount.
+   */
+  initialCustomDateRanges?: CustomDateRanges;
 }
 
 export const DataViewFiltersProvider = ({
@@ -87,22 +94,10 @@ export const DataViewFiltersProvider = ({
   resolvedFilters,
   searchParams,
   setSearchParams,
-  initialLastSeenCustomRange,
+  initialCustomDateRanges = EMPTY_DATE_RANGES,
 }: DataViewFiltersProviderProps) => {
-  // Seeds the ranges on mount, and is what "Reset filters" restores them to.
-  // Follows the props rather than freezing at mount, so a save mid-session
-  // resets to the dates that save wrote.
-  const defaultCustomDateRanges = useMemo<CustomDateRanges>(
-    () => ({
-      ...(initialLastSeenCustomRange && {
-        [LAST_SEEN_FILTER_ID]: initialLastSeenCustomRange,
-      }),
-    }),
-    [initialLastSeenCustomRange],
-  );
-
   const [customDateRanges, setCustomDateRanges] = useState<CustomDateRanges>(
-    () => defaultCustomDateRanges,
+    () => initialCustomDateRanges,
   );
 
   const setCustomDateRange = useCallback(
@@ -247,9 +242,9 @@ export const DataViewFiltersProvider = ({
   const clearAllFilters = useCallback(() => {
     // Restore, not clear: a view saved on a custom range defaults to the key
     // `custom`, so dropping the dates leaves the chip reading "Custom".
-    setCustomDateRanges(defaultCustomDateRanges);
+    setCustomDateRanges(initialCustomDateRanges);
     onSetFilters({ ...specDefaultValues });
-  }, [defaultCustomDateRanges, specDefaultValues, onSetFilters]);
+  }, [initialCustomDateRanges, specDefaultValues, onSetFilters]);
 
   const filtersDifferFromDefaults = useMemo(
     () => hasHydratedDefaults && specFiltersDiffer(filters, resolvedFilters),

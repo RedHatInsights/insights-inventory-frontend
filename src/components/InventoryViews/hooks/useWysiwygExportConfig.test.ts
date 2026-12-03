@@ -19,7 +19,6 @@ const { useWysiwygExportConfig } =
 
 const exportState = {
   filters: { hostname_or_id: 'web-01' },
-  lastSeenCustomRange: null,
   columns: [
     { key: 'display_name', isShown: true },
     {

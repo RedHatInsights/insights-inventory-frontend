@@ -2,6 +2,7 @@ import type { ToolbarLabel } from '@patternfly/react-core';
 import type { LastSeenKey } from '../constants';
 import type {
   ConsumerAppName,
+  CustomDateRanges,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from '../types';
@@ -16,11 +17,12 @@ export type FilterOption = {
 };
 
 /**
- * Extra state `selectValue` may read that is not on the URL UI bag
- * (last-seen custom dates stay off the URL).
+ * Extra state `selectValue` may read that is not on the URL UI bag. Date
+ * filters keep their custom dates off the URL, so the fold reads them from
+ * here, keyed by `filterId`.
  */
 export type FilterSelectContext = {
-  lastSeenCustomRange: LastSeenCustomRange;
+  customDateRanges: CustomDateRanges;
 };
 
 /**

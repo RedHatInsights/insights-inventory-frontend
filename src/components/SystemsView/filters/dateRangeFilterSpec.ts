@@ -1,5 +1,5 @@
-import type { ConsumerAppName, LastSeenCustomRange } from '../types';
-import type { DateRangeFilterSpec, FilterSelectContext } from './types';
+import type { ConsumerAppName } from '../types';
+import type { DateRangeFilterSpec } from './types';
 
 export interface DateRangeFilterSpecOptions {
   filterId: string;
@@ -7,12 +7,6 @@ export interface DateRangeFilterSpecOptions {
   placeholder: string;
   ouiaId: string;
   appName?: ConsumerAppName;
-  /**
-   * Reads this filter's custom range out of the select context for the API
-   * fold. The toolbar half is generic, but each date filter still maps onto its
-   * own query params, so the binding stays explicit.
-   */
-  selectRange: (ctx: FilterSelectContext) => LastSeenCustomRange;
 }
 
 /**
@@ -20,11 +14,12 @@ export interface DateRangeFilterSpecOptions {
  * picker that shows only while this filter is the selected attribute, and a
  * chip naming the selection.
  *
- * Another date filter is one more call — there is no per-filter toolbar
- * plumbing or provider state to add. `DateRangeToolbarFilter` renders the
- * whole thing, so the spec carries identity and the API accessor, nothing else.
+ * Another date filter is one more call — no toolbar plumbing, provider state,
+ * or range accessor to add. `DateRangeToolbarFilter` renders the whole thing,
+ * so the spec carries identity and nothing else; the fold reads the dates from
+ * `customDateRanges` under this `filterId`.
  *
- *  @param options - Identity, toolbar copy, and the range accessor.
+ *  @param options - Identity and toolbar copy.
  *  @returns       A `date-range` filter spec for the shared catalog.
  */
 export const dateRangeFilterSpec = ({
@@ -33,7 +28,6 @@ export const dateRangeFilterSpec = ({
   placeholder,
   ouiaId,
   appName,
-  selectRange,
 }: DateRangeFilterSpecOptions): DateRangeFilterSpec => ({
   type: 'date-range',
   appName,
@@ -44,7 +38,7 @@ export const dateRangeFilterSpec = ({
   ouiaId,
   getValue: (filters, ctx) => ({
     key: typeof filters[filterId] === 'string' ? filters[filterId] : '',
-    range: selectRange(ctx),
+    range: ctx.customDateRanges[filterId] ?? null,
   }),
 });
 

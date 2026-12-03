@@ -29,7 +29,11 @@ const foldQuery = (
       ...defaultValuesFrom(inventoryViewsFilterSpecs),
       ...filterOverrides,
     },
-    { lastSeenCustomRange },
+    {
+      customDateRanges: lastSeenCustomRange
+        ? { last_seen: lastSeenCustomRange }
+        : {},
+    },
   );
 
 const buildParams = (

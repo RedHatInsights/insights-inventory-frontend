@@ -11,7 +11,6 @@ import {
   SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
   SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
   UNGROUPED_HOSTS_LABEL,
-  type LastSeenKey,
 } from '../../constants';
 import { WORKLOAD_FILTER_OPTIONS } from '../../utils/workloadsFilter';
 import { formatOperatingSystemChipLabel } from '../../utils/operatingSystemSelectOptions';
@@ -197,7 +196,6 @@ export const lastSeenSpec = dateRangeFilterSpec({
   title: 'Last seen',
   placeholder: 'Filter by last seen',
   ouiaId: 'SystemsViewLastSeenFilter',
-  selectRange: (ctx) => ctx.lastSeenCustomRange,
 });
 
 export const tagsSpec: CustomFilterSpec<string[]> = {
