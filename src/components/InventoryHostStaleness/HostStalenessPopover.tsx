@@ -4,6 +4,7 @@ import {
   ExternalLinkAltIcon,
   OutlinedQuestionCircleIcon,
 } from '@patternfly/react-icons';
+import { STALENESS_DESCRIPTIONS } from '../../Utilities/staleness';
 
 export const HostStalenessPopover = () => {
   return (
@@ -21,6 +22,23 @@ export const HostStalenessPopover = () => {
             are flagged or removed from your inventory. These settings apply to
             all systems in your organization.
           </p>
+          <div>
+            <span className="pf-v6-u-font-size-sm">
+              System lifecycle states
+            </span>
+            <ul className="pf-v6-u-mt-xs pf-v6-u-pl-lg pf-v6-u-font-size-sm">
+              <li>
+                <strong>Fresh:</strong> {STALENESS_DESCRIPTIONS.fresh}
+              </li>
+              <li>
+                <strong>Stale:</strong> {STALENESS_DESCRIPTIONS.stale}
+              </li>
+              <li>
+                <strong>Stale warning:</strong>{' '}
+                {STALENESS_DESCRIPTIONS.stale_warning}
+              </li>
+            </ul>
+          </div>
           <Flex
             direction={{ default: 'column' }}
             spaceItems={{ default: 'spaceItemsNone' }}

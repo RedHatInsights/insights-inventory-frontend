@@ -1,6 +1,24 @@
 import { useEffect, useState } from 'react';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 
+const hasUnscopedGrant = (rawPermissions, app, resource, action) =>
+  rawPermissions.some((rawPermission) => {
+    // Grants with resource definitions are scoped to specific resources,
+    // so they cannot be treated as unrestricted access.
+    if (rawPermission.resourceDefinitions?.length > 0) {
+      return false;
+    }
+
+    const [grantedApp, grantedResource, grantedAction] =
+      rawPermission.permission.split(':');
+
+    return (
+      (grantedApp === app || grantedApp === '*') &&
+      (grantedResource === resource || grantedResource === '*') &&
+      (grantedAction === action || grantedAction === '*')
+    );
+  });
+
 const useActivationKeyPermissions = () => {
   const chrome = useChrome();
   const [permissions, setPermissions] = useState(null);
@@ -14,17 +32,19 @@ const useActivationKeyPermissions = () => {
         const rawPermissions =
           await chrome.getUserPermissions('config-manager');
 
-        const permissionsList = rawPermissions.map(
-          (rawPermission) => rawPermission.permission,
-        );
-
         const permissions = {
-          canReadActivationKeys:
-            permissionsList.includes('config-manager:activation_keys:read') ||
-            permissionsList.includes('config-manager:activation_keys:*'),
-          canWriteActivationKeys:
-            permissionsList.includes('config-manager:activation_keys:write') ||
-            permissionsList.includes('config-manager:activation_keys:*'),
+          canReadActivationKeys: hasUnscopedGrant(
+            rawPermissions,
+            'config-manager',
+            'activation_keys',
+            'read',
+          ),
+          canWriteActivationKeys: hasUnscopedGrant(
+            rawPermissions,
+            'config-manager',
+            'activation_keys',
+            'write',
+          ),
         };
 
         setPermissions(permissions);
