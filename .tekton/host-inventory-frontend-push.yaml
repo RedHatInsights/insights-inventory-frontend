@@ -9,7 +9,7 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     pipelinesascode.tekton.dev/on-cel-expression: event == "push" && target_branch
       == "master"
-    pipelinesascode.tekton.dev/pipeline: https://github.com/RedHatInsights/konflux-pipelines/raw/v1.78.0/pipelines/docker-build-oci-ta.yaml
+    pipelinesascode.tekton.dev/pipeline: https://github.com/RedHatInsights/konflux-pipelines/raw/v1.81.0/pipelines/docker-build-oci-ta.yaml
   creationTimestamp: null
   labels:
     appstudio.openshift.io/application: insights-inventory-frontend
@@ -35,6 +35,8 @@ spec:
     value:
       - ENABLE_SENTRY=true
       - SENTRY_RELEASE={{revision}}
+      - SENTRY_ORG=red-hat-it
+      - SENTRY_PROJECT=inventory-rhel
   pipelineRef:
     name: docker-build-oci-ta
   taskRunTemplate:

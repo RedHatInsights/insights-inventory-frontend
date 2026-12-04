@@ -3,10 +3,10 @@ import moment from 'moment';
 import type { ViewConfiguration } from '../../../api/inventoryViewsApi';
 import {
   hostnameSpec,
-  inventoryFilterSpecs,
   statusSpec,
   tagsSpec,
 } from '../../SystemsView/filters/inventory/filterDefinitions';
+import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import {
   isSortDirty,
   areFiltersDirty,
@@ -178,8 +178,76 @@ describe('areFiltersDirty', () => {
 
   it('uses FILTER_PARAM_KEYS from the inventory spec list', () => {
     expect(FILTER_PARAM_KEYS).toEqual(
-      inventoryFilterSpecs.map((spec) => spec.filterId),
+      inventoryViewsFilterSpecs.map((spec) => spec.filterId),
     );
+  });
+
+  // The tests above only compare the key constant against the spec list —
+  // they pass even if areFiltersDirty stops using it. These pin the actual
+  // behavior through the DEFAULT keys (no explicit filterParamKeys), so a
+  // regression to the base toolbar spec list would fail here.
+  it('detects a changed recommendation_severity URL value with the default keys', () => {
+    expect(
+      areFiltersDirty(makeParams({ recommendation_severity: ['critical'] })),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(
+        makeParams({ recommendation_severity: ['critical', 'low'] }),
+        { recommendation_severity: ['critical'] },
+      ),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(makeParams({ recommendation_severity: ['critical'] }), {
+        recommendation_severity: ['critical'],
+      }),
+    ).toBe(false);
+  });
+
+  it('detects a changed incident_status URL value with the default keys', () => {
+    expect(areFiltersDirty(makeParams({ incident_status: 'present' }))).toBe(
+      true,
+    );
+    expect(
+      areFiltersDirty(makeParams({ incident_status: 'present' }), {
+        incident_status: ['not_present'],
+      }),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(makeParams({ incident_status: 'not_present' }), {
+        incident_status: ['not_present'],
+      }),
+    ).toBe(false);
+  });
+
+  it('detects a changed installable_advisory_type URL value with the default keys', () => {
+    expect(
+      areFiltersDirty(makeParams({ installable_advisory_type: ['security'] })),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(
+        makeParams({ installable_advisory_type: ['security', 'bugfix'] }),
+        { installable_advisory_type: ['security'] },
+      ),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(makeParams({ installable_advisory_type: ['security'] }), {
+        installable_advisory_type: ['security'],
+      }),
+    ).toBe(false);
+  });
+
+  it('detects a changed template URL value with the default keys', () => {
+    expect(areFiltersDirty(makeParams({ template: 'present' }))).toBe(true);
+    expect(
+      areFiltersDirty(makeParams({ template: 'present' }), {
+        template: ['not_present'],
+      }),
+    ).toBe(true);
+    expect(
+      areFiltersDirty(makeParams({ template: 'not_present' }), {
+        template: ['not_present'],
+      }),
+    ).toBe(false);
   });
 
   it('ignores a URL key when that spec is not in the list', () => {
@@ -273,6 +341,33 @@ describe('areColumnsDirty', () => {
 
   it('returns false when both are empty', () => {
     expect(areColumnsDirty([], [])).toBe(false);
+  });
+
+  it('returns true when a hidden tag column is added', () => {
+    const baseline = [makeColumn('display_name', true)];
+    const current = [
+      makeColumn('display_name', true),
+      makeColumn('tag:owner', false),
+    ];
+    expect(areColumnsDirty(baseline, current)).toBe(true);
+  });
+
+  it('returns true when a hidden tag column is removed', () => {
+    const baseline = [
+      makeColumn('display_name', true),
+      makeColumn('tag:owner', false),
+    ];
+    const current = [makeColumn('display_name', true)];
+    expect(areColumnsDirty(baseline, current)).toBe(true);
+  });
+
+  it('returns false when the same hidden tag column is still present', () => {
+    const columns = [
+      makeColumn('display_name', true),
+      makeColumn('tag:owner', false),
+      makeColumn('operating_system', false),
+    ];
+    expect(areColumnsDirty(columns, columns)).toBe(false);
   });
 });
 

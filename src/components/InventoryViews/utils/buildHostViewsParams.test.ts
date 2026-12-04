@@ -7,8 +7,8 @@ import {
 import { filterCatalog } from '../../SystemsView/filters/catalog';
 import { defaultValuesFrom } from '../../SystemsView/filters/defaultValuesFrom';
 import { buildFilterParams } from '../../SystemsView/filters/buildFilterParams';
-import { bindInventoryHostViewsFilters } from '../../SystemsView/filters/inventory/bindInventoryFilters';
-import { inventoryFilterSpecs } from '../../SystemsView/filters/inventory/filterDefinitions';
+import { selectInventoryViewsFilters } from '../selectInventoryViewsFilters';
+import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import type {
   LastSeenCustomRange,
   SystemsViewFilterState,
@@ -24,9 +24,9 @@ const foldQuery = (
   lastSeenCustomRange: LastSeenCustomRange = null,
 ) =>
   buildFilterParams(
-    bindInventoryHostViewsFilters(filterCatalog),
+    selectInventoryViewsFilters(filterCatalog),
     {
-      ...defaultValuesFrom(inventoryFilterSpecs),
+      ...defaultValuesFrom(inventoryViewsFilterSpecs),
       ...filterOverrides,
     },
     { lastSeenCustomRange },
@@ -257,6 +257,52 @@ describe('buildHostViewsParams', () => {
       const params = buildParams();
 
       expect(params.options?.params?.filter).toBeUndefined();
+    });
+  });
+
+  describe('Advisor filters (RHINENG-31144)', () => {
+    it('carries the Advisor filters through as named params', () => {
+      const params = buildParams({
+        filters: {
+          recommendation_severity: ['critical', 'low'],
+          incident_status: ['not_present'],
+        },
+      });
+
+      // The generated client models these as named params and serializes
+      // them natively as repeated no-bracket params (RHINENG-30753).
+      expect(params.recommendationSeverity).toEqual(['critical', 'low']);
+      expect(params.incidentStatus).toEqual(['not_present']);
+    });
+
+    it('omits the Advisor params when nothing is selected', () => {
+      const params = buildParams();
+
+      expect(params.recommendationSeverity).toBeUndefined();
+      expect(params.incidentStatus).toBeUndefined();
+    });
+  });
+
+  describe('Content filters', () => {
+    it('carries the installable advisory types through as a repeated param', () => {
+      const params = buildParams({
+        filters: { installable_advisory_type: ['security', 'bugfix'] },
+      });
+
+      expect(params.installableAdvisoryType).toEqual(['security', 'bugfix']);
+    });
+
+    it('carries the single-select template through as a scalar', () => {
+      const params = buildParams({ filters: { template: ['not_present'] } });
+
+      expect(params.template).toBe('not_present');
+    });
+
+    it('omits the Content params when nothing is selected', () => {
+      const params = buildParams();
+
+      expect(params.installableAdvisoryType).toBeUndefined();
+      expect(params.template).toBeUndefined();
     });
   });
 

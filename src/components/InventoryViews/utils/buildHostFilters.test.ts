@@ -31,7 +31,7 @@ describe('buildHostFilters', () => {
       staleness: ['fresh', 'stale'],
       registered_with: ['puptoo', 'yupana'],
       tags: ['env/prod'],
-      workspace_name: ['workspace-1'],
+      workspace_id: ['workspace-1'],
     });
   });
 
@@ -58,6 +58,113 @@ describe('buildHostFilters', () => {
 
     expect(result?.last_check_in_end).toBeDefined();
     expect(result?.last_check_in_start).toBeUndefined();
+  });
+
+  it('maps multiple recommendation severities to the host filter list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        recommendation_severity: ['critical', 'low'],
+      }),
+    ).toEqual({ recommendation_severity: ['critical', 'low'] });
+  });
+
+  it('keeps multiple incident statuses as a list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        incident_status: ['not_present', 'not_analyzed'],
+      }),
+    ).toEqual({ incident_status: ['not_present', 'not_analyzed'] });
+  });
+
+  it('combines the Advisor filters with the other host filters', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        status: ['fresh'],
+        recommendation_severity: ['critical', 'important'],
+        incident_status: ['present'],
+      }),
+    ).toEqual({
+      staleness: ['fresh'],
+      recommendation_severity: ['critical', 'important'],
+      incident_status: ['present'],
+    });
+  });
+
+  it('maps multiple CVE severities to the host filter list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        cve_severity: ['critical', 'low'],
+      }),
+    ).toEqual({ cve_severity: ['critical', 'low'] });
+  });
+
+  it('keeps multiple known exploit values as a list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        known_exploit: ['not_present', 'not_evaluated'],
+      }),
+    ).toEqual({ known_exploit: ['not_present', 'not_evaluated'] });
+  });
+
+  it('keeps multiple security rule values as a list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        security_rule: ['not_present', 'not_evaluated'],
+      }),
+    ).toEqual({ security_rule: ['not_present', 'not_evaluated'] });
+  });
+
+  it('combines the Vulnerability filters with the other host filters', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        status: ['fresh'],
+        cve_severity: ['critical', 'important'],
+        known_exploit: ['present'],
+        security_rule: ['present'],
+      }),
+    ).toEqual({
+      staleness: ['fresh'],
+      cve_severity: ['critical', 'important'],
+      known_exploit: ['present'],
+      security_rule: ['present'],
+    });
+  });
+
+  it('maps multiple installable advisory types to the host filter list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        installable_advisory_type: ['security', 'bugfix'],
+      }),
+    ).toEqual({ installable_advisory_type: ['security', 'bugfix'] });
+  });
+
+  it('unwraps the single-select template into a scalar host filter', () => {
+    expect(
+      buildHostFilters({ ...EMPTY_FILTERS, template: ['present'] }),
+    ).toEqual({ template: 'present' });
+  });
+
+  it('combines the Content filters with the other host filters', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        status: ['fresh'],
+        installable_advisory_type: ['security', 'not_evaluated'],
+        template: ['not_present'],
+      }),
+    ).toEqual({
+      staleness: ['fresh'],
+      installable_advisory_type: ['security', 'not_evaluated'],
+      template: 'not_present',
+    });
   });
 
   it('maps a custom last_seen range to both last_check_in bounds', () => {

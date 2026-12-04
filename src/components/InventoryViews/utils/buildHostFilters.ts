@@ -1,6 +1,13 @@
 import {
-  type HostFilters,
   HostFiltersSystemTypeEnum,
+  type HostFilters,
+  type HostFiltersCveSeverityEnum,
+  type HostFiltersIncidentStatusEnum,
+  type HostFiltersInstallableAdvisoryTypeEnum,
+  type HostFiltersKnownExploitEnum,
+  type HostFiltersRecommendationSeverityEnum,
+  type HostFiltersSecurityRuleEnum,
+  type HostFiltersTemplateEnum,
 } from '@redhat-cloud-services/host-inventory-client';
 import { normalizeLastSeenFilterValue } from '../../SystemsView/constants';
 import type {
@@ -15,9 +22,12 @@ const asStringList = (value: unknown): string[] =>
 
 /**
  * Maps flat toolbar host-level filters to the nested `host` HostFilters block of a
- * view configuration. Covers hostname_or_id, staleness, registered_with, tags,
- * workspace_name, system_type and the last_check_in date range derived from the
- * Last seen selection.
+ * view configuration.
+ *
+ * Covers hostname_or_id, staleness, registered_with, tags, workspace_id,
+ * system_type, the last_check_in date range derived from the Last seen selection,
+ * alongside app-specific filters (recommendationSeverity, incidentStatus, cveSeverity,
+ * knownExploit, securityRule, installableAdvisoryType, template).
  *
  *  @param filters             - Toolbar filter state for host-level filters
  *  @param lastSeenCustomRange - Custom date range when `last_seen` is 'custom'.
@@ -36,6 +46,15 @@ export const buildHostFilters = (
   const tags = asStringList(filters.tags);
   const groupId = asStringList(filters.group_id);
   const systemType = asStringList(filters.system_type);
+  const recommendationSeverity = asStringList(filters.recommendation_severity);
+  const incidentStatus = asStringList(filters.incident_status);
+  const cveSeverity = asStringList(filters.cve_severity);
+  const knownExploit = asStringList(filters.known_exploit);
+  const securityRule = asStringList(filters.security_rule);
+  const installableAdvisoryType = asStringList(
+    filters.installable_advisory_type,
+  );
+  const template = asStringList(filters.template);
 
   if (hostnameOrId) {
     hostFilters.hostname_or_id = hostnameOrId;
@@ -54,7 +73,10 @@ export const buildHostFilters = (
   }
 
   if (groupId.length) {
-    hostFilters.workspace_name = groupId;
+    // The workspace filter selects workspace UUIDs, and the backend matches
+    // workspace_id by UUID (like the table's own workspaceId query param).
+    // workspace_name is name-matched server-side and must not carry UUIDs.
+    hostFilters.workspace_id = groupId;
   }
 
   if (systemType.length) {
@@ -65,6 +87,38 @@ export const buildHostFilters = (
     if (mapped.length) {
       hostFilters.system_type = mapped;
     }
+  }
+
+  if (recommendationSeverity.length) {
+    hostFilters.recommendation_severity =
+      recommendationSeverity as HostFiltersRecommendationSeverityEnum[];
+  }
+
+  if (incidentStatus.length) {
+    hostFilters.incident_status =
+      incidentStatus as HostFiltersIncidentStatusEnum[];
+  }
+
+  if (cveSeverity.length) {
+    hostFilters.cve_severity = cveSeverity as HostFiltersCveSeverityEnum[];
+  }
+
+  if (knownExploit.length) {
+    hostFilters.known_exploit = knownExploit as HostFiltersKnownExploitEnum[];
+  }
+
+  if (securityRule.length) {
+    hostFilters.security_rule = securityRule as HostFiltersSecurityRuleEnum[];
+  }
+
+  if (installableAdvisoryType.length) {
+    hostFilters.installable_advisory_type =
+      installableAdvisoryType as HostFiltersInstallableAdvisoryTypeEnum[];
+  }
+
+  // Single-select in the toolbar, scalar on the wire.
+  if (template.length) {
+    hostFilters.template = template[0] as HostFiltersTemplateEnum;
   }
 
   const lastSeenParams = lastSeenKeysToApiParams(

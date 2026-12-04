@@ -3,12 +3,18 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, jest } from '@jest/globals';
 import type { ApiHostGetHostListParams } from '@redhat-cloud-services/host-inventory-client/ApiHostGetHostList';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   SystemsView,
   type SystemsViewFetchData,
   type SystemsViewQueryData,
 } from './SystemsView';
+import type {
+  ExportFormat,
+  SystemsViewExportConfig,
+  SystemsViewExportState,
+} from './export/types';
 import type { ActionHelpers, ActionSpec, RowAction } from './actions/types';
 import type { ColumnSelector } from './columns/resolveColumnSelector';
 import type { FilterSelector } from './filters/resolveFilterSelector';
@@ -80,6 +86,16 @@ const stampHostnameDefault: FilterSelector<ApiHostGetHostListParams> = (
       : filter,
   );
 
+let routePage: string | null = null;
+
+const RoutePage = () => {
+  const [params] = useSearchParams();
+  useEffect(() => {
+    routePage = params.get('page');
+  }, [params]);
+  return null;
+};
+
 const renderSystemsView = <TFilterParams = unknown,>(
   fetchData: SystemsViewFetchData<System, TFilterParams>,
   client = createTestQueryClient(),
@@ -88,6 +104,7 @@ const renderSystemsView = <TFilterParams = unknown,>(
     initialRoute?: string;
     bulkActions?: readonly ActionSpec<System>[];
     rowActions?: readonly RowAction<System>[];
+    exportConfig?: SystemsViewExportConfig<System>;
   },
 ) =>
   render(
@@ -95,6 +112,7 @@ const renderSystemsView = <TFilterParams = unknown,>(
       client={client}
       routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
     >
+      <RoutePage />
       <SystemsView
         queryKeyPrefix={TEST_QUERY_KEY}
         fetchData={fetchData}
@@ -102,6 +120,7 @@ const renderSystemsView = <TFilterParams = unknown,>(
         filters={extra?.filters}
         bulkActions={extra?.bulkActions}
         rowActions={extra?.rowActions}
+        exportConfig={extra?.exportConfig}
       />
     </TestWrapper>,
   );
@@ -132,6 +151,7 @@ describe('SystemsView', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
+    routePage = null;
   });
 
   it('renders a column when the columns selector includes it', async () => {
@@ -204,6 +224,7 @@ describe('SystemsView', () => {
       catalog.custom(
         {
           type: 'text',
+          appName: 'inventory',
           filterId: 'extra',
           title: 'Extra',
           defaultValue: '',
@@ -302,6 +323,86 @@ describe('SystemsView', () => {
     ).toBeInTheDocument();
   });
 
+  it('replaces a out of range page param with the actual last page', async () => {
+    const fetchData = jest.fn<SystemsViewFetchData<System>>(({ page }) =>
+      Promise.resolve(
+        page === 1
+          ? { results: [mockSystem], total: 1 }
+          : { results: [], total: 1 },
+      ),
+    );
+
+    renderSystemsView(fetchData, createTestQueryClient(), {
+      initialRoute: '/?page=5',
+    });
+
+    expect(await screen.findByText('Test Host')).toBeInTheDocument();
+    const pages = fetchData.mock.calls.map(([params]) => params.page);
+    expect(pages).toContain(5);
+    expect(pages.at(-1)).toBe(1);
+    expect(routePage).toBe('1');
+  });
+
+  it('probes page 1 when a later page fails past the end', async () => {
+    const fetchData = jest.fn<SystemsViewFetchData<System>>(({ page }) =>
+      page === 1
+        ? Promise.resolve({ results: [mockSystem], total: 1 })
+        : Promise.reject(new Error('page missing')),
+    );
+
+    renderSystemsView(fetchData, createTestQueryClient(), {
+      initialRoute: '/?page=5',
+    });
+
+    expect(await screen.findByText('Test Host')).toBeInTheDocument();
+    const pages = fetchData.mock.calls.map(([params]) => params.page);
+    expect(pages).toContain(5);
+    expect(pages).toContain(1);
+    expect(pages.at(-1)).toBe(1);
+    expect(routePage).toBe('1');
+  });
+
+  it('keeps the page when a failed request is still in range', async () => {
+    const fetchData = jest.fn<SystemsViewFetchData<System>>(({ page }) =>
+      page === 1
+        ? Promise.resolve({ results: [], total: 100 })
+        : Promise.reject(new Error('failed to load')),
+    );
+
+    renderSystemsView(fetchData, createTestQueryClient(), {
+      initialRoute: '/?page=2',
+    });
+
+    expect(await screen.findByText(/Unable to load data/i)).toBeInTheDocument();
+    const pages = fetchData.mock.calls.map(([params]) => params.page);
+    expect(pages).toContain(2);
+    expect(pages).toContain(1);
+    expect(pages.every((page) => page === 2 || page === 1)).toBe(true);
+  });
+
+  it('corrects again when the replacement page is still past the end', async () => {
+    const fetchData = jest.fn<SystemsViewFetchData<System>>(({ page }) =>
+      Promise.resolve(
+        page === 1
+          ? { results: [mockSystem], total: 1 }
+          : page === 5
+            ? { results: [], total: 60 }
+            : { results: [], total: 10 },
+      ),
+    );
+
+    renderSystemsView(fetchData, createTestQueryClient(), {
+      initialRoute: '/?page=5',
+    });
+
+    expect(await screen.findByText('Test Host')).toBeInTheDocument();
+    const pages = fetchData.mock.calls.map(([params]) => params.page);
+    expect(pages).toContain(5);
+    expect(pages).toContain(2);
+    expect(pages.at(-1)).toBe(1);
+    expect(routePage).toBe('1');
+  });
+
   it('hides Reset filters when current filters match spec defaults', async () => {
     renderSystemsView(
       () => Promise.resolve(successData),
@@ -382,7 +483,10 @@ describe('SystemsView', () => {
     renderSystemsView(() => Promise.resolve(successData));
 
     expect(await screen.findByText('Test Host')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Export' })).toBeInTheDocument();
+    // The export menu renders only when an export config is provided.
+    expect(
+      screen.queryByRole('button', { name: 'Export' }),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Delete' }),
     ).not.toBeInTheDocument();
@@ -392,6 +496,37 @@ describe('SystemsView', () => {
     expect(
       screen.queryByRole('columnheader', { name: /actions/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it('passes the live table state snapshot to onExport', async () => {
+    const onExport = jest.fn(
+      async (
+        _format: ExportFormat,
+        _state: SystemsViewExportState<System>,
+      ) => {},
+    );
+    renderSystemsView(() => Promise.resolve(successData), undefined, {
+      exportConfig: { onExport },
+    });
+
+    expect(await screen.findByText('Test Host')).toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Export' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Export to CSV' }));
+
+    await waitFor(() => expect(onExport).toHaveBeenCalledTimes(1));
+    const [format, state] = onExport.mock.calls[0];
+    expect(format).toBe('csv');
+    // The snapshot reflects the table the user sees: the debounced filter
+    // state, the runtime columns, and the total from the query.
+    expect(state.filters).toEqual({});
+    expect(state.columns.map((column) => column.key)).toContain('display_name');
+    expect(state.selectedItems).toEqual([]);
+    expect(state.total).toBe(1);
+    // The table applies a default sort by display name.
+    expect(state.sortBy).toBe('display_name');
+    expect(state.direction).toBe('asc');
   });
 
   it('omits bulk and row actions when action props are empty arrays', async () => {

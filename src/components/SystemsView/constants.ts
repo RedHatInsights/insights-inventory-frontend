@@ -3,6 +3,9 @@ import moment from 'moment';
 /** URL query key / DataView `filterId` for workspace filter (`GET /hosts?group_id=`). */
 export const SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM = 'group_id';
 
+/** URL query key / DataView `filterId` for the name-valued workspace filter (`group_name`). */
+export const SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM = 'group_name';
+
 /** Display text for the ungrouped hosts workspace in filters and chips. */
 export const UNGROUPED_HOSTS_LABEL = 'Ungrouped hosts';
 
@@ -10,7 +13,7 @@ export const FILTER_DROPDOWN_WIDTH = '300px';
 
 export const LOADER_ID = 'loader';
 
-export const LAST_SEEN_KEYS = [
+const LAST_SEEN_KEYS = [
   'last24',
   '24more',
   '7more',
@@ -23,7 +26,7 @@ export type LastSeenKey = (typeof LAST_SEEN_KEYS)[number];
 
 const LAST_SEEN_KEY_SET = new Set<string>(LAST_SEEN_KEYS);
 
-export const isLastSeenKey = (key: string): key is LastSeenKey =>
+const isLastSeenKey = (key: string): key is LastSeenKey =>
   LAST_SEEN_KEY_SET.has(key);
 
 /**

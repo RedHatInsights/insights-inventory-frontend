@@ -1,3 +1,5 @@
+import type { OperatingSystemsFilterExtraProps } from './inventory/components/OperatingSystemsFilter';
+import type { WorkspaceFilterExtraProps } from './inventory/components/WorkspaceFilter';
 import { bindFilter } from './bindFilter';
 import type {
   BoundFilter,
@@ -14,7 +16,7 @@ import {
   systemTypeSpec,
   tagsSpec,
   workloadsSpec,
-  workspaceSpec,
+  workspaceSpecFor,
 } from './inventory/filterDefinitions';
 
 /**
@@ -31,7 +33,11 @@ export type FilterCatalog = {
     binding: FilterBinding<TFilterParams, string[]>,
   ) => BoundFilter<TFilterParams>;
   operatingSystem: <TFilterParams>(
-    binding: FilterBinding<TFilterParams, string[]>,
+    binding: FilterBinding<
+      TFilterParams,
+      string[],
+      OperatingSystemsFilterExtraProps
+    >,
   ) => BoundFilter<TFilterParams>;
   source: <TFilterParams>(
     binding: FilterBinding<TFilterParams, string[]>,
@@ -40,7 +46,7 @@ export type FilterCatalog = {
     binding: FilterBinding<TFilterParams, string[]>,
   ) => BoundFilter<TFilterParams>;
   workspace: <TFilterParams>(
-    binding: FilterBinding<TFilterParams, string[]>,
+    binding: FilterBinding<TFilterParams, string[], WorkspaceFilterExtraProps>,
   ) => BoundFilter<TFilterParams>;
   lastSeen: <TFilterParams>(
     binding: FilterBinding<TFilterParams, LastSeenSelectValue>,
@@ -55,9 +61,13 @@ export type FilterCatalog = {
    * Escape hatch for filters that are not in the shared catalog.
    * Same as `bindFilter`; keeps ad-hoc definitions inside the selector.
    */
-  custom: <TFilterParams, TValue>(
+  custom: <
+    TFilterParams,
+    TValue,
+    TFilterProps extends object = Record<string, never>,
+  >(
     spec: FilterSpec,
-    binding: FilterBinding<TFilterParams, TValue>,
+    binding: FilterBinding<TFilterParams, TValue, TFilterProps>,
   ) => BoundFilter<TFilterParams>;
 };
 
@@ -67,7 +77,8 @@ export const filterCatalog: FilterCatalog = {
   operatingSystem: (binding) => bindFilter(operatingSystemSpec, binding),
   source: (binding) => bindFilter(sourceSpec, binding),
   systemType: (binding) => bindFilter(systemTypeSpec, binding),
-  workspace: (binding) => bindFilter(workspaceSpec, binding),
+  workspace: (binding) =>
+    bindFilter(workspaceSpecFor(binding.filterProps?.valueKey), binding),
   lastSeen: (binding) => bindFilter(lastSeenSpec, binding),
   tags: (binding) => bindFilter(tagsSpec, binding),
   workloads: (binding) => bindFilter(workloadsSpec, binding),

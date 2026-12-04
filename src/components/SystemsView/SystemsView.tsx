@@ -1,9 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
-import {
-  keepPreviousData,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   DataView,
   useDataViewPagination,
@@ -43,7 +39,10 @@ import {
   DataViewFiltersProvider,
   useDataViewFiltersContext,
 } from './DataViewFiltersContext';
+import { useOnColumnsSettled } from './hooks/useOnColumnsSettled';
+import { useOnFiltersSettled } from './hooks/useOnFiltersSettled';
 import { useResetPage } from './hooks/useResetPage';
+import { useSystemsViewQuery } from './hooks/useSystemsViewQuery';
 import { INITIAL_PAGE, NO_HEADER } from '../InventoryViews/constants';
 import { PER_PAGE } from '../../constants';
 import { useDebouncedFilters } from './filters/useDebouncedFilters';
@@ -61,8 +60,13 @@ import type {
   SortDirection,
   SystemsViewFetchData,
   SystemsViewFetchParams,
+  SystemsViewEvents,
   SystemsViewItem,
 } from './types';
+import type {
+  SystemsViewExportConfig,
+  SystemsViewExportState,
+} from './export/types';
 import { deriveActiveState } from './utils/deriveActiveState';
 import {
   resolveColumnSelector,
@@ -75,12 +79,7 @@ import {
 import { buildFilterParams } from './filters/buildFilterParams';
 import { hasActiveFilterChips } from './filters/defaultValuesFrom';
 import type { BoundFilter } from './filters/types';
-import type {
-  ActionSeparator,
-  ActionSpec,
-  BulkAction,
-  RowAction,
-} from './actions/types';
+import type { BulkAction, RowAction } from './actions/types';
 import useInventoryViewsColumnsRbacFeatureFlag from '../../Utilities/useInventoryViewsColumnsRbacFeatureFlag';
 
 export type {
@@ -139,10 +138,26 @@ export type SystemsViewProps<
    * inline array.
    */
   rowActions?: readonly RowAction<TItem>[];
+  /**
+   * Shows the Manage columns toolbar action when inventory views are enabled.
+   * Defaults to true for in-app consumers. The federated module forces this off.
+   */
+  showColumnManagement?: boolean;
+  /**
+   * Heads each service's filters with its app name in the attribute dropdown
+   * (Inventory, Advisor, Vulnerability, ...). For a view that binds filters
+   * from several services and has to say which is which; a consumer binding
+   * one service's filters wants the plain list. Defaults to off.
+   */
+  showFilterGroups?: boolean;
   initialSort?: { sortBy: Column['sortBy']; direction: SortDirection };
   initialLastSeenCustomRange?: LastSeenCustomRange;
-  onColumnsChange?: (columns: readonly Column<TItem>[]) => void;
-  onLastSeenCustomRangeChange?: (range: LastSeenCustomRange) => void;
+  /**
+   * Observers for various events
+   */
+  events?: SystemsViewEvents<TItem>;
+  /** Export menu config. The export menu renders only when this is provided. */
+  exportConfig?: SystemsViewExportConfig<TItem>;
 };
 
 interface SystemsViewInnerProps<TItem extends SystemsViewItem, TFilterParams> {
@@ -154,9 +169,11 @@ interface SystemsViewInnerProps<TItem extends SystemsViewItem, TFilterParams> {
   resolvedFilters: readonly BoundFilter<TFilterParams>[];
   bulkActions: readonly BulkAction<TItem>[];
   rowActions: readonly RowAction<TItem>[];
+  showColumnManagement: boolean;
+  showFilterGroups: boolean;
   initialSort?: { sortBy: Column['sortBy']; direction: SortDirection };
-  onColumnsChange?: (columns: readonly Column<TItem>[]) => void;
-  onLastSeenCustomRangeChange?: (range: LastSeenCustomRange) => void;
+  events?: SystemsViewEvents<TItem>;
+  exportConfig?: SystemsViewExportConfig<TItem>;
 }
 
 function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
@@ -168,15 +185,18 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
   resolvedFilters,
   bulkActions,
   rowActions,
+  showColumnManagement,
+  showFilterGroups,
   initialSort,
-  onColumnsChange,
-  onLastSeenCustomRangeChange,
+  events,
+  exportConfig,
 }: SystemsViewInnerProps<TItem, TFilterParams>) {
   const queryClient = useQueryClient();
   const {
     filters,
     clearAllFilters,
     filtersDifferFromDefaults,
+    filtersHydrated,
     lastSeenCustomRange,
   } = useDataViewFiltersContext();
 
@@ -198,6 +218,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     </ToolbarItem>
   ) : null;
 
+  const onLastSeenCustomRangeChange = events?.onLastSeenCustomRangeChange;
   useEffect(() => {
     onLastSeenCustomRangeChange?.(lastSeenCustomRange);
   }, [lastSeenCustomRange, onLastSeenCustomRangeChange]);
@@ -260,12 +281,13 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     [pagination.page, pagination.perPage, sortBy, direction, filterParams],
   );
 
-  const { data, isLoading, isFetching, isError } = useQuery({
-    queryKey: [queryKeyPrefix, fetchParams],
-    queryFn: () => fetchData(fetchParams),
-    placeholderData: keepPreviousData,
-    refetchOnWindowFocus: false,
-  });
+  const { data, isLoading, isFetching, isError, isRecovering } =
+    useSystemsViewQuery({
+      queryKeyPrefix,
+      fetchData,
+      fetchParams,
+      setSearchParams,
+    });
   const rowsData = data?.results;
   const total = data?.total;
   const isInventoryViewsRbacEnabled = useInventoryViewsColumnsRbacFeatureFlag();
@@ -289,12 +311,14 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     [onInvalidate, clearSelection],
   );
 
-  const activeState = deriveActiveState({
-    data: rowsData,
-    isLoading,
-    isFetching,
-    isError,
-  });
+  const activeState = isRecovering
+    ? 'loading'
+    : deriveActiveState({
+        data: rowsData,
+        isLoading,
+        isFetching,
+        isError,
+      });
 
   const isInventoryViewsEnabled = useInventoryViewsFeatureFlag();
 
@@ -309,6 +333,47 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
       hasRowActions: rowActions.length > 0,
     });
 
+  const selectedItems = useMemo(
+    () => selected.map((row) => row.meta),
+    [selected],
+  );
+
+  useOnColumnsSettled({
+    onColumnsSettled: events?.onColumnsSettled,
+    columns,
+  });
+
+  useOnFiltersSettled({
+    onFiltersSettled: events?.onFiltersSettled,
+    filters: debouncedFilters,
+    filtersHydrated,
+  });
+
+  // Snapshot of the live table state handed to the consumer's onExport so
+  // the consumer — not the table — decides the export scope. Uses the same
+  // debounced filters the table query runs on.
+  const exportState = useMemo<SystemsViewExportState<TItem>>(
+    () => ({
+      filters: debouncedFilters,
+      lastSeenCustomRange,
+      columns,
+      sortBy,
+      direction,
+      selectedItems,
+      total: total ?? 0,
+    }),
+    [
+      debouncedFilters,
+      lastSeenCustomRange,
+      columns,
+      sortBy,
+      direction,
+      selectedItems,
+      total,
+    ],
+  );
+
+  const onColumnsChange = events?.onColumnsChange;
   // Wrapper to call both setColumns and onColumnsChange when user applies columns in modal.
   // Note: ColumnManagementModal always calls this with direct column array, never with updater function.
   const handleApplyColumns = useCallback(
@@ -336,7 +401,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     actionHelpers,
   });
 
-  const selectedSystems = selected.map((row) => row.meta);
+  const selectedSystems = selectedItems;
 
   const { isPageSelected, isPartiallySelected, onBulkSelect } = useBulkSelect({
     selection,
@@ -418,7 +483,9 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
                 />
               }
               filters={
-                resolvedFilters.length > 0 ? <SystemsViewFilters /> : undefined
+                resolvedFilters.length > 0 ? (
+                  <SystemsViewFilters showFilterGroups={showFilterGroups} />
+                ) : undefined
               }
               actions={
                 <SystemsViewBulkActions
@@ -426,6 +493,9 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
                   activeState={activeState}
                   bulkActions={bulkActions}
                   actionHelpers={actionHelpers}
+                  showColumnManagement={showColumnManagement}
+                  exportConfig={exportConfig}
+                  exportState={exportState}
                 />
               }
               pagination={
@@ -475,10 +545,12 @@ export function SystemsView<
   filters,
   bulkActions = EMPTY_ACTIONS,
   rowActions = EMPTY_ACTIONS,
+  showColumnManagement = true,
+  showFilterGroups = false,
   initialSort,
   initialLastSeenCustomRange,
-  onColumnsChange,
-  onLastSeenCustomRangeChange,
+  events,
+  exportConfig,
 }: SystemsViewProps<TItem, TFilterParams>) {
   const [searchParams, setSearchParams] = useSearchParams();
   const resolvedDefaultColumns = useMemo(
@@ -506,9 +578,11 @@ export function SystemsView<
         resolvedFilters={resolvedFilters}
         bulkActions={bulkActions}
         rowActions={rowActions}
+        showColumnManagement={showColumnManagement}
+        showFilterGroups={showFilterGroups}
         initialSort={initialSort}
-        onColumnsChange={onColumnsChange}
-        onLastSeenCustomRangeChange={onLastSeenCustomRangeChange}
+        events={events}
+        exportConfig={exportConfig}
       />
     </DataViewFiltersProvider>
   );

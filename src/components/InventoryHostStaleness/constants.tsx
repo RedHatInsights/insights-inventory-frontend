@@ -1,15 +1,11 @@
 import React from 'react';
 import { Staleness } from './HostStalenessCard';
+import { STALENESS_DESCRIPTIONS } from '../../Utilities/staleness';
 
 export const GENERAL_HOST_STALENESS_WRITE_PERMISSION =
   'staleness:staleness:write';
 export const GENERAL_HOST_STALENESS_READ_PERMISSION =
   'staleness:staleness:read';
-
-export const HOST_STALENESS_ADMINISTRATOR_PERMISSIONS = [
-  GENERAL_HOST_STALENESS_READ_PERMISSION,
-  GENERAL_HOST_STALENESS_WRITE_PERMISSION,
-];
 
 const DAY_IN_SECONDS = 86400;
 
@@ -144,8 +140,7 @@ export const fields = [
         value,
       }));
     },
-    modalMessage:
-      'A stale status on a system indicates that your system has not checked-in in a certain amount of time.',
+    modalMessage: STALENESS_DESCRIPTIONS.stale,
   },
   {
     title: 'System stale warning',
@@ -157,8 +152,7 @@ export const fields = [
         value,
       }));
     },
-    modalMessage:
-      'A stale warning status on a system indicates that your system has not checked-in in a while, and is at risk of being deleted from your inventory.',
+    modalMessage: STALENESS_DESCRIPTIONS.stale_warning,
   },
   {
     title: 'System deletion',

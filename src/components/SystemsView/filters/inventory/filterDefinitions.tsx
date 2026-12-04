@@ -1,5 +1,8 @@
 import React from 'react';
-import WorkspaceFilter from './components/WorkspaceFilter';
+import WorkspaceFilter, {
+  WorkspaceNameFilter,
+  type WorkspaceFilterValueKey,
+} from './components/WorkspaceFilter';
 import LastSeenFilter from './components/LastSeenFilter';
 import TagsFilter from './components/TagsFilter';
 import OperatingSystemsFilter from './components/OperatingSystemsFilter';
@@ -7,6 +10,8 @@ import { useDataViewFiltersContext } from '../../DataViewFiltersContext';
 import {
   LAST_SEEN_OPTIONS,
   SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
+  SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
+  UNGROUPED_HOSTS_LABEL,
   type LastSeenKey,
 } from '../../constants';
 import { WORKLOAD_FILTER_OPTIONS } from '../../utils/workloadsFilter';
@@ -25,6 +30,8 @@ import {
   type LastSeenSelectValue,
   type TextFilterSpec,
 } from '../types';
+
+const APP_NAME = 'inventory' as const;
 
 const WorkspaceChip = ({ id }: { id: string }) => {
   const { filters } = useDataViewFiltersContext();
@@ -47,6 +54,7 @@ const WorkspaceChip = ({ id }: { id: string }) => {
 
 export const hostnameSpec: TextFilterSpec = {
   type: 'text',
+  appName: APP_NAME,
   filterId: 'hostname_or_id',
   title: 'Name',
   defaultValue: '',
@@ -57,6 +65,7 @@ export const hostnameSpec: TextFilterSpec = {
 
 export const statusSpec: CheckboxFilterSpec = {
   type: 'checkbox',
+  appName: APP_NAME,
   filterId: 'status',
   title: 'Status',
   defaultValue: [],
@@ -70,6 +79,7 @@ export const statusSpec: CheckboxFilterSpec = {
 
 export const operatingSystemSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
+  appName: APP_NAME,
   filterId: 'operating_system',
   title: 'Operating system',
   defaultValue: [],
@@ -94,6 +104,7 @@ export const operatingSystemSpec: CustomFilterSpec<string[]> = {
 
 export const sourceSpec: CheckboxFilterSpec = {
   type: 'checkbox',
+  appName: APP_NAME,
   filterId: 'source',
   title: 'Data collector',
   defaultValue: [],
@@ -115,6 +126,7 @@ export const sourceSpec: CheckboxFilterSpec = {
 
 export const systemTypeSpec: SingleSelectFilterSpec = {
   type: 'single-select',
+  appName: APP_NAME,
   filterId: 'system_type',
   title: 'System type',
   defaultValue: [],
@@ -125,8 +137,25 @@ export const systemTypeSpec: SingleSelectFilterSpec = {
   ],
 };
 
+const deleteWorkspaceLabel: CustomFilterSpec<string[]>['deleteLabel'] = (
+  _category,
+  label,
+  value,
+  onChange,
+) =>
+  onChange?.(
+    undefined,
+    value?.filter((item) => {
+      if (isToolbarLabel(label)) {
+        return item !== label.key;
+      }
+      return item !== label;
+    }),
+  );
+
 export const workspaceSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
+  appName: APP_NAME,
   filterId: SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
   title: 'Workspace',
   defaultValue: [],
@@ -138,20 +167,35 @@ export const workspaceSpec: CustomFilterSpec<string[]> = {
       key: item,
       node: <WorkspaceChip id={item} />,
     })) ?? [],
-  deleteLabel: (_category, label, value, onChange) =>
-    onChange?.(
-      undefined,
-      value?.filter((item) => {
-        if (isToolbarLabel(label)) {
-          return item !== label.key;
-        }
-        return item !== label;
-      }),
-    ),
+  deleteLabel: deleteWorkspaceLabel,
 };
+
+const workspaceNameSpec: CustomFilterSpec<string[]> = {
+  type: 'custom',
+  appName: APP_NAME,
+  filterId: SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
+  title: 'Workspace',
+  defaultValue: [],
+  placeholder: 'Filter by workspace',
+  ouiaId: 'SystemsViewWorkspaceNameFilter',
+  filterComponent: WorkspaceNameFilter,
+  createLabel: (value) =>
+    value?.map((item) => ({
+      key: item,
+      node: item === '' ? UNGROUPED_HOSTS_LABEL : item,
+    })) ?? [],
+  deleteLabel: deleteWorkspaceLabel,
+};
+
+/** `catalog.workspace` spec. `name` stores group names; the default stores workspace ids. */
+export const workspaceSpecFor = (
+  valueKey?: WorkspaceFilterValueKey,
+): CustomFilterSpec<string[]> =>
+  valueKey === 'name' ? workspaceNameSpec : workspaceSpec;
 
 export const lastSeenSpec: CustomFilterSpec<LastSeenKey | ''> = {
   type: 'custom',
+  appName: APP_NAME,
   filterId: 'last_seen',
   title: 'Last seen',
   defaultValue: '',
@@ -185,6 +229,7 @@ export const lastSeenSpec: CustomFilterSpec<LastSeenKey | ''> = {
 
 export const tagsSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
+  appName: APP_NAME,
   filterId: 'tags',
   title: 'Tags',
   defaultValue: [],
@@ -222,6 +267,7 @@ export const tagsSpec: CustomFilterSpec<string[]> = {
 
 export const workloadsSpec: CheckboxFilterSpec = {
   type: 'checkbox',
+  appName: APP_NAME,
   filterId: 'workloads',
   title: 'Workload',
   defaultValue: [],
@@ -232,12 +278,12 @@ export const workloadsSpec: CheckboxFilterSpec = {
 /** Current inventory toolbar, in display order. */
 export const inventoryFilterSpecs: readonly FilterSpec[] = [
   hostnameSpec,
-  statusSpec,
-  operatingSystemSpec,
   sourceSpec,
-  systemTypeSpec,
-  workspaceSpec,
   lastSeenSpec,
+  operatingSystemSpec,
+  statusSpec,
+  systemTypeSpec,
   tagsSpec,
   workloadsSpec,
+  workspaceSpec,
 ];

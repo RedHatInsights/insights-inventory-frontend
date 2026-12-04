@@ -1,4 +1,5 @@
 import React, { Fragment, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { DeleteModal, TagWithDialog, TagsModal } from '../../Utilities/index';
 import {
@@ -17,7 +18,6 @@ import {
   SplitItem,
   Title,
 } from '@patternfly/react-core';
-import { redirectToInventoryList } from './helpers';
 import { useDispatch } from 'react-redux';
 import { toggleDrawer } from '../../store/actions';
 import { NO_MODIFY_HOST_TOOLTIP_MESSAGE } from '../../constants';
@@ -36,6 +36,9 @@ import useInsightsNavigate from '@redhat-cloud-services/frontend-components-util
  *  @param   {Function}          props.addNotification     add notification function
  *  @param   {Function}          props.onBackToListClick   on back to list click function
  *  @param   {boolean}           props.showDelete          if show delete is true
+ *  @param   {boolean}           props.isInventoryApp      if true, the Delete button is rendered.
+ *                                                         Systems may only be deleted in the inventory app,
+ *                                                         so federated consumers never render it.
  *  @param   {boolean}           props.showInventoryDrawer if show inventory drawer is true
  *  @param   {React.elementType} props.TitleWrapper        title wrapper element
  *  @param   {React.elementType} props.TagsWrapper         tags wrapper element
@@ -51,8 +54,9 @@ const TopBar = ({
   deleteEntity = () => undefined,
   addNotification = () => undefined,
   hideInvLink,
-  onBackToListClick = () => undefined,
+  onBackToListClick,
   showDelete = false,
+  isInventoryApp = false,
   showInventoryDrawer = false,
   TitleWrapper = Fragment,
   TagsWrapper = Fragment,
@@ -62,6 +66,7 @@ const TopBar = ({
 }) => {
   const dispatch = useDispatch();
   const navigate = useInsightsNavigate('inventory');
+  const navigateWithinInventory = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const inventoryActions = [
@@ -112,24 +117,26 @@ const TopBar = ({
         <SplitItem>
           {loaded ? (
             <Flex>
-              <FlexItem>
-                <DeleteWrapper>
-                  <NoAccessTooltipWrap
-                    isEnabled={showDelete}
-                    tooltipContent={NO_MODIFY_HOST_TOOLTIP_MESSAGE}
-                  >
-                    <Button
-                      onClick={
-                        showDelete ? () => setIsModalOpen(true) : undefined
-                      }
-                      variant="secondary"
-                      {...(!showDelete ? { isAriaDisabled: true } : {})}
+              {isInventoryApp && (
+                <FlexItem>
+                  <DeleteWrapper>
+                    <NoAccessTooltipWrap
+                      isEnabled={showDelete}
+                      tooltipContent={NO_MODIFY_HOST_TOOLTIP_MESSAGE}
                     >
-                      Delete
-                    </Button>
-                  </NoAccessTooltipWrap>
-                </DeleteWrapper>
-              </FlexItem>
+                      <Button
+                        onClick={
+                          showDelete ? () => setIsModalOpen(true) : undefined
+                        }
+                        variant="secondary"
+                        {...(!showDelete ? { isAriaDisabled: true } : {})}
+                      >
+                        Delete
+                      </Button>
+                    </NoAccessTooltipWrap>
+                  </DeleteWrapper>
+                </FlexItem>
+              )}
               {inventoryActions?.length > 0 && (
                 <FlexItem>
                   <ActionsWrapper>
@@ -186,6 +193,20 @@ const TopBar = ({
           isModalOpen={isModalOpen}
           currentSystems={entity}
           onConfirm={() => {
+            const deletePath = window.location.pathname;
+            const handleDeleteSuccess = () => {
+              if (window.location.pathname !== deletePath) {
+                return;
+              }
+
+              if (onBackToListClick) {
+                onBackToListClick();
+              } else if (window.history.state?.idx > 0) {
+                navigateWithinInventory(-1);
+              } else {
+                navigate('/');
+              }
+            };
             addNotification({
               id: 'remove-initiated',
               variant: 'info',
@@ -193,9 +214,7 @@ const TopBar = ({
               description: `Removal of ${entity.display_name} started.`,
               dismissable: true,
             });
-            deleteEntity([entity.id], entity.display_name, () =>
-              redirectToInventoryList(entity.id, onBackToListClick, navigate),
-            );
+            deleteEntity([entity.id], entity.display_name, handleDeleteSuccess);
             setIsModalOpen(false);
           }}
         />
@@ -208,6 +227,7 @@ TopBar.propTypes = {
   entity: PropTypes.object,
   loaded: PropTypes.bool,
   showDelete: PropTypes.bool,
+  isInventoryApp: PropTypes.bool,
   hideInvLink: PropTypes.bool,
   showInventoryDrawer: PropTypes.bool,
   showTags: PropTypes.bool,

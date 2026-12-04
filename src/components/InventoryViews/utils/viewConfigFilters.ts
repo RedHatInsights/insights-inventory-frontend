@@ -34,8 +34,11 @@ const parseHostTypeFilter = (hostType: unknown): string[] | undefined => {
 /**
  * Converts flat toolbar filter state into the nested backend format
  * for ViewConfiguration.filters. Supports system_profile filters
- * (operating_system, workloads) and host-level filters
- * (hostname_or_id, staleness, tags, registered_with, workspace_name, system_type, last_check_in dates).
+ * (operating_system, workloads), host-level filters
+ * (hostname_or_id, staleness, tags, registered_with, workspace_id, system_type,
+ * last_check_in dates), and app-specific filters (recommendationSeverity,
+ * incidentStatus, cveSeverity, knownExploit, securityRule,
+ * installableAdvisoryType, template).
  *
  *  @param filters             - Toolbar filter state
  *  @param lastSeenCustomRange - Custom date range when last_seen is 'custom'.
@@ -124,8 +127,12 @@ export const parseViewConfigFilters = (
       result.tags = hostFilters.tags;
     }
 
-    if (hostFilters.workspace_name?.length) {
-      result.group_id = hostFilters.workspace_name;
+    // Prefer workspace_id (UUID-matched, what the table and new saves use).
+    // Fall back to workspace_name for views saved before the split — the
+    // frontend has always written workspace UUIDs there.
+    const workspaceIds = hostFilters.workspace_id ?? hostFilters.workspace_name;
+    if (workspaceIds?.length) {
+      result.group_id = workspaceIds;
     }
 
     if (hostFilters.system_type?.length) {
@@ -133,6 +140,34 @@ export const parseViewConfigFilters = (
         eq: hostFilters.system_type,
       });
       if (systemTypes?.length) result.system_type = systemTypes;
+    }
+
+    if (hostFilters.recommendation_severity?.length) {
+      result.recommendation_severity = hostFilters.recommendation_severity;
+    }
+
+    if (hostFilters.incident_status?.length) {
+      result.incident_status = hostFilters.incident_status;
+    }
+
+    if (hostFilters.cve_severity?.length) {
+      result.cve_severity = hostFilters.cve_severity;
+    }
+
+    if (hostFilters.known_exploit?.length) {
+      result.known_exploit = hostFilters.known_exploit;
+    }
+
+    if (hostFilters.security_rule?.length) {
+      result.security_rule = hostFilters.security_rule;
+    }
+
+    if (hostFilters.installable_advisory_type?.length) {
+      result.installable_advisory_type = hostFilters.installable_advisory_type;
+    }
+
+    if (hostFilters.template) {
+      result.template = [hostFilters.template];
     }
 
     const lastSeenKey = resolveLastSeenKeyFromBounds(

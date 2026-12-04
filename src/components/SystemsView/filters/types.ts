@@ -1,7 +1,10 @@
-import type { ReactNode } from 'react';
 import type { ToolbarLabel } from '@patternfly/react-core';
 import type { LastSeenKey } from '../constants';
-import type { LastSeenCustomRange, SystemsViewFilterState } from '../types';
+import type {
+  ConsumerAppName,
+  LastSeenCustomRange,
+  SystemsViewFilterState,
+} from '../types';
 import type { Resolve } from '../../../types/utility-types';
 import type { DataViewCustomFilterProps } from './DataViewCustomFilter';
 
@@ -32,6 +35,13 @@ export type LastSeenSelectValue = {
 type FilterIdentity = {
   filterId: string;
   title: string;
+  /**
+   * Service this filter comes from. Heads the filter's group in the attribute
+   * dropdown when `showFilterGroups` is enabled; carries no weight in the
+   * query or in the applied-filter chips. Optional — omitting it places the
+   * filter in the ungrouped section.
+   */
+  appName?: ConsumerAppName;
   /** When set, SystemsView debounces this key in the fetch */
   debounceMs?: number;
   /**
@@ -50,8 +60,14 @@ type FilterIdentity = {
  * Consumer adapter passed to `bindFilter`, named catalog factories, and `catalog.custom`
  * while `TValue` is still known.
  */
-export type FilterBinding<TFilterParams, TValue> = {
+export type FilterBinding<
+  TFilterParams,
+  TValue,
+  TFilterProps extends object = Record<string, never>,
+> = {
   updateFilterParams: (params: TFilterParams, value: TValue) => TFilterParams;
+  /** Extra props forwarded to a custom filter component. */
+  filterProps?: TFilterProps;
 };
 
 export type TextFilterSpec = FilterIdentity & {
@@ -109,6 +125,7 @@ export type BoundFilter<TFilterParams = unknown> = Resolve<
       params: TFilterParams,
       value: unknown,
     ) => TFilterParams;
+    filterProps?: Record<string, unknown>;
   }
 >;
 
