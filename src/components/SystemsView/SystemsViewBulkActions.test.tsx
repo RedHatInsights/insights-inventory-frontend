@@ -40,6 +40,7 @@ const exportConfig: SystemsViewExportConfig<SystemsViewItem> = {
 
 const exportState: SystemsViewExportState<SystemsViewItem> = {
   filters: {},
+  customDateRanges: {},
   columns: [],
   sortBy: undefined,
   direction: undefined,

@@ -58,7 +58,7 @@ describe('bindFilter', () => {
       buildFilterParams(
         filters,
         { hostname_or_id: 'host-a', tags: ['env/prod'] },
-        { lastSeenCustomRange: null },
+        { customDateRanges: {} },
       ),
     ).toEqual({ hostnameOrId: 'host-a', tags: ['env/prod'] });
   });
