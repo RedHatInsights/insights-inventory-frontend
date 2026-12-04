@@ -1,10 +1,11 @@
 import React from 'react';
-import { Icon } from '@patternfly/react-core';
+import { Icon, Tooltip } from '@patternfly/react-core';
 import {
   ExclamationCircleIcon,
   ExclamationTriangleIcon,
 } from '@patternfly/react-icons';
 import CellValue from '../../CellValue';
+import { STALENESS_DESCRIPTIONS } from '../../../../../Utilities/staleness';
 
 export type HostStalenessStatus = 'Fresh' | 'Stale' | 'Stale warning';
 
@@ -91,14 +92,41 @@ const Status = ({ value }: StatusProps) => {
   }
 
   if (status === 'Stale') {
-    return <CellValue type="present" value={staleStatus} />;
+    return (
+      <CellValue
+        type="present"
+        value={
+          <Tooltip content={STALENESS_DESCRIPTIONS.stale}>
+            <span tabIndex={0}>{staleStatus}</span>
+          </Tooltip>
+        }
+      />
+    );
   }
 
   if (status === 'Stale warning') {
-    return <CellValue type="present" value={staleWarningStatus} />;
+    return (
+      <CellValue
+        type="present"
+        value={
+          <Tooltip content={STALENESS_DESCRIPTIONS.stale_warning}>
+            <span tabIndex={0}>{staleWarningStatus}</span>
+          </Tooltip>
+        }
+      />
+    );
   }
 
-  return <CellValue type="present" value="Fresh" />;
+  return (
+    <CellValue
+      type="present"
+      value={
+        <Tooltip content={STALENESS_DESCRIPTIONS.fresh}>
+          <span tabIndex={0}>Fresh</span>
+        </Tooltip>
+      }
+    />
+  );
 };
 
 export default Status;
