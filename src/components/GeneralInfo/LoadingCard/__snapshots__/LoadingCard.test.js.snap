@@ -250,7 +250,9 @@ exports[`LoadingCard should render loading bars 1`] = `
             <dl
               aria-label="Some title title"
               class="pf-v6-c-description-list pf-m-2-col"
-              data-ouia-component-id="Some title title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r9:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
