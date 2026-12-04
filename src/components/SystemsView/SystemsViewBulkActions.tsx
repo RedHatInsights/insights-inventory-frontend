@@ -129,6 +129,7 @@ export const SystemsViewBulkActions = <TItem extends SystemsViewItem>({
             <MenuToggle
               ref={toggleRef}
               aria-label="Actions overflow menu"
+              ouiaId="systems-view-toolbar-actions-menu-dropdown-toggle"
               variant="plain"
               icon={<EllipsisVIcon />}
               isExpanded={isOverflowOpen}
