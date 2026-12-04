@@ -10,13 +10,17 @@ import {
   createTestQueryClient,
 } from '../../../Utilities/TestingUtilities';
 import { t_global_font_size_body_sm } from '@patternfly/react-tokens';
-import { DataViewFiltersProvider } from '../DataViewFiltersContext';
+import {
+  DataViewFiltersProvider,
+  useDataViewFiltersContext,
+} from '../DataViewFiltersContext';
 import { SystemsViewFilters } from './SystemsViewFilters';
 import {
   hostnameSpec,
   lastSeenSpec,
   statusSpec,
 } from './inventory/filterDefinitions';
+import { lastScanSpec } from './malware/filterDefinitions';
 import { recommendationSeveritySpec } from './advisor/filterDefinitions';
 import {
   cveSeveritySpec,
@@ -25,18 +29,35 @@ import {
 import { filterCatalog } from './catalog';
 import { selectLegacyInventoryFilters } from '../../InventoryViews/selectLegacyInventoryFilters';
 import type { FilterSpec } from './types';
+import type { LastScanCustomRange, LastSeenCustomRange } from '../types';
 
 jest.mock('../../../Utilities/hooks/useConditionalRBAC', () => ({
   useConditionalRBAC: jest.fn(() => ({ hasAccess: true, isOrgAdmin: false })),
 }));
 
+/** Stands in for SystemsView's own "Reset filters" toolbar action. */
+const ResetFiltersButton = () => {
+  const { clearAllFilters } = useDataViewFiltersContext();
+  return (
+    <button type="button" onClick={clearAllFilters}>
+      Reset filters
+    </button>
+  );
+};
+
+type HarnessOptions = {
+  resolvedFilters: readonly FilterSpec[];
+  showFilterGroups?: boolean;
+  initialLastSeenCustomRange?: LastSeenCustomRange;
+  initialLastScanCustomRange?: LastScanCustomRange;
+};
+
 function FiltersToolbarHarness({
   resolvedFilters,
   showFilterGroups,
-}: {
-  resolvedFilters: readonly FilterSpec[];
-  showFilterGroups?: boolean;
-}) {
+  initialLastSeenCustomRange,
+  initialLastScanCustomRange,
+}: HarnessOptions) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   return (
@@ -44,10 +65,13 @@ function FiltersToolbarHarness({
       searchParams={searchParams}
       setSearchParams={setSearchParams}
       resolvedFilters={resolvedFilters}
+      initialLastSeenCustomRange={initialLastSeenCustomRange}
+      initialLastScanCustomRange={initialLastScanCustomRange}
     >
       <DataViewToolbar
         filters={<SystemsViewFilters showFilterGroups={showFilterGroups} />}
       />
+      <ResetFiltersButton />
     </DataViewFiltersProvider>
   );
 }
@@ -56,6 +80,10 @@ const renderFiltersToolbar = (
   resolvedFilters: readonly FilterSpec[],
   initialRoute = '/',
   showFilterGroups = false,
+  seededRanges: Pick<
+    HarnessOptions,
+    'initialLastSeenCustomRange' | 'initialLastScanCustomRange'
+  > = {},
 ) =>
   render(
     <TestWrapper
@@ -65,6 +93,7 @@ const renderFiltersToolbar = (
       <FiltersToolbarHarness
         resolvedFilters={resolvedFilters}
         showFilterGroups={showFilterGroups}
+        {...seededRanges}
       />
     </TestWrapper>,
   );
@@ -121,13 +150,136 @@ describe('SystemsViewFilters', () => {
   it('omits the last-seen date range when that spec is not in the list', () => {
     renderFiltersToolbar([hostnameSpec], '/?last_seen=custom');
 
-    expect(screen.queryByLabelText('Start date')).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Last seen start date'),
+    ).not.toBeInTheDocument();
   });
 
-  it('shows the last-seen date range when that spec is present and custom is selected', () => {
+  it('shows the last-seen date range when custom is selected on the active attribute', () => {
+    renderFiltersToolbar([lastSeenSpec, hostnameSpec], '/?last_seen=custom');
+
+    expect(screen.getByLabelText('Last seen start date')).toBeInTheDocument();
+  });
+
+  // The range picker belongs to its filter, not to the toolbar. Rendering it
+  // outside put one picker per date filter on screen at once, with nothing to
+  // say which was which — and that does not survive a third date filter.
+  it('hides the date range while another attribute is selected', () => {
     renderFiltersToolbar([hostnameSpec, lastSeenSpec], '/?last_seen=custom');
 
-    expect(screen.getByLabelText('Start date')).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Last seen start date'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows one date range at a time, and keeps both when switching attribute', async () => {
+    const user = userEvent.setup();
+    renderFiltersToolbar(
+      [lastSeenSpec, lastScanSpec],
+      '/?last_seen=custom&last_scan=custom',
+    );
+
+    await user.type(
+      screen.getByLabelText('Last seen start date'),
+      '2025-01-01',
+    );
+    expect(
+      screen.queryByLabelText('Last scan start date'),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Last seen' }));
+    await user.click(
+      await screen.findByRole('menuitem', { name: 'Last scan' }),
+    );
+
+    await user.type(
+      await screen.findByLabelText('Last scan start date'),
+      '2025-03-01',
+    );
+    expect(
+      screen.queryByLabelText('Last seen start date'),
+    ).not.toBeInTheDocument();
+
+    // Switching back shows the Last seen range the first edit stored.
+    await user.click(screen.getByRole('button', { name: 'Last scan' }));
+    await user.click(
+      await screen.findByRole('menuitem', { name: 'Last seen' }),
+    );
+
+    await waitFor(() =>
+      expect(screen.getByLabelText('Last seen start date')).toHaveValue(
+        '2025-01-01',
+      ),
+    );
+  });
+
+  it('labels the applied-filter chip with the custom dates, not "Custom"', async () => {
+    const user = userEvent.setup();
+    renderFiltersToolbar([lastSeenSpec], '/?last_seen=custom');
+
+    // Stay inside the current year so the chip omits it.
+    const year = new Date().getFullYear();
+    await user.type(
+      screen.getByLabelText('Last seen start date'),
+      `${year}-01-01`,
+    );
+    await user.type(
+      screen.getByLabelText('Last seen end date'),
+      `${year}-01-05`,
+    );
+
+    expect(await screen.findByText('Jan 1 – Jan 5')).toBeInTheDocument();
+    // The chip's own close button reads the dates too, not "[object Object]".
+    expect(
+      screen.getByRole('button', { name: 'Close Jan 1 – Jan 5' }),
+    ).toBeInTheDocument();
+  });
+
+  // "Reset filters" restores the active view's saved configuration. The spec
+  // `defaultValue`s carry that for everything on the URL, but a date filter's
+  // dates are not on the URL — resetting without them left the chip reading
+  // "Custom" with no range behind it.
+  it("restores the view's saved dates when filters are reset", async () => {
+    const user = userEvent.setup();
+    const year = new Date().getFullYear();
+    const savedView = [
+      { ...lastSeenSpec, defaultValue: 'custom' as const },
+      { ...lastScanSpec, defaultValue: 'custom' as const },
+    ];
+
+    renderFiltersToolbar(
+      savedView,
+      '/?last_seen=custom&last_scan=custom',
+      false,
+      {
+        initialLastSeenCustomRange: {
+          start: `${year}-10-01T00:00:00.000Z`,
+          end: `${year}-10-15T23:59:59.999Z`,
+        },
+        initialLastScanCustomRange: {
+          start: `${year}-11-01T00:00:00.000Z`,
+          end: `${year}-11-30T23:59:59.999Z`,
+        },
+      },
+    );
+
+    expect(await screen.findByText('Oct 1 – Oct 15')).toBeInTheDocument();
+    expect(screen.getByText('Nov 1 – Nov 30')).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', { name: 'Close Oct 1 – Oct 15' }),
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Close Nov 1 – Nov 30' }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByText('Oct 1 – Oct 15')).not.toBeInTheDocument(),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Reset filters' }));
+
+    expect(await screen.findByText('Oct 1 – Oct 15')).toBeInTheDocument();
+    expect(screen.getByText('Nov 1 – Nov 30')).toBeInTheDocument();
   });
 
   describe('app grouping in the attribute dropdown', () => {

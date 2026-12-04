@@ -11,11 +11,13 @@ import {
 import {
   hostnameSpec,
   inventoryFilterSpecs,
+  lastSeenSpec,
   statusSpec,
   tagsSpec,
 } from './filters/inventory/filterDefinitions';
 import { defaultValuesFrom } from './filters/defaultValuesFrom';
 import type { FilterSpec } from './filters/types';
+import type { LastSeenCustomRange } from './types';
 import {
   QueryClientWrapper,
   createTestQueryClient,
@@ -26,17 +28,21 @@ jest.mock('../../Utilities/hooks/useConditionalRBAC', () => ({
   useConditionalRBAC: jest.fn(() => ({ hasAccess: true, isOrgAdmin: false })),
 }));
 
+/** What the active view holds; re-seeds the provider when a save changes it. */
+type SeededRanges = { initialLastSeenCustomRange?: LastSeenCustomRange };
+
 function FiltersHarness({
   children,
   queryClient,
   resolvedFilters = inventoryFilterSpecs,
   onSearchParams,
+  initialLastSeenCustomRange,
 }: {
   children: React.ReactNode;
   queryClient?: QueryClient;
   resolvedFilters?: readonly FilterSpec[];
   onSearchParams?: (params: URLSearchParams) => void;
-}) {
+} & SeededRanges) {
   const [searchParams, setSearchParams] = useSearchParams();
   onSearchParams?.(searchParams);
 
@@ -46,6 +52,7 @@ function FiltersHarness({
         searchParams={searchParams}
         setSearchParams={setSearchParams}
         resolvedFilters={resolvedFilters}
+        initialLastSeenCustomRange={initialLastSeenCustomRange}
       >
         {children}
       </DataViewFiltersProvider>
@@ -58,7 +65,10 @@ function renderFiltersContext(
   queryClient = createTestQueryClient(),
   resolvedFilters: readonly FilterSpec[] = inventoryFilterSpecs,
   onSearchParams?: (params: URLSearchParams) => void,
+  seededRanges: SeededRanges = {},
 ) {
+  // `seededRanges` is read on every render, so a test can stand in for a save
+  // re-seeding the provider by mutating it and calling `rerender`.
   return renderHook(() => useDataViewFiltersContext(), {
     wrapper: ({ children }) => (
       <MemoryRouter initialEntries={[initialRoute]}>
@@ -70,6 +80,7 @@ function renderFiltersContext(
                 queryClient={queryClient}
                 resolvedFilters={resolvedFilters}
                 onSearchParams={onSearchParams}
+                {...seededRanges}
               >
                 {children}
               </FiltersHarness>
@@ -125,6 +136,65 @@ describe('DataViewFiltersProvider', () => {
       expect(result.current.lastSeenCustomRange).toBeNull();
       expect(result.current.filters.last_seen).toBe('last24');
     });
+  });
+
+  // "Reset filters" restores the active view's configuration. For a view saved
+  // on a custom range the spec default is the bare key `custom`, so the dates
+  // have to come back with it or the filter reads `Custom` with nothing behind.
+  it('clearAllFilters restores the seeded range when custom is the default', async () => {
+    const savedSpecs = [{ ...lastSeenSpec, defaultValue: 'custom' as const }];
+    const { result } = renderFiltersContext(
+      '/?last_seen=custom',
+      createTestQueryClient(),
+      savedSpecs,
+      undefined,
+      { initialLastSeenCustomRange: LAST_SEEN_CUSTOM_RANGE },
+    );
+
+    // Clearing the chip drops the range, the way removing it in the toolbar does.
+    act(() => {
+      result.current.onSetFilters({ last_seen: '' });
+    });
+    await waitFor(() => expect(result.current.lastSeenCustomRange).toBeNull());
+
+    act(() => {
+      result.current.clearAllFilters();
+    });
+
+    await waitFor(() => {
+      expect(result.current.filters.last_seen).toBe('custom');
+      expect(result.current.lastSeenCustomRange).toEqual(
+        LAST_SEEN_CUSTOM_RANGE,
+      );
+    });
+  });
+
+  it('clearAllFilters resets to the latest seeded range, not the one from mount', async () => {
+    const savedSpecs = [{ ...lastSeenSpec, defaultValue: 'custom' as const }];
+    const resaved = {
+      start: '2024-09-01T00:00:00.000Z',
+      end: '2024-09-30T23:59:59.999Z',
+    };
+    const seeded = { initialLastSeenCustomRange: LAST_SEEN_CUSTOM_RANGE };
+    const { result, rerender } = renderFiltersContext(
+      '/?last_seen=custom',
+      createTestQueryClient(),
+      savedSpecs,
+      undefined,
+      seeded,
+    );
+
+    // Saving the view mid-session re-seeds the provider with what it wrote.
+    seeded.initialLastSeenCustomRange = resaved;
+    rerender();
+
+    act(() => {
+      result.current.clearAllFilters();
+    });
+
+    await waitFor(() =>
+      expect(result.current.lastSeenCustomRange).toEqual(resaved),
+    );
   });
 
   it('clearAllFilters clears the custom last-seen range and resets filter state', async () => {

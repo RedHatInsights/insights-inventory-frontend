@@ -1,5 +1,6 @@
 import type { Column } from '../columns/types';
 import type {
+  LastScanCustomRange,
   LastSeenCustomRange,
   SortDirection,
   SystemsViewFilterState,
@@ -24,6 +25,8 @@ export interface SystemsViewExportState<TItem extends SystemsViewItem> {
   direction: SortDirection | undefined;
   /** Custom "Last seen" date range, when active. */
   lastSeenCustomRange?: LastSeenCustomRange;
+  /** Custom Malware "Last scan" date range, when active. */
+  lastScanCustomRange?: LastScanCustomRange;
   /** Currently selected rows, if row selection is enabled. */
   selectedItems: readonly TItem[];
   /** Total number of rows matching the current filters. */

@@ -23,6 +23,14 @@ export type LastSeenCustomRange = {
   end?: string;
 } | null;
 
+export type LastScanCustomRange = LastSeenCustomRange;
+
+/**
+ * Custom date ranges for every date filter in the toolbar, keyed by `filterId`.
+ * The URL carries only the preset key, so the dates themselves live here.
+ */
+export type CustomDateRanges = Readonly<Record<string, LastSeenCustomRange>>;
+
 export type SystemsViewFilterState = Record<string, unknown>;
 
 /** Debounced toolbar filters passed to `onFiltersSettled`. */
@@ -63,6 +71,8 @@ export type SystemsViewEvents<TItem extends SystemsViewItem> = {
   onColumnsChange?: (columns: readonly Column<TItem>[]) => void;
   /** Called when the custom last-seen range changes. */
   onLastSeenCustomRangeChange?: (range: LastSeenCustomRange) => void;
+  /** Called when the custom Malware last-scan range changes. */
+  onLastScanCustomRangeChange?: (range: LastScanCustomRange) => void;
   /**
    * Called once on mount, and again when the column configuration changes
    * (order, membership, or visibility). The argument is a copy of the

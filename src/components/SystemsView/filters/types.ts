@@ -2,6 +2,7 @@ import type { ToolbarLabel } from '@patternfly/react-core';
 import type { LastSeenKey } from '../constants';
 import type {
   ConsumerAppName,
+  LastScanCustomRange,
   LastSeenCustomRange,
   SystemsViewFilterState,
 } from '../types';
@@ -21,6 +22,7 @@ export type FilterOption = {
  */
 export type FilterSelectContext = {
   lastSeenCustomRange: LastSeenCustomRange;
+  lastScanCustomRange: LastScanCustomRange;
 };
 
 /**
@@ -30,6 +32,12 @@ export type FilterSelectContext = {
 export type LastSeenSelectValue = {
   key: LastSeenKey | '';
   range: LastSeenCustomRange;
+};
+
+/** Fold value for the Malware Last scan filter; mirrors `LastSeenSelectValue`. */
+export type LastScanSelectValue = {
+  key: LastSeenKey | '';
+  range: LastScanCustomRange;
 };
 
 type FilterIdentity = {
@@ -108,10 +116,27 @@ export type CustomFilterSpec<
   deleteLabel?: DataViewCustomFilterProps<TValue>['deleteLabel'];
 };
 
+/**
+ * A filter offering the shared relative-date presets plus `Custom`.
+ *
+ * The URL holds only the preset key; the custom dates live in the provider's
+ * `customDateRanges` under this `filterId`. `DateRangeToolbarFilter` renders
+ * the control and its chip, so unlike a `custom` spec there is no component or
+ * label function to supply. Build one with `dateRangeFilterSpec`.
+ */
+export type DateRangeFilterSpec = FilterIdentity & {
+  type: 'date-range';
+  /** Starting value and clear target for this key; the preset key, never dates. */
+  defaultValue: LastSeenKey | '';
+  placeholder: string;
+  ouiaId: string;
+};
+
 export type FilterSpec =
   | TextFilterSpec
   | CheckboxFilterSpec
   | SingleSelectFilterSpec
+  | DateRangeFilterSpec
   | CustomFilterSpec<string[]>
   | CustomFilterSpec<LastSeenKey | ''>;
 

@@ -8,9 +8,12 @@ import {
   isValidISODateStr,
 } from './dateHelpers';
 
-export const DateRangePicker = ({ dateRange, onDateRangeChange }) => {
+export const DateRangePicker = ({ dateRange, onDateRangeChange, label }) => {
   const [startDate, setStartDate] = useState(dateRange?.start);
   const [endDate, setEndDate] = useState(dateRange?.end);
+
+  const startLabel = label ? `${label} start date` : 'Start date';
+  const endLabel = label ? `${label} end date` : 'End date';
 
   const updateValidatedDateRange = useCallback(
     (start, end) => {
@@ -62,12 +65,15 @@ export const DateRangePicker = ({ dateRange, onDateRangeChange }) => {
   return (
     <SplitItem>
       <Split>
+        {label && (
+          <SplitItem style={{ padding: '6px 12px 0 0' }}>{label}</SplitItem>
+        )}
         <SplitItem>
           <DatePicker
             value={startDate}
             invalidFormatText="Invalid date YYYY-MM-DD"
             onChange={onStartDateChange}
-            aria-label="Start date"
+            aria-label={startLabel}
             validators={[startDateValidator(endDate ?? '')]}
             placeholder="Start"
           />
@@ -80,7 +86,7 @@ export const DateRangePicker = ({ dateRange, onDateRangeChange }) => {
             onChange={onEndDateChange}
             rangeStart={startDate ? new Date(startDate) : new Date()}
             validators={[endDateValidator(startDate ?? '')]}
-            aria-label="End date"
+            aria-label={endLabel}
             placeholder="End"
           />
         </SplitItem>
@@ -95,6 +101,8 @@ DateRangePicker.propTypes = {
     end: PropTypes.string,
   }),
   onDateRangeChange: PropTypes.func.isRequired,
+  /** Names the range in the UI and in both pickers' accessible names. */
+  label: PropTypes.string,
 };
 
 export default DateRangePicker;
