@@ -8,6 +8,7 @@ import { dateRangeFilterSpec } from '../dateRangeFilterSpec';
 import OperatingSystemsFilter from './components/OperatingSystemsFilter';
 import { useDataViewFiltersContext } from '../../DataViewFiltersContext';
 import {
+  LAST_SEEN_OPTIONS,
   SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
   SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
   UNGROUPED_HOSTS_LABEL,
@@ -196,6 +197,7 @@ export const lastSeenSpec = dateRangeFilterSpec({
   title: 'Last seen',
   placeholder: 'Filter by last seen',
   ouiaId: 'SystemsViewLastSeenFilter',
+  options: LAST_SEEN_OPTIONS,
 });
 
 export const tagsSpec: CustomFilterSpec<string[]> = {

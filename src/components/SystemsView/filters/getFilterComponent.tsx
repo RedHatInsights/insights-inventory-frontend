@@ -58,6 +58,7 @@ export const getFilterComponent = (
           title={spec.title}
           placeholder={spec.placeholder}
           ouiaId={spec.ouiaId}
+          options={spec.options}
         />
       );
     case 'custom':

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { SystemsViewExportConfig } from '../../SystemsView/export/types';
 import type { SystemsViewItem } from '../../SystemsView/types';
+import { LAST_SEEN_FILTER_ID } from '../../SystemsView/DataViewFiltersContext';
 import { useInventoryExportRequest } from '../../../services/exportService/useInventoryExportRequest';
 import { buildExportConfiguration } from '../utils/buildExportConfiguration';
 
@@ -23,7 +24,14 @@ export const useWysiwygExportConfig = <TItem extends SystemsViewItem>() => {
     () => ({
       onExport: (format, state) =>
         requestExport(format, {
-          configuration: buildExportConfiguration(state),
+          configuration: buildExportConfiguration({
+            filters: state.filters,
+            lastSeenCustomRange:
+              state.customDateRanges[LAST_SEEN_FILTER_ID] ?? null,
+            columns: state.columns,
+            sortBy: state.sortBy,
+            direction: state.direction,
+          }),
         }),
       // The export follows the live filters, so zero matching rows means
       // there is nothing to export — disable the menu rather than send the

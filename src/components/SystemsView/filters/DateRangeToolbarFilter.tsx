@@ -3,9 +3,9 @@ import { ToolbarFilter } from '@patternfly/react-core';
 import DateRangeFilter from './DateRangeFilter';
 import { useDataViewFiltersContext } from '../DataViewFiltersContext';
 import { formatDateRange } from '../utils/customDateRange';
-import { LAST_SEEN_OPTIONS, type LastSeenKey } from '../constants';
+import type { DateRangeOption } from '../constants';
 
-export interface DateRangeToolbarFilterProps {
+export interface DateRangeToolbarFilterProps<TKey extends string = string> {
   /** Keys this filter's stored range; also what PatternFly lists it under. */
   filterId: string;
   /** Attribute name, used for the dropdown entry and the chip category. */
@@ -13,11 +13,13 @@ export interface DateRangeToolbarFilterProps {
   placeholder?: string;
   ouiaId?: string;
   /** Injected by `DataViewFilters`: the preset key held on the URL. */
-  value?: LastSeenKey | '';
+  value?: TKey | '';
   /** Injected by `DataViewFilters`. */
-  onChange?: (event?: React.MouseEvent, values?: LastSeenKey | '') => void;
+  onChange?: (event?: React.MouseEvent, values?: TKey | '') => void;
   /** Injected by `DataViewFilters`: true while this is the chosen attribute. */
   showToolbarItem?: boolean;
+  /** Preset options for the dropdown and chip label. */
+  options: DateRangeOption<TKey>[];
 }
 
 /**
@@ -26,7 +28,7 @@ export interface DateRangeToolbarFilterProps {
  * a bare `Custom`, which says nothing once several date filters are applied.
  * Those dates never reach the URL value a generic custom filter is handed.
  */
-export const DateRangeToolbarFilter = ({
+export const DateRangeToolbarFilter = <TKey extends string = string>({
   filterId,
   title,
   placeholder,
@@ -34,7 +36,8 @@ export const DateRangeToolbarFilter = ({
   value = '',
   onChange,
   showToolbarItem,
-}: DateRangeToolbarFilterProps) => {
+  options,
+}: DateRangeToolbarFilterProps<TKey>) => {
   const { customDateRanges, setCustomDateRange } = useDataViewFiltersContext();
   const range = customDateRanges[filterId] ?? null;
 
@@ -43,7 +46,7 @@ export const DateRangeToolbarFilter = ({
     if (value === 'custom') {
       return formatDateRange(range) ?? 'Custom';
     }
-    return LAST_SEEN_OPTIONS.find((option) => option.key === value)?.label;
+    return options.find((option) => option.key === value)?.label;
   };
   const node = value ? labelNode() : undefined;
 
@@ -56,12 +59,13 @@ export const DateRangeToolbarFilter = ({
       deleteLabel={() => onChange?.(undefined, '')}
       showToolbarItem={showToolbarItem}
     >
-      <DateRangeFilter
+      <DateRangeFilter<TKey>
         placeholder={placeholder}
         value={value}
         onChange={onChange}
         range={range}
         onRangeChange={(next) => setCustomDateRange(filterId, next)}
+        options={options}
       />
     </ToolbarFilter>
   );

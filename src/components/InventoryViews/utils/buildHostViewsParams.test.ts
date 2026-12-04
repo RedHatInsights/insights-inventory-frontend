@@ -10,7 +10,7 @@ import { buildFilterParams } from '../../SystemsView/filters/buildFilterParams';
 import { selectInventoryViewsFilters } from '../selectInventoryViewsFilters';
 import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import type {
-  LastSeenCustomRange,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
 import type { BuildHostViewsParamsInput } from './buildHostViewsParams';
@@ -21,7 +21,7 @@ const NOT_NIL = { is: 'not_nil' as const };
 
 const foldQuery = (
   filterOverrides: SystemsViewFilterState = {},
-  lastSeenCustomRange: LastSeenCustomRange = null,
+  lastSeenCustomRange: DateRangeValue = null,
 ) =>
   buildFilterParams(
     selectInventoryViewsFilters(filterCatalog),
@@ -39,7 +39,7 @@ const foldQuery = (
 const buildParams = (
   overrides: Omit<Partial<BuildHostViewsParamsInput>, 'query'> & {
     filters?: SystemsViewFilterState;
-    lastSeenCustomRange?: LastSeenCustomRange;
+    lastSeenCustomRange?: DateRangeValue;
   } = {},
 ) => {
   const { filters: filterOverrides, lastSeenCustomRange, ...rest } = overrides;

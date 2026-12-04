@@ -4,7 +4,7 @@ import { normalizeViewColumns } from '../normalizeViewColumns';
 
 import type { Column } from '../../SystemsView/columns/types';
 import type {
-  LastSeenCustomRange,
+  DateRangeValue,
   SortDirection,
   SystemsViewFilterState,
   SystemsViewItem,
@@ -55,7 +55,7 @@ export const buildExportConfiguration = <TItem extends SystemsViewItem>({
   direction,
 }: {
   filters: SystemsViewFilterState;
-  lastSeenCustomRange?: LastSeenCustomRange;
+  lastSeenCustomRange?: DateRangeValue;
   columns: readonly Column<TItem>[];
   sortBy: string | undefined;
   direction: SortDirection | undefined;

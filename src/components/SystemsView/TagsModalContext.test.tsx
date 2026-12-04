@@ -73,8 +73,6 @@ function renderWithProvider(
         filtersHydrated: true,
         customDateRanges: {},
         setCustomDateRange: jest.fn(),
-        lastSeenCustomRange: null,
-        setLastSeenCustomRange: jest.fn(),
         ungroupedWorkspaceId: undefined,
       }}
     >

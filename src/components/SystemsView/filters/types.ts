@@ -1,9 +1,9 @@
 import type { ToolbarLabel } from '@patternfly/react-core';
-import type { LastSeenKey } from '../constants';
+import type { LastSeenKey, DateRangeOption } from '../constants';
 import type {
   ConsumerAppName,
   CustomDateRanges,
-  LastSeenCustomRange,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../types';
 import type { Resolve } from '../../../types/utility-types';
@@ -31,7 +31,7 @@ export type FilterSelectContext = {
  */
 export type LastSeenSelectValue = {
   key: LastSeenKey | '';
-  range: LastSeenCustomRange;
+  range: DateRangeValue;
 };
 
 type FilterIdentity = {
@@ -116,19 +116,22 @@ export type CustomFilterSpec<
  * `DateRangeToolbarFilter` renders the control and its chip, so there is no
  * component or label function to supply. Build one with `dateRangeFilterSpec`.
  */
-export type DateRangeFilterSpec = FilterIdentity & {
-  type: 'date-range';
-  /** Starting value and clear target; the preset key, never dates. */
-  defaultValue: LastSeenKey | '';
-  placeholder: string;
-  ouiaId: string;
-};
+export type DateRangeFilterSpec<TKey extends string = LastSeenKey> =
+  FilterIdentity & {
+    type: 'date-range';
+    /** Starting value and clear target; the preset key, never dates. */
+    defaultValue: TKey | '';
+    placeholder: string;
+    ouiaId: string;
+    /** Preset options for the dropdown and chip label. Set by `dateRangeFilterSpec`. */
+    options: DateRangeOption<TKey>[];
+  };
 
 export type FilterSpec =
   | TextFilterSpec
   | CheckboxFilterSpec
   | SingleSelectFilterSpec
-  | DateRangeFilterSpec
+  | DateRangeFilterSpec<LastSeenKey>
   | CustomFilterSpec<string[]>
   | CustomFilterSpec<LastSeenKey | ''>;
 

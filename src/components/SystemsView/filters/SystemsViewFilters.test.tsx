@@ -124,8 +124,6 @@ describe('SystemsViewFilters', () => {
     expect(screen.queryByLabelText('Start date')).not.toBeInTheDocument();
   });
 
-  // Listed first so Last seen is the selected attribute: the range picker
-  // belongs to its filter and shows only while that filter is selected.
   it('shows the last-seen date range when that spec is present and custom is selected', () => {
     renderFiltersToolbar([lastSeenSpec, hostnameSpec], '/?last_seen=custom');
 

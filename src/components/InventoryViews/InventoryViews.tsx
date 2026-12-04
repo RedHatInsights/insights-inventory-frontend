@@ -69,11 +69,12 @@ import { useWysiwygExportConfig } from './hooks/useWysiwygExportConfig';
 import { useViewDirtyState } from './hooks/useViewDirtyState';
 import { useUpdateViewMutation } from './hooks/useUpdateViewMutation';
 import { useSetDefaultViewMutation } from './hooks/useSetDefaultViewMutation';
+import { LAST_SEEN_FILTER_ID } from '../SystemsView/DataViewFiltersContext';
 import type {
   CustomDateRanges,
-  LastSeenCustomRange,
   SettledColumn,
   SystemsViewFiltersSlice,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../SystemsView/types';
 
@@ -114,7 +115,7 @@ const getSortFromSearchParams = (
 const getFiltersFromSearchParams = (
   searchParams: URLSearchParams,
   filterSpecs: readonly FilterSpec[],
-  lastSeenCustomRange?: LastSeenCustomRange,
+  lastSeenCustomRange?: DateRangeValue,
 ): ViewConfiguration['filters'] | undefined => {
   const filters: SystemsViewFilterState = {};
 
@@ -141,7 +142,7 @@ const InventoryViews = () => {
   const isAppDataFiltersEnabled = useInventoryViewsFiltersFeatureFlag();
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
   const [currentLastSeenCustomRange, setCurrentLastSeenCustomRange] = useState<
-    LastSeenCustomRange | undefined
+    DateRangeValue | undefined
   >(undefined);
 
   // WYSIWYG export: serialize the live table state into a ViewConfiguration
@@ -561,7 +562,10 @@ const InventoryViews = () => {
                 onColumnsChange: handleColumnsChange,
                 onColumnsSettled: trackColumnsUsage,
                 onFiltersSettled: trackFiltersUsage,
-                onLastSeenCustomRangeChange: setCurrentLastSeenCustomRange,
+                onCustomDateRangesChange: (ranges) =>
+                  setCurrentLastSeenCustomRange(
+                    ranges[LAST_SEEN_FILTER_ID] ?? null,
+                  ),
               }}
               queryKeyPrefix={INVENTORY_VIEWS_QUERY_KEY}
               fetchData={fetchInventoryViews}

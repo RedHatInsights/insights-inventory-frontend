@@ -1,5 +1,5 @@
 import moment from 'moment';
-import type { LastSeenCustomRange } from '../types';
+import type { DateRangeValue } from '../types';
 
 type DateRange = { start?: string; end?: string };
 
@@ -11,7 +11,7 @@ const toDateInputValue = (isoString?: string): string | undefined =>
   isoString ? isoString.split('T')[0] : undefined;
 
 /** Converts a stored custom range (UTC ISO bounds) into date-picker values. */
-export const toDisplayDateRange = (range: LastSeenCustomRange): DateRange => ({
+export const toDisplayDateRange = (range: DateRangeValue): DateRange => ({
   start: toDateInputValue(range?.start),
   end: toDateInputValue(range?.end),
 });
@@ -39,9 +39,7 @@ const EN_DASH = '–';
  *  @param range - Stored range (UTC ISO bounds), as held for a `custom` selection.
  *  @returns     Chip text, or `undefined` when neither bound is set.
  */
-export const formatDateRange = (
-  range: LastSeenCustomRange,
-): string | undefined => {
+export const formatDateRange = (range: DateRangeValue): string | undefined => {
   // Read through toDisplayDateRange so the chip can never name a different day
   // from the one in the picker, whichever calendar date that read yields.
   const picked = toDisplayDateRange(range);

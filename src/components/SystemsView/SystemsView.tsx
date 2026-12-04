@@ -57,7 +57,6 @@ import type { Column } from './columns/types';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import type {
   CustomDateRanges,
-  LastSeenCustomRange,
   SortDirection,
   SystemsViewFetchData,
   SystemsViewFetchParams,
@@ -153,9 +152,7 @@ export type SystemsViewProps<
   showFilterGroups?: boolean;
   initialSort?: { sortBy: Column['sortBy']; direction: SortDirection };
   /**
-   * Custom date ranges the view is configured with, keyed by `filterId`. Seeds
-   * the toolbar and is what "Reset filters" restores — so pass the saved
-   * configuration as it stands, not a snapshot frozen at mount.
+   * Custom date ranges the view is configured with, keyed by `filterId`.
    */
   initialCustomDateRanges?: CustomDateRanges;
   /**
@@ -203,7 +200,6 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     clearAllFilters,
     filtersDifferFromDefaults,
     filtersHydrated,
-    lastSeenCustomRange,
     customDateRanges,
   } = useDataViewFiltersContext();
 
@@ -225,10 +221,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     </ToolbarItem>
   ) : null;
 
-  const onLastSeenCustomRangeChange = events?.onLastSeenCustomRangeChange;
+  const onCustomDateRangesChange = events?.onCustomDateRangesChange;
   useEffect(() => {
-    onLastSeenCustomRangeChange?.(lastSeenCustomRange);
-  }, [lastSeenCustomRange, onLastSeenCustomRangeChange]);
+    onCustomDateRangesChange?.(customDateRanges);
+  }, [customDateRanges, onCustomDateRangesChange]);
 
   const pagination = useDataViewPagination({
     perPage: PER_PAGE,
@@ -362,7 +358,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
   const exportState = useMemo<SystemsViewExportState<TItem>>(
     () => ({
       filters: debouncedFilters,
-      lastSeenCustomRange,
+      customDateRanges,
       columns,
       sortBy,
       direction,
@@ -371,7 +367,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     }),
     [
       debouncedFilters,
-      lastSeenCustomRange,
+      customDateRanges,
       columns,
       sortBy,
       direction,

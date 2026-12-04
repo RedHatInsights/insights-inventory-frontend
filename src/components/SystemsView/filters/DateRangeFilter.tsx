@@ -13,16 +13,18 @@ import {
   toDisplayDateRange,
   toStoredCustomRange,
 } from '../utils/customDateRange';
-import { LAST_SEEN_OPTIONS, type LastSeenKey } from '../constants';
-import type { LastSeenCustomRange } from '../types';
+import type { DateRangeOption } from '../constants';
+import type { DateRangeValue } from '../types';
 
-export interface DateRangeFilterProps {
-  value?: LastSeenKey | '';
+export interface DateRangeFilterProps<TKey extends string = string> {
+  value?: TKey | '';
   placeholder?: string;
-  onChange?: (event?: React.MouseEvent, values?: LastSeenKey | '') => void;
+  onChange?: (event?: React.MouseEvent, values?: TKey | '') => void;
   /** Dates behind a `custom` selection; they never reach the URL. */
-  range?: LastSeenCustomRange;
-  onRangeChange?: (range: LastSeenCustomRange) => void;
+  range?: DateRangeValue;
+  onRangeChange?: (range: DateRangeValue) => void;
+  /** Preset options for the dropdown. */
+  options: DateRangeOption<TKey>[];
 }
 
 /**
@@ -33,22 +35,23 @@ export interface DateRangeFilterProps {
  * outside meant every date filter on `custom` showed a picker at once, with
  * nothing to say which picker belonged to which filter.
  */
-export const DateRangeFilter = ({
+export const DateRangeFilter = <TKey extends string = string>({
   value = '',
   placeholder = 'Filter by date',
   onChange,
   range = null,
   onRangeChange,
-}: DateRangeFilterProps) => {
+  options,
+}: DateRangeFilterProps<TKey>) => {
   const selectedLabel = value
-    ? LAST_SEEN_OPTIONS.find((option) => option.key === value)?.label
+    ? options.find((option) => option.key === value)?.label
     : undefined;
 
   const [isOpen, setIsOpen] = useState(false);
 
   const onSelect = (_event: unknown, selected: string) => {
     if (selected !== selectedLabel) {
-      const option = LAST_SEEN_OPTIONS.find((o) => o.label === selected);
+      const option = options.find((o) => o.label === selected);
       if (option) {
         onChange?.(undefined, option.key);
       }
@@ -78,7 +81,7 @@ export const DateRangeFilter = ({
           shouldFocusToggleOnSelect
         >
           <SelectList>
-            {LAST_SEEN_OPTIONS.map((option) => (
+            {options.map((option) => (
               <SelectOption key={option.label} value={option.label}>
                 {option.label}
               </SelectOption>

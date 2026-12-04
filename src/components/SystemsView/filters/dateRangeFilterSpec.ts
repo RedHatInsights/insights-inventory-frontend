@@ -1,12 +1,14 @@
+import type { DateRangeOption } from '../constants';
 import type { ConsumerAppName } from '../types';
 import type { DateRangeFilterSpec } from './types';
 
-export interface DateRangeFilterSpecOptions {
+export interface DateRangeFilterSpecOptions<TKey extends string> {
   filterId: string;
   title: string;
   placeholder: string;
   ouiaId: string;
   appName?: ConsumerAppName;
+  options: DateRangeOption<TKey>[];
 }
 
 /**
@@ -22,13 +24,14 @@ export interface DateRangeFilterSpecOptions {
  *  @param options - Identity and toolbar copy.
  *  @returns       A `date-range` filter spec for the shared catalog.
  */
-export const dateRangeFilterSpec = ({
+export const dateRangeFilterSpec = <TKey extends string>({
   filterId,
   title,
   placeholder,
   ouiaId,
   appName,
-}: DateRangeFilterSpecOptions): DateRangeFilterSpec => ({
+  options,
+}: DateRangeFilterSpecOptions<TKey>): DateRangeFilterSpec<TKey> => ({
   type: 'date-range',
   appName,
   filterId,
@@ -36,6 +39,7 @@ export const dateRangeFilterSpec = ({
   defaultValue: '',
   placeholder,
   ouiaId,
+  options,
   getValue: (filters, ctx) => ({
     key: typeof filters[filterId] === 'string' ? filters[filterId] : '',
     range: ctx.customDateRanges[filterId] ?? null,
