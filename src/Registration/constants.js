@@ -84,14 +84,32 @@ curl -o /etc/yum.repos.d/client-tools-for-rhel-7-server.repo https://cdn-public.
 
 yum install -y subscription-manager subscription-manager-rhsm-certificates insights-client rhc rhc-worker-script`;
 
+const SAFE_SHELL_TOKEN = /^[A-Za-z0-9_@%+=:,./-]+(?![\s\S])/;
+
+export const shellQuote = (value) => {
+  const str = String(value);
+  if (SAFE_SHELL_TOKEN.test(str)) {
+    return str;
+  }
+  return `'${str.replace(/'/g, "'\\''")}'`;
+};
+
 export const rhcConnect = (activationKey, orgId) => {
-  return `rhc connect --activation-key ${activationKey.name} --organization ${orgId}`;
+  if (!activationKey?.name) {
+    throw new Error('rhcConnect requires an activation key with a name');
+  }
+  return `rhc connect --activation-key ${shellQuote(activationKey.name)} --organization ${shellQuote(orgId)}`;
 };
 
 export const installWorkerPlaybook = 'dnf install -y rhc-worker-playbook';
 
 export const subManagerRegister = (activationKey, orgId) => {
-  return `subscription-manager register --activationkey ${activationKey.name} --org ${orgId}`;
+  if (!activationKey?.name) {
+    throw new Error(
+      'subManagerRegister requires an activation key with a name',
+    );
+  }
+  return `subscription-manager register --activationkey ${shellQuote(activationKey.name)} --org ${shellQuote(orgId)}`;
 };
 
 export const loadingActivationKeys = [
