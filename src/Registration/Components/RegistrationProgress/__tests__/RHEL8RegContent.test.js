@@ -19,4 +19,21 @@ describe('RHEL8RegContent', () => {
       ),
     ).toBeVisible();
   });
+
+  it('safely quotes activation key names containing shell metacharacters', async () => {
+    render(
+      <Router>
+        <RHEL8RegContent
+          orgId="98765432"
+          selectedKey={{ name: 'foo; echo pwned' }}
+        />
+      </Router>,
+    );
+
+    expect(
+      screen.getByText(
+        /subscription-manager register --activationkey 'foo; echo pwned' --org 98765432/i,
+      ),
+    ).toBeVisible();
+  });
 });
