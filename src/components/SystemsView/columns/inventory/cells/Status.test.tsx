@@ -1,12 +1,15 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 import Status, {
   getHostStalenessStatus,
+  type HostStalenessStatus,
   type StatusTimestamps,
 } from './Status';
 import { TestWrapper } from '../../../../../Utilities/TestingUtilities';
 import { NOT_AVAILABLE } from '../../CellValue';
+import { STALENESS_DESCRIPTIONS } from '../../../../../Utilities/staleness';
 
 const NOW = new Date('2024-06-15T12:00:00.000Z');
 
@@ -119,5 +122,84 @@ describe('Status cell', () => {
     );
 
     expect(screen.getByText(NOT_AVAILABLE)).toBeInTheDocument();
+  });
+});
+
+describe('Status cell tooltips', () => {
+  it.each([
+    [
+      'Fresh',
+      'fresh',
+      'The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations.',
+    ],
+    [
+      'Stale',
+      'stale',
+      'The system has not been reported to the inventory application for some time. This can occur due to inactivity, lack of updates, disconnection, or decommissioning without proper retirement.',
+    ],
+    [
+      'Stale warning',
+      'stale_warning',
+      'The system has not been reported to the inventory application and is flagged for automatic deletion. Once deleted, the system will no longer appear in inventory and analysis results will no longer be available.',
+    ],
+  ] as const)(
+    'shows the lifecycle description for %s',
+    async (label, descriptionKey, description) => {
+      const now = Date.now();
+      const date = (offset: number) => new Date(now + offset).toISOString();
+      const statusValues: Record<HostStalenessStatus, StatusTimestamps> = {
+        Fresh: {
+          stale: date(24 * 60 * 60 * 1000),
+          staleWarning: date(7 * 24 * 60 * 60 * 1000),
+          culled: date(30 * 24 * 60 * 60 * 1000),
+        },
+        Stale: {
+          stale: date(-24 * 60 * 60 * 1000),
+          staleWarning: date(24 * 60 * 60 * 1000),
+          culled: date(7 * 24 * 60 * 60 * 1000),
+        },
+        'Stale warning': {
+          stale: date(-7 * 24 * 60 * 60 * 1000),
+          staleWarning: date(-24 * 60 * 60 * 1000),
+          culled: date(24 * 60 * 60 * 1000),
+        },
+      };
+      const user = userEvent.setup();
+      render(
+        <TestWrapper>
+          <Status value={statusValues[label]} />
+        </TestWrapper>,
+      );
+
+      expect(STALENESS_DESCRIPTIONS[descriptionKey]).toBe(description);
+      await user.hover(screen.getByText(label));
+
+      await waitFor(() => {
+        expect(screen.getByRole('tooltip')).toHaveTextContent(description);
+      });
+    },
+  );
+
+  it('shows a tooltip when the status receives keyboard focus', async () => {
+    const now = Date.now();
+    const user = userEvent.setup();
+    render(
+      <TestWrapper>
+        <Status
+          value={{
+            stale: new Date(now + 24 * 60 * 60 * 1000).toISOString(),
+            staleWarning: new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(),
+            culled: new Date(now + 30 * 24 * 60 * 60 * 1000).toISOString(),
+          }}
+        />
+      </TestWrapper>,
+    );
+
+    await user.tab();
+
+    expect(screen.getByText('Fresh')).toHaveFocus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations.',
+    );
   });
 });
