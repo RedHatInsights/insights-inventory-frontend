@@ -39,8 +39,8 @@ function renderWithFilters(ui, options) {
     filters,
     onSetFilters = jest.fn(),
     clearAllFilters = jest.fn(),
-    lastSeenCustomRange = null,
-    setLastSeenCustomRange = jest.fn(),
+    customDateRanges = {},
+    setCustomDateRange = jest.fn(),
   } = options;
   const queryClient = createTestQueryClient();
   return {
@@ -53,8 +53,8 @@ function renderWithFilters(ui, options) {
             resolvedFilters: [],
             onSetFilters,
             clearAllFilters,
-            lastSeenCustomRange,
-            setLastSeenCustomRange,
+            customDateRanges,
+            setCustomDateRange,
             ungroupedWorkspaceId: undefined,
           }}
         >
