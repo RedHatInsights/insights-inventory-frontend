@@ -267,6 +267,7 @@ describe('SystemsViewBulkActions', () => {
   it('aria-disables a persistent action and shows its tooltip', async () => {
     const user = userEvent.setup();
     const tooltip = jest.fn((_: SystemsViewItem[]) => 'No permission');
+    const onAction = jest.fn();
 
     renderBulkActions({
       bulkActions: [
@@ -276,6 +277,7 @@ describe('SystemsViewBulkActions', () => {
           isPersistent: true,
           isDisabled: () => true,
           tooltip,
+          onAction,
         }),
       ],
     });
@@ -296,10 +298,14 @@ describe('SystemsViewBulkActions', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       'No permission',
     );
+
+    await user.click(deleteButton);
+    expect(onAction).not.toHaveBeenCalled();
   });
 
   it('shows a tooltip on a non-persistent action', async () => {
     const user = userEvent.setup();
+    const onAction = jest.fn();
 
     renderBulkActions({
       bulkActions: [
@@ -308,6 +314,7 @@ describe('SystemsViewBulkActions', () => {
           label: 'Add to workspace',
           isDisabled: () => true,
           tooltip: () => 'No permission',
+          onAction,
         }),
       ],
     });
@@ -321,6 +328,9 @@ describe('SystemsViewBulkActions', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       'No permission',
     );
+
+    await user.click(addItem);
+    expect(onAction).not.toHaveBeenCalled();
   });
 
   it('renders Manage columns when inventory views are enabled', async () => {
