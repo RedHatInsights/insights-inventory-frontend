@@ -22,7 +22,6 @@ import { useAnsibleWorkloadsSearchParam } from './hooks/useAnsibleWorkloadsSearc
 import { useViewsQuery } from './hooks/useViewsQuery';
 import { useViewQuery } from './hooks/useViewQuery';
 import { shouldWaitForFetchedView } from './shouldWaitForFetchedView';
-import useInventoryViewsPrivateFeatureFlag from '../../Utilities/useInventoryViewsPrivateFeatureFlag';
 import useInventoryViewsFiltersFeatureFlag from '../../Utilities/useInventoryViewsFiltersFeatureFlag';
 import useTagKeyColumnsFeatureFlag from '../../Utilities/useTagKeyColumnsFeatureFlag';
 import ViewsToolbar from './ViewsToolbar/ViewsToolbar';
@@ -136,7 +135,6 @@ const InventoryViews = () => {
   const queryClient = useQueryClient();
   const updateView = useUpdateViewMutation();
   const setDefaultView = useSetDefaultViewMutation();
-  const isInventoryViewsPrivateEnabled = useInventoryViewsPrivateFeatureFlag();
   const isAppDataFiltersEnabled = useInventoryViewsFiltersFeatureFlag();
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
   const [currentLastSeenCustomRange, setCurrentLastSeenCustomRange] = useState<
@@ -492,55 +490,51 @@ const InventoryViews = () => {
 
   return (
     <>
-      {isInventoryViewsPrivateEnabled && (
-        <>
-          <ViewsToolbar
-            viewsList={viewsList}
-            activeViewId={activeViewId}
-            defaultViewId={defaultViewId}
-            isSystemView={isSystemView}
-            isViewDirty={isViewDirty}
-            isSaving={updateView.isPending}
-            isOwner={activeView?.is_owner ?? false}
-            isDefaultView={isDefaultView}
-            isSettingDefault={setDefaultView.isPending}
-            onSelectView={handleSelectView}
-            onSaveAs={handleSaveAs}
-            onRename={handleRename}
-            onDelete={handleDelete}
-            onSetDefault={handleSetDefault}
-            onFetchNextViewsPage={fetchNextViewsPage}
-            hasNextViewsPage={hasNextViewsPage}
-            isFetchingNextViewsPage={isFetchingNextViewsPage}
-            onSave={handleSave}
-          />
-          <ViewSaveAsModal
-            isOpen={isViewSaveAsModalOpen}
-            onClose={() => setIsViewSaveAsModalOpen(false)}
-            currentConfiguration={getCurrentConfiguration()}
-            viewsList={viewsList}
-            onSuccess={handleSaveAsSuccess}
-          />
-          {activeView && (
-            <ViewRenameModal
-              isOpen={isRenameModalOpen}
-              onClose={() => setIsRenameModalOpen(false)}
-              viewId={activeView.id}
-              currentName={activeView.name}
-              viewsList={viewsList}
-              onSuccess={handleRenameSuccess}
-            />
-          )}
-          {activeView && (
-            <ViewDeleteModal
-              isOpen={isDeleteModalOpen}
-              onClose={() => setIsDeleteModalOpen(false)}
-              viewId={activeView.id}
-              viewName={activeView.name}
-              onSuccess={handleDeleteSuccess}
-            />
-          )}
-        </>
+      <ViewsToolbar
+        viewsList={viewsList}
+        activeViewId={activeViewId}
+        defaultViewId={defaultViewId}
+        isSystemView={isSystemView}
+        isViewDirty={isViewDirty}
+        isSaving={updateView.isPending}
+        isOwner={activeView?.is_owner ?? false}
+        isDefaultView={isDefaultView}
+        isSettingDefault={setDefaultView.isPending}
+        onSelectView={handleSelectView}
+        onSaveAs={handleSaveAs}
+        onRename={handleRename}
+        onDelete={handleDelete}
+        onSetDefault={handleSetDefault}
+        onFetchNextViewsPage={fetchNextViewsPage}
+        hasNextViewsPage={hasNextViewsPage}
+        isFetchingNextViewsPage={isFetchingNextViewsPage}
+        onSave={handleSave}
+      />
+      <ViewSaveAsModal
+        isOpen={isViewSaveAsModalOpen}
+        onClose={() => setIsViewSaveAsModalOpen(false)}
+        currentConfiguration={getCurrentConfiguration()}
+        viewsList={viewsList}
+        onSuccess={handleSaveAsSuccess}
+      />
+      {activeView && (
+        <ViewRenameModal
+          isOpen={isRenameModalOpen}
+          onClose={() => setIsRenameModalOpen(false)}
+          viewId={activeView.id}
+          currentName={activeView.name}
+          viewsList={viewsList}
+          onSuccess={handleRenameSuccess}
+        />
+      )}
+      {activeView && (
+        <ViewDeleteModal
+          isOpen={isDeleteModalOpen}
+          onClose={() => setIsDeleteModalOpen(false)}
+          viewId={activeView.id}
+          viewName={activeView.name}
+          onSuccess={handleDeleteSuccess}
+        />
       )}
       {isReady && (
         <Actions<InventoryBindableItem>>
