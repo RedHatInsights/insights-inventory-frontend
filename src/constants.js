@@ -345,7 +345,6 @@ export const TAB_REQUIRED_PERMISSIONS = {
     'remediations:remediation:read',
   ],
   patch: ['patch:*:read'],
-  ros: ['ros:*:read'],
 };
 
 // Kessel access-check API (see PR 2919 / useHostIdsWithKessel)
