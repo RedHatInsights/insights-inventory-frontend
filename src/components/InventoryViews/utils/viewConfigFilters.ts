@@ -6,7 +6,7 @@ import {
 import { serializeOperatingSystemFilterValue } from '../../SystemsView/utils/operatingSystemSelectOptions';
 import { resolveLastSeenKeyFromBounds } from '../../SystemsView/constants';
 import type {
-  LastSeenCustomRange,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
 import type { HostFilters } from '@redhat-cloud-services/host-inventory-client';
@@ -47,7 +47,7 @@ const parseHostTypeFilter = (hostType: unknown): string[] | undefined => {
  */
 export const buildViewConfigFilters = (
   filters: SystemsViewFilterState,
-  lastSeenCustomRange?: LastSeenCustomRange,
+  lastSeenCustomRange?: DateRangeValue,
 ): ViewFilters | undefined => {
   const systemProfile = buildSystemProfileFilters(filters);
   const hostFilters = buildHostFilters(filters, lastSeenCustomRange);
@@ -191,7 +191,7 @@ export const parseViewConfigFilters = (
  */
 export const parseViewConfigLastSeenCustomRange = (
   viewFilters: ViewFilters | undefined,
-): LastSeenCustomRange => {
+): DateRangeValue => {
   if (!viewFilters) return null;
 
   const hostFilters = viewFilters.host;

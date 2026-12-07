@@ -4,7 +4,6 @@ import { useDataViewFiltersContext } from '../DataViewFiltersContext';
 import { getFilterComponent } from './getFilterComponent';
 import GroupedDataViewFilters from './GroupedDataViewFilters';
 import { toDataViewFilterGroups } from './filterGroups';
-import LastSeenFilterExtension from './inventory/components/LastSeenFilterExtension';
 
 export { isToolbarLabel } from './types';
 
@@ -30,25 +29,18 @@ export const SystemsViewFilters = ({
     onSetFilters(values);
   };
 
-  return (
-    <>
-      {showFilterGroups ? (
-        <GroupedDataViewFilters
-          groups={toDataViewFilterGroups(resolvedFilters)}
-          onChange={onChange}
-          values={filters}
-        >
-          {filterChildren}
-        </GroupedDataViewFilters>
-      ) : (
-        <DataViewFilters onChange={onChange} values={filters}>
-          {filterChildren}
-        </DataViewFilters>
-      )}
-      {resolvedFilters.some((spec) => spec.filterId === 'last_seen') && (
-        <LastSeenFilterExtension />
-      )}
-    </>
+  return showFilterGroups ? (
+    <GroupedDataViewFilters
+      groups={toDataViewFilterGroups(resolvedFilters)}
+      onChange={onChange}
+      values={filters}
+    >
+      {filterChildren}
+    </GroupedDataViewFilters>
+  ) : (
+    <DataViewFilters onChange={onChange} values={filters}>
+      {filterChildren}
+    </DataViewFilters>
   );
 };
 

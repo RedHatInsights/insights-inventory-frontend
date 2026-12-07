@@ -5,7 +5,7 @@ import type { BoundFilter } from './types';
 
 type Params = { value?: unknown };
 
-const ctx = { lastSeenCustomRange: null };
+const ctx = { customDateRanges: {} };
 
 const recordValue = (
   getValue?: BoundFilter<Params>['getValue'],
@@ -38,7 +38,7 @@ describe('buildFilterParams', () => {
         [
           recordValue((filters, selectCtx) => ({
             key: filters.hostname_or_id,
-            range: selectCtx.lastSeenCustomRange,
+            range: selectCtx.customDateRanges.last_seen ?? null,
           })),
         ],
         { hostname_or_id: 'last24' },

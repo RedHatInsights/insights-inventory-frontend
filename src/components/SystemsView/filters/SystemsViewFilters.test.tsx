@@ -125,7 +125,7 @@ describe('SystemsViewFilters', () => {
   });
 
   it('shows the last-seen date range when that spec is present and custom is selected', () => {
-    renderFiltersToolbar([hostnameSpec, lastSeenSpec], '/?last_seen=custom');
+    renderFiltersToolbar([lastSeenSpec, hostnameSpec], '/?last_seen=custom');
 
     expect(screen.getByLabelText('Start date')).toBeInTheDocument();
   });

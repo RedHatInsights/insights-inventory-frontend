@@ -1,5 +1,5 @@
 import type { ApiHostGetHostListParams } from '@redhat-cloud-services/host-inventory-client/ApiHostGetHostList';
-import type { LastSeenCustomRange } from '../../SystemsView/types';
+import type { DateRangeValue } from '../../SystemsView/types';
 import {
   resolveLastSeenBounds,
   type LastSeenKey,
@@ -14,7 +14,7 @@ import {
  */
 export const lastSeenKeysToApiParams = (
   lastSeen: LastSeenKey | '',
-  lastSeenCustomRange: LastSeenCustomRange,
+  lastSeenCustomRange: DateRangeValue,
 ): Pick<
   ApiHostGetHostListParams,
   'lastCheckInStart' | 'lastCheckInEnd'

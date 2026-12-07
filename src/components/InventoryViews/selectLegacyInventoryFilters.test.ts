@@ -29,7 +29,7 @@ describe('selectLegacyInventoryFilters', () => {
       ...defaultValuesFrom(full),
       tags: ['namespace/key=value'],
     };
-    const ctx = { lastSeenCustomRange: null };
+    const ctx = { customDateRanges: {} };
 
     expect(full.map((filter) => filter.filterId)).toContain('tags');
     expect(withoutTags.map((filter) => filter.filterId)).not.toContain('tags');

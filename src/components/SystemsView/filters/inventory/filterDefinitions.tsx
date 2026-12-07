@@ -3,8 +3,8 @@ import WorkspaceFilter, {
   WorkspaceNameFilter,
   type WorkspaceFilterValueKey,
 } from './components/WorkspaceFilter';
-import LastSeenFilter from './components/LastSeenFilter';
 import TagsFilter from './components/TagsFilter';
+import { dateRangeFilterSpec } from '../dateRangeFilterSpec';
 import OperatingSystemsFilter from './components/OperatingSystemsFilter';
 import { useDataViewFiltersContext } from '../../DataViewFiltersContext';
 import {
@@ -12,7 +12,6 @@ import {
   SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
   SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
   UNGROUPED_HOSTS_LABEL,
-  type LastSeenKey,
 } from '../../constants';
 import { WORKLOAD_FILTER_OPTIONS } from '../../utils/workloadsFilter';
 import { formatOperatingSystemChipLabel } from '../../utils/operatingSystemSelectOptions';
@@ -27,7 +26,6 @@ import {
   type CheckboxFilterSpec,
   type CustomFilterSpec,
   type FilterSpec,
-  type LastSeenSelectValue,
   type TextFilterSpec,
 } from '../types';
 
@@ -193,39 +191,14 @@ export const workspaceSpecFor = (
 ): CustomFilterSpec<string[]> =>
   valueKey === 'name' ? workspaceNameSpec : workspaceSpec;
 
-export const lastSeenSpec: CustomFilterSpec<LastSeenKey | ''> = {
-  type: 'custom',
+export const lastSeenSpec = dateRangeFilterSpec({
   appName: APP_NAME,
   filterId: 'last_seen',
   title: 'Last seen',
-  defaultValue: '',
   placeholder: 'Filter by last seen',
   ouiaId: 'SystemsViewLastSeenFilter',
-  filterComponent: LastSeenFilter,
-  createLabel: (value, title) => {
-    const opt = value
-      ? LAST_SEEN_OPTIONS.find((option) => option.key === value)
-      : undefined;
-    return opt
-      ? [
-          {
-            key: title,
-            node: opt.label,
-          },
-        ]
-      : [];
-  },
-  deleteLabel: (_category, _label, _value, onChange) => {
-    onChange?.(undefined, '');
-  },
-  getValue: (filters, ctx): LastSeenSelectValue => ({
-    key:
-      typeof filters.last_seen === 'string'
-        ? (filters.last_seen as LastSeenKey | '')
-        : '',
-    range: ctx.lastSeenCustomRange,
-  }),
-};
+  options: LAST_SEEN_OPTIONS,
+});
 
 export const tagsSpec: CustomFilterSpec<string[]> = {
   type: 'custom',

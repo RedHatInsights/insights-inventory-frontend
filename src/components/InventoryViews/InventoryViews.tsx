@@ -69,10 +69,12 @@ import { useWysiwygExportConfig } from './hooks/useWysiwygExportConfig';
 import { useViewDirtyState } from './hooks/useViewDirtyState';
 import { useUpdateViewMutation } from './hooks/useUpdateViewMutation';
 import { useSetDefaultViewMutation } from './hooks/useSetDefaultViewMutation';
+import { LAST_SEEN_FILTER_ID } from '../SystemsView/DataViewFiltersContext';
 import type {
-  LastSeenCustomRange,
+  CustomDateRanges,
   SettledColumn,
   SystemsViewFiltersSlice,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../SystemsView/types';
 
@@ -113,7 +115,7 @@ const getSortFromSearchParams = (
 const getFiltersFromSearchParams = (
   searchParams: URLSearchParams,
   filterSpecs: readonly FilterSpec[],
-  lastSeenCustomRange?: LastSeenCustomRange,
+  lastSeenCustomRange?: DateRangeValue,
 ): ViewConfiguration['filters'] | undefined => {
   const filters: SystemsViewFilterState = {};
 
@@ -140,7 +142,7 @@ const InventoryViews = () => {
   const isAppDataFiltersEnabled = useInventoryViewsFiltersFeatureFlag();
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
   const [currentLastSeenCustomRange, setCurrentLastSeenCustomRange] = useState<
-    LastSeenCustomRange | undefined
+    DateRangeValue | undefined
   >(undefined);
 
   // WYSIWYG export: serialize the live table state into a ViewConfiguration
@@ -359,12 +361,16 @@ const InventoryViews = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
   }, [activeViewId, viewsLoaded]);
 
-  const initialLastSeenCustomRange = useMemo(
+  const savedLastSeenCustomRange = useMemo(
     () =>
       parseViewConfigLastSeenCustomRange(activeView?.configuration?.filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
-    [activeViewId, viewsLoaded],
+    [activeView?.configuration?.filters],
   );
+
+  const savedCustomDateRanges = useMemo((): CustomDateRanges => {
+    if (!savedLastSeenCustomRange) return {};
+    return { last_seen: savedLastSeenCustomRange };
+  }, [savedLastSeenCustomRange]);
 
   const isViewDirty = useViewDirtyState({
     activeViewId,
@@ -461,7 +467,7 @@ const InventoryViews = () => {
       searchParams,
       filterSpecs,
       currentLastSeenCustomRange === undefined
-        ? (initialLastSeenCustomRange ?? undefined)
+        ? (savedLastSeenCustomRange ?? undefined)
         : currentLastSeenCustomRange,
     );
 
@@ -551,12 +557,15 @@ const InventoryViews = () => {
               filters={filterSelector}
               showFilterGroups
               initialSort={initialSort}
-              initialLastSeenCustomRange={initialLastSeenCustomRange}
+              initialCustomDateRanges={savedCustomDateRanges}
               events={{
                 onColumnsChange: handleColumnsChange,
                 onColumnsSettled: trackColumnsUsage,
                 onFiltersSettled: trackFiltersUsage,
-                onLastSeenCustomRangeChange: setCurrentLastSeenCustomRange,
+                onCustomDateRangesChange: (ranges) =>
+                  setCurrentLastSeenCustomRange(
+                    ranges[LAST_SEEN_FILTER_ID] ?? null,
+                  ),
               }}
               queryKeyPrefix={INVENTORY_VIEWS_QUERY_KEY}
               fetchData={fetchInventoryViews}

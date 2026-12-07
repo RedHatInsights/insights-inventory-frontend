@@ -18,10 +18,12 @@ export type ConsumerAppName =
   | 'vulnerability'
   | 'tag';
 
-export type LastSeenCustomRange = {
+export type DateRangeValue = {
   start?: string;
   end?: string;
 } | null;
+
+export type CustomDateRanges = Readonly<Record<string, DateRangeValue>>;
 
 export type SystemsViewFilterState = Record<string, unknown>;
 
@@ -61,8 +63,8 @@ export type SettledColumn = Omit<Column, 'getValue' | 'renderCell'>;
 export type SystemsViewEvents<TItem extends SystemsViewItem> = {
   /** Called when the user applies a column configuration. */
   onColumnsChange?: (columns: readonly Column<TItem>[]) => void;
-  /** Called when the custom last-seen range changes. */
-  onLastSeenCustomRangeChange?: (range: LastSeenCustomRange) => void;
+  /** Called when any date filter's custom range changes, keyed by filterId. */
+  onCustomDateRangesChange?: (ranges: CustomDateRanges) => void;
   /**
    * Called once on mount, and again when the column configuration changes
    * (order, membership, or visibility). The argument is a copy of the

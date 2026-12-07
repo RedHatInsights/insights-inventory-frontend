@@ -9,7 +9,7 @@ import { INITIAL_SORT } from '../../SystemsView/hooks/useColumns';
 import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import { isTagColumnKey } from '../tagKeys';
 import { parseViewConfigLastSeenCustomRange } from '../utils/viewConfigFilters';
-import type { LastSeenCustomRange } from '../../SystemsView/types';
+import type { DateRangeValue } from '../../SystemsView/types';
 
 export const FILTER_PARAM_KEYS = inventoryViewsFilterSpecs.map(
   (spec) => spec.filterId,
@@ -23,7 +23,7 @@ interface UseViewDirtyStateParams {
   searchParams: URLSearchParams;
   baselineColumns?: readonly ColumnVisibility[];
   currentColumns?: readonly ColumnVisibility[];
-  currentLastSeenCustomRange?: LastSeenCustomRange;
+  currentLastSeenCustomRange?: DateRangeValue;
   /** Resolved spec `defaultValue` bag (view / Ansible stamps). */
   defaultValues?: Record<string, unknown>;
   filterParamKeys?: readonly string[];
@@ -50,7 +50,7 @@ export const isSortDirty = (
 export const areFiltersDirty = (
   searchParams: URLSearchParams,
   defaultValues?: Record<string, unknown>,
-  effectiveLastSeenCustomRange?: LastSeenCustomRange,
+  effectiveLastSeenCustomRange?: DateRangeValue,
   filterParamKeys: readonly string[] = FILTER_PARAM_KEYS,
 ): boolean => {
   const defaults = (defaultValues ?? {}) as Record<string, unknown>;
@@ -102,7 +102,7 @@ export const areFiltersDirty = (
  */
 export const isLastSeenCustomRangeDirty = (
   savedConfiguration: ViewConfiguration | undefined,
-  currentRange: LastSeenCustomRange | undefined,
+  currentRange: DateRangeValue | undefined,
 ): boolean => {
   if (currentRange === undefined) return false;
 
