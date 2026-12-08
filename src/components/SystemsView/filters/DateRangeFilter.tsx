@@ -1,4 +1,4 @@
-import React, { Ref, useState } from 'react';
+import React, { Ref, useEffect, useState } from 'react';
 import {
   Select,
   SelectOption,
@@ -49,6 +49,12 @@ export const DateRangeFilter = <TKey extends string = string>({
 
   const [isOpen, setIsOpen] = useState(false);
   const [customConfirmed, setCustomConfirmed] = useState(false);
+
+  useEffect(() => {
+    if (value !== 'custom') {
+      setCustomConfirmed(false);
+    }
+  }, [value]);
 
   const onSelect = (_event: unknown, selected: string) => {
     const option = options.find((o) => o.label === selected);
