@@ -265,8 +265,10 @@ describe('SystemsViewBulkActions', () => {
     );
   });
 
-  it('aria-disables the action when a tooltip is provided', () => {
+  it('aria-disables a persistent action and shows its tooltip', async () => {
+    const user = userEvent.setup();
     const tooltip = jest.fn((_: SystemsViewItem[]) => 'No permission');
+    const onAction = jest.fn();
 
     renderBulkActions({
       bulkActions: [
@@ -276,14 +278,60 @@ describe('SystemsViewBulkActions', () => {
           isPersistent: true,
           isDisabled: () => true,
           tooltip,
+          onAction,
         }),
       ],
     });
 
     const deleteButton = screen.getByRole('button', { name: 'Delete' });
     expect(deleteButton).toHaveAttribute('aria-disabled', 'true');
-    expect(deleteButton).toBeDisabled();
+    expect(deleteButton).toBeEnabled();
     expect(tooltip).toHaveBeenCalledWith(selectedSystems);
+
+    await user.hover(deleteButton);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'No permission',
+    );
+
+    await user.unhover(deleteButton);
+    await user.tab();
+    expect(deleteButton).toHaveFocus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'No permission',
+    );
+
+    await user.click(deleteButton);
+    expect(onAction).not.toHaveBeenCalled();
+  });
+
+  it('shows a tooltip on a non-persistent action', async () => {
+    const user = userEvent.setup();
+    const onAction = jest.fn();
+
+    renderBulkActions({
+      bulkActions: [
+        createAction({
+          id: 'add',
+          label: 'Add to workspace',
+          isDisabled: () => true,
+          tooltip: () => 'No permission',
+          onAction,
+        }),
+      ],
+    });
+
+    await user.click(getActionsOverflowMenuButton());
+    const addItem = screen.getByRole('menuitem', { name: 'Add to workspace' });
+    expect(addItem).toHaveAttribute('aria-disabled', 'true');
+    expect(addItem).toBeEnabled();
+
+    await user.hover(addItem);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'No permission',
+    );
+
+    await user.click(addItem);
+    expect(onAction).not.toHaveBeenCalled();
   });
 
   it('renders Manage columns when inventory views are enabled', async () => {

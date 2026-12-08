@@ -298,6 +298,8 @@ export const NO_DELETE_SELECTED_WORKSPACES_KESSEL_TOOLTIP_MESSAGE =
   'You do not have permission to delete every selected workspace. Remove workspaces you cannot delete from the selection, or contact your organization administrator.';
 export const NO_CREATE_WORKSPACE_KESSEL_TOOLTIP_MESSAGE =
   'You do not have permission to create workspaces. Contact your organization administrator.';
+export const SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE =
+  'Select at least one system.';
 export const NO_MODIFY_HOSTS_TOOLTIP_MESSAGE =
   'You do not have the necessary permissions to modify hosts. Contact your organization administrator.';
 export const NO_MODIFY_HOST_TOOLTIP_MESSAGE =
