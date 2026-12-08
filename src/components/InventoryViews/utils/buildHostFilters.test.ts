@@ -1,4 +1,5 @@
 import { expect } from '@jest/globals';
+import moment from 'moment';
 import { buildHostFilters } from './buildHostFilters';
 
 const EMPTY_FILTERS = {
@@ -218,10 +219,22 @@ describe('buildHostFilters', () => {
   });
 
   it('maps a preset last_scan to a single last_scan bound', () => {
-    const result = buildHostFilters({ ...EMPTY_FILTERS, last_scan: '15more' });
+    const now = new Date('2026-08-15T12:00:00.000Z');
+    jest.useFakeTimers().setSystemTime(now);
 
-    expect(result?.last_scan_end).toBeDefined();
-    expect(result?.last_scan_start).toBeUndefined();
+    try {
+      const result = buildHostFilters({
+        ...EMPTY_FILTERS,
+        last_scan: '15more',
+      });
+
+      expect(result?.last_scan_end).toBe(
+        moment(now).subtract(15, 'days').toISOString(),
+      );
+      expect(result?.last_scan_start).toBeUndefined();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('combines the Malware filters with the other host filters', () => {
