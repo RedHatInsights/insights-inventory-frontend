@@ -170,7 +170,12 @@ describe('buildHostFilters', () => {
   it('maps a custom last_seen range to both last_check_in bounds', () => {
     const result = buildHostFilters(
       { ...EMPTY_FILTERS, last_seen: 'custom' },
-      { start: '2026-07-29T00:00:00.000Z', end: '2026-07-30T23:59:59.999Z' },
+      {
+        last_seen: {
+          start: '2026-07-29T00:00:00.000Z',
+          end: '2026-07-30T23:59:59.999Z',
+        },
+      },
     );
 
     expect(result).toEqual({
@@ -183,7 +188,7 @@ describe('buildHostFilters', () => {
     expect(
       buildHostFilters(
         { ...EMPTY_FILTERS, last_seen: 'custom' },
-        { start: '2026-07-29T00:00:00.000Z' },
+        { last_seen: { start: '2026-07-29T00:00:00.000Z' } },
       ),
     ).toEqual({ last_check_in_start: '2026-07-29T00:00:00.000Z' });
   });
@@ -192,7 +197,7 @@ describe('buildHostFilters', () => {
     expect(
       buildHostFilters(
         { ...EMPTY_FILTERS, last_seen: 'custom' },
-        { end: '2026-07-30T23:59:59.999Z' },
+        { last_seen: { end: '2026-07-30T23:59:59.999Z' } },
       ),
     ).toEqual({ last_check_in_end: '2026-07-30T23:59:59.999Z' });
   });
@@ -201,5 +206,84 @@ describe('buildHostFilters', () => {
     expect(
       buildHostFilters({ ...EMPTY_FILTERS, last_seen: 'custom' }, {}),
     ).toBeUndefined();
+  });
+
+  it('maps multiple last scan results to the host filter list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        last_scan_result: ['present', 'not_scanned'],
+      }),
+    ).toEqual({ last_scan_result: ['present', 'not_scanned'] });
+  });
+
+  it('maps a preset last_scan to a single last_scan bound', () => {
+    const result = buildHostFilters({ ...EMPTY_FILTERS, last_scan: '15more' });
+
+    expect(result?.last_scan_end).toBeDefined();
+    expect(result?.last_scan_start).toBeUndefined();
+  });
+
+  it('combines the Malware filters with the other host filters', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        status: ['fresh'],
+        last_scan_result: ['present'],
+        last_scan: '7more',
+      }),
+    ).toEqual(
+      expect.objectContaining({
+        staleness: ['fresh'],
+        last_scan_result: ['present'],
+        last_scan_end: expect.any(String),
+      }),
+    );
+  });
+
+  it('maps a custom last_scan range to both last_scan bounds', () => {
+    const result = buildHostFilters(
+      { ...EMPTY_FILTERS, last_scan: 'custom' },
+      {
+        last_scan: {
+          start: '2026-07-29T00:00:00.000Z',
+          end: '2026-07-30T23:59:59.999Z',
+        },
+      },
+    );
+
+    expect(result).toEqual({
+      last_scan_start: '2026-07-29T00:00:00.000Z',
+      last_scan_end: '2026-07-30T23:59:59.999Z',
+    });
+  });
+
+  it('returns undefined when last_scan custom has no bounds selected', () => {
+    expect(
+      buildHostFilters({ ...EMPTY_FILTERS, last_scan: 'custom' }, {}),
+    ).toBeUndefined();
+  });
+
+  it('maps independent custom ranges for last_seen and last_scan together', () => {
+    const result = buildHostFilters(
+      { ...EMPTY_FILTERS, last_seen: 'custom', last_scan: 'custom' },
+      {
+        last_seen: {
+          start: '2026-07-29T00:00:00.000Z',
+          end: '2026-07-30T23:59:59.999Z',
+        },
+        last_scan: {
+          start: '2026-08-01T00:00:00.000Z',
+          end: '2026-08-02T23:59:59.999Z',
+        },
+      },
+    );
+
+    expect(result).toEqual({
+      last_check_in_start: '2026-07-29T00:00:00.000Z',
+      last_check_in_end: '2026-07-30T23:59:59.999Z',
+      last_scan_start: '2026-08-01T00:00:00.000Z',
+      last_scan_end: '2026-08-02T23:59:59.999Z',
+    });
   });
 });

@@ -8,8 +8,8 @@ import {
 import { INITIAL_SORT } from '../../SystemsView/hooks/useColumns';
 import { inventoryViewsFilterSpecs } from '../inventoryViewsFilterSpecs';
 import { isTagColumnKey } from '../tagKeys';
-import { parseViewConfigLastSeenCustomRange } from '../utils/viewConfigFilters';
-import type { DateRangeValue } from '../../SystemsView/types';
+import { parseViewConfigCustomDateRanges } from '../utils/viewConfigFilters';
+import type { CustomDateRanges } from '../../SystemsView/types';
 
 export const FILTER_PARAM_KEYS = inventoryViewsFilterSpecs.map(
   (spec) => spec.filterId,
@@ -23,7 +23,7 @@ interface UseViewDirtyStateParams {
   searchParams: URLSearchParams;
   baselineColumns?: readonly ColumnVisibility[];
   currentColumns?: readonly ColumnVisibility[];
-  currentLastSeenCustomRange?: DateRangeValue;
+  currentCustomDateRanges?: CustomDateRanges;
   /** Resolved spec `defaultValue` bag (view / Ansible stamps). */
   defaultValues?: Record<string, unknown>;
   filterParamKeys?: readonly string[];
@@ -50,24 +50,21 @@ export const isSortDirty = (
 export const areFiltersDirty = (
   searchParams: URLSearchParams,
   defaultValues?: Record<string, unknown>,
-  effectiveLastSeenCustomRange?: DateRangeValue,
+  effectiveCustomDateRanges?: CustomDateRanges,
   filterParamKeys: readonly string[] = FILTER_PARAM_KEYS,
 ): boolean => {
   const defaults = (defaultValues ?? {}) as Record<string, unknown>;
-  const hasEffectiveCustomRange = Boolean(
-    effectiveLastSeenCustomRange?.start || effectiveLastSeenCustomRange?.end,
-  );
 
   for (const key of filterParamKeys) {
     let current = searchParams.getAll(key).sort();
 
-    if (
-      key === 'last_seen' &&
-      !hasEffectiveCustomRange &&
-      current.length === 1 &&
-      current[0] === 'custom'
-    ) {
-      current = [];
+    // special case: if the only value is "custom" but there is no effective custom range, treat it as empty
+    if (current.length === 1 && current[0] === 'custom') {
+      const range = effectiveCustomDateRanges?.[key];
+      const hasEffectiveCustomRange = Boolean(range?.start || range?.end);
+      if (!hasEffectiveCustomRange) {
+        current = [];
+      }
     }
 
     const rawSaved = defaults[key];
@@ -92,25 +89,38 @@ export const areFiltersDirty = (
 };
 
 /**
- * The custom Last seen range lives in in-memory state, not the URL, so areFiltersDirty
- * cannot see it: editing a saved custom range keeps `last_seen=custom` in searchParams
- * unchanged. This compares the live range against the saved one directly.
+ * Custom date-filter ranges live in in-memory state, not the URL, so areFiltersDirty
+ * cannot see them: editing a saved custom range keeps e.g. `last_seen=custom` in
+ * searchParams unchanged. This compares the live ranges against the saved ones directly.
  *
  *  @param savedConfiguration - The view's saved configuration.
- *  @param currentRange       - Live range; `undefined` means untouched (never dirty).
- *  @returns                  True when the live range differs from the saved one.
+ *  @param currentRanges      - Live ranges, keyed by `filterId`; `undefined` means untouched (never dirty).
+ *  @returns                  True when any live range differs from its saved counterpart.
  */
-export const isLastSeenCustomRangeDirty = (
+export const isCustomDateRangeDirty = (
   savedConfiguration: ViewConfiguration | undefined,
-  currentRange: DateRangeValue | undefined,
+  currentRanges: CustomDateRanges | undefined,
 ): boolean => {
-  if (currentRange === undefined) return false;
+  if (currentRanges === undefined) return false;
 
-  const saved = parseViewConfigLastSeenCustomRange(savedConfiguration?.filters);
-  return (
-    (currentRange?.start ?? '') !== (saved?.start ?? '') ||
-    (currentRange?.end ?? '') !== (saved?.end ?? '')
-  );
+  const saved = parseViewConfigCustomDateRanges(savedConfiguration?.filters);
+  const filterIds = new Set([
+    ...Object.keys(saved),
+    ...Object.keys(currentRanges),
+  ]);
+
+  for (const filterId of filterIds) {
+    const current = currentRanges[filterId];
+    const savedRange = saved[filterId];
+    if (
+      (current?.start ?? '') !== (savedRange?.start ?? '') ||
+      (current?.end ?? '') !== (savedRange?.end ?? '')
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 };
 
 /** Shown columns, plus every tag column even when it is unchecked. */
@@ -143,38 +153,40 @@ export const useViewDirtyState = ({
   searchParams,
   baselineColumns,
   currentColumns,
-  currentLastSeenCustomRange,
+  currentCustomDateRanges,
   defaultValues,
   filterParamKeys = FILTER_PARAM_KEYS,
 }: UseViewDirtyStateParams) =>
   useMemo(() => {
-    const effectiveLastSeenCustomRange =
-      currentLastSeenCustomRange === undefined
-        ? parseViewConfigLastSeenCustomRange(savedConfiguration?.filters)
-        : currentLastSeenCustomRange;
+    const effectiveCustomDateRanges =
+      currentCustomDateRanges ??
+      parseViewConfigCustomDateRanges(savedConfiguration?.filters);
 
     const sortIsDirty = isSortDirty(searchParams, savedConfiguration?.sort);
     const filtersAreDirty = areFiltersDirty(
       searchParams,
       defaultValues,
-      effectiveLastSeenCustomRange,
+      effectiveCustomDateRanges,
       filterParamKeys,
     );
     const columnsAreDirty = areColumnsDirty(baselineColumns, currentColumns);
-    const lastSeenRangeIsDirty = isLastSeenCustomRangeDirty(
+    const customDateRangesAreDirty = isCustomDateRangeDirty(
       savedConfiguration,
-      currentLastSeenCustomRange,
+      currentCustomDateRanges,
     );
 
     return (
-      sortIsDirty || filtersAreDirty || columnsAreDirty || lastSeenRangeIsDirty
+      sortIsDirty ||
+      filtersAreDirty ||
+      columnsAreDirty ||
+      customDateRangesAreDirty
     );
   }, [
     savedConfiguration,
     searchParams,
     baselineColumns,
     currentColumns,
-    currentLastSeenCustomRange,
+    currentCustomDateRanges,
     defaultValues,
     filterParamKeys,
   ]);

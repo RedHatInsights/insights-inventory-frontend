@@ -14,7 +14,7 @@ import {
   isEmptyFilterValue,
 } from './filters/defaultValuesFrom';
 import {
-  normalizeLastSeenFilterValue,
+  normalizeDateRangeFilterValue,
   SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
 } from './constants';
 import { useConditionalRBAC } from '../../Utilities/hooks/useConditionalRBAC';
@@ -154,7 +154,9 @@ export const DataViewFiltersProvider = ({
     if (dateRangeFilterIds.length === 0) return rawFilters;
     const normalized = { ...rawFilters };
     for (const filterId of dateRangeFilterIds) {
-      normalized[filterId] = normalizeLastSeenFilterValue(rawFilters[filterId]);
+      normalized[filterId] = normalizeDateRangeFilterValue(
+        rawFilters[filterId],
+      );
     }
     return normalized;
   }, [dateRangeFilterIds, rawFilters]);
@@ -163,7 +165,7 @@ export const DataViewFiltersProvider = ({
     setCustomDateRanges((previous) => {
       const stale = Object.keys(previous).filter(
         (filterId) =>
-          normalizeLastSeenFilterValue(rawFilters[filterId]) !== 'custom',
+          normalizeDateRangeFilterValue(rawFilters[filterId]) !== 'custom',
       );
       if (stale.length === 0) {
         return previous;
