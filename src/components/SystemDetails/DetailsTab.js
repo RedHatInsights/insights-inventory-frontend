@@ -10,7 +10,7 @@ const DetailsTab = ({ entity, ...props }) => {
   );
   const isKesselMigrationEnabled = useKesselMigrationFeatureFlag();
   const showRuntimesProcesses =
-    enableRuntimesInventoryCard && !isKesselMigrationEnabled;
+    enableRuntimesInventoryCard && isKesselMigrationEnabled;
 
   if (!entity) {
     console.error('DetailsTab: entity data is missing. Rendering aborted.', {
