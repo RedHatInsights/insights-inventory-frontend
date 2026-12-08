@@ -4,7 +4,7 @@ import { buildFilterParams } from '../buildFilterParams';
 import { bindInventoryHostListFilters } from '../inventory/bindInventoryFilters';
 import { bindAdvisorFilters } from './bindAdvisorFilters';
 
-const ctx = { lastSeenCustomRange: null };
+const ctx = { customDateRanges: {} };
 
 const EMPTY_FILTER_STATE = {
   hostname_or_id: '',

@@ -2,6 +2,7 @@ import React, { type ReactElement } from 'react';
 import { DataViewTextFilter } from '@patternfly/react-data-view';
 import { DataViewCheckboxFilter } from './DataViewCheckboxFilter';
 import { DataViewSingleSelectFilter } from './DataViewSingleSelectFilter';
+import { DateRangeToolbarFilter } from './DateRangeToolbarFilter';
 import {
   DataViewCustomFilter,
   type DataViewCustomFilterProps,
@@ -46,6 +47,17 @@ export const getFilterComponent = (
           filterId={spec.filterId}
           title={spec.title}
           placeholder={spec.placeholder}
+          options={spec.options}
+        />
+      );
+    case 'date-range':
+      return (
+        <DateRangeToolbarFilter
+          key={spec.filterId}
+          filterId={spec.filterId}
+          title={spec.title}
+          placeholder={spec.placeholder}
+          ouiaId={spec.ouiaId}
           options={spec.options}
         />
       );

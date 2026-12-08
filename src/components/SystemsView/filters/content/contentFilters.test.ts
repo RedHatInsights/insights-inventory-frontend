@@ -5,7 +5,7 @@ import { bindInventoryHostListFilters } from '../inventory/bindInventoryFilters'
 import { bindContentFilters } from './bindContentFilters';
 import { installableAdvisoryTypeSpec, templateSpec } from './filterDefinitions';
 
-const ctx = { lastSeenCustomRange: null };
+const ctx = { customDateRanges: {} };
 
 const EMPTY_FILTER_STATE = {
   hostname_or_id: '',

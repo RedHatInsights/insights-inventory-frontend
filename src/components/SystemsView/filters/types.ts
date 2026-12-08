@@ -1,8 +1,9 @@
 import type { ToolbarLabel } from '@patternfly/react-core';
-import type { LastSeenKey } from '../constants';
+import type { LastSeenKey, DateRangeOption } from '../constants';
 import type {
   ConsumerAppName,
-  LastSeenCustomRange,
+  CustomDateRanges,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../types';
 import type { Resolve } from '../../../types/utility-types';
@@ -16,11 +17,12 @@ export type FilterOption = {
 };
 
 /**
- * Extra state `selectValue` may read that is not on the URL UI bag
- * (last-seen custom dates stay off the URL).
+ * Extra state `selectValue` may read that is not on the URL UI bag. Date
+ * filters keep their custom dates off the URL, so the fold reads them from
+ * here, keyed by `filterId`.
  */
 export type FilterSelectContext = {
-  lastSeenCustomRange: LastSeenCustomRange;
+  customDateRanges: CustomDateRanges;
 };
 
 /**
@@ -29,7 +31,7 @@ export type FilterSelectContext = {
  */
 export type LastSeenSelectValue = {
   key: LastSeenKey | '';
-  range: LastSeenCustomRange;
+  range: DateRangeValue;
 };
 
 type FilterIdentity = {
@@ -108,10 +110,28 @@ export type CustomFilterSpec<
   deleteLabel?: DataViewCustomFilterProps<TValue>['deleteLabel'];
 };
 
+/**
+ * Relative-date presets plus `Custom`. The URL holds only the preset key; the
+ * dates live in the provider's `customDateRanges` under this `filterId`.
+ * `DateRangeToolbarFilter` renders the control and its chip, so there is no
+ * component or label function to supply. Build one with `dateRangeFilterSpec`.
+ */
+export type DateRangeFilterSpec<TKey extends string = LastSeenKey> =
+  FilterIdentity & {
+    type: 'date-range';
+    /** Starting value and clear target; the preset key, never dates. */
+    defaultValue: TKey | '';
+    placeholder: string;
+    ouiaId: string;
+    /** Preset options for the dropdown and chip label. Set by `dateRangeFilterSpec`. */
+    options: DateRangeOption<TKey>[];
+  };
+
 export type FilterSpec =
   | TextFilterSpec
   | CheckboxFilterSpec
   | SingleSelectFilterSpec
+  | DateRangeFilterSpec<LastSeenKey>
   | CustomFilterSpec<string[]>
   | CustomFilterSpec<LastSeenKey | ''>;
 
