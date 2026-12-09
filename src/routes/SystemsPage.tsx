@@ -7,6 +7,7 @@ import {
 import { InventoryPopover } from './InventoryComponents/InventoryPopover';
 import { OutageAlert } from '../components/OutageAlert';
 import SystemsViewToggle from '../components/SystemsView/SystemsViewToggle';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { AccountStatContext } from '../Contexts';
 import { ImagesView } from '../components/InventoryViews/ImagesView/ImagesView';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
@@ -24,6 +25,7 @@ interface SystemsPageProps {
 export type View = 'systems' | 'images';
 
 const InventoryViewsPage = ({ hasAccess = true }: SystemsPageProps) => {
+  const intl = useIntl();
   const [view, setView] = useState<View>('systems');
   const { hasBootcImages } = useContext(AccountStatContext);
   const chrome = useChrome();
@@ -36,11 +38,16 @@ const InventoryViewsPage = ({ hasAccess = true }: SystemsPageProps) => {
   if (!hasAccess) {
     return (
       <AccessDenied
-        title="This application requires Inventory permissions"
+        title={intl.formatMessage({
+          id: 'inventory.access-denied.title',
+          defaultMessage: 'This application requires Inventory permissions',
+        })}
         description={
           <div>
-            To view the content of this page, you must be granted a minimum of
-            inventory permissions from your Organization Administrator.
+            <FormattedMessage
+              id="inventory.access-denied.systems-description"
+              defaultMessage="To view the content of this page, you must be granted a minimum of inventory permissions from your Organization Administrator."
+            />
           </div>
         }
         requiredPermission="inventory:*:read"
@@ -57,7 +64,12 @@ const InventoryViewsPage = ({ hasAccess = true }: SystemsPageProps) => {
               style={{ alignItems: 'center' }}
               spaceItems={{ default: 'spaceItemsSm' }}
             >
-              <FlexItem>Systems</FlexItem>
+              <FlexItem>
+                <FormattedMessage
+                  id="inventory.systems.page-title"
+                  defaultMessage="Systems"
+                />
+              </FlexItem>
               <FlexItem>
                 <InventoryPopover />
               </FlexItem>

@@ -21,44 +21,67 @@ import { AccountStatContext } from '../../Contexts';
 import { pageContents } from './InventoryPageContents';
 import { InventoryPopover } from './InventoryPopover';
 import { OutageAlert } from '../../components/OutageAlert';
+import { FormattedMessage, useIntl } from 'react-intl';
 
-const InventoryContentToggle = ({ changeMainContent, mainContent }) => (
-  <Split hasGutter>
-    <SplitItem>
-      <Content>
-        <Content style={{ paddingTop: '5px' }} component={ContentVariants.h4}>
-          View by
+const InventoryContentToggle = ({ changeMainContent, mainContent }) => {
+  const intl = useIntl();
+  const systemsLabel = intl.formatMessage({
+    id: 'inventory.systems.toggle.systems',
+    defaultMessage: 'View by systems',
+  });
+  const imagesLabel = intl.formatMessage({
+    id: 'inventory.systems.toggle.images',
+    defaultMessage: 'View by images',
+  });
+
+  return (
+    <Split hasGutter>
+      <SplitItem>
+        <Content>
+          <Content style={{ paddingTop: '5px' }} component={ContentVariants.h4}>
+            <FormattedMessage
+              id="inventory.systems.toggle.view-by"
+              defaultMessage="View by"
+            />
+          </Content>
         </Content>
-      </Content>
-    </SplitItem>
-    <SplitItem>
-      <ToggleGroup aria-label="Inventory content toggle">
-        <Tooltip
-          content="View by systems"
-          triggerRef={() => document.getElementById('view-by-systems-toggle')}
-        />
-        <ToggleGroupItem
-          id="view-by-systems-toggle"
-          icon={<DesktopIcon />}
-          aria-label="View by systems"
-          isSelected={mainContent === pageContents.systemsInventory.key}
-          onChange={() => changeMainContent(pageContents.systemsInventory.key)}
-        />
-        <Tooltip
-          content="View by images"
-          triggerRef={() => document.getElementById('view-by-images-toggle')}
-        />
-        <ToggleGroupItem
-          id="view-by-images-toggle"
-          icon={<FontAwesomeImageIcon />}
-          aria-label="View by images"
-          isSelected={mainContent === pageContents.bifrost.key}
-          onChange={() => changeMainContent(pageContents.bifrost.key)}
-        />
-      </ToggleGroup>
-    </SplitItem>
-  </Split>
-);
+      </SplitItem>
+      <SplitItem>
+        <ToggleGroup
+          aria-label={intl.formatMessage({
+            id: 'inventory.systems.toggle.aria-label',
+            defaultMessage: 'Inventory content toggle',
+          })}
+        >
+          <Tooltip
+            content={systemsLabel}
+            triggerRef={() => document.getElementById('view-by-systems-toggle')}
+          />
+          <ToggleGroupItem
+            id="view-by-systems-toggle"
+            icon={<DesktopIcon />}
+            aria-label={systemsLabel}
+            isSelected={mainContent === pageContents.systemsInventory.key}
+            onChange={() =>
+              changeMainContent(pageContents.systemsInventory.key)
+            }
+          />
+          <Tooltip
+            content={imagesLabel}
+            triggerRef={() => document.getElementById('view-by-images-toggle')}
+          />
+          <ToggleGroupItem
+            id="view-by-images-toggle"
+            icon={<FontAwesomeImageIcon />}
+            aria-label={imagesLabel}
+            isSelected={mainContent === pageContents.bifrost.key}
+            onChange={() => changeMainContent(pageContents.bifrost.key)}
+          />
+        </ToggleGroup>
+      </SplitItem>
+    </Split>
+  );
+};
 
 const InventoryPageHeader = (toggleProps) => {
   const { hasBootcImages } = useContext(AccountStatContext);
@@ -70,7 +93,12 @@ const InventoryPageHeader = (toggleProps) => {
             style={{ alignItems: 'center' }}
             spaceItems={{ default: 'spaceItemsSm' }}
           >
-            <FlexItem>Systems</FlexItem>
+            <FlexItem>
+              <FormattedMessage
+                id="inventory.systems.page-title"
+                defaultMessage="Systems"
+              />
+            </FlexItem>
             <FlexItem>
               <InventoryPopover />
             </FlexItem>
