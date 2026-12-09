@@ -199,11 +199,15 @@ describe('ConventionalSystemsTab', () => {
       }),
     ).toBeVisible();
     await userEvent.click(screen.getByTestId('confirm-inventory-delete'));
-    expect(
-      screen.queryByRole('heading', {
-        name: /delete system from inventory\?/i,
-      }),
-    ).not.toBeInTheDocument();
+    // With PatternFly animations enabled, the modal is removed from the DOM
+    // asynchronously once its close transition completes.
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('heading', {
+          name: /delete system from inventory\?/i,
+        }),
+      ).not.toBeInTheDocument(),
+    );
     expect(notificationMock).toHaveBeenCalledWith({
       description: `Removal of ${system1.display_name} started.`,
       dismissable: true,

@@ -4,6 +4,9 @@ exports[`DetailWrapper DOM should render with data 1`] = `
 <DocumentFragment>
   <div
     class="pf-v6-c-drawer pf-m-expanded ins-c-inventory__drawer "
+    data-ouia-component-id="OUIA-Generated-Drawer-:r2:"
+    data-ouia-component-type="PF6/Drawer"
+    data-ouia-safe="true"
     data-testid="inventory-drawer"
   >
     <div
@@ -18,7 +21,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
       </div>
       <div
         class="pf-v6-c-drawer__panel"
-        id="pf-drawer-panel-:r1:"
+        id="pf-drawer-panel-:r3:"
       >
         <div
           class="pf-v6-c-drawer__head"
@@ -37,7 +40,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                 >
                   <h3
                     class="pf-v6-c-title pf-m-xl"
-                    data-ouia-component-id="OUIA-Generated-Title-:r2:"
+                    data-ouia-component-id="OUIA-Generated-Title-:r4:"
                     data-ouia-component-type="PF6/Title"
                     data-ouia-safe="true"
                   />
@@ -64,7 +67,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
               <button
                 aria-label="Close drawer panel"
                 class="pf-v6-c-button pf-m-plain"
-                data-ouia-component-id="OUIA-Generated-Button-plain-:r3:"
+                data-ouia-component-id="OUIA-Generated-Button-plain-:r5:"
                 data-ouia-component-type="PF6/Button"
                 data-ouia-safe="true"
                 type="button"
@@ -107,7 +110,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                 >
                   <h4
                     class="pf-v6-c-title pf-m-lg"
-                    data-ouia-component-id="OUIA-Generated-Title-:r4:"
+                    data-ouia-component-id="OUIA-Generated-Title-:r6:"
                     data-ouia-component-type="PF6/Title"
                     data-ouia-safe="true"
                   >
@@ -198,9 +201,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                   <div
                     class="pf-v6-l-flex"
                   >
-                    <div
-                      class=""
-                    >
+                    <div>
                       UUID:
                     </div>
                     <div
@@ -214,7 +215,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                       >
                         <span
                           class="pf-v6-c-clipboard-copy__text"
-                          id="text-input-:r7:"
+                          id="text-input-:ra:"
                         >
                           some-id
                         </span>
@@ -227,10 +228,10 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                             <button
                               aria-label="Copy to clipboard"
                               class="pf-v6-c-button pf-m-plain pf-m-no-padding"
-                              data-ouia-component-id="OUIA-Generated-Button-plain-:r9:"
+                              data-ouia-component-id="OUIA-Generated-Button-plain-:rc:"
                               data-ouia-component-type="PF6/Button"
                               data-ouia-safe="true"
-                              id="copy-button-:r7:"
+                              id="copy-button-:ra:"
                               type="button"
                             >
                               <span
@@ -259,9 +260,7 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                   <div
                     class="pf-v6-l-flex"
                   >
-                    <div
-                      class=""
-                    >
+                    <div>
                       Last seen:
                     </div>
                     <div
@@ -306,12 +305,8 @@ exports[`DetailWrapper DOM should render with data 1`] = `
                   <div
                     class="pf-v6-l-flex"
                   >
-                    <div
-                      class=""
-                    />
-                    <div
-                      class=""
-                    >
+                    <div />
+                    <div>
                       <div
                         style="display: contents;"
                       >
@@ -383,6 +378,9 @@ exports[`DetailWrapper DOM should render without data 1`] = `
 <DocumentFragment>
   <div
     class="pf-v6-c-drawer ins-c-inventory__drawer "
+    data-ouia-component-id="OUIA-Generated-Drawer-:r0:"
+    data-ouia-component-type="PF6/Drawer"
+    data-ouia-safe="true"
     data-testid="inventory-drawer"
   >
     <div
@@ -398,7 +396,7 @@ exports[`DetailWrapper DOM should render without data 1`] = `
       <div
         class="pf-v6-c-drawer__panel"
         hidden=""
-        id="pf-drawer-panel-:r0:"
+        id="pf-drawer-panel-:r1:"
         inert=""
       />
     </div>
