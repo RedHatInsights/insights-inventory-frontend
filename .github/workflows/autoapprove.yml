@@ -30,16 +30,26 @@ jobs:
                   steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
                   steps.metadata.outputs.update-type == 'version-update:semver-patch'
                 ))}}
-        uses: hmarr/auto-approve-action@8f929096a962e83ccdfa8afcf855f39f12d4dac7 # v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          review-message: "This dependency-update PR has been automatically approved."
+        # Approve the commit that triggered this run, not whatever the PR head is now, so a
+        # later push (e.g. by a human) is never covered by this approval.
+        run: |
+          gh api "repos/$REPO/pulls/$PR_NUMBER/reviews" \
+            --method POST \
+            --field commit_id="$HEAD_SHA" \
+            --field event=APPROVE \
+            --field body="This dependency-update PR has been automatically approved."
+        env:
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Enable auto-merge
         if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && (
                   steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
                   steps.metadata.outputs.update-type == 'version-update:semver-patch'
                 )}}
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
