@@ -33,7 +33,7 @@ import {
   type SystemsViewTableRow,
 } from './utils/mapSystemsToRows';
 import './SystemsView.scss';
-import { InnerScrollContainer } from '@patternfly/react-table';
+import { useTableViewportHeight } from './hooks/useTableViewportHeight';
 import { ColumnManagementModalProvider } from './ColumnManagementModalContext';
 import {
   DataViewFiltersProvider,
@@ -419,11 +419,14 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     .filter(Boolean)
     .join(' ');
 
+  const tableViewportHeight = useTableViewportHeight(isInventoryViewsEnabled);
+
   const systemsTable = (
     <DataViewTable
       aria-label="Systems table"
       variant="compact"
       ouiaId="systems-view-table"
+      isSticky={isInventoryViewsEnabled}
       columns={tableHeaderNodes}
       className={systemsTableClassName}
       rows={rows}
@@ -460,7 +463,21 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
         setColumns={handleApplyColumns}
       >
         <DataView selection={selection} activeState={activeState}>
-          <PageSection hasBodyWrapper={false}>
+          <PageSection
+            hasBodyWrapper={false}
+            className={
+              isInventoryViewsEnabled
+                ? 'ins-c-systems-view-section--viewport-bounded'
+                : undefined
+            }
+            style={
+              isInventoryViewsEnabled && tableViewportHeight !== undefined
+                ? ({
+                    '--ins-c-systems-view-table-viewport-height': `${tableViewportHeight}px`,
+                  } as React.CSSProperties)
+                : undefined
+            }
+          >
             <DataViewToolbar
               className={
                 !hasFilterChips && filtersDifferFromDefaults
@@ -518,13 +535,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
                 </ToolbarContent>
               </Toolbar>
             ) : null}
-            {isInventoryViewsEnabled ? (
-              <InnerScrollContainer className="ins-c-systems-view-table-scroll">
-                {systemsTable}
-              </InnerScrollContainer>
-            ) : (
-              systemsTable
-            )}
+            {systemsTable}
             <DataViewToolbar
               ouiaId="systems-view-footer"
               pagination={<Pagination itemCount={total} {...pagination} />}
