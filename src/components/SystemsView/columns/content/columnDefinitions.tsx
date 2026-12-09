@@ -20,6 +20,7 @@ const installableAdvisoriesSpec: ColumnSpec<InstallableAdvisoriesValue> = {
   title: 'Installable advisories',
   key: ApiHostViewsGetHostViewsOrderByEnum.PatchadvisoriesRhsaInstallable,
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.PatchadvisoriesRhsaInstallable,
+  minWidth: '12rem',
   renderCell: (value) => (
     <InstallableAdvisories appData={value.appData} systemId={value.systemId} />
   ),
