@@ -1,0 +1,59 @@
+{
+  "inventory.about.client-guide-link": {
+    "defaultMessage": "Client configuration guide for Red Hat {platformName}"
+  },
+  "inventory.about.introduction": {
+    "defaultMessage": "Inventory offers a centralized, detailed overview of all systems within your organization, enabling tracking and management of your infrastructure."
+  },
+  "inventory.about.notifications": {
+    "defaultMessage": "To stay informed about changes in your inventory, you can configure notifications for inventory events."
+  },
+  "inventory.about.notifications-guide-link": {
+    "defaultMessage": "Configuring notifications for inventory events"
+  },
+  "inventory.about.open-button-label": {
+    "defaultMessage": "Open Inventory systems popover"
+  },
+  "inventory.about.popover-label": {
+    "defaultMessage": "Inventory popover"
+  },
+  "inventory.about.registration": {
+    "defaultMessage": "To appear in Inventory, systems must first be registered with Red Hat. You can register systems using several methods, including the Red Hat Insights client, Red Hat Satellite, or Red Hat Subscription Manager (RHSM)."
+  },
+  "inventory.about.staleness": {
+    "defaultMessage": "As a systems administrator, you have the flexibility to define when systems are marked as stale, and set the duration for system inactivity before they are automatically removed from the inventory."
+  },
+  "inventory.about.staleness-guide-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.about.title": {
+    "defaultMessage": "About inventory"
+  },
+  "inventory.about.viewing-guide-link": {
+    "defaultMessage": "Viewing and managing system inventory"
+  },
+  "inventory.access-denied.systems-description": {
+    "defaultMessage": "To view the content of this page, you must be granted a minimum of inventory permissions from your Organization Administrator."
+  },
+  "inventory.access-denied.title": {
+    "defaultMessage": "This application requires Inventory permissions"
+  },
+  "inventory.outage.title": {
+    "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
+  },
+  "inventory.systems.page-title": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.systems.toggle.aria-label": {
+    "defaultMessage": "Inventory content toggle"
+  },
+  "inventory.systems.toggle.images": {
+    "defaultMessage": "View by images"
+  },
+  "inventory.systems.toggle.systems": {
+    "defaultMessage": "View by systems"
+  },
+  "inventory.systems.toggle.view-by": {
+    "defaultMessage": "View by"
+  }
+}
