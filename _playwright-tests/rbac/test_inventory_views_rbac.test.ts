@@ -6,77 +6,73 @@ import { vulnerabilityColumns } from '../helpers/views/columnHelpers';
 
 test.use({ storageState: '.auth/viewer_user.json' });
 
-test.describe(
-  'Inventory Views per-service RBAC',
-  { tag: ['@inventory-views'] },
-  () => {
-    test.describe.configure({ retries: 3 });
+test.describe('Inventory Views per-service RBAC', { tag: ['@rbac'] }, () => {
+  test.describe.configure({ retries: 3 });
 
-    test('denied columns show lock icons in table cells', async ({
-      page,
-      systems,
-    }) => {
-      await page.addInitScript(() => {
-        localStorage.setItem('ui.inventory-views', 'true');
-      });
-
-      await navigateToInventorySystemsFunc(page);
-
-      const modal = columnManagementModal(page);
-      await modal.open();
-      for (const col of vulnerabilityColumns) {
-        await modal.enableColumn(col);
-      }
-      await modal.save();
-
-      // Viewer account has no vulnerability access — expect lock icons
-      const lockCells = page.locator(
-        'td span[aria-label*="request Vulnerability read access"]',
-      );
-      await expect(lockCells.first()).toBeVisible();
+  test('denied columns show lock icons in table cells', async ({
+    page,
+    systems,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('ui.inventory-views', 'true');
     });
 
-    test('column modal shows lock icons for denied columns', async ({
-      page,
-      systems,
-    }) => {
-      await page.addInitScript(() => {
-        localStorage.setItem('ui.inventory-views', 'true');
-      });
+    await navigateToInventorySystemsFunc(page);
 
-      await navigateToInventorySystemsFunc(page);
+    const modal = columnManagementModal(page);
+    await modal.open();
+    for (const col of vulnerabilityColumns) {
+      await modal.enableColumn(col);
+    }
+    await modal.save();
 
-      const modal = columnManagementModal(page);
-      await modal.open();
+    // Viewer account has no vulnerability access — expect lock icons
+    const lockCells = page.locator(
+      'td span[aria-label*="request Vulnerability read access"]',
+    );
+    await expect(lockCells.first()).toBeVisible();
+  });
 
-      const vulnLock = modal.root.locator(
-        'span[aria-label*="request Vulnerability read access"]',
-      );
-      await expect(vulnLock.first()).toBeVisible();
-
-      await modal.cancel();
+  test('column modal shows lock icons for denied columns', async ({
+    page,
+    systems,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('ui.inventory-views', 'true');
     });
 
-    test('denied columns cannot be sorted', async ({ page, systems }) => {
-      await page.addInitScript(() => {
-        localStorage.setItem('ui.inventory-views', 'true');
-      });
+    await navigateToInventorySystemsFunc(page);
 
-      await navigateToInventorySystemsFunc(page);
+    const modal = columnManagementModal(page);
+    await modal.open();
 
-      const modal = columnManagementModal(page);
-      await modal.open();
-      await modal.enableColumn('Critical CVEs');
-      await modal.save();
+    const vulnLock = modal.root.locator(
+      'span[aria-label*="request Vulnerability read access"]',
+    );
+    await expect(vulnLock.first()).toBeVisible();
 
-      const criticalCvesHeader = page.getByRole('columnheader', {
-        name: 'Critical CVEs',
-      });
-      await expect(criticalCvesHeader).toBeVisible();
-      await expect(criticalCvesHeader).not.toHaveAttribute('aria-sort');
+    await modal.cancel();
+  });
 
-      await criticalCvesHeader.click();
-      await expect(criticalCvesHeader).not.toHaveAttribute('aria-sort');
+  test('denied columns cannot be sorted', async ({ page, systems }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('ui.inventory-views', 'true');
     });
-  },
-);
+
+    await navigateToInventorySystemsFunc(page);
+
+    const modal = columnManagementModal(page);
+    await modal.open();
+    await modal.enableColumn('Critical CVEs');
+    await modal.save();
+
+    const criticalCvesHeader = page.getByRole('columnheader', {
+      name: 'Critical CVEs',
+    });
+    await expect(criticalCvesHeader).toBeVisible();
+    await expect(criticalCvesHeader).not.toHaveAttribute('aria-sort');
+
+    await criticalCvesHeader.click();
+    await expect(criticalCvesHeader).not.toHaveAttribute('aria-sort');
+  });
+});
