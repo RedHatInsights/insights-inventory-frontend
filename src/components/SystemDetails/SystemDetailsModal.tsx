@@ -47,7 +47,7 @@ const SystemDetailsModal = ({
     <Modal
       aria-labelledby="system-details-modal-title"
       isOpen={isModalOpen}
-      onClose={handleModalToggle}
+      onClose={() => handleModalToggle()}
       className="ins-c-inventory__detail--dialog"
       variant={modalVariant}
     >
@@ -72,7 +72,7 @@ const SystemDetailsModal = ({
       <ModalFooter>
         <Button
           variant="primary"
-          onClick={handleModalToggle}
+          onClick={() => handleModalToggle()}
           data-testid="primary-close"
         >
           Close

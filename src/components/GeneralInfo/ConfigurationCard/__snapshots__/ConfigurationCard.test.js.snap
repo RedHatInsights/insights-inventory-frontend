@@ -74,7 +74,9 @@ exports[`ConfigurationCard should render correctly - no data 1`] = `
             <dl
               aria-label="Configuration title"
               class="pf-v6-c-description-list pf-m-2-col"
-              data-ouia-component-id="Configuration title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r3:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -222,7 +224,7 @@ exports[`ConfigurationCard should render correctly with data 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r5:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:r6:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -279,7 +281,9 @@ exports[`ConfigurationCard should render correctly with data 1`] = `
             <dl
               aria-label="Configuration title"
               class="pf-v6-c-description-list pf-m-2-col"
-              data-ouia-component-id="Configuration title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r7:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -427,7 +431,7 @@ exports[`ConfigurationCard should render enabled/disabled 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r8:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:ra:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -484,7 +488,9 @@ exports[`ConfigurationCard should render enabled/disabled 1`] = `
             <dl
               aria-label="Configuration title"
               class="pf-v6-c-description-list pf-m-2-col"
-              data-ouia-component-id="Configuration title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:rb:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -632,7 +638,7 @@ exports[`ConfigurationCard should render extra 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r16:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:r1i:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -689,7 +695,9 @@ exports[`ConfigurationCard should render extra 1`] = `
             <dl
               aria-label="Configuration title"
               class="pf-v6-c-description-list pf-m-2-col"
-              data-ouia-component-id="Configuration title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r1j:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"

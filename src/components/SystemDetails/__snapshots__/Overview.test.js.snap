@@ -32,7 +32,7 @@ exports[`Overview should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rm:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:rt:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -89,7 +89,9 @@ exports[`Overview should render correctly 1`] = `
                       <dl
                         aria-label="System status title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="System status title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:ru:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -212,7 +214,7 @@ exports[`Overview should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rp:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r11:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -269,7 +271,9 @@ exports[`Overview should render correctly 1`] = `
                       <dl
                         aria-label="System properties title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="System properties title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r12:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -288,7 +292,7 @@ exports[`Overview should render correctly 1`] = `
                                   <button
                                     aria-label="Action for Host name"
                                     class="pf-v6-c-button pf-m-plain ins-active-general_information__popover-icon"
-                                    data-ouia-component-id="OUIA-Generated-Button-plain-:rr:"
+                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r15:"
                                     data-ouia-component-type="PF6/Button"
                                     data-ouia-safe="true"
                                     type="button"
@@ -380,7 +384,7 @@ exports[`Overview should render correctly 1`] = `
                                   <button
                                     aria-label="Action for Display name"
                                     class="pf-v6-c-button pf-m-plain ins-active-general_information__popover-icon"
-                                    data-ouia-component-id="OUIA-Generated-Button-plain-:rt:"
+                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r18:"
                                     data-ouia-component-type="PF6/Button"
                                     data-ouia-safe="true"
                                     type="button"
@@ -431,7 +435,6 @@ exports[`Overview should render correctly 1`] = `
                                 class="pf-v6-l-flex pf-m-space-items-sm pf-m-align-items-center"
                               >
                                 <div
-                                  class=""
                                   style="min-width: 0; max-width: 40ch;"
                                 >
                                   <div
@@ -442,7 +445,7 @@ exports[`Overview should render correctly 1`] = `
                                   >
                                     <span
                                       class="pf-v6-c-clipboard-copy__text"
-                                      id="text-input-:ru:"
+                                      id="text-input-:r19:"
                                     >
                                       <span
                                         class="pf-v6-c-truncate pf-m-fixed"
@@ -461,10 +464,10 @@ exports[`Overview should render correctly 1`] = `
                                         <button
                                           aria-label="Copy to clipboard"
                                           class="pf-v6-c-button pf-m-plain pf-m-no-padding"
-                                          data-ouia-component-id="OUIA-Generated-Button-plain-:r11:"
+                                          data-ouia-component-id="OUIA-Generated-Button-plain-:r1c:"
                                           data-ouia-component-type="PF6/Button"
                                           data-ouia-safe="true"
-                                          id="copy-button-:ru:"
+                                          id="copy-button-:r19:"
                                           type="button"
                                         >
                                           <span
@@ -489,13 +492,11 @@ exports[`Overview should render correctly 1`] = `
                                     </span>
                                   </div>
                                 </div>
-                                <div
-                                  class=""
-                                >
+                                <div>
                                   <button
                                     aria-label="Edit"
                                     class="pf-v6-c-button pf-m-plain ins-c-inventory__detail--action"
-                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r12:"
+                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1d:"
                                     data-ouia-component-type="PF6/Button"
                                     data-ouia-safe="true"
                                     type="button"
@@ -576,7 +577,7 @@ exports[`Overview should render correctly 1`] = `
                                   <button
                                     aria-label="Action for Ansible hostname"
                                     class="pf-v6-c-button pf-m-plain ins-active-general_information__popover-icon"
-                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r14:"
+                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1g:"
                                     data-ouia-component-type="PF6/Button"
                                     data-ouia-safe="true"
                                     type="button"
@@ -627,7 +628,6 @@ exports[`Overview should render correctly 1`] = `
                                 class="pf-v6-l-flex pf-m-space-items-sm pf-m-align-items-center"
                               >
                                 <div
-                                  class=""
                                   style="min-width: 0; max-width: 40ch;"
                                 >
                                   <div
@@ -638,7 +638,7 @@ exports[`Overview should render correctly 1`] = `
                                   >
                                     <span
                                       class="pf-v6-c-clipboard-copy__text"
-                                      id="text-input-:r15:"
+                                      id="text-input-:r1h:"
                                     >
                                       <span
                                         class="pf-v6-c-truncate pf-m-fixed"
@@ -659,10 +659,10 @@ exports[`Overview should render correctly 1`] = `
                                         <button
                                           aria-label="Copy to clipboard"
                                           class="pf-v6-c-button pf-m-plain pf-m-no-padding"
-                                          data-ouia-component-id="OUIA-Generated-Button-plain-:r18:"
+                                          data-ouia-component-id="OUIA-Generated-Button-plain-:r1k:"
                                           data-ouia-component-type="PF6/Button"
                                           data-ouia-safe="true"
-                                          id="copy-button-:r15:"
+                                          id="copy-button-:r1h:"
                                           type="button"
                                         >
                                           <span
@@ -687,13 +687,11 @@ exports[`Overview should render correctly 1`] = `
                                     </span>
                                   </div>
                                 </div>
-                                <div
-                                  class=""
-                                >
+                                <div>
                                   <button
                                     aria-label="Edit"
                                     class="pf-v6-c-button pf-m-plain ins-c-inventory__detail--action"
-                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r19:"
+                                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1l:"
                                     data-ouia-component-type="PF6/Button"
                                     data-ouia-safe="true"
                                     type="button"
@@ -766,7 +764,7 @@ exports[`Overview should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1c:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1o:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -823,7 +821,9 @@ exports[`Overview should render correctly 1`] = `
                       <dl
                         aria-label="Data collectors title"
                         class="pf-v6-c-description-list pf-m-1-col"
-                        data-ouia-component-id="Data collectors title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r1p:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -847,14 +847,14 @@ exports[`Overview should render correctly 1`] = `
                             >
                               <ul
                                 class="pf-v6-c-content--ul pf-m-plain"
-                                data-ouia-component-id="OUIA-Generated-Content-:r1d:"
+                                data-ouia-component-id="OUIA-Generated-Content-:r1q:"
                                 data-ouia-component-type="PF6/Content"
                                 data-ouia-safe="true"
                                 data-pf-content="true"
                               >
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1e:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r1r:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -863,7 +863,7 @@ exports[`Overview should render correctly 1`] = `
                                 </li>
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1f:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r1s:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -896,14 +896,14 @@ exports[`Overview should render correctly 1`] = `
                             >
                               <ul
                                 class="pf-v6-c-content--ul pf-m-plain"
-                                data-ouia-component-id="OUIA-Generated-Content-:r1g:"
+                                data-ouia-component-id="OUIA-Generated-Content-:r1t:"
                                 data-ouia-component-type="PF6/Content"
                                 data-ouia-safe="true"
                                 data-pf-content="true"
                               >
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1h:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r1u:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -912,7 +912,7 @@ exports[`Overview should render correctly 1`] = `
                                 </li>
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1i:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r1v:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -945,14 +945,14 @@ exports[`Overview should render correctly 1`] = `
                             >
                               <ul
                                 class="pf-v6-c-content--ul pf-m-plain"
-                                data-ouia-component-id="OUIA-Generated-Content-:r1j:"
+                                data-ouia-component-id="OUIA-Generated-Content-:r20:"
                                 data-ouia-component-type="PF6/Content"
                                 data-ouia-safe="true"
                                 data-pf-content="true"
                               >
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1k:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r21:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -961,7 +961,7 @@ exports[`Overview should render correctly 1`] = `
                                 </li>
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1l:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r22:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -994,14 +994,14 @@ exports[`Overview should render correctly 1`] = `
                             >
                               <ul
                                 class="pf-v6-c-content--ul pf-m-plain"
-                                data-ouia-component-id="OUIA-Generated-Content-:r1m:"
+                                data-ouia-component-id="OUIA-Generated-Content-:r23:"
                                 data-ouia-component-type="PF6/Content"
                                 data-ouia-safe="true"
                                 data-pf-content="true"
                               >
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1n:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r24:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -1010,7 +1010,7 @@ exports[`Overview should render correctly 1`] = `
                                 </li>
                                 <li
                                   class="pf-v6-c-content--li"
-                                  data-ouia-component-id="OUIA-Generated-Content-:r1o:"
+                                  data-ouia-component-id="OUIA-Generated-Content-:r25:"
                                   data-ouia-component-type="PF6/Content"
                                   data-ouia-safe="true"
                                   data-pf-content="true"
@@ -1046,7 +1046,7 @@ exports[`Overview should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:r1r:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r28:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -1103,7 +1103,9 @@ exports[`Overview should render correctly 1`] = `
                       <dl
                         aria-label="Subscriptions title"
                         class="pf-v6-c-description-list pf-m-1-col"
-                        data-ouia-component-id="Subscriptions title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r29:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
