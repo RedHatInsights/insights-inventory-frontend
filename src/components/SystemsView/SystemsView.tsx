@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   DataView,
@@ -34,6 +34,7 @@ import {
 } from './utils/mapSystemsToRows';
 import './SystemsView.scss';
 import { InnerScrollContainer } from '@patternfly/react-table';
+import { TableTopScrollbar } from './TableTopScrollbar';
 import { ColumnManagementModalProvider } from './ColumnManagementModalContext';
 import {
   DataViewFiltersProvider,
@@ -419,6 +420,8 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     .filter(Boolean)
     .join(' ');
 
+  const tableScrollRef = useRef<HTMLDivElement>(null);
+
   const systemsTable = (
     <DataViewTable
       aria-label="Systems table"
@@ -519,9 +522,14 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
               </Toolbar>
             ) : null}
             {isInventoryViewsEnabled ? (
-              <InnerScrollContainer className="ins-c-systems-view-table-scroll">
-                {systemsTable}
-              </InnerScrollContainer>
+              <TableTopScrollbar scrollContainerRef={tableScrollRef}>
+                <InnerScrollContainer
+                  className="ins-c-systems-view-table-scroll"
+                  innerRef={tableScrollRef}
+                >
+                  {systemsTable}
+                </InnerScrollContainer>
+              </TableTopScrollbar>
             ) : (
               systemsTable
             )}

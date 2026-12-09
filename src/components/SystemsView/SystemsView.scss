@@ -13,6 +13,16 @@
   max-width: 100%;
 }
 
+.ins-c-systems-view-table-top-scrollbar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+
+  &__spacer {
+    height: 1px;
+  }
+}
+
 .ins-c-systems-view-table {
   // Align all thead cells the same way.
   thead tr > th {
