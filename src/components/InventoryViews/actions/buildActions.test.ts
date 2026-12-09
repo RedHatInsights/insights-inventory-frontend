@@ -6,6 +6,7 @@ import {
   NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE,
   NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE,
   NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE,
+  SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE,
 } from '../../../constants';
 import { isRowActionSeparator } from '../../SystemsView/actions/types';
 import type { ActionHelpers } from '../../SystemsView/actions/types';
@@ -95,12 +96,12 @@ describe('buildBulkActions', () => {
       expect(findAction(actions, ACTION_IDS.delete)?.isDisabled?.([])).toBe(
         true,
       );
-      expect(
-        findAction(actions, ACTION_IDS.move)?.tooltip?.([]),
-      ).toBeUndefined();
-      expect(
-        findAction(actions, ACTION_IDS.delete)?.tooltip?.([]),
-      ).toBeUndefined();
+      expect(findAction(actions, ACTION_IDS.move)?.tooltip?.([])).toBe(
+        SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE,
+      );
+      expect(findAction(actions, ACTION_IDS.delete)?.tooltip?.([])).toBe(
+        SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE,
+      );
     });
 
     it('enables Move and Delete when every selected system is permitted', () => {

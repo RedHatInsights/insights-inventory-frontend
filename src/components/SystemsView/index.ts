@@ -16,7 +16,7 @@ export type {
   SystemsViewItem,
   SystemsViewQueryData,
   SortDirection,
-  LastSeenCustomRange,
+  DateRangeValue,
 } from './types';
 export type { SystemsViewActiveState } from './utils/deriveActiveState';
 export type { BoundColumn } from './columns/inventoryViewColumns';

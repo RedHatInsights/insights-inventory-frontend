@@ -11,7 +11,7 @@ import {
 } from '@redhat-cloud-services/host-inventory-client';
 import { normalizeLastSeenFilterValue } from '../../SystemsView/constants';
 import type {
-  LastSeenCustomRange,
+  DateRangeValue,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
 import { lastSeenKeysToApiParams } from './lastSeenKeysToApiParams';
@@ -36,7 +36,7 @@ const asStringList = (value: unknown): string[] =>
  */
 export const buildHostFilters = (
   filters: SystemsViewFilterState,
-  lastSeenCustomRange?: LastSeenCustomRange,
+  lastSeenCustomRange?: DateRangeValue,
 ): HostFilters | undefined => {
   const hostFilters: HostFilters = {};
   const hostnameOrId =
