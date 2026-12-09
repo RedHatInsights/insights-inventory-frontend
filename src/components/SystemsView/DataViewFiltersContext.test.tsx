@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useSearchParams } from 'react-router-dom';
 import { expect, jest } from '@jest/globals';
 import {
   DataViewFiltersProvider,
+  LAST_SEEN_FILTER_ID,
   useDataViewFiltersContext,
 } from './DataViewFiltersContext';
 import {
@@ -110,11 +111,14 @@ describe('DataViewFiltersProvider', () => {
     });
   });
 
-  it('clears lastSeenCustomRange when last_seen is no longer custom', async () => {
+  it('clears the custom last-seen range when last_seen is no longer custom', async () => {
     const { result } = renderFiltersContext('/?last_seen=custom');
 
     act(() => {
-      result.current.setLastSeenCustomRange(LAST_SEEN_CUSTOM_RANGE);
+      result.current.setCustomDateRange(
+        LAST_SEEN_FILTER_ID,
+        LAST_SEEN_CUSTOM_RANGE,
+      );
     });
 
     act(() => {
@@ -122,7 +126,9 @@ describe('DataViewFiltersProvider', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.lastSeenCustomRange).toBeNull();
+      expect(
+        result.current.customDateRanges[LAST_SEEN_FILTER_ID],
+      ).toBeUndefined();
       expect(result.current.filters.last_seen).toBe('last24');
     });
   });
@@ -131,7 +137,7 @@ describe('DataViewFiltersProvider', () => {
     const { result } = renderFiltersContext('/?last_seen=custom&status=fresh');
 
     act(() => {
-      result.current.setLastSeenCustomRange({
+      result.current.setCustomDateRange(LAST_SEEN_FILTER_ID, {
         start: '2024-06-01T00:00:00.000Z',
         end: '2024-06-30T23:59:59.999Z',
       });
@@ -142,7 +148,9 @@ describe('DataViewFiltersProvider', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.lastSeenCustomRange).toBeNull();
+      expect(
+        result.current.customDateRanges[LAST_SEEN_FILTER_ID],
+      ).toBeUndefined();
       expect(result.current.filters).toEqual(
         defaultValuesFrom(inventoryFilterSpecs),
       );

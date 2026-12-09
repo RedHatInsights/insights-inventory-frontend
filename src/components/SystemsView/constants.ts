@@ -117,7 +117,13 @@ export const resolveLastSeenKeyFromBounds = (
   ).key;
 };
 
-export const LAST_SEEN_OPTIONS: { label: string; key: LastSeenKey }[] = [
+/** A preset entry for a date-range filter's dropdown; `TKey` is that filter's own preset-key union. */
+export type DateRangeOption<TKey extends string = LastSeenKey> = {
+  label: string;
+  key: TKey;
+};
+
+export const LAST_SEEN_OPTIONS: DateRangeOption<LastSeenKey>[] = [
   { label: 'Within the last 24 hours', key: 'last24' },
   { label: 'More than 1 day ago', key: '24more' },
   { label: 'More than 7 days ago', key: '7more' },

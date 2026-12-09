@@ -2,6 +2,7 @@ import {
   MOVE_SYSTEM_MENU_TEXT,
   NO_MODIFY_HOSTS_TOOLTIP_MESSAGE,
   NO_MODIFY_HOST_TOOLTIP_MESSAGE,
+  SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE,
   NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE,
   NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE,
   NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE,
@@ -56,13 +57,13 @@ export const buildBulkActions = <TItem extends ActionItem>({
         variant: 'primary',
         isDisabled: (items) => isKesselBulkMoveSystemsDisabled(true, items),
         tooltip: (items) => {
-          if (
-            isEmptySelection(items) ||
-            !isKesselBulkMoveSystemsDisabled(true, items)
-          ) {
-            return undefined;
+          if (isEmptySelection(items)) {
+            return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
           }
-          return NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE;
+          if (isKesselBulkMoveSystemsDisabled(true, items)) {
+            return NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE;
+          }
+          return undefined;
         },
         onAction: callbacks.onMove,
       },
@@ -74,10 +75,13 @@ export const buildBulkActions = <TItem extends ActionItem>({
         ouiaId: 'bulk-delete-button',
         isDisabled: isKesselBulkDeleteDisabled,
         tooltip: (items) => {
-          if (isEmptySelection(items) || !isKesselBulkDeleteDisabled(items)) {
-            return undefined;
+          if (isEmptySelection(items)) {
+            return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
           }
-          return NO_MODIFY_HOSTS_TOOLTIP_MESSAGE;
+          if (isKesselBulkDeleteDisabled(items)) {
+            return NO_MODIFY_HOSTS_TOOLTIP_MESSAGE;
+          }
+          return undefined;
         },
         onAction: callbacks.onDelete,
       },
@@ -92,6 +96,15 @@ export const buildBulkActions = <TItem extends ActionItem>({
       variant: 'secondary',
       ouiaId: 'bulk-delete-button',
       isDisabled: (items) => isEmptySelection(items) || !hasHostsWrite,
+      tooltip: (items) => {
+        if (!hasHostsWrite) {
+          return NO_MODIFY_HOSTS_TOOLTIP_MESSAGE;
+        }
+        if (isEmptySelection(items)) {
+          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+        }
+        return undefined;
+      },
       onAction: callbacks.onDelete,
     },
     {
@@ -101,6 +114,15 @@ export const buildBulkActions = <TItem extends ActionItem>({
         isEmptySelection(items) ||
         !hasGroupsWrite ||
         items.some((item) => hasWorkspace(item)),
+      tooltip: (items) => {
+        if (!hasGroupsWrite) {
+          return NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE;
+        }
+        if (isEmptySelection(items)) {
+          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+        }
+        return undefined;
+      },
       onAction: callbacks.onAddToWorkspace,
     },
     {
@@ -110,6 +132,15 @@ export const buildBulkActions = <TItem extends ActionItem>({
         isEmptySelection(items) ||
         !hasGroupsWrite ||
         items.some((item) => !hasWorkspace(item)),
+      tooltip: (items) => {
+        if (!hasGroupsWrite) {
+          return NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE;
+        }
+        if (isEmptySelection(items)) {
+          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+        }
+        return undefined;
+      },
       onAction: callbacks.onRemoveFromWorkspace,
     },
   ];
