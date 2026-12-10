@@ -204,6 +204,11 @@ test.describe('Filtering Systems Tests', { tag: ['@systems-table'] }, () => {
           hasText: `${BASE_ARCHIVE_TAG_COUNT}`,
         },
       );
+      const columnHeader = page
+        .locator('.pf-v6-c-table__th')
+        .filter({ hasText: /^\s*Tags\s*$/ });
+      await scrollColumnIntoView(columnHeader);
+
       await expect(tagsRows.first()).toBeVisible();
       const count = await tagsRows.count();
       await expect(tagsRows).toHaveText(

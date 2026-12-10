@@ -11,7 +11,7 @@ import {
   isSortDirty,
   areFiltersDirty,
   areColumnsDirty,
-  isLastSeenCustomRangeDirty,
+  isCustomDateRangeDirty,
   FILTER_PARAM_KEYS,
 } from './useViewDirtyState';
 
@@ -139,17 +139,50 @@ describe('areFiltersDirty', () => {
   it('is not dirty for a custom Last seen with no chosen dates', () => {
     const params = makeParams({ last_seen: 'custom' });
     expect(areFiltersDirty(params, undefined)).toBe(false);
-    expect(areFiltersDirty(params, undefined, null)).toBe(false);
     expect(areFiltersDirty(params, undefined, {})).toBe(false);
+    expect(areFiltersDirty(params, undefined, { last_seen: null })).toBe(false);
   });
 
   it('is dirty for a custom Last seen once a date bound is chosen', () => {
     const params = makeParams({ last_seen: 'custom' });
     expect(
-      areFiltersDirty(params, undefined, { start: '2026-01-01T00:00:00Z' }),
+      areFiltersDirty(params, undefined, {
+        last_seen: { start: '2026-01-01T00:00:00Z' },
+      }),
     ).toBe(true);
     expect(
-      areFiltersDirty(params, undefined, { end: '2026-02-01T00:00:00Z' }),
+      areFiltersDirty(params, undefined, {
+        last_seen: { end: '2026-02-01T00:00:00Z' },
+      }),
+    ).toBe(true);
+  });
+
+  it('is not dirty for a custom Last scan with no chosen dates', () => {
+    const params = makeParams({ last_scan: 'custom' });
+    expect(areFiltersDirty(params, undefined)).toBe(false);
+    expect(areFiltersDirty(params, undefined, {})).toBe(false);
+  });
+
+  it('is dirty for a custom Last scan once a date bound is chosen', () => {
+    const params = makeParams({ last_scan: 'custom' });
+    expect(
+      areFiltersDirty(params, undefined, {
+        last_scan: { start: '2026-01-01T00:00:00Z' },
+      }),
+    ).toBe(true);
+  });
+
+  it('tracks custom Last seen and Last scan ranges independently', () => {
+    const params = makeParams({ last_seen: 'custom', last_scan: 'custom' });
+
+    // Neither has a chosen date yet: both bare 'custom' values are cleared.
+    expect(areFiltersDirty(params, undefined, {})).toBe(false);
+
+    // Only Last scan has a chosen date: it alone makes the filters dirty.
+    expect(
+      areFiltersDirty(params, undefined, {
+        last_scan: { start: '2026-02-01T00:00:00Z' },
+      }),
     ).toBe(true);
   });
 
@@ -371,7 +404,7 @@ describe('areColumnsDirty', () => {
   });
 });
 
-describe('isLastSeenCustomRangeDirty', () => {
+describe('isCustomDateRangeDirty', () => {
   const start = moment('2026-07-29').startOf('day').toISOString();
   const end = moment('2026-07-30').endOf('day').toISOString();
   const savedCustom: ViewConfiguration = {
@@ -381,27 +414,33 @@ describe('isLastSeenCustomRangeDirty', () => {
     },
   } as unknown as ViewConfiguration;
 
-  it('returns false when the range is untouched (undefined)', () => {
-    expect(isLastSeenCustomRangeDirty(savedCustom, undefined)).toBe(false);
+  it('returns false when the ranges are untouched (undefined)', () => {
+    expect(isCustomDateRangeDirty(savedCustom, undefined)).toBe(false);
   });
 
   it('returns false when the live range matches the saved range', () => {
-    expect(isLastSeenCustomRangeDirty(savedCustom, { start, end })).toBe(false);
+    expect(
+      isCustomDateRangeDirty(savedCustom, { last_seen: { start, end } }),
+    ).toBe(false);
   });
 
   it('returns true when the end bound changes', () => {
     const newEnd = moment('2026-08-15').endOf('day').toISOString();
     expect(
-      isLastSeenCustomRangeDirty(savedCustom, { start, end: newEnd }),
+      isCustomDateRangeDirty(savedCustom, {
+        last_seen: { start, end: newEnd },
+      }),
     ).toBe(true);
   });
 
   it('returns true when a bound is dropped (open-ended edit)', () => {
-    expect(isLastSeenCustomRangeDirty(savedCustom, { start })).toBe(true);
+    expect(isCustomDateRangeDirty(savedCustom, { last_seen: { start } })).toBe(
+      true,
+    );
   });
 
-  it('returns true when the range is cleared to null', () => {
-    expect(isLastSeenCustomRangeDirty(savedCustom, null)).toBe(true);
+  it('returns true when the range is cleared', () => {
+    expect(isCustomDateRangeDirty(savedCustom, {})).toBe(true);
   });
 
   it('returns false when neither saved nor live has a range', () => {
@@ -409,6 +448,35 @@ describe('isLastSeenCustomRangeDirty', () => {
       columns: [],
       filters: {},
     } as unknown as ViewConfiguration;
-    expect(isLastSeenCustomRangeDirty(savedNoRange, null)).toBe(false);
+    expect(isCustomDateRangeDirty(savedNoRange, {})).toBe(false);
+  });
+
+  it('detects a dirty Last scan range independently of an unchanged Last seen range', () => {
+    const savedBoth: ViewConfiguration = {
+      columns: [],
+      filters: {
+        host: {
+          last_check_in_start: start,
+          last_check_in_end: end,
+          last_scan_start: start,
+          last_scan_end: end,
+        },
+      },
+    } as unknown as ViewConfiguration;
+
+    expect(
+      isCustomDateRangeDirty(savedBoth, {
+        last_seen: { start, end },
+        last_scan: { start, end },
+      }),
+    ).toBe(false);
+
+    const newLastScanEnd = moment('2026-09-01').endOf('day').toISOString();
+    expect(
+      isCustomDateRangeDirty(savedBoth, {
+        last_seen: { start, end },
+        last_scan: { start, end: newLastScanEnd },
+      }),
+    ).toBe(true);
   });
 });

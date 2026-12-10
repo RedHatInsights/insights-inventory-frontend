@@ -13,7 +13,7 @@ export const FILTER_DROPDOWN_WIDTH = '300px';
 
 export const LOADER_ID = 'loader';
 
-const LAST_SEEN_KEYS = [
+const DATE_RANGE_KEYS = [
   'last24',
   '24more',
   '7more',
@@ -22,33 +22,38 @@ const LAST_SEEN_KEYS = [
   'custom',
 ] as const;
 
-export type LastSeenKey = (typeof LAST_SEEN_KEYS)[number];
+/** Preset key shared by every relative-date filter (Last seen, Last scan, ...). */
+export type DateRangeKey = (typeof DATE_RANGE_KEYS)[number];
 
-const LAST_SEEN_KEY_SET = new Set<string>(LAST_SEEN_KEYS);
+const DATE_RANGE_KEY_SET = new Set<string>(DATE_RANGE_KEYS);
 
-const isLastSeenKey = (key: string): key is LastSeenKey =>
-  LAST_SEEN_KEY_SET.has(key);
+const isDateRangeKey = (key: string): key is DateRangeKey =>
+  DATE_RANGE_KEY_SET.has(key);
 
 /**
  * Normalizes URL/state (string, or invalid) to a single valid key or cleared.
+ * Shared by every relative-date filter (Last seen, Last scan, ...).
  *
- *  @param value - Raw `last_seen` from filters or URL parsing.
- *  @returns     A valid last-seen key, or empty string when unset/invalid.
+ *  @param value - Raw filter value from filters or URL parsing.
+ *  @returns     A valid date-range key, or empty string when unset/invalid.
  */
-export const normalizeLastSeenFilterValue = (
+export const normalizeDateRangeFilterValue = (
   value: unknown,
-): LastSeenKey | '' => {
-  return typeof value === 'string' && isLastSeenKey(value) ? value : '';
+): DateRangeKey | '' => {
+  return typeof value === 'string' && isDateRangeKey(value) ? value : '';
 };
 
 /**
  * Fresh moment() per call — use when building API params, not at module load.
+ * Shared by every relative-date filter (Last seen, Last scan, ...); the
+ * presets are the same relative-date buckets regardless of which date field
+ * they end up bounding.
  *
  *  @param key - Preset or `custom` (custom returns empty bounds; use separate state for dates).
- *  @returns   ISO bounds for `last_seen` filter, with optional `start` and `end`.
+ *  @returns   ISO bounds for the filter, with optional `start` and `end`.
  */
-export const resolveLastSeenBounds = (
-  key: LastSeenKey,
+export const resolveDateRangeBounds = (
+  key: DateRangeKey,
 ): { start?: string; end?: string } => {
   switch (key) {
     case 'last24':
@@ -70,20 +75,21 @@ export const resolveLastSeenBounds = (
 };
 
 /**
- * Fresh moment() per call — inverse of resolveLastSeenBounds.
+ * Fresh moment() per call — inverse of resolveDateRangeBounds. Shared by every
+ * relative-date filter (Last seen, Last scan, ...).
  *
- * Saved view configs persist only the concrete `last_check_in` dates, not the
- * original preset key, so restoring the UI requires classifying those dates back
- * to a key to repaint the Last seen dropdown.
+ * Saved view configs persist only the concrete bound dates, not the original
+ * preset key, so restoring the UI requires classifying those dates back to a
+ * key to repaint the filter's dropdown.
  *
- *  @param start - Saved `last_check_in_start`, if any.
- *  @param end   - Saved `last_check_in_end`, if any.
- *  @returns     A `last_seen` key (single bound → closest preset by age), or empty when none.
+ *  @param start - Saved start bound, if any.
+ *  @param end   - Saved end bound, if any.
+ *  @returns     A date-range key (single bound → closest preset by age), or empty when none.
  */
-export const resolveLastSeenKeyFromBounds = (
+export const resolveDateRangeKeyFromBounds = (
   start: string | undefined,
   end: string | undefined,
-): LastSeenKey | '' => {
+): DateRangeKey | '' => {
   if (!start && !end) return '';
 
   // Custom ranges come from the date pickers, which snap to day boundaries
@@ -104,7 +110,7 @@ export const resolveLastSeenKeyFromBounds = (
 
   const bound = (end ?? start) as string;
   const daysAgo = moment().diff(moment(bound), 'days');
-  const presets: { key: LastSeenKey; days: number }[] = [
+  const presets: { key: DateRangeKey; days: number }[] = [
     { key: '24more', days: 1 },
     { key: '7more', days: 7 },
     { key: '15more', days: 15 },
@@ -118,12 +124,13 @@ export const resolveLastSeenKeyFromBounds = (
 };
 
 /** A preset entry for a date-range filter's dropdown; `TKey` is that filter's own preset-key union. */
-export type DateRangeOption<TKey extends string = LastSeenKey> = {
+export type DateRangeOption<TKey extends string = DateRangeKey> = {
   label: string;
   key: TKey;
 };
 
-export const LAST_SEEN_OPTIONS: DateRangeOption<LastSeenKey>[] = [
+/** Shared relative-date presets, reused by every date-range filter (Last seen, Last scan, ...). */
+export const RELATIVE_DATE_RANGE_OPTIONS: DateRangeOption<DateRangeKey>[] = [
   { label: 'Within the last 24 hours', key: 'last24' },
   { label: 'More than 1 day ago', key: '24more' },
   { label: 'More than 7 days ago', key: '7more' },

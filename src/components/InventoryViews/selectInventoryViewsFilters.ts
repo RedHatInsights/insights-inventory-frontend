@@ -4,6 +4,7 @@ import { bindAdvisorFilters } from '../SystemsView/filters/advisor/bindAdvisorFi
 import type { FilterSelector } from '../SystemsView/filters/resolveFilterSelector';
 import { bindVulnerabilityFilters } from '../SystemsView/filters/vulnerability/bindVulnerabilityFilter';
 import { bindContentFilters } from '../SystemsView/filters/content/bindContentFilters';
+import { bindMalwareFilters } from '../SystemsView/filters/malware/bindMalwareFilters';
 
 /**
  * Base `/hosts/views` toolbar: inventory filters only, no app-data groups.
@@ -28,6 +29,7 @@ export const selectInventoryViewsFilters: FilterSelector<
   ...bindAdvisorFilters(catalog),
   ...bindVulnerabilityFilters(catalog),
   ...bindContentFilters(catalog),
+  ...bindMalwareFilters(catalog),
 ];
 
 /**

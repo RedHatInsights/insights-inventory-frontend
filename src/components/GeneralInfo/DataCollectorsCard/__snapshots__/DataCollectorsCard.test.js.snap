@@ -74,7 +74,9 @@ exports[`DataCollectorsCard should render correctly - no data 1`] = `
             <dl
               aria-label="Data collectors title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Data collectors title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r3:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -222,7 +224,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r5:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:r6:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -279,7 +281,9 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
             <dl
               aria-label="Data collectors title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Data collectors title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r7:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -303,14 +307,14 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                   >
                     <ul
                       class="pf-v6-c-content--ul pf-m-plain"
-                      data-ouia-component-id="OUIA-Generated-Content-:r6:"
+                      data-ouia-component-id="OUIA-Generated-Content-:r8:"
                       data-ouia-component-type="PF6/Content"
                       data-ouia-safe="true"
                       data-pf-content="true"
                     >
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:r7:"
+                        data-ouia-component-id="OUIA-Generated-Content-:r9:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -354,7 +358,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:r8:"
+                        data-ouia-component-id="OUIA-Generated-Content-:ra:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -367,7 +371,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                         >
                           <span
                             class="pf-v6-c-clipboard-copy__text"
-                            id="text-input-:r9:"
+                            id="text-input-:rb:"
                           >
                             1234
                           </span>
@@ -380,10 +384,10 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                               <button
                                 aria-label="Copy to clipboard"
                                 class="pf-v6-c-button pf-m-plain pf-m-no-padding"
-                                data-ouia-component-id="OUIA-Generated-Button-plain-:rb:"
+                                data-ouia-component-id="OUIA-Generated-Button-plain-:rd:"
                                 data-ouia-component-type="PF6/Button"
                                 data-ouia-safe="true"
-                                id="copy-button-:r9:"
+                                id="copy-button-:rb:"
                                 type="button"
                               >
                                 <span
@@ -410,7 +414,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:rc:"
+                        data-ouia-component-id="OUIA-Generated-Content-:re:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -443,14 +447,14 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                   >
                     <ul
                       class="pf-v6-c-content--ul pf-m-plain"
-                      data-ouia-component-id="OUIA-Generated-Content-:rd:"
+                      data-ouia-component-id="OUIA-Generated-Content-:rf:"
                       data-ouia-component-type="PF6/Content"
                       data-ouia-safe="true"
                       data-pf-content="true"
                     >
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:re:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rg:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -459,7 +463,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:rf:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rh:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -492,14 +496,14 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                   >
                     <ul
                       class="pf-v6-c-content--ul pf-m-plain"
-                      data-ouia-component-id="OUIA-Generated-Content-:rg:"
+                      data-ouia-component-id="OUIA-Generated-Content-:ri:"
                       data-ouia-component-type="PF6/Content"
                       data-ouia-safe="true"
                       data-pf-content="true"
                     >
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:rh:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rj:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -508,7 +512,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:ri:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rk:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -541,14 +545,14 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                   >
                     <ul
                       class="pf-v6-c-content--ul pf-m-plain"
-                      data-ouia-component-id="OUIA-Generated-Content-:rj:"
+                      data-ouia-component-id="OUIA-Generated-Content-:rl:"
                       data-ouia-component-type="PF6/Content"
                       data-ouia-safe="true"
                       data-pf-content="true"
                     >
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:rk:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rm:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -557,7 +561,7 @@ exports[`DataCollectorsCard should render correctly with data 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:rl:"
+                        data-ouia-component-id="OUIA-Generated-Content-:rn:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -594,7 +598,7 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r2h:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:r2m:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -651,7 +655,9 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
             <dl
               aria-label="Data collectors title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Data collectors title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r2n:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -675,14 +681,14 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
                   >
                     <ul
                       class="pf-v6-c-content--ul pf-m-plain"
-                      data-ouia-component-id="OUIA-Generated-Content-:r2i:"
+                      data-ouia-component-id="OUIA-Generated-Content-:r2o:"
                       data-ouia-component-type="PF6/Content"
                       data-ouia-safe="true"
                       data-pf-content="true"
                     >
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:r2j:"
+                        data-ouia-component-id="OUIA-Generated-Content-:r2p:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -691,7 +697,7 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:r2k:"
+                        data-ouia-component-id="OUIA-Generated-Content-:r2q:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"
@@ -704,7 +710,7 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
                         >
                           <span
                             class="pf-v6-c-clipboard-copy__text"
-                            id="text-input-:r2l:"
+                            id="text-input-:r2r:"
                           >
                             1234567
                           </span>
@@ -717,10 +723,10 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
                               <button
                                 aria-label="Copy to clipboard"
                                 class="pf-v6-c-button pf-m-plain pf-m-no-padding"
-                                data-ouia-component-id="OUIA-Generated-Button-plain-:r2n:"
+                                data-ouia-component-id="OUIA-Generated-Button-plain-:r2t:"
                                 data-ouia-component-type="PF6/Button"
                                 data-ouia-safe="true"
-                                id="copy-button-:r2l:"
+                                id="copy-button-:r2r:"
                                 type="button"
                               >
                                 <span
@@ -747,7 +753,7 @@ exports[`DataCollectorsCard should render custom collectors 1`] = `
                       </li>
                       <li
                         class="pf-v6-c-content--li"
-                        data-ouia-component-id="OUIA-Generated-Content-:r2o:"
+                        data-ouia-component-id="OUIA-Generated-Content-:r2u:"
                         data-ouia-component-type="PF6/Content"
                         data-ouia-safe="true"
                         data-pf-content="true"

@@ -17,7 +17,7 @@ exports[`SubscriptionCard should not render hasRole 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:re:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:ri:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -74,7 +74,9 @@ exports[`SubscriptionCard should not render hasRole 1`] = `
             <dl
               aria-label="Subscriptions title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Subscriptions title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:rj:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -150,7 +152,7 @@ exports[`SubscriptionCard should not render hasSLA 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:rb:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:re:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -207,7 +209,9 @@ exports[`SubscriptionCard should not render hasSLA 1`] = `
             <dl
               aria-label="Subscriptions title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Subscriptions title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:rf:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -283,7 +287,7 @@ exports[`SubscriptionCard should not render hasUsage 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r8:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:ra:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -340,7 +344,9 @@ exports[`SubscriptionCard should not render hasUsage 1`] = `
             <dl
               aria-label="Subscriptions title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Subscriptions title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:rb:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -473,7 +479,9 @@ exports[`SubscriptionCard should render correctly - loading 1`] = `
             <dl
               aria-label="Subscriptions title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Subscriptions title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r3:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
@@ -591,7 +599,7 @@ exports[`SubscriptionCard should render correctly with data 1`] = `
       >
         <button
           class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r5:"
+          data-ouia-component-id="OUIA-Generated-Button-plain-:r6:"
           data-ouia-component-type="PF6/Button"
           data-ouia-safe="true"
           type="button"
@@ -648,7 +656,9 @@ exports[`SubscriptionCard should render correctly with data 1`] = `
             <dl
               aria-label="Subscriptions title"
               class="pf-v6-c-description-list pf-m-1-col"
-              data-ouia-component-id="Subscriptions title"
+              data-ouia-component-id="OUIA-Generated-DescriptionList-:r7:"
+              data-ouia-component-type="PF6/DescriptionList"
+              data-ouia-safe="true"
             >
               <div
                 class="pf-v6-c-description-list__group"
