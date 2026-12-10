@@ -7,6 +7,7 @@ import {
 } from '../utils/columnMinWidths';
 import { STICKY_ACTIONS_HEADER_PROPS } from '../utils/stickyActionsColumn';
 import { getStickyNameHeaderProps } from '../utils/stickyNameColumn';
+import { NAME_COLUMN_MIN_WIDTH_PX } from './useNameColumnWidth';
 import { type Column } from '../columns/types';
 import CellValue from '../columns/CellValue';
 
@@ -34,6 +35,8 @@ interface UseColumnParams<TItem> {
   isInventoryViewsEnabled: boolean;
   deniedServices: string[];
   hasRowActions: boolean;
+  nameColumnWidth: number | undefined;
+  onNameColumnResize: (width: number) => void;
 }
 
 export const useColumns = <TItem,>({
@@ -44,6 +47,8 @@ export const useColumns = <TItem,>({
   isInventoryViewsEnabled,
   deniedServices,
   hasRowActions,
+  nameColumnWidth,
+  onNameColumnResize,
 }: UseColumnParams<TItem>) => {
   const [rawColumns, setColumns] =
     useState<readonly Column<TItem>[]>(defaultColumns);
@@ -119,6 +124,25 @@ export const useColumns = <TItem,>({
                 },
               }),
           },
+          ...(col.key === 'display_name' &&
+            isInventoryViewsEnabled && {
+              resizableProps: {
+                isResizable: true,
+                width: nameColumnWidth,
+                minWidth: NAME_COLUMN_MIN_WIDTH_PX,
+                resizeButtonAriaLabel: 'Resize name column',
+                onResize: (
+                  _event:
+                    | React.MouseEvent
+                    | React.KeyboardEvent
+                    | MouseEvent
+                    | KeyboardEvent
+                    | TouchEvent,
+                  _id: string | number | undefined,
+                  width: number,
+                ) => onNameColumnResize(width),
+              },
+            }),
         };
       });
 
@@ -143,6 +167,8 @@ export const useColumns = <TItem,>({
     onSort,
     isInventoryViewsEnabled,
     hasRowActions,
+    nameColumnWidth,
+    onNameColumnResize,
   ]);
 
   useEffect(() => {

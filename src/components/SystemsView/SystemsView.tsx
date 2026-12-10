@@ -40,6 +40,7 @@ import {
   useDataViewFiltersContext,
 } from './DataViewFiltersContext';
 import { useOnColumnsSettled } from './hooks/useOnColumnsSettled';
+import { useNameColumnWidth } from './hooks/useNameColumnWidth';
 import { useOnFiltersSettled } from './hooks/useOnFiltersSettled';
 import { useResetPage } from './hooks/useResetPage';
 import { useSystemsViewQuery } from './hooks/useSystemsViewQuery';
@@ -325,6 +326,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
 
   const isInventoryViewsEnabled = useInventoryViewsFeatureFlag();
 
+  const { nameColumnWidth, onNameColumnResize } = useNameColumnWidth(
+    isInventoryViewsEnabled,
+  );
+
   const { columns, annotatedDefaults, setColumns, tableHeaderNodes } =
     useColumns({
       defaultColumns: resolvedDefaultColumns,
@@ -334,6 +339,8 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
       isInventoryViewsEnabled,
       deniedServices: deniedServices ?? [],
       hasRowActions: rowActions.length > 0,
+      nameColumnWidth,
+      onNameColumnResize,
     });
 
   const selectedItems = useMemo(
@@ -400,6 +407,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     data: (hostsWithPermissions ?? rowsData) as TItem[] | undefined,
     columns,
     isInventoryViewsEnabled,
+    nameColumnWidth,
     rowActions,
     actionHelpers,
   });

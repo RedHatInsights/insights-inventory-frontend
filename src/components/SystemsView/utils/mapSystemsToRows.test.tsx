@@ -214,6 +214,47 @@ describe('mapSystemsToRows', () => {
       }
     });
 
+    it('applies a resized name column width to the name cells', () => {
+      const rows = mapRows({
+        data: [mockSystem],
+        columns: [
+          createColumn({
+            key: 'display_name',
+            minWidth: '12rem',
+            renderCell: () => 'Name',
+          }),
+        ],
+        isInventoryViewsEnabled: true,
+        nameColumnWidth: 320,
+      });
+
+      const nameCell = rows[0].row[0];
+      expect(isDataViewTdObject(nameCell)).toBe(true);
+      if (isDataViewTdObject(nameCell)) {
+        expect(nameCell.props).toEqual(getStickyNameBodyProps('12rem', 320));
+        expect(nameCell.props?.modifier).toBe('breakWord');
+        expect(nameCell.props?.style).toEqual({ width: 320 });
+      }
+    });
+
+    it('ignores the resized width without the inventory views feature', () => {
+      const rows = mapRows({
+        data: [mockSystem],
+        columns: [
+          createColumn({
+            key: 'display_name',
+            minWidth: '12rem',
+            renderCell: () => 'Name',
+          }),
+        ],
+        isInventoryViewsEnabled: false,
+        nameColumnWidth: 320,
+      });
+
+      // Plain cell nodes (not sticky-prop objects) keep the legacy layout.
+      expect(rows[0].row[0]).toBe('Name');
+    });
+
     it('wraps the actions cell with sticky props', () => {
       const rows = mapRows({
         data: [mockSystem],
