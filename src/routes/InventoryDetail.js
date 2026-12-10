@@ -85,13 +85,6 @@ const appList = {
       nonEdge: true,
       nonImage: true,
     },
-    {
-      title: 'Resource Optimization',
-      name: 'ros',
-      isVisible: false,
-      component: (props) => <ApplicationTab appName="ros" {...props} />,
-      nonEdge: true,
-    },
   ],
 };
 
@@ -197,10 +190,6 @@ const Inventory = () => {
           (app.nonEdge && hostType === 'edge') ||
           (app.nonImage && imageModeSystem === true);
         app['data-cy'] = `${app.name}-tab`;
-
-        if (app.name === 'ros') {
-          app.isVisible = cloudProvider === 'aws';
-        }
 
         return app;
       });
