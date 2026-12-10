@@ -1,8 +1,15 @@
+import React from 'react';
 import {
   groupsInterceptors,
   systemProfileInterceptors,
 } from '../../../../cypress/support/interceptors';
 import AddSelectedHostsToGroupModal from './AddSelectedHostsToGroupModal';
+
+const ModalWithInventoryRoot = (props) => (
+  <div className="inventory">
+    <AddSelectedHostsToGroupModal {...props} />
+  </div>
+);
 
 const mountModal = (
   props = {
@@ -17,7 +24,7 @@ const mountModal = (
     reloadData: () => {},
   },
 ) => {
-  cy.mountWithContext(AddSelectedHostsToGroupModal, {}, props);
+  cy.mountWithContext(ModalWithInventoryRoot, {}, props);
 };
 
 describe('AddSelectedHostsToGroupModal', () => {
@@ -105,8 +112,9 @@ describe('AddSelectedHostsToGroupModal', () => {
             expect(listStyle.visibility).to.equal('visible');
             expect(height).to.be.greaterThan(0);
             expect(width).to.be.greaterThan(0);
-            expect(parseFloat($list.css('max-height'))).to.be.greaterThan(0);
-            expect(parseFloat($list.css('max-height'))).to.be.at.most(350);
+            expect(height).to.be.at.most(
+              Math.min(350, window.innerHeight * 0.4) + 1,
+            );
             expect($list).to.have.css('overflow-y', 'auto');
             expect($list[0].scrollHeight).to.be.greaterThan(
               $list[0].clientHeight,
