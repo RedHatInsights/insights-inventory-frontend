@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import type { SystemsViewExportConfig } from '../../SystemsView/export/types';
 import type { SystemsViewItem } from '../../SystemsView/types';
-import { LAST_SEEN_FILTER_ID } from '../../SystemsView/DataViewFiltersContext';
 import { useInventoryExportRequest } from '../../../services/exportService/useInventoryExportRequest';
 import { buildExportConfiguration } from '../utils/buildExportConfiguration';
 
@@ -26,8 +25,7 @@ export const useWysiwygExportConfig = <TItem extends SystemsViewItem>() => {
         requestExport(format, {
           configuration: buildExportConfiguration({
             filters: state.filters,
-            lastSeenCustomRange:
-              state.customDateRanges[LAST_SEEN_FILTER_ID] ?? null,
+            customDateRanges: state.customDateRanges,
             columns: state.columns,
             sortBy: state.sortBy,
             direction: state.direction,

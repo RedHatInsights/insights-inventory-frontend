@@ -4,8 +4,9 @@ import {
   type SystemProfileFilter,
 } from './buildSystemProfileFilters';
 import { serializeOperatingSystemFilterValue } from '../../SystemsView/utils/operatingSystemSelectOptions';
-import { resolveLastSeenKeyFromBounds } from '../../SystemsView/constants';
+import { resolveDateRangeKeyFromBounds } from '../../SystemsView/constants';
 import type {
+  CustomDateRanges,
   DateRangeValue,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
@@ -38,19 +39,19 @@ const parseHostTypeFilter = (hostType: unknown): string[] | undefined => {
  * (hostname_or_id, staleness, tags, registered_with, workspace_id, system_type,
  * last_check_in dates), and app-specific filters (recommendationSeverity,
  * incidentStatus, cveSeverity, knownExploit, securityRule,
- * installableAdvisoryType, template).
+ * installableAdvisoryType, template, lastScanResult, last_scan dates).
  *
- *  @param filters             - Toolbar filter state
- *  @param lastSeenCustomRange - Custom date range when last_seen is 'custom'.
- *                             Get from DataViewFiltersContext.lastSeenCustomRange in SystemsView.
- *  @returns                   ViewConfiguration filters object or undefined when empty
+ *  @param filters          - Toolbar filter state
+ *  @param customDateRanges - Every date filter's custom range, keyed by `filterId`.
+ *                          Get from DataViewFiltersContext.customDateRanges in SystemsView.
+ *  @returns                ViewConfiguration filters object or undefined when empty
  */
 export const buildViewConfigFilters = (
   filters: SystemsViewFilterState,
-  lastSeenCustomRange?: DateRangeValue,
+  customDateRanges?: CustomDateRanges,
 ): ViewFilters | undefined => {
   const systemProfile = buildSystemProfileFilters(filters);
-  const hostFilters = buildHostFilters(filters, lastSeenCustomRange);
+  const hostFilters = buildHostFilters(filters, customDateRanges);
 
   const combined: Record<string, unknown> = {
     ...(systemProfile ?? {}),
@@ -170,12 +171,24 @@ export const parseViewConfigFilters = (
       result.template = [hostFilters.template];
     }
 
-    const lastSeenKey = resolveLastSeenKeyFromBounds(
+    const lastSeenKey = resolveDateRangeKeyFromBounds(
       hostFilters.last_check_in_start,
       hostFilters.last_check_in_end,
     );
     if (lastSeenKey) {
       result.last_seen = lastSeenKey;
+    }
+
+    if (hostFilters.last_scan_result?.length) {
+      result.last_scan_result = hostFilters.last_scan_result;
+    }
+
+    const lastScanKey = resolveDateRangeKeyFromBounds(
+      hostFilters.last_scan_start,
+      hostFilters.last_scan_end,
+    );
+    if (lastScanKey) {
+      result.last_scan = lastScanKey;
     }
   }
 
@@ -183,22 +196,43 @@ export const parseViewConfigFilters = (
 };
 
 /**
- * Extracts the custom Last seen date range from a saved view configuration so it
- * can seed DataViewFiltersProvider's in-memory `lastSeenCustomRange` state. Pairs
- * with parseViewConfigFilters, which restores `last_seen: 'custom'`.
+ * Extracts every date filter's custom range from a saved view configuration so it
+ * can seed DataViewFiltersProvider's in-memory `customDateRanges` state. Pairs
+ * with parseViewConfigFilters, which restores the `custom` preset key for each.
  *  @param viewFilters - ViewConfiguration filters to parse
- *  @returns           Start/end range, or null when no host date bounds are saved
+ *  @returns           Custom ranges keyed by `filterId`, omitting filters with no saved custom bounds
  */
-export const parseViewConfigLastSeenCustomRange = (
+export const parseViewConfigCustomDateRanges = (
   viewFilters: ViewFilters | undefined,
-): DateRangeValue => {
-  if (!viewFilters) return null;
+): CustomDateRanges => {
+  const hostFilters = viewFilters?.host;
+  if (!hostFilters) return {};
 
-  const hostFilters = viewFilters.host;
-  const start = hostFilters?.last_check_in_start;
-  const end = hostFilters?.last_check_in_end;
+  const result: Record<string, DateRangeValue> = {};
 
-  if (resolveLastSeenKeyFromBounds(start, end) !== 'custom') return null;
+  if (
+    resolveDateRangeKeyFromBounds(
+      hostFilters.last_check_in_start,
+      hostFilters.last_check_in_end,
+    ) === 'custom'
+  ) {
+    result.last_seen = {
+      start: hostFilters.last_check_in_start,
+      end: hostFilters.last_check_in_end,
+    };
+  }
 
-  return { start, end };
+  if (
+    resolveDateRangeKeyFromBounds(
+      hostFilters.last_scan_start,
+      hostFilters.last_scan_end,
+    ) === 'custom'
+  ) {
+    result.last_scan = {
+      start: hostFilters.last_scan_start,
+      end: hostFilters.last_scan_end,
+    };
+  }
+
+  return result;
 };

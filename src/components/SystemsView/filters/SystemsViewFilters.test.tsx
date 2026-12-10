@@ -124,8 +124,18 @@ describe('SystemsViewFilters', () => {
     expect(screen.queryByLabelText('Start date')).not.toBeInTheDocument();
   });
 
-  it('shows the last-seen date range when that spec is present and custom is selected', () => {
+  it('shows the last-seen date range once the user confirms custom, not merely from a restored value', async () => {
     renderFiltersToolbar([lastSeenSpec, hostnameSpec], '/?last_seen=custom');
+
+    // A `custom` value restored from the URL/a saved view should not pop the
+    // picker open on its own -- only an explicit click on "Custom" should.
+    expect(screen.queryByLabelText('Start date')).not.toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', { name: 'Filter by last seen' }),
+    );
+    await user.click(screen.getByRole('option', { name: 'Custom' }));
 
     expect(screen.getByLabelText('Start date')).toBeInTheDocument();
   });

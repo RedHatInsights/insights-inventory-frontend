@@ -3,7 +3,7 @@ import moment from 'moment';
 import {
   buildViewConfigFilters,
   parseViewConfigFilters,
-  parseViewConfigLastSeenCustomRange,
+  parseViewConfigCustomDateRanges,
 } from './viewConfigFilters';
 
 const EMPTY_FILTERS = {
@@ -399,66 +399,109 @@ describe('parseViewConfigFilters', () => {
       template: ['not_present'],
     });
   });
+
+  it('round-trips the Malware filters through build and parse', () => {
+    const input = {
+      ...EMPTY_FILTERS,
+      last_scan_result: ['present', 'not_scanned'],
+      last_scan: '15more',
+    };
+
+    const built = buildViewConfigFilters(input);
+    expect(built).toEqual({
+      host: {
+        last_scan_result: ['present', 'not_scanned'],
+        last_scan_end: expect.any(String),
+      },
+    });
+
+    const parsed = parseViewConfigFilters(built as never);
+    expect(parsed).toEqual({
+      last_scan_result: ['present', 'not_scanned'],
+      last_scan: '15more',
+    });
+  });
 });
 
-describe('parseViewConfigLastSeenCustomRange', () => {
-  it('returns null when there are no filters or host date bounds', () => {
-    expect(parseViewConfigLastSeenCustomRange(undefined)).toBeNull();
-    expect(parseViewConfigLastSeenCustomRange({} as never)).toBeNull();
+describe('parseViewConfigCustomDateRanges', () => {
+  it('returns an empty map when there are no filters or host date bounds', () => {
+    expect(parseViewConfigCustomDateRanges(undefined)).toEqual({});
+    expect(parseViewConfigCustomDateRanges({} as never)).toEqual({});
     expect(
-      parseViewConfigLastSeenCustomRange({
+      parseViewConfigCustomDateRanges({
         host: { hostname_or_id: 'x' },
       } as never),
-    ).toBeNull();
+    ).toEqual({});
   });
 
-  it('extracts start and end bounds from a day-aligned two-sided range', () => {
+  it('extracts start and end bounds from a day-aligned two-sided last_seen range', () => {
     const start = moment('2026-07-29').startOf('day').toISOString();
     const end = moment('2026-07-30').endOf('day').toISOString();
-    const result = parseViewConfigLastSeenCustomRange({
+    const result = parseViewConfigCustomDateRanges({
       host: { last_check_in_start: start, last_check_in_end: end },
     } as never);
 
-    expect(result).toEqual({ start, end });
+    expect(result).toEqual({ last_seen: { start, end } });
   });
 
-  it('extracts a start-only bound from an open-ended custom range', () => {
+  it('extracts a start-only bound from an open-ended custom last_seen range', () => {
     const start = moment('2026-07-29').startOf('day').toISOString();
-    const result = parseViewConfigLastSeenCustomRange({
+    const result = parseViewConfigCustomDateRanges({
       host: { last_check_in_start: start },
     } as never);
 
-    expect(result).toEqual({ start, end: undefined });
+    expect(result).toEqual({ last_seen: { start, end: undefined } });
   });
 
-  it('extracts an end-only bound from an open-ended custom range', () => {
+  it('extracts an end-only bound from an open-ended custom last_seen range', () => {
     const end = moment('2026-07-30').endOf('day').toISOString();
-    const result = parseViewConfigLastSeenCustomRange({
+    const result = parseViewConfigCustomDateRanges({
       host: { last_check_in_end: end },
     } as never);
 
-    expect(result).toEqual({ start: undefined, end });
+    expect(result).toEqual({ last_seen: { start: undefined, end } });
   });
 
-  it('returns null for a single-bound preset range', () => {
+  it('omits last_seen for a single-bound preset range', () => {
     expect(
-      parseViewConfigLastSeenCustomRange({
+      parseViewConfigCustomDateRanges({
         host: {
           last_check_in_end: moment().subtract(15, 'days').toISOString(),
         },
       } as never),
-    ).toBeNull();
+    ).toEqual({});
   });
 
-  it('returns null for a non-day-aligned last24 range', () => {
+  it('omits last_seen for a non-day-aligned last24 range', () => {
     expect(
-      parseViewConfigLastSeenCustomRange({
+      parseViewConfigCustomDateRanges({
         host: {
           last_check_in_start: '2026-07-29T13:24:11.000Z',
           last_check_in_end: '2026-07-30T13:24:11.000Z',
         },
       } as never),
-    ).toBeNull();
+    ).toEqual({});
+  });
+
+  it('extracts the last_scan custom range independently of last_seen', () => {
+    const lastSeenStart = moment('2026-07-29').startOf('day').toISOString();
+    const lastSeenEnd = moment('2026-07-30').endOf('day').toISOString();
+    const lastScanStart = moment('2026-08-01').startOf('day').toISOString();
+    const lastScanEnd = moment('2026-08-02').endOf('day').toISOString();
+
+    const result = parseViewConfigCustomDateRanges({
+      host: {
+        last_check_in_start: lastSeenStart,
+        last_check_in_end: lastSeenEnd,
+        last_scan_start: lastScanStart,
+        last_scan_end: lastScanEnd,
+      },
+    } as never);
+
+    expect(result).toEqual({
+      last_seen: { start: lastSeenStart, end: lastSeenEnd },
+      last_scan: { start: lastScanStart, end: lastScanEnd },
+    });
   });
 
   it('round-trips a custom range built from a custom last_seen selection', () => {
@@ -466,15 +509,30 @@ describe('parseViewConfigLastSeenCustomRange', () => {
     const end = moment('2026-07-30').endOf('day').toISOString();
     const built = buildViewConfigFilters(
       { ...EMPTY_FILTERS, last_seen: 'custom' },
-      { start, end },
+      { last_seen: { start, end } },
     );
 
-    expect(parseViewConfigLastSeenCustomRange(built as never)).toEqual({
-      start,
-      end,
+    expect(parseViewConfigCustomDateRanges(built as never)).toEqual({
+      last_seen: { start, end },
     });
     expect(parseViewConfigFilters(built as never)).toEqual({
       last_seen: 'custom',
+    });
+  });
+
+  it('round-trips a custom range built from a custom last_scan selection', () => {
+    const start = moment('2026-07-29').startOf('day').toISOString();
+    const end = moment('2026-07-30').endOf('day').toISOString();
+    const built = buildViewConfigFilters(
+      { ...EMPTY_FILTERS, last_scan: 'custom' },
+      { last_scan: { start, end } },
+    );
+
+    expect(parseViewConfigCustomDateRanges(built as never)).toEqual({
+      last_scan: { start, end },
+    });
+    expect(parseViewConfigFilters(built as never)).toEqual({
+      last_scan: 'custom',
     });
   });
 });

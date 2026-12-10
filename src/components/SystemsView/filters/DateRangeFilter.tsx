@@ -1,4 +1,4 @@
-import React, { Ref, useState } from 'react';
+import React, { Ref, useEffect, useState } from 'react';
 import {
   Select,
   SelectOption,
@@ -48,11 +48,21 @@ export const DateRangeFilter = <TKey extends string = string>({
     : undefined;
 
   const [isOpen, setIsOpen] = useState(false);
+  const [customConfirmed, setCustomConfirmed] = useState(false);
+
+  useEffect(() => {
+    if (value !== 'custom') {
+      setCustomConfirmed(false);
+    }
+  }, [value]);
 
   const onSelect = (_event: unknown, selected: string) => {
-    if (selected !== selectedLabel) {
-      const option = options.find((o) => o.label === selected);
-      if (option) {
+    const option = options.find((o) => o.label === selected);
+    if (option) {
+      if (option.key === 'custom') {
+        setCustomConfirmed(true);
+      }
+      if (selected !== selectedLabel) {
         onChange?.(undefined, option.key);
       }
     }
@@ -65,7 +75,7 @@ export const DateRangeFilter = <TKey extends string = string>({
       onClick={() => setIsOpen(!isOpen)}
       isExpanded={isOpen}
     >
-      {selectedLabel ?? placeholder}
+      {placeholder}
     </MenuToggle>
   );
 
@@ -82,14 +92,18 @@ export const DateRangeFilter = <TKey extends string = string>({
         >
           <SelectList>
             {options.map((option) => (
-              <SelectOption key={option.label} value={option.label}>
+              <SelectOption
+                key={option.label}
+                value={option.label}
+                isSelected={option.key === value}
+              >
                 {option.label}
               </SelectOption>
             ))}
           </SelectList>
         </Select>
       </SplitItem>
-      {value === 'custom' && (
+      {value === 'custom' && customConfirmed && (
         <DateRangePicker
           dateRange={toDisplayDateRange(range)}
           onDateRangeChange={(next: { start?: string; end?: string }) =>
