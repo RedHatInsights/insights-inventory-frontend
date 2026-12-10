@@ -5,16 +5,18 @@ import {
   type HostFiltersIncidentStatusEnum,
   type HostFiltersInstallableAdvisoryTypeEnum,
   type HostFiltersKnownExploitEnum,
+  type HostFiltersLastScanResultEnum,
   type HostFiltersRecommendationSeverityEnum,
   type HostFiltersSecurityRuleEnum,
   type HostFiltersTemplateEnum,
 } from '@redhat-cloud-services/host-inventory-client';
-import { normalizeLastSeenFilterValue } from '../../SystemsView/constants';
+import { normalizeDateRangeFilterValue } from '../../SystemsView/constants';
 import type {
-  DateRangeValue,
+  CustomDateRanges,
   SystemsViewFilterState,
 } from '../../SystemsView/types';
 import { lastSeenKeysToApiParams } from './lastSeenKeysToApiParams';
+import { lastScanKeysToApiParams } from './lastScanKeysToApiParams';
 import { buildSystemType } from './buildSystemType';
 
 const asStringList = (value: unknown): string[] =>
@@ -27,16 +29,17 @@ const asStringList = (value: unknown): string[] =>
  * Covers hostname_or_id, staleness, registered_with, tags, workspace_id,
  * system_type, the last_check_in date range derived from the Last seen selection,
  * alongside app-specific filters (recommendationSeverity, incidentStatus, cveSeverity,
- * knownExploit, securityRule, installableAdvisoryType, template).
+ * knownExploit, securityRule, installableAdvisoryType, template, lastScanResult,
+ * and the last_scan date range derived from the Last scan selection).
  *
- *  @param filters             - Toolbar filter state for host-level filters
- *  @param lastSeenCustomRange - Custom date range when `last_seen` is 'custom'.
- *                             Get from DataViewFiltersContext.lastSeenCustomRange in SystemsView.
- *  @returns                   HostFilters object, or undefined when no host filters are active
+ *  @param filters          - Toolbar filter state for host-level filters
+ *  @param customDateRanges - Every date filter's custom range, keyed by `filterId`.
+ *                          Get from DataViewFiltersContext.customDateRanges in SystemsView.
+ *  @returns                HostFilters object, or undefined when no host filters are active
  */
 export const buildHostFilters = (
   filters: SystemsViewFilterState,
-  lastSeenCustomRange?: DateRangeValue,
+  customDateRanges?: CustomDateRanges,
 ): HostFilters | undefined => {
   const hostFilters: HostFilters = {};
   const hostnameOrId =
@@ -55,6 +58,7 @@ export const buildHostFilters = (
     filters.installable_advisory_type,
   );
   const template = asStringList(filters.template);
+  const lastScanResult = asStringList(filters.last_scan_result);
 
   if (hostnameOrId) {
     hostFilters.hostname_or_id = hostnameOrId;
@@ -121,9 +125,25 @@ export const buildHostFilters = (
     hostFilters.template = template[0] as HostFiltersTemplateEnum;
   }
 
+  if (lastScanResult.length) {
+    hostFilters.last_scan_result =
+      lastScanResult as HostFiltersLastScanResultEnum[];
+  }
+
+  const lastScanParams = lastScanKeysToApiParams(
+    normalizeDateRangeFilterValue(filters.last_scan),
+    customDateRanges?.last_scan ?? {},
+  );
+  if (lastScanParams?.lastScanStart) {
+    hostFilters.last_scan_start = lastScanParams.lastScanStart;
+  }
+  if (lastScanParams?.lastScanEnd) {
+    hostFilters.last_scan_end = lastScanParams.lastScanEnd;
+  }
+
   const lastSeenParams = lastSeenKeysToApiParams(
-    normalizeLastSeenFilterValue(filters.last_seen),
-    lastSeenCustomRange ?? {},
+    normalizeDateRangeFilterValue(filters.last_seen),
+    customDateRanges?.last_seen ?? {},
   );
   if (lastSeenParams?.lastCheckInStart) {
     hostFilters.last_check_in_start = lastSeenParams.lastCheckInStart;

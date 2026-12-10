@@ -1,5 +1,5 @@
 import type { ToolbarLabel } from '@patternfly/react-core';
-import type { LastSeenKey, DateRangeOption } from '../constants';
+import type { DateRangeKey, DateRangeOption } from '../constants';
 import type {
   ConsumerAppName,
   CustomDateRanges,
@@ -26,11 +26,13 @@ export type FilterSelectContext = {
 };
 
 /**
- * Fold value for last seen: URL/UI still stores `LastSeenKey`, while
- * `updateFilterParams` later receives key plus the in-memory custom range.
+ * Fold value for a relative-date filter (Last seen, Last scan, ...): URL/UI
+ * still stores the `DateRangeKey`, while `updateFilterParams` later receives
+ * the key plus the in-memory custom range. Named for its original use (Last
+ * seen); kept as-is since it's part of this module's public type exports.
  */
 export type LastSeenSelectValue = {
-  key: LastSeenKey | '';
+  key: DateRangeKey | '';
   range: DateRangeValue;
 };
 
@@ -116,7 +118,7 @@ export type CustomFilterSpec<
  * `DateRangeToolbarFilter` renders the control and its chip, so there is no
  * component or label function to supply. Build one with `dateRangeFilterSpec`.
  */
-export type DateRangeFilterSpec<TKey extends string = LastSeenKey> =
+export type DateRangeFilterSpec<TKey extends string = DateRangeKey> =
   FilterIdentity & {
     type: 'date-range';
     /** Starting value and clear target; the preset key, never dates. */
@@ -131,9 +133,9 @@ export type FilterSpec =
   | TextFilterSpec
   | CheckboxFilterSpec
   | SingleSelectFilterSpec
-  | DateRangeFilterSpec<LastSeenKey>
+  | DateRangeFilterSpec<DateRangeKey>
   | CustomFilterSpec<string[]>
-  | CustomFilterSpec<LastSeenKey | ''>;
+  | CustomFilterSpec<DateRangeKey | ''>;
 
 /**
  * Runtime toolbar filter. `TValue` is erased so mixed-filter arrays type-check;

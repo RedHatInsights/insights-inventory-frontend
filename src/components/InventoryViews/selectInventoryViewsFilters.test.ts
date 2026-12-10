@@ -53,6 +53,8 @@ describe('selectInventoryViewsFilters', () => {
       'known_exploit',
       'installable_advisory_type',
       'template',
+      'last_scan_result',
+      'last_scan',
     ]);
   });
 

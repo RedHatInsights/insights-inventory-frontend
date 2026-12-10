@@ -4,7 +4,7 @@ import { normalizeViewColumns } from '../normalizeViewColumns';
 
 import type { Column } from '../../SystemsView/columns/types';
 import type {
-  DateRangeValue,
+  CustomDateRanges,
   SortDirection,
   SystemsViewFilterState,
   SystemsViewItem,
@@ -39,31 +39,28 @@ const normalizeSort = (
 };
 
 /**
- *  @param root0                     Current table state
- *  @param root0.filters             Toolbar filter state (DataViewFiltersContext)
- *  @param root0.lastSeenCustomRange Custom "Last seen" date range, when active
- *  @param root0.columns             Runtime table columns (visible flags applied)
- *  @param root0.sortBy              Active sort column key
- *  @param root0.direction           Active sort direction
- *  @returns                         ViewConfiguration for the export request
+ *  @param root0                  Current table state
+ *  @param root0.filters          Toolbar filter state (DataViewFiltersContext)
+ *  @param root0.customDateRanges Every date filter's custom range, when active
+ *  @param root0.columns          Runtime table columns (visible flags applied)
+ *  @param root0.sortBy           Active sort column key
+ *  @param root0.direction        Active sort direction
+ *  @returns                      ViewConfiguration for the export request
  */
 export const buildExportConfiguration = <TItem extends SystemsViewItem>({
   filters,
-  lastSeenCustomRange,
+  customDateRanges,
   columns,
   sortBy,
   direction,
 }: {
   filters: SystemsViewFilterState;
-  lastSeenCustomRange?: DateRangeValue;
+  customDateRanges?: CustomDateRanges;
   columns: readonly Column<TItem>[];
   sortBy: string | undefined;
   direction: SortDirection | undefined;
 }): ViewConfiguration => {
-  const configFilters = buildViewConfigFilters(
-    filters,
-    lastSeenCustomRange ?? undefined,
-  );
+  const configFilters = buildViewConfigFilters(filters, customDateRanges);
   const sort = normalizeSort(sortBy, direction);
 
   return {

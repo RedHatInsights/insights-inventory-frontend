@@ -32,7 +32,7 @@ exports[`Details should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rj:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:ro:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -89,7 +89,9 @@ exports[`Details should render correctly 1`] = `
                       <dl
                         aria-label="Hardware properties title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="Hardware properties title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:rp:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -284,7 +286,7 @@ exports[`Details should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rm:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:rs:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -341,7 +343,9 @@ exports[`Details should render correctly 1`] = `
                       <dl
                         aria-label="Operating system title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="Operating system title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:rt:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -492,7 +496,7 @@ exports[`Details should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rp:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r10:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -549,7 +553,9 @@ exports[`Details should render correctly 1`] = `
                       <dl
                         aria-label="Network interfaces title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="Network interfaces title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r11:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -698,7 +704,7 @@ exports[`Details should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rs:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r14:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -755,7 +761,9 @@ exports[`Details should render correctly 1`] = `
                       <dl
                         aria-label="Configuration title"
                         class="pf-v6-c-description-list pf-m-2-col"
-                        data-ouia-component-id="Configuration title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r15:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"
@@ -902,7 +910,7 @@ exports[`Details should render correctly 1`] = `
                 >
                   <button
                     class="pf-v6-c-button pf-m-plain"
-                    data-ouia-component-id="OUIA-Generated-Button-plain-:rv:"
+                    data-ouia-component-id="OUIA-Generated-Button-plain-:r18:"
                     data-ouia-component-type="PF6/Button"
                     data-ouia-safe="true"
                     type="button"
@@ -959,7 +967,9 @@ exports[`Details should render correctly 1`] = `
                       <dl
                         aria-label="BIOS title"
                         class="pf-v6-c-description-list pf-m-1-col"
-                        data-ouia-component-id="BIOS title"
+                        data-ouia-component-id="OUIA-Generated-DescriptionList-:r19:"
+                        data-ouia-component-type="PF6/DescriptionList"
+                        data-ouia-safe="true"
                       >
                         <div
                           class="pf-v6-c-description-list__group"

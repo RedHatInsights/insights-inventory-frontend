@@ -63,18 +63,16 @@ import type { FilterSpec } from '../SystemsView/filters/types';
 import {
   buildViewConfigFilters,
   parseViewConfigFilters,
-  parseViewConfigLastSeenCustomRange,
+  parseViewConfigCustomDateRanges,
 } from './utils/viewConfigFilters';
 import { useWysiwygExportConfig } from './hooks/useWysiwygExportConfig';
 import { useViewDirtyState } from './hooks/useViewDirtyState';
 import { useUpdateViewMutation } from './hooks/useUpdateViewMutation';
 import { useSetDefaultViewMutation } from './hooks/useSetDefaultViewMutation';
-import { LAST_SEEN_FILTER_ID } from '../SystemsView/DataViewFiltersContext';
 import type {
   CustomDateRanges,
   SettledColumn,
   SystemsViewFiltersSlice,
-  DateRangeValue,
   SystemsViewFilterState,
 } from '../SystemsView/types';
 
@@ -115,7 +113,7 @@ const getSortFromSearchParams = (
 const getFiltersFromSearchParams = (
   searchParams: URLSearchParams,
   filterSpecs: readonly FilterSpec[],
-  lastSeenCustomRange?: DateRangeValue,
+  customDateRanges?: CustomDateRanges,
 ): ViewConfiguration['filters'] | undefined => {
   const filters: SystemsViewFilterState = {};
 
@@ -125,7 +123,7 @@ const getFiltersFromSearchParams = (
       : (searchParams.get(spec.filterId) ?? '');
   }
 
-  return buildViewConfigFilters(filters, lastSeenCustomRange ?? undefined);
+  return buildViewConfigFilters(filters, customDateRanges);
 };
 
 const InventoryViews = () => {
@@ -141,8 +139,8 @@ const InventoryViews = () => {
   const isInventoryViewsPrivateEnabled = useInventoryViewsPrivateFeatureFlag();
   const isAppDataFiltersEnabled = useInventoryViewsFiltersFeatureFlag();
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
-  const [currentLastSeenCustomRange, setCurrentLastSeenCustomRange] = useState<
-    DateRangeValue | undefined
+  const [currentCustomDateRanges, setCurrentCustomDateRanges] = useState<
+    CustomDateRanges | undefined
   >(undefined);
 
   // WYSIWYG export: serialize the live table state into a ViewConfiguration
@@ -319,7 +317,7 @@ const InventoryViews = () => {
   if (viewKey !== prevViewKeyRef.current) {
     prevViewKeyRef.current = viewKey;
     setCurrentColumns(undefined);
-    setCurrentLastSeenCustomRange(undefined);
+    setCurrentCustomDateRanges(undefined);
   }
 
   const handleColumnsChange = useCallback(
@@ -361,16 +359,11 @@ const InventoryViews = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- derive from view config on switch or data load
   }, [activeViewId, viewsLoaded]);
 
-  const savedLastSeenCustomRange = useMemo(
-    () =>
-      parseViewConfigLastSeenCustomRange(activeView?.configuration?.filters),
+  const savedCustomDateRanges = useMemo(
+    (): CustomDateRanges =>
+      parseViewConfigCustomDateRanges(activeView?.configuration?.filters),
     [activeView?.configuration?.filters],
   );
-
-  const savedCustomDateRanges = useMemo((): CustomDateRanges => {
-    if (!savedLastSeenCustomRange) return {};
-    return { last_seen: savedLastSeenCustomRange };
-  }, [savedLastSeenCustomRange]);
 
   const isViewDirty = useViewDirtyState({
     activeViewId,
@@ -378,7 +371,7 @@ const InventoryViews = () => {
     searchParams,
     baselineColumns,
     currentColumns,
-    currentLastSeenCustomRange,
+    currentCustomDateRanges,
     defaultValues: filterDefaultValues,
     filterParamKeys,
   });
@@ -413,7 +406,7 @@ const InventoryViews = () => {
       {
         onSuccess: () => {
           setCurrentColumns(undefined);
-          setCurrentLastSeenCustomRange(undefined);
+          setCurrentCustomDateRanges(undefined);
         },
       },
     );
@@ -466,9 +459,7 @@ const InventoryViews = () => {
     const filters = getFiltersFromSearchParams(
       searchParams,
       filterSpecs,
-      currentLastSeenCustomRange === undefined
-        ? (savedLastSeenCustomRange ?? undefined)
-        : currentLastSeenCustomRange,
+      currentCustomDateRanges ?? savedCustomDateRanges,
     );
 
     const normalizedColumns = currentColumns
@@ -562,10 +553,7 @@ const InventoryViews = () => {
                 onColumnsChange: handleColumnsChange,
                 onColumnsSettled: trackColumnsUsage,
                 onFiltersSettled: trackFiltersUsage,
-                onCustomDateRangesChange: (ranges) =>
-                  setCurrentLastSeenCustomRange(
-                    ranges[LAST_SEEN_FILTER_ID] ?? null,
-                  ),
+                onCustomDateRangesChange: setCurrentCustomDateRanges,
               }}
               queryKeyPrefix={INVENTORY_VIEWS_QUERY_KEY}
               fetchData={fetchInventoryViews}

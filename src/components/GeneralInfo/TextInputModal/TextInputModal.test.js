@@ -1,19 +1,24 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import TextInputModal from './TextInputModal';
 
 describe('TextInputModal', () => {
   describe('State management with props', () => {
-    it('modal should not be present in DOM when closed', () => {
+    it('modal should not be present in DOM when closed', async () => {
       const { rerender } = render(<TextInputModal isOpen={true} value="foo" />);
       rerender(<TextInputModal isOpen={false} value="foo" />);
 
-      const input = screen.queryByRole('textbox', {
-        name: /input text/i,
+      // With PatternFly animations enabled, a closed modal stays mounted
+      // until its close transition completes (or the transition fallback
+      // fires), so the removal from the DOM is asynchronous.
+      await waitFor(() => {
+        const input = screen.queryByRole('textbox', {
+          name: /input text/i,
+        });
+        expect(input).not.toBeInTheDocument();
       });
-      expect(input).not.toBeInTheDocument();
     });
 
     it('should set value to initialValue when modal is opened', () => {
