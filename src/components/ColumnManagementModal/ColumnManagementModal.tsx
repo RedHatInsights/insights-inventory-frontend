@@ -63,6 +63,11 @@ export interface ColumnManagementModalProps<
   ouiaId?: string | number;
   /** Enable drag and drop functionality for reordering columns */
   enableDragDrop?: boolean;
+  /**
+   * Keys of columns locked to the leading positions; drag drops that would
+   * move them elsewhere are re-pinned (see ListManager).
+   */
+  pinnedColumnKeys?: string[];
   /** Rendered below the checkbox list and above the modal actions. */
   listFooter?: (draft: {
     columns: readonly T[];
@@ -92,6 +97,7 @@ export function ColumnManagementModal<
   applyColumns,
   ouiaId = 'ColumnManagementModal',
   enableDragDrop = false,
+  pinnedColumnKeys,
   listFooter,
   ...props
 }: ColumnManagementModalProps<T>) {
@@ -261,6 +267,7 @@ export function ColumnManagementModal<
           onCancel={handleCancel}
           onRemove={removeColumn}
           enableDragDrop={enableDragDrop}
+          pinnedColumnKeys={pinnedColumnKeys}
           showActions={false}
         />
         {listFooter && (

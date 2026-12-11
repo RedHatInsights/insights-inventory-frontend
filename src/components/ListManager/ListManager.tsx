@@ -5,6 +5,8 @@
  *
  * Copied locally for customization; keep in sync with upstream when upgrading PatternFly packages.
  * Drag-drop rows follow PatternFly's draggable DataList markup (checkbox in DataListControl with otherControls).
+ * Local customization: `pinnedColumnKeys` renders locked columns as static, non-draggable
+ * rows above the sortable set (upstream has no per-item drag lock).
  */
 import React, { useEffect, useState, type FunctionComponent } from 'react';
 import {
@@ -26,9 +28,9 @@ import {
 } from '@patternfly/react-core';
 import {
   DragDropSort,
-  Droppable,
   type DraggableObject,
 } from '@patternfly/react-drag-drop';
+import { moveColumnsFirst } from './moveColumnsFirst';
 import {
   BulkSelect,
   type BulkSelectValue,
@@ -75,6 +77,13 @@ export interface ListManagerProps {
   onCancel?: () => void;
   /** Enable drag and drop functionality for reordering items */
   enableDragDrop?: boolean;
+  /**
+   * Keys of columns locked to the leading positions. Pinned columns are not
+   * part of the sortable set at all: they render as static rows above the
+   * draggable ones, with no drag handle, and orders emitted by drops keep
+   * them in front.
+   */
+  pinnedColumnKeys?: string[];
   /** Custom aria-label for the DataList */
   dataListAriaLabel?: string;
   /** When false, Save/Cancel actions are omitted (e.g. when rendered in a ModalFooter). */
@@ -82,6 +91,33 @@ export interface ListManagerProps {
   /** Removes a row from the configured list. Used by tag columns. */
   onRemove?: (key: string) => void;
 }
+
+interface PinnedRowsDataListProps extends Omit<
+  React.ComponentProps<typeof DataList>,
+  'children'
+> {
+  /** Static, non-draggable rows rendered above the sortable ones. */
+  pinnedRows?: React.ReactNode;
+  /** Sortable rows injected by Droppable when it clones the wrapper. */
+  children?: React.ReactNode;
+}
+
+/**
+ * `DragDropSort` hands its children to `Droppable` as the list `wrapper`,
+ * which is cloned with the sortable rows as `children` and a ref for the drop
+ * container — so pinning rows is only possible through a custom wrapper
+ * element like this one (upstream has no per-item drag lock).
+ */
+const PinnedRowsDataList = React.forwardRef<
+  React.ComponentRef<typeof DataList>,
+  PinnedRowsDataListProps
+>(({ pinnedRows, children, ...props }, ref) => (
+  <DataList {...props} ref={ref}>
+    {pinnedRows}
+    {children}
+  </DataList>
+));
+PinnedRowsDataList.displayName = 'PinnedRowsDataList';
 
 const ListManager: FunctionComponent<ListManagerProps> = ({
   columns,
@@ -92,6 +128,7 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
   onSave,
   onCancel,
   enableDragDrop = true,
+  pinnedColumnKeys = [],
   dataListAriaLabel = 'Selected columns',
   showActions = true,
   onRemove,
@@ -130,13 +167,23 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
   };
 
   const onDrag = (_event: unknown, newOrder: DraggableObject[]) => {
-    const newColumns = newOrder.map((item: DraggableObject) => {
+    const droppedColumns = newOrder.map((item: DraggableObject) => {
       const found = currentColumns.find((c) => c.key === String(item.id));
       if (!found) {
         throw new Error(`Column with key ${item.id} not found`);
       }
       return found;
     });
+    // Pinned columns are never part of the sortable set, so a drop cannot move
+    // them — re-merge them in front. moveColumnsFirst also orders multiple
+    // pinned keys and defends against a pinned key ever entering a drop order.
+    const newColumns = moveColumnsFirst(
+      [
+        ...currentColumns.filter((c) => pinnedColumnKeys.includes(c.key)),
+        ...droppedColumns,
+      ],
+      pinnedColumnKeys,
+    );
     setCurrentColumns(newColumns);
     onOrderChange?.(newColumns);
   };
@@ -278,6 +325,28 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
     </>
   );
 
+  // Pinned columns render as static rows and are not part of the sortable set
+  // at all, so they cannot be picked up. Original indexes are preserved so
+  // element ids stay unique across the pinned and draggable rows.
+  const isPinnedColumn = (key: string) => pinnedColumnKeys.includes(key);
+  const orderedColumns = moveColumnsFirst(currentColumns, pinnedColumnKeys);
+  const pinnedRows = orderedColumns
+    .filter((column) => isPinnedColumn(column.key))
+    .map((column) => (
+      <DataListItem key={column.key}>
+        {renderDataListItem(column, currentColumns.indexOf(column))}
+      </DataListItem>
+    ));
+  const dragItems = orderedColumns
+    .filter((column) => !isPinnedColumn(column.key))
+    .map((column) => ({
+      id: column.key,
+      content: renderDraggableDataListItem(
+        column,
+        currentColumns.indexOf(column),
+      ),
+    }));
+
   return (
     <>
       <div style={{ paddingBlockEnd: 'var(--pf-t--global--spacer--md)' }}>
@@ -299,25 +368,18 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
       {enableDragDrop ? (
         <DragDropSort
           variant="DataList"
-          items={currentColumns.map((column, index) => ({
-            id: column.key,
-            content: renderDraggableDataListItem(column, index),
-          }))}
+          items={dragItems}
           onDrop={onDrag}
           overlayProps={{ isCompact: true }}
         >
-          <Droppable
-            items={currentColumns.map((column) => ({
-              id: column.key,
-              content: column.title,
-            }))}
-            wrapper={
-              <DataList
-                aria-label={dataListAriaLabel}
-                isCompact
-                data-ouia-component-id={`${ouiaId}-column-list`}
-              />
-            }
+          {/* DragDropSort passes this element to Droppable as the list
+              wrapper, which clones it with the sortable rows as children —
+              the pinned rows therefore always sit above them. */}
+          <PinnedRowsDataList
+            aria-label={dataListAriaLabel}
+            isCompact
+            data-ouia-component-id={`${ouiaId}-column-list`}
+            pinnedRows={pinnedRows}
           />
         </DragDropSort>
       ) : (

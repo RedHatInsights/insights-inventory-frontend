@@ -40,6 +40,7 @@ import {
   useDataViewFiltersContext,
 } from './DataViewFiltersContext';
 import { useOnColumnsSettled } from './hooks/useOnColumnsSettled';
+import { useNameColumnWidth } from './hooks/useNameColumnWidth';
 import { useOnFiltersSettled } from './hooks/useOnFiltersSettled';
 import { useResetPage } from './hooks/useResetPage';
 import { useSystemsViewQuery } from './hooks/useSystemsViewQuery';
@@ -325,6 +326,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
 
   const isInventoryViewsEnabled = useInventoryViewsFeatureFlag();
 
+  const { nameColumnWidth, onNameColumnResize } = useNameColumnWidth(
+    isInventoryViewsEnabled,
+  );
+
   const { columns, annotatedDefaults, setColumns, tableHeaderNodes } =
     useColumns({
       defaultColumns: resolvedDefaultColumns,
@@ -334,7 +339,17 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
       isInventoryViewsEnabled,
       deniedServices: deniedServices ?? [],
       hasRowActions: rowActions.length > 0,
+      nameColumnWidth,
+      onNameColumnResize,
     });
+
+  // PatternFly's DataViewTableHead keys header cells by table position, and a
+  // resizable DataViewTh measures its natural width exactly once, freezing it
+  // as an inline min-width. That is only safe while the resizable Name column
+  // keeps its slot — which SYSTEMS_VIEW_PINNED_COLUMN_KEYS (useColumns) now
+  // guarantees: Name is always the first data column, other columns can never
+  // enter its slot while it carries a width, and no other column is resizable.
+  // No remount-key workaround is needed.
 
   const selectedItems = useMemo(
     () => selected.map((row) => row.meta),
@@ -400,6 +415,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     data: (hostsWithPermissions ?? rowsData) as TItem[] | undefined,
     columns,
     isInventoryViewsEnabled,
+    nameColumnWidth,
     rowActions,
     actionHelpers,
   });
