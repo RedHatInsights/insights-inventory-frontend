@@ -343,6 +343,14 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
       onNameColumnResize,
     });
 
+  // PatternFly's DataViewTableHead keys header cells by table position, and a
+  // resizable DataViewTh measures its natural width exactly once, freezing it
+  // as an inline min-width. That is only safe while the resizable Name column
+  // keeps its slot — which SYSTEMS_VIEW_PINNED_COLUMN_KEYS (useColumns) now
+  // guarantees: Name is always the first data column, other columns can never
+  // enter its slot while it carries a width, and no other column is resizable.
+  // No remount-key workaround is needed.
+
   const selectedItems = useMemo(
     () => selected.map((row) => row.meta),
     [selected],

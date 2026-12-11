@@ -138,4 +138,46 @@ describe('useColumns table headers', () => {
         .resizableProps,
     ).toBeUndefined();
   });
+
+  it('pins the Name column to the first position regardless of the incoming order', () => {
+    // A consumer can restore any persisted order (e.g. one saved before the
+    // column was pinned); useColumns must normalize it so the sticky, slot-
+    // dependent Name column always leads the table.
+    const otherColumn = (key: string) =>
+      ({
+        key,
+        title: key,
+        isShown: true,
+        isShownByDefault: true,
+        appName: 'inventory',
+        getValue: () => null,
+        renderCell: () => null,
+      }) as Column;
+
+    const { result } = renderHook(() =>
+      useColumns({
+        defaultColumns: [
+          otherColumn('updated'),
+          nameColumn,
+          otherColumn('group'),
+        ],
+        sortBy: undefined,
+        onSort: jest.fn(),
+        direction: 'asc',
+        isInventoryViewsEnabled: true,
+        deniedServices: [],
+        hasRowActions: false,
+        nameColumnWidth: undefined,
+        onNameColumnResize: jest.fn(),
+      }),
+    );
+
+    expect(result.current.columns.map((column) => column.key)).toEqual([
+      'display_name',
+      'updated',
+      'group',
+    ]);
+    // Headers follow the same pinned order.
+    expect(result.current.tableHeaderNodes.length).toBe(3);
+  });
 });
