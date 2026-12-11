@@ -19,6 +19,8 @@ export type {
   DateRangeValue,
 } from './types';
 export type { SystemsViewActiveState } from './utils/deriveActiveState';
+export { TableTopScrollbar } from './TableTopScrollbar';
+export type { TableTopScrollbarProps } from './TableTopScrollbar';
 export type { BoundColumn } from './columns/inventoryViewColumns';
 export type { ColumnSelector } from './columns/resolveColumnSelector';
 export { defaultColumnSelector } from './columns/resolveColumnSelector';
