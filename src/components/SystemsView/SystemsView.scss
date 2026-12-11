@@ -6,11 +6,14 @@
   padding-block-start: var(--pf-t--global--spacer--md);
 }
 
-.ins-c-systems-view-table-scroll {
-  overflow-x: auto;
-  overflow-y: visible;
-  min-width: 0;
-  max-width: 100%;
+.ins-c-systems-view-section--viewport-bounded {
+  .pf-v6-c-scroll-outer-wrapper {
+    max-height: var(--ins-c-systems-view-table-viewport-height, 100%);
+    min-height: min(
+      var(--pf-v6-c-scroll-outer-wrapper--MinHeight, 25rem),
+      var(--ins-c-systems-view-table-viewport-height, 25rem)
+    );
+  }
 }
 
 .ins-c-systems-view-table {
@@ -26,7 +29,6 @@
 
   // Scroll layout, min-width-driven columns, checkbox/name/actions stacking — gated by inventory views feature flag in SystemsView.tsx.
   &--scroll-layout {
-    // Grow with column min-widths; horizontal scroll is on `.ins-c-systems-view-table-scroll`.
     width: max-content;
     min-width: 100%;
 
