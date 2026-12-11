@@ -64,6 +64,7 @@ const AddSelectedHostsToGroupModal = ({
           onSubmit={handleAddDevices}
           reloadData={reloadData}
           modalClassName="add-selected-to-group-modal"
+          appendTo={() => document.querySelector('.inventory') || document.body}
         />
       )}
       {isCreateGroupModalOpen && (
