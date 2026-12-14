@@ -58,6 +58,24 @@ describe('bindColumn', () => {
     expect(hidden.isShown).toBe(false);
     expect(hidden.isShownByDefault).toBe(false);
   });
+
+  it('propagates minWidth from spec to the bound column', () => {
+    const withoutMinWidth = bindColumn(nameSpec, {
+      getValue: (item: HostItem) => ({ displayName: item.display_name }),
+    });
+    const withMinWidth = bindColumn(
+      {
+        ...nameSpec,
+        minWidth: '12rem',
+      },
+      {
+        getValue: (item: HostItem) => ({ displayName: item.display_name }),
+      },
+    );
+
+    expect(withoutMinWidth.minWidth).toBeUndefined();
+    expect(withMinWidth.minWidth).toBe('12rem');
+  });
 });
 
 const hostColumn: Column<HostItem> = bindColumn(nameSpec, {
