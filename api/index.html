@@ -260,9 +260,13 @@ It is based on the <a href="git@github.com:RedHatInsights/insights-frontend-star
 <p>Create <code>.env</code> from <code>playwright_example.env</code>:</p>
 <pre class="prettyprint source"><code>PLAYWRIGHT_USER=&lt;stage-credentials>
 PLAYWRIGHT_PASSWORD=&lt;stage-credentials>
-STAGE_OFFLINE_TOKEN=&lt;qe-ui-inventory-token>
+STAGE_OFFLINE_TOKEN=&lt;stage-credentials-token>
 PROXY=squid.corp.redhat.com:3128  # if running against stage directly
 BASE_URL=https://stage.foo.redhat.com:1337
+RBAC_VIEWER_ROLE_ACCESS_USER=&lt;stage-rbac-user>
+RBAC_GRANULAR_ACCESS_USER=&lt;stage-granular-user>
+RBAC_NO_ACCESS_USER=&lt;stage-no-access-user>
+RBAC_PASSWORD_STAGE=&lt;stage-rbac-users-pass>
 </code></pre>
 </li>
 <li>
