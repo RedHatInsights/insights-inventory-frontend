@@ -21,6 +21,7 @@ const RepoModal = ({
   additionalMappers,
   modalClassName,
   validateOnBlur,
+  appendTo,
 }) => {
   return (
     <Modal
@@ -29,6 +30,7 @@ const RepoModal = ({
       isOpen={isModalOpen}
       onClose={closeModal}
       className={modalClassName}
+      appendTo={appendTo}
     >
       <ModalHeader title={title} titleIconVariant={titleIconVariant ?? null} />
       <ModalBody>
@@ -91,6 +93,7 @@ RepoModal.propTypes = {
   reloadTimeout: PropTypes.number,
   modalClassName: PropTypes.string,
   validateOnBlur: PropTypes.bool,
+  appendTo: PropTypes.func,
 };
 
 RepoModal.defaultProps = {
