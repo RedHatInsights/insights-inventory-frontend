@@ -70,9 +70,13 @@ E2E tests live in [_playwright-tests/](_playwright-tests/). See the [Playwright 
    ```
    PLAYWRIGHT_USER=<stage-credentials>
    PLAYWRIGHT_PASSWORD=<stage-credentials>
-   STAGE_OFFLINE_TOKEN=<qe-ui-inventory-token>
+   STAGE_OFFLINE_TOKEN=<stage-credentials-token>
    PROXY=squid.corp.redhat.com:3128  # if running against stage directly
    BASE_URL=https://stage.foo.redhat.com:1337
+   RBAC_VIEWER_ROLE_ACCESS_USER=<stage-rbac-user>
+   RBAC_GRANULAR_ACCESS_USER=<stage-granular-user>
+   RBAC_NO_ACCESS_USER=<stage-no-access-user>
+   RBAC_PASSWORD_STAGE=<stage-rbac-users-pass>
    ```
 
 2. Install the test runner:
