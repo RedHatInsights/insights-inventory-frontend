@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { expect, jest } from '@jest/globals';
@@ -79,6 +79,27 @@ describe('MoveSystemsToWorkspaceModal', () => {
       expect(
         screen.getByRole('heading', { name: 'Move system' }),
       ).toBeInTheDocument();
+    });
+
+    it('appends the modal to the Inventory root when it is available', () => {
+      const inventoryRoot = document.createElement('div');
+      inventoryRoot.className = 'inventory';
+      document.body.appendChild(inventoryRoot);
+
+      const { unmount } = render(
+        <MoveSystemsToWorkspaceModal
+          isModalOpen
+          setIsModalOpen={mockSetIsModalOpen}
+          modalState={singleSystem}
+          reloadData={mockReloadData as () => void | Promise<void>}
+        />,
+        { container: inventoryRoot },
+      );
+
+      expect(within(inventoryRoot).getByRole('dialog')).toBeInTheDocument();
+
+      unmount();
+      inventoryRoot.remove();
     });
   });
 
