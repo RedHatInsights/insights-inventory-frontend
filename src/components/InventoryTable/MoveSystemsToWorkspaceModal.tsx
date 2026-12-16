@@ -142,54 +142,59 @@ const MoveSystemsToWorkspaceModal = ({
       width="50%"
       isOpen={isModalOpen}
       onClose={handleClose}
+      appendTo={() =>
+        document.querySelector<HTMLElement>('.inventory') || document.body
+      }
     >
       <ModalHeader
         title={systems.length === 1 ? 'Move system' : 'Move systems'}
       />
       <ModalBody>
-        <div style={{ marginBottom: '1rem' }}>
-          Moving a system to a different workspace may change who is able to
-          access it and their permissions. Make sure you review the differences
-          between each workspace&#39;s user groups and roles before you click
-          Move.
-        </div>
-        {isMultiSystem ? (
-          <div
-            style={{
-              maxHeight: '40vh',
-              overflow: 'auto',
-              marginBottom: '1rem',
-            }}
-          >
-            <InfoTable
-              cells={systemsTableCells as never[]}
-              rows={systemsTableRows as never[]}
-              expandable={false}
-              showPagination={false}
-            />
+        <div className="move-systems-to-workspace-modal__scroll-content">
+          <div style={{ marginBottom: '1rem' }}>
+            Moving a system to a different workspace may change who is able to
+            access it and their permissions. Make sure you review the
+            differences between each workspace&#39;s user groups and roles
+            before you click Move.
           </div>
-        ) : (
-          <>
-            <DescriptionList columnModifier={{ default: '2Col' }}>
-              <DescriptionListGroup>
-                <DescriptionListTerm>System name</DescriptionListTerm>
-                <DescriptionListDescription>
-                  {systems.length > 0 &&
-                    (systems[0].display_name ?? systems[0].id)}
-                </DescriptionListDescription>
-              </DescriptionListGroup>
-              <DescriptionListGroup>
-                <DescriptionListTerm>Current workspace</DescriptionListTerm>
-                <DescriptionListDescription>
-                  {systems.length > 0
-                    ? (systems[0].groups?.[0]?.name ?? '—')
-                    : null}
-                </DescriptionListDescription>
-              </DescriptionListGroup>
-            </DescriptionList>
-            <br />
-          </>
-        )}
+          {isMultiSystem ? (
+            <div
+              style={{
+                maxHeight: '40vh',
+                overflow: 'auto',
+                marginBottom: '1rem',
+              }}
+            >
+              <InfoTable
+                cells={systemsTableCells as never[]}
+                rows={systemsTableRows as never[]}
+                expandable={false}
+                showPagination={false}
+              />
+            </div>
+          ) : (
+            <>
+              <DescriptionList columnModifier={{ default: '2Col' }}>
+                <DescriptionListGroup>
+                  <DescriptionListTerm>System name</DescriptionListTerm>
+                  <DescriptionListDescription>
+                    {systems.length > 0 &&
+                      (systems[0].display_name ?? systems[0].id)}
+                  </DescriptionListDescription>
+                </DescriptionListGroup>
+                <DescriptionListGroup>
+                  <DescriptionListTerm>Current workspace</DescriptionListTerm>
+                  <DescriptionListDescription>
+                    {systems.length > 0
+                      ? (systems[0].groups?.[0]?.name ?? '—')
+                      : null}
+                  </DescriptionListDescription>
+                </DescriptionListGroup>
+              </DescriptionList>
+              <br />
+            </>
+          )}
+        </div>
         <Form>
           <FormGroup
             label="Destination workspace"
