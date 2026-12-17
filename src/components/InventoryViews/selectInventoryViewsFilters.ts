@@ -3,6 +3,7 @@ import { bindInventoryHostViewsFilters } from '../SystemsView/filters/inventory/
 import { bindAdvisorFilters } from '../SystemsView/filters/advisor/bindAdvisorFilters';
 import type { FilterSelector } from '../SystemsView/filters/resolveFilterSelector';
 import { bindVulnerabilityFilters } from '../SystemsView/filters/vulnerability/bindVulnerabilityFilter';
+import { bindComplianceFilters } from '../SystemsView/filters/compliance/bindComplianceFilters';
 import { bindContentFilters } from '../SystemsView/filters/content/bindContentFilters';
 import { bindMalwareFilters } from '../SystemsView/filters/malware/bindMalwareFilters';
 
@@ -28,6 +29,7 @@ export const selectInventoryViewsFilters: FilterSelector<
   ...selectInventoryViewsBaseFilters(catalog),
   ...bindAdvisorFilters(catalog),
   ...bindVulnerabilityFilters(catalog),
+  ...bindComplianceFilters(catalog),
   ...bindContentFilters(catalog),
   ...bindMalwareFilters(catalog),
 ];

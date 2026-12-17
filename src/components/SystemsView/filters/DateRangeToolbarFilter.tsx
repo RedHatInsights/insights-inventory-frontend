@@ -54,8 +54,8 @@ export const DateRangeToolbarFilter = <TKey extends string = string>({
     <ToolbarFilter
       key={ouiaId}
       data-ouia-component-id={ouiaId}
-      categoryName={title}
-      labels={node ? [{ key: title, node }] : []}
+      categoryName={{ key: filterId, name: title }}
+      labels={node ? [{ key: filterId, node }] : []}
       deleteLabel={() => onChange?.(undefined, '')}
       showToolbarItem={showToolbarItem}
     >
