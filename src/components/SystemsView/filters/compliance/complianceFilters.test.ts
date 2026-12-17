@@ -76,6 +76,11 @@ describe('Compliance filters', () => {
       expect(complianceLastScanSpec.type).toBe('date-range');
     });
 
+    it('titles the toolbar attribute "Last scan" but the chip "Last compliance scan"', () => {
+      expect(complianceLastScanSpec.title).toBe('Last scan');
+      expect(complianceLastScanSpec.chipTitle).toBe('Last compliance scan');
+    });
+
     it('offers the same relative-date presets as Last seen, including Custom', () => {
       expect(
         complianceLastScanSpec.options.map((option) => option.key),

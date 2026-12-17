@@ -21,6 +21,7 @@ export const complianceLastScanSpec = dateRangeFilterSpec({
   appName: APP_NAME,
   filterId: 'compliance_last_scan',
   title: 'Last scan',
+  chipTitle: 'Last compliance scan',
   placeholder: 'Filter by last scan',
   ouiaId: 'SystemsViewComplianceLastScanFilter',
   options: RELATIVE_DATE_RANGE_OPTIONS,

@@ -127,6 +127,7 @@ export type DateRangeFilterSpec<TKey extends string = DateRangeKey> =
     ouiaId: string;
     /** Preset options for the dropdown and chip label. Set by `dateRangeFilterSpec`. */
     options: DateRangeOption<TKey>[];
+    chipTitle?: string;
   };
 
 export type FilterSpec =
