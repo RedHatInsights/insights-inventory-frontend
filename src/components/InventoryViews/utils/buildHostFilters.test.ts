@@ -277,6 +277,77 @@ describe('buildHostFilters', () => {
     ).toBeUndefined();
   });
 
+  it('maps multiple policy assignments to the host filter list', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        policy_assignment: ['assigned', 'not_assigned'],
+      }),
+    ).toEqual({ policy_assignment: ['assigned', 'not_assigned'] });
+  });
+
+  it('maps a preset compliance_last_scan to a single compliance_last_scan bound', () => {
+    const now = new Date('2026-08-15T12:00:00.000Z');
+    jest.useFakeTimers().setSystemTime(now);
+
+    try {
+      const result = buildHostFilters({
+        ...EMPTY_FILTERS,
+        compliance_last_scan: '15more',
+      });
+
+      expect(result?.compliance_last_scan_end).toBe(
+        moment(now).subtract(15, 'days').toISOString(),
+      );
+      expect(result?.compliance_last_scan_start).toBeUndefined();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('combines the Compliance filters with the other host filters', () => {
+    expect(
+      buildHostFilters({
+        ...EMPTY_FILTERS,
+        status: ['fresh'],
+        policy_assignment: ['assigned'],
+        compliance_last_scan: '7more',
+      }),
+    ).toEqual(
+      expect.objectContaining({
+        staleness: ['fresh'],
+        policy_assignment: ['assigned'],
+        compliance_last_scan_end: expect.any(String),
+      }),
+    );
+  });
+
+  it('maps a custom compliance_last_scan range to both bounds', () => {
+    const result = buildHostFilters(
+      { ...EMPTY_FILTERS, compliance_last_scan: 'custom' },
+      {
+        compliance_last_scan: {
+          start: '2026-07-29T00:00:00.000Z',
+          end: '2026-07-30T23:59:59.999Z',
+        },
+      },
+    );
+
+    expect(result).toEqual({
+      compliance_last_scan_start: '2026-07-29T00:00:00.000Z',
+      compliance_last_scan_end: '2026-07-30T23:59:59.999Z',
+    });
+  });
+
+  it('returns undefined when compliance_last_scan custom has no bounds selected', () => {
+    expect(
+      buildHostFilters(
+        { ...EMPTY_FILTERS, compliance_last_scan: 'custom' },
+        {},
+      ),
+    ).toBeUndefined();
+  });
+
   it('maps independent custom ranges for last_seen and last_scan together', () => {
     const result = buildHostFilters(
       { ...EMPTY_FILTERS, last_seen: 'custom', last_scan: 'custom' },
