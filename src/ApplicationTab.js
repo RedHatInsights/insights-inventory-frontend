@@ -7,7 +7,6 @@ import {
   AdvisorTab,
   ComplianceTab,
   PatchTab,
-  RosTab,
   VulnerabilityTab,
 } from './components/SystemDetails';
 import { TAB_REQUIRED_PERMISSIONS } from './constants';
@@ -29,7 +28,6 @@ const ApplicationTab = ({
     vulnerability: VulnerabilityTab,
     compliance: ComplianceTab,
     patch: PatchTab,
-    ros: RosTab,
   };
 
   const Tab = tabs[appName];

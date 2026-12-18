@@ -83,7 +83,7 @@ describe('systemProfilePending', () => {
 describe('onSystemProfile', () => {
   it('empty results', () => {
     expect(onSystemProfile(undefined, { payload: {} })).toEqual({
-      disabledApps: ['ros'],
+      disabledApps: [],
       systemProfile: {
         loaded: true,
         network: undefined,
