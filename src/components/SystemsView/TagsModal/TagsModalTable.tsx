@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
 import {
   DataView,
   DataViewTable,
@@ -64,6 +65,7 @@ export const TagsModalTable = ({
   serverSearch,
   selection: selectionFromParent,
 }: TagsModalTableProps) => {
+  const intl = useIntl();
   const [clientSearchValue, setClientSearchValue] = useState('');
 
   const hasSelectionEnabled = Boolean(selectionFromParent);
@@ -136,7 +138,20 @@ export const TagsModalTable = ({
         ? 'empty'
         : 'active';
 
-  const columns = ['Name', 'Value', 'Tag source'];
+  const columns = [
+    intl.formatMessage({
+      id: 'inventory.systems.tags-modal.column.name',
+      defaultMessage: 'Name',
+    }),
+    intl.formatMessage({
+      id: 'inventory.systems.tags-modal.column.value',
+      defaultMessage: 'Value',
+    }),
+    intl.formatMessage({
+      id: 'inventory.systems.tags-modal.column.source',
+      defaultMessage: 'Tag source',
+    }),
+  ];
 
   return (
     <DataView
@@ -166,7 +181,10 @@ export const TagsModalTable = ({
         }
         filters={
           <SearchInput
-            aria-label="Tags search input"
+            aria-label={intl.formatMessage({
+              id: 'inventory.systems.tags-modal.search.aria-label',
+              defaultMessage: 'Tags search input',
+            })}
             value={searchInputValue}
             onChange={(_event, value) => {
               onSearchChange(value);
@@ -174,12 +192,18 @@ export const TagsModalTable = ({
             onClear={() => {
               onSearchChange('');
             }}
-            placeholder="Filter tags"
+            placeholder={intl.formatMessage({
+              id: 'inventory.systems.tags-modal.search.placeholder',
+              defaultMessage: 'Filter tags',
+            })}
           />
         }
       />
       <DataViewTable
-        aria-label="Tags table"
+        aria-label={intl.formatMessage({
+          id: 'inventory.systems.tags-modal.table.aria-label',
+          defaultMessage: 'Tags table',
+        })}
         columns={columns}
         rows={rows}
         variant="compact"
@@ -205,8 +229,15 @@ export const TagsModalTable = ({
           ),
           error: (
             <ErrorState
-              titleText="Unable to load tags"
-              bodyText="There was an error retrieving tags. Check your connection and try again."
+              titleText={intl.formatMessage({
+                id: 'inventory.systems.tags-modal.load-error.title',
+                defaultMessage: 'Unable to load tags',
+              })}
+              bodyText={intl.formatMessage({
+                id: 'inventory.systems.tags-modal.load-error.body',
+                defaultMessage:
+                  'There was an error retrieving tags. Check your connection and try again.',
+              })}
             />
           ),
         }}

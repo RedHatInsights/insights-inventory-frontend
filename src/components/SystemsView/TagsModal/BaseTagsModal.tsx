@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import {
   Button,
   Flex,
@@ -34,6 +35,8 @@ export const BaseTagsModal = ({
   onConfirm,
   isDirty = false,
 }: BaseTagsModalProps) => {
+  const intl = useIntl();
+
   return (
     <Modal
       isOpen={isOpen}
@@ -63,18 +66,27 @@ export const BaseTagsModal = ({
                   onClose();
                 }}
               >
-                Apply
+                {intl.formatMessage({
+                  id: 'inventory.systems.tags-modal.apply',
+                  defaultMessage: 'Apply',
+                })}
               </Button>
             </FlexItem>
             <FlexItem>
               <Button variant="link" onClick={onClose}>
-                Cancel
+                {intl.formatMessage({
+                  id: 'inventory.systems.tags-modal.cancel',
+                  defaultMessage: 'Cancel',
+                })}
               </Button>
             </FlexItem>
           </Flex>
         ) : (
           <Button variant="primary" onClick={onClose}>
-            Close
+            {intl.formatMessage({
+              id: 'inventory.systems.tags-modal.close',
+              defaultMessage: 'Close',
+            })}
           </Button>
         )}
       </ModalFooter>

@@ -41,8 +41,59 @@
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
   },
+  "inventory.systems.columns.add-tag": {
+    "defaultMessage": "Add column"
+  },
   "inventory.systems.page-title": {
     "defaultMessage": "Systems"
+  },
+  "inventory.systems.tags-modal.apply": {
+    "defaultMessage": "Apply"
+  },
+  "inventory.systems.tags-modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.systems.tags-modal.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.systems.tags-modal.column.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.tags-modal.column.source": {
+    "defaultMessage": "Tag source"
+  },
+  "inventory.systems.tags-modal.column.value": {
+    "defaultMessage": "Value"
+  },
+  "inventory.systems.tags-modal.load-error.body": {
+    "defaultMessage": "There was an error retrieving tags. Check your connection and try again."
+  },
+  "inventory.systems.tags-modal.load-error.title": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags-modal.search.aria-label": {
+    "defaultMessage": "Tags search input"
+  },
+  "inventory.systems.tags-modal.search.placeholder": {
+    "defaultMessage": "Filter tags"
+  },
+  "inventory.systems.tags-modal.table.aria-label": {
+    "defaultMessage": "Tags table"
+  },
+  "inventory.systems.tags-modal.title": {
+    "defaultMessage": "All tags in inventory"
+  },
+  "inventory.systems.tags.add-column.aria-label": {
+    "defaultMessage": "Add tag as a column"
+  },
+  "inventory.systems.tags.add-column.placeholder": {
+    "defaultMessage": "Add tag as a column..."
+  },
+  "inventory.systems.tags.load-error": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags.no-matches": {
+    "defaultMessage": "No matching tags"
   },
   "inventory.systems.toggle.aria-label": {
     "defaultMessage": "Inventory content toggle"
