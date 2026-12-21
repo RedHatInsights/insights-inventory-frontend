@@ -92,14 +92,62 @@
   "inventory.staleness.status.stale-warning": {
     "defaultMessage": "Stale warning"
   },
+  "inventory.systems.actions.manage-columns": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.actions.overflow.aria-label": {
+    "defaultMessage": "Actions overflow menu"
+  },
   "inventory.systems.columns.add-tag": {
     "defaultMessage": "Add column"
+  },
+  "inventory.systems.columns.created": {
+    "defaultMessage": "Created"
+  },
+  "inventory.systems.columns.data-collector": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.systems.columns.infrastructure": {
+    "defaultMessage": "Infrastructure"
+  },
+  "inventory.systems.columns.manage.description": {
+    "defaultMessage": "Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
+  },
+  "inventory.systems.columns.manage.title": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.columns.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.columns.os": {
+    "defaultMessage": "OS"
+  },
+  "inventory.systems.columns.status": {
+    "defaultMessage": "Status"
+  },
+  "inventory.systems.columns.tags": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.systems.columns.vendor": {
+    "defaultMessage": "Vendor"
+  },
+  "inventory.systems.columns.workload": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.systems.columns.workspace": {
+    "defaultMessage": "Workspace"
   },
   "inventory.systems.page-title": {
     "defaultMessage": "Systems"
   },
   "inventory.systems.status.unavailable": {
     "defaultMessage": "Status data is not available for this system"
+  },
+  "inventory.systems.table.aria-label": {
+    "defaultMessage": "Systems table"
+  },
+  "inventory.systems.table.reset-filters": {
+    "defaultMessage": "Reset filters"
   },
   "inventory.systems.tags-modal.apply": {
     "defaultMessage": "Apply"

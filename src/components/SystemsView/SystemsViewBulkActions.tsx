@@ -1,4 +1,5 @@
 import React, { cloneElement, Fragment, useState } from 'react';
+import { useIntl } from 'react-intl';
 import {
   Button,
   Dropdown,
@@ -77,6 +78,7 @@ export const SystemsViewBulkActions = <TItem extends SystemsViewItem>({
   exportConfig,
   exportState,
 }: SystemsViewBulkActionsProps<TItem>) => {
+  const intl = useIntl();
   const isInventoryViewsEnabled = useInventoryViewsFeatureFlag();
   const { openColumnManagementModal } = useColumnManagementModalContext();
   const [isOverflowOpen, setIsOverflowOpen] = useState(false);
@@ -128,7 +130,10 @@ export const SystemsViewBulkActions = <TItem extends SystemsViewItem>({
           toggle={(toggleRef) => (
             <MenuToggle
               ref={toggleRef}
-              aria-label="Actions overflow menu"
+              aria-label={intl.formatMessage({
+                id: 'inventory.systems.actions.overflow.aria-label',
+                defaultMessage: 'Actions overflow menu',
+              })}
               ouiaId="systems-view-toolbar-actions-menu-dropdown-toggle"
               variant="plain"
               icon={<EllipsisVIcon />}
@@ -163,7 +168,10 @@ export const SystemsViewBulkActions = <TItem extends SystemsViewItem>({
                 key="manage-columns"
                 onClick={() => openColumnManagementModal()}
               >
-                Manage columns
+                {intl.formatMessage({
+                  id: 'inventory.systems.actions.manage-columns',
+                  defaultMessage: 'Manage columns',
+                })}
               </DropdownItem>
             )}
           </DropdownList>

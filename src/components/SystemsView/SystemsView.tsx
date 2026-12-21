@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
+import { useIntl } from 'react-intl';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   DataView,
@@ -194,6 +195,7 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
   events,
   exportConfig,
 }: SystemsViewInnerProps<TItem, TFilterParams>) {
+  const intl = useIntl();
   const queryClient = useQueryClient();
   const {
     filters,
@@ -216,7 +218,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
         onClick={clearAllFilters}
         isInline
       >
-        Reset filters
+        {intl.formatMessage({
+          id: 'inventory.systems.table.reset-filters',
+          defaultMessage: 'Reset filters',
+        })}
       </Button>
     </ToolbarItem>
   ) : null;
@@ -421,7 +426,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
 
   const systemsTable = (
     <DataViewTable
-      aria-label="Systems table"
+      aria-label={intl.formatMessage({
+        id: 'inventory.systems.table.aria-label',
+        defaultMessage: 'Systems table',
+      })}
       variant="compact"
       ouiaId="systems-view-table"
       columns={tableHeaderNodes}

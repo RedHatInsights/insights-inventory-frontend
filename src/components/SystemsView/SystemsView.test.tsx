@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, jest } from '@jest/globals';
 import type { ApiHostGetHostListParams } from '@redhat-cloud-services/host-inventory-client/ApiHostGetHostList';
 import React, { useEffect } from 'react';
+import { IntlProvider } from 'react-intl';
 import { useSearchParams } from 'react-router-dom';
 import {
   SystemsView,
@@ -20,6 +21,7 @@ import type { ColumnSelector } from './columns/resolveColumnSelector';
 import type { FilterSelector } from './filters/resolveFilterSelector';
 import { bindInventoryViewColumns } from './columns/inventoryViewColumns';
 import { selectLegacyInventoryFilters } from '../InventoryViews/selectLegacyInventoryFilters';
+import { englishMessages } from '../../i18n/I18nProvider';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import {
   createTestQueryClient,
@@ -108,21 +110,23 @@ const renderSystemsView = <TFilterParams = unknown,>(
   },
 ) =>
   render(
-    <TestWrapper
-      client={client}
-      routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
-    >
-      <RoutePage />
-      <SystemsView
-        queryKeyPrefix={TEST_QUERY_KEY}
-        fetchData={fetchData}
-        columns={selectNameColumn}
-        filters={extra?.filters}
-        bulkActions={extra?.bulkActions}
-        rowActions={extra?.rowActions}
-        exportConfig={extra?.exportConfig}
-      />
-    </TestWrapper>,
+    <IntlProvider locale="en" messages={englishMessages}>
+      <TestWrapper
+        client={client}
+        routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
+      >
+        <RoutePage />
+        <SystemsView
+          queryKeyPrefix={TEST_QUERY_KEY}
+          fetchData={fetchData}
+          columns={selectNameColumn}
+          filters={extra?.filters}
+          bulkActions={extra?.bulkActions}
+          rowActions={extra?.rowActions}
+          exportConfig={extra?.exportConfig}
+        />
+      </TestWrapper>
+    </IntlProvider>,
   );
 
 function createPersistentAction(
@@ -160,6 +164,7 @@ describe('SystemsView', () => {
     expect(
       await screen.findByRole('columnheader', { name: 'Name' }),
     ).toBeInTheDocument();
+    expect(await screen.findByLabelText('Systems table')).toBeInTheDocument();
   });
 
   it('passes folded query in fetch params', async () => {
