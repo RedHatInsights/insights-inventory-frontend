@@ -1,11 +1,14 @@
 import React, {
+  useCallback,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
 } from 'react';
 import { Button } from '@patternfly/react-core';
 import { IntlProvider } from 'react-intl';
+import { IntlErrorCode, type OnErrorFn } from '@formatjs/intl';
 import useChromeLocale from '@redhat-cloud-services/frontend-components/useChromeLocale';
 
 import englishCatalog from './messages/en.json';
@@ -35,9 +38,39 @@ export const englishMessages = Object.fromEntries(
   ]),
 );
 
+export const getInitialQaMode = (
+  search: string,
+  isDevelopment: boolean,
+): boolean =>
+  isDevelopment && new URLSearchParams(search).get('i18nDebug') === '1';
+
 export const I18nProvider = ({ children }: I18nProviderProps) => {
   const chromeLocale = useChromeLocale();
-  const [qaMode, setQaMode] = useState(false);
+  const isDevelopment = process.env.NODE_ENV !== 'production';
+  const reportedMissingIds = useRef(new Set<string>());
+  const [qaMode, setQaMode] = useState(() =>
+    getInitialQaMode(
+      typeof window === 'undefined' ? '' : window.location.search,
+      isDevelopment,
+    ),
+  );
+  const reportMissingId = useCallback((id: string) => {
+    if (reportedMissingIds.current.has(id)) return;
+    reportedMissingIds.current.add(id);
+    console.warn(
+      `[i18n QA] Message ID "${id}" is missing from the English catalog.`,
+    );
+  }, []);
+  const onIntlError = useCallback<OnErrorFn>(
+    (error) => {
+      if (error.code === IntlErrorCode.MISSING_TRANSLATION) {
+        if (error.descriptor?.id) reportMissingId(error.descriptor.id);
+        return;
+      }
+      console.error(error);
+    },
+    [reportMissingId],
+  );
   const messages = useMemo(
     () => (qaMode ? decorateEnglishMessages(englishMessages) : englishMessages),
     [qaMode],
@@ -48,9 +81,10 @@ export const I18nProvider = ({ children }: I18nProviderProps) => {
       locale={chromeLocale || 'en'}
       defaultLocale="en"
       messages={messages}
+      onError={qaMode ? onIntlError : undefined}
     >
       {children}
-      {process.env.NODE_ENV !== 'production' && (
+      {isDevelopment && (
         <Button
           aria-label="Toggle i18n QA mode"
           aria-pressed={qaMode}

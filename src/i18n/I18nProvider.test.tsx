@@ -3,7 +3,10 @@ import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FormattedMessage } from 'react-intl';
 
-import I18nProvider, { decorateEnglishMessages } from './I18nProvider';
+import I18nProvider, {
+  decorateEnglishMessages,
+  getInitialQaMode,
+} from './I18nProvider';
 
 jest.mock('@redhat-cloud-services/frontend-components/useChromeLocale', () => ({
   __esModule: true,
@@ -11,6 +14,10 @@ jest.mock('@redhat-cloud-services/frontend-components/useChromeLocale', () => ({
 }));
 
 describe('I18nProvider', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+  });
+
   it('renders English catalog messages and decorates them in QA mode', () => {
     render(
       <I18nProvider>
@@ -39,6 +46,8 @@ describe('I18nProvider', () => {
   });
 
   it('leaves messages absent from the English catalog visibly undecorated', () => {
+    window.history.replaceState({}, '', '/?i18nDebug=1');
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     render(
       <I18nProvider>
         <FormattedMessage
@@ -48,12 +57,37 @@ describe('I18nProvider', () => {
       </I18nProvider>,
     );
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Toggle i18n QA mode' }),
-    );
-
     expect(
       screen.getByText('Uncataloged text', { exact: true }),
     ).toBeInTheDocument();
+    expect(warn).toHaveBeenCalledWith(
+      '[i18n QA] Message ID "inventory.test.missing" is missing from the English catalog.',
+    );
+    warn.mockRestore();
+  });
+
+  it('enables QA mode from the development URL option', () => {
+    window.history.replaceState({}, '', '/?i18nDebug=1');
+
+    render(
+      <I18nProvider>
+        <FormattedMessage
+          id="inventory.systems.page-title"
+          defaultMessage="Systems"
+        />
+      </I18nProvider>,
+    );
+
+    expect(
+      screen.getByText('@@@ Systems @@@', { exact: true }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Toggle i18n QA mode' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('does not enable QA mode from the URL in production', () => {
+    expect(getInitialQaMode('?i18nDebug=1', false)).toBe(false);
+    expect(getInitialQaMode('?i18nDebug=1', true)).toBe(true);
   });
 });
