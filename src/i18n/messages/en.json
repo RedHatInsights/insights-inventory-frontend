@@ -38,14 +38,68 @@
   "inventory.access-denied.title": {
     "defaultMessage": "This application requires Inventory permissions"
   },
+  "inventory.filters.status.label": {
+    "defaultMessage": "Status"
+  },
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
+  },
+  "inventory.staleness.description.deletion": {
+    "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
+  },
+  "inventory.staleness.description.fresh": {
+    "defaultMessage": "The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations."
+  },
+  "inventory.staleness.description.stale": {
+    "defaultMessage": "The system has not been reported to the inventory application for some time. This can occur due to inactivity, lack of updates, disconnection, or decommissioning without proper retirement."
+  },
+  "inventory.staleness.description.stale-warning": {
+    "defaultMessage": "The system has not been reported to the inventory application and is flagged for automatic deletion. Once deleted, the system will no longer appear in inventory and analysis results will no longer be available."
+  },
+  "inventory.staleness.popover.aria-label": {
+    "defaultMessage": "Organization level popover"
+  },
+  "inventory.staleness.popover.default-deletion": {
+    "defaultMessage": "- Systems are deleted after 30 days since last check-in."
+  },
+  "inventory.staleness.popover.default-settings": {
+    "defaultMessage": "Default settings:"
+  },
+  "inventory.staleness.popover.default-stale": {
+    "defaultMessage": "- Systems are marked as stale after 1 day since last check-in."
+  },
+  "inventory.staleness.popover.default-stale-warning": {
+    "defaultMessage": "- Systems are marked as stale warning after 7 days since last check-in."
+  },
+  "inventory.staleness.popover.documentation-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.staleness.popover.introduction": {
+    "defaultMessage": "Configure how long systems can go without checking in before they are flagged or removed from your inventory. These settings apply to all systems in your organization."
+  },
+  "inventory.staleness.popover.lifecycle-states": {
+    "defaultMessage": "System lifecycle states"
+  },
+  "inventory.staleness.popover.title": {
+    "defaultMessage": "About system staleness and deletion"
+  },
+  "inventory.staleness.status.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.staleness.status.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.staleness.status.stale-warning": {
+    "defaultMessage": "Stale warning"
   },
   "inventory.systems.columns.add-tag": {
     "defaultMessage": "Add column"
   },
   "inventory.systems.page-title": {
     "defaultMessage": "Systems"
+  },
+  "inventory.systems.status.unavailable": {
+    "defaultMessage": "Status data is not available for this system"
   },
   "inventory.systems.tags-modal.apply": {
     "defaultMessage": "Apply"

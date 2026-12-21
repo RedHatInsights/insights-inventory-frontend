@@ -8,6 +8,8 @@ import MockAdapter from 'axios-mock-adapter';
 import { instance } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import { TestWrapper } from '../../Utilities/TestingUtilities';
 import userEvent from '@testing-library/user-event';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 
 describe('Table Renders', () => {
   beforeAll(() => {
@@ -28,9 +30,11 @@ describe('Table Renders', () => {
 
   const renderHostStalenessCard = (canModifyHostStaleness = true) => {
     return render(
-      <TestWrapper store={getStore()}>
-        <HostStalenessCard canModifyHostStaleness={canModifyHostStaleness} />
-      </TestWrapper>,
+      <IntlProvider locale="en" messages={englishMessages}>
+        <TestWrapper store={getStore()}>
+          <HostStalenessCard canModifyHostStaleness={canModifyHostStaleness} />
+        </TestWrapper>
+      </IntlProvider>,
     );
   };
 

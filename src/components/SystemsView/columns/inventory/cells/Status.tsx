@@ -1,11 +1,12 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { Icon, Tooltip } from '@patternfly/react-core';
 import {
   ExclamationCircleIcon,
   ExclamationTriangleIcon,
 } from '@patternfly/react-icons';
 import CellValue from '../../CellValue';
-import { STALENESS_DESCRIPTIONS } from '../../../../../Utilities/staleness';
+import { STALENESS_MESSAGES } from '../../../../../Utilities/staleness';
 
 export type HostStalenessStatus = 'Fresh' | 'Stale' | 'Stale warning';
 
@@ -57,36 +58,40 @@ interface StatusProps {
   value: StatusTimestamps;
 }
 
-const staleStatus = (
+const staleStatus = (label: string) => (
   <span className="pf-v6-u-display-inline-flex pf-v6-u-align-items-center">
     <Icon status="warning" className="pf-v6-u-mr-xs">
       <ExclamationTriangleIcon />
     </Icon>
     <span className="pf-v6-u-text-color-status-warning pf-v6-u-font-weight-bold">
-      Stale
+      {label}
     </span>
   </span>
 );
 
-const staleWarningStatus = (
+const staleWarningStatus = (label: string) => (
   <span className="pf-v6-u-display-inline-flex pf-v6-u-align-items-center">
     <Icon status="danger" className="pf-v6-u-mr-xs">
       <ExclamationCircleIcon />
     </Icon>
     <span className="pf-v6-u-text-color-status-danger pf-v6-u-font-weight-bold">
-      Stale warning
+      {label}
     </span>
   </span>
 );
 
 const Status = ({ value }: StatusProps) => {
+  const intl = useIntl();
   const status = getHostStalenessStatus(value);
 
   if (status === null) {
     return (
       <CellValue
         type="notAvailable"
-        reason="Status data is not available for this system"
+        reason={intl.formatMessage({
+          id: 'inventory.systems.status.unavailable',
+          defaultMessage: 'Status data is not available for this system',
+        })}
       />
     );
   }
@@ -96,8 +101,12 @@ const Status = ({ value }: StatusProps) => {
       <CellValue
         type="present"
         value={
-          <Tooltip content={STALENESS_DESCRIPTIONS.stale}>
-            <span tabIndex={0}>{staleStatus}</span>
+          <Tooltip
+            content={intl.formatMessage(STALENESS_MESSAGES.stale.description)}
+          >
+            <span tabIndex={0}>
+              {staleStatus(intl.formatMessage(STALENESS_MESSAGES.stale.status))}
+            </span>
           </Tooltip>
         }
       />
@@ -109,8 +118,16 @@ const Status = ({ value }: StatusProps) => {
       <CellValue
         type="present"
         value={
-          <Tooltip content={STALENESS_DESCRIPTIONS.stale_warning}>
-            <span tabIndex={0}>{staleWarningStatus}</span>
+          <Tooltip
+            content={intl.formatMessage(
+              STALENESS_MESSAGES.staleWarning.description,
+            )}
+          >
+            <span tabIndex={0}>
+              {staleWarningStatus(
+                intl.formatMessage(STALENESS_MESSAGES.staleWarning.status),
+              )}
+            </span>
           </Tooltip>
         }
       />
@@ -121,8 +138,12 @@ const Status = ({ value }: StatusProps) => {
     <CellValue
       type="present"
       value={
-        <Tooltip content={STALENESS_DESCRIPTIONS.fresh}>
-          <span tabIndex={0}>Fresh</span>
+        <Tooltip
+          content={intl.formatMessage(STALENESS_MESSAGES.fresh.description)}
+        >
+          <span tabIndex={0}>
+            {intl.formatMessage(STALENESS_MESSAGES.fresh.status)}
+          </span>
         </Tooltip>
       }
     />
