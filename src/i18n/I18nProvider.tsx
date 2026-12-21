@@ -11,7 +11,8 @@ import { IntlProvider } from 'react-intl';
 import { IntlErrorCode, type OnErrorFn } from '@formatjs/intl';
 import useChromeLocale from '@redhat-cloud-services/frontend-components/useChromeLocale';
 
-import englishCatalog from './messages/en.json';
+import { englishMessages } from './catalog';
+export { englishMessages } from './catalog';
 
 type I18nProviderProps = {
   children: ReactNode;
@@ -30,13 +31,6 @@ export const decorateEnglishMessages = (
   Object.fromEntries(
     Object.entries(messages).map(([id, message]) => [id, `@@@ ${message} @@@`]),
   );
-
-export const englishMessages = Object.fromEntries(
-  Object.entries(englishCatalog).map(([id, descriptor]) => [
-    id,
-    descriptor.defaultMessage,
-  ]),
-);
 
 export const getInitialQaMode = (
   search: string,

@@ -5,8 +5,10 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { IntlProvider } from 'react-intl';
 import { AccessCheck } from '@project-kessel/react-kessel-access-check';
 import { KESSEL_API_PATH } from '../constants';
+import { englishMessages } from '../i18n/catalog';
 
 const mockStore = configureStore();
 
@@ -46,28 +48,30 @@ export const TestWrapper = ({
   client = createTestQueryClient(),
 }) => {
   return (
-    <QueryClientWrapper client={client}>
-      <MemoryRouter {...routerProps}>
-        <Provider store={store}>
-          <AccessCheck.Provider
-            baseUrl={
-              typeof window !== 'undefined'
-                ? window.location.origin
-                : 'http://localhost'
-            }
-            apiPath={KESSEL_API_PATH}
-          >
-            {path ? (
-              <Routes>
-                <Route path={path} element={children} />
-              </Routes>
-            ) : (
-              children
-            )}
-          </AccessCheck.Provider>
-        </Provider>
-      </MemoryRouter>
-    </QueryClientWrapper>
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <QueryClientWrapper client={client}>
+        <MemoryRouter {...routerProps}>
+          <Provider store={store}>
+            <AccessCheck.Provider
+              baseUrl={
+                typeof window !== 'undefined'
+                  ? window.location.origin
+                  : 'http://localhost'
+              }
+              apiPath={KESSEL_API_PATH}
+            >
+              {path ? (
+                <Routes>
+                  <Route path={path} element={children} />
+                </Routes>
+              ) : (
+                children
+              )}
+            </AccessCheck.Provider>
+          </Provider>
+        </MemoryRouter>
+      </QueryClientWrapper>
+    </IntlProvider>
   );
 };
 

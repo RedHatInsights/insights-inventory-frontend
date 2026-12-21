@@ -3,6 +3,8 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../i18n/catalog';
 import InventoryPage from './InventoryPage';
 import { AccountStatContext } from '../Contexts';
 
@@ -26,9 +28,11 @@ const defaultContextValues = {
 
 const mountWithContext = (contextValues = defaultContextValues) => {
   render(
-    <AccountStatContext.Provider value={{ ...contextValues }}>
-      <InventoryPage />
-    </AccountStatContext.Provider>,
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <AccountStatContext.Provider value={{ ...contextValues }}>
+        <InventoryPage />
+      </AccountStatContext.Provider>
+    </IntlProvider>,
   );
 };
 
