@@ -9,6 +9,8 @@ export interface DateRangeFilterSpecOptions<TKey extends string> {
   ouiaId: string;
   appName?: ConsumerAppName;
   options: DateRangeOption<TKey>[];
+  /** Chip category text, when it must differ from `title`. */
+  chipTitle?: string;
 }
 
 /**
@@ -31,6 +33,7 @@ export const dateRangeFilterSpec = <TKey extends string>({
   ouiaId,
   appName,
   options,
+  chipTitle,
 }: DateRangeFilterSpecOptions<TKey>): DateRangeFilterSpec<TKey> => ({
   type: 'date-range',
   appName,
@@ -40,6 +43,7 @@ export const dateRangeFilterSpec = <TKey extends string>({
   placeholder,
   ouiaId,
   options,
+  chipTitle,
   getValue: (filters, ctx) => ({
     key: typeof filters[filterId] === 'string' ? filters[filterId] : '',
     range: ctx.customDateRanges[filterId] ?? null,

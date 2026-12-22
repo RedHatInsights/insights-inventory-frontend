@@ -56,6 +56,7 @@ export const getFilterComponent = (
           key={spec.filterId}
           filterId={spec.filterId}
           title={spec.title}
+          chipTitle={spec.chipTitle}
           placeholder={spec.placeholder}
           ouiaId={spec.ouiaId}
           options={spec.options}
