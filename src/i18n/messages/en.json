@@ -208,5 +208,17 @@
   },
   "inventory.systems.toggle.view-by": {
     "defaultMessage": "View by"
+  },
+  "inventory.table.empty.clear-filters": {
+    "defaultMessage": "Clear all filters"
+  },
+  "inventory.table.empty.instructions": {
+    "defaultMessage": "To continue, edit your filter settings and try again"
+  },
+  "inventory.table.empty.title": {
+    "defaultMessage": "No matching {entities, select, systems {systems} workspaces {workspaces} tags {tags} images {images} other {items}} found"
+  },
+  "inventory.table.pagination.items-per-page": {
+    "defaultMessage": "Items per page"
   }
 }

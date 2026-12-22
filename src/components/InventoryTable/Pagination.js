@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { Pagination, PaginationVariant } from '@patternfly/react-core';
 import PropTypes from 'prop-types';
 
@@ -35,6 +36,8 @@ const FooterPagination = ({
    *  @param   {number} pageArg current page to change to.
    *  @returns {void}           void
    */
+  const intl = useIntl();
+
   const onSetPage = (_event, pageArg) => onRefreshData({ page: pageArg });
 
   /**
@@ -61,7 +64,10 @@ const FooterPagination = ({
       onPerPageSelect={onPerPageSelect}
       titles={{
         items: '',
-        optionsToggleAriaLabel: 'Items per page',
+        optionsToggleAriaLabel: intl.formatMessage({
+          id: 'inventory.table.pagination.items-per-page',
+          defaultMessage: 'Items per page',
+        }),
       }}
       ouiaId={ouiaId}
       {...paginationProps}

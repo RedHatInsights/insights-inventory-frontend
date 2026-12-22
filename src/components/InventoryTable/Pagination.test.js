@@ -1,6 +1,8 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 import Pagination from './Pagination';
 import configureStore from 'redux-mock-store';
 import { createPromise as promiseMiddleware } from 'redux-promise-middleware';
@@ -44,9 +46,11 @@ describe('Pagination', () => {
 
     // eslint-disable-next-line react/display-name
     WrappedPagination = ({ store, ...props }) => (
-      <Provider store={store}>
-        <Pagination loaded {...props} onRefreshData={onRefreshData} />
-      </Provider>
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Provider store={store}>
+          <Pagination loaded {...props} onRefreshData={onRefreshData} />
+        </Provider>
+      </IntlProvider>
     );
   });
 
@@ -148,7 +152,7 @@ describe('Pagination', () => {
 
       await userEvent.click(
         screen.getByRole('button', {
-          name: /items per page/i,
+          name: 'Items per page',
         }),
       );
       await userEvent.click(
