@@ -7,6 +7,10 @@ import DisplayName, { type DisplayNameValue } from './DisplayName';
 import { NOT_AVAILABLE } from '../../CellValue';
 import { TestWrapper } from '../../../../../Utilities/TestingUtilities';
 import useInsightsNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../../../i18n/I18nProvider';
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate',
@@ -48,6 +52,24 @@ function LocationProbe() {
 }
 
 describe('DisplayName cell', () => {
+  it('decorates mode popover copy in i18n QA mode', async () => {
+    const user = userEvent.setup();
+    render(
+      <TestWrapper messages={decorateEnglishMessages(englishMessages)}>
+        <DisplayName value={imageBasedSystemBootcDigest} />
+      </TestWrapper>,
+    );
+
+    await user.hover(screen.getByLabelText('@@@ Image mode icon @@@'));
+
+    expect(
+      await screen.findByText('@@@ Image-based system @@@'),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText(/@@@ Image mode for Red Hat Enterprise Linux/),
+    ).toBeInTheDocument();
+  });
+
   beforeEach(() => {
     mockedUseInsightsNavigate.mockReturnValue(jest.fn());
   });

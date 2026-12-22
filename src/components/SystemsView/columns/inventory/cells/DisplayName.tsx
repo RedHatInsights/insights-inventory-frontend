@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import InsightsLink from '@redhat-cloud-services/frontend-components/InsightsLink';
 import { ConversionPopover } from '../../../../InventoryTable/ConversionPopover/ConversionPopover';
 import { Flex, FlexItem, Icon, Popover } from '@patternfly/react-core';
@@ -18,11 +19,16 @@ interface DisplayNameProps {
 }
 
 const DisplayName = ({ value }: DisplayNameProps) => {
+  const intl = useIntl();
+
   if (value.displayName === null || value.displayName === undefined) {
     return (
       <CellValue
         type="notAvailable"
-        reason="Display name data is not available for this system"
+        reason={intl.formatMessage({
+          id: 'inventory.systems.cells.display-name.not-available',
+          defaultMessage: 'Display name data is not available for this system',
+        })}
       />
     );
   }
@@ -44,18 +50,26 @@ const DisplayName = ({ value }: DisplayNameProps) => {
             {value.isImageBased ? (
               <Popover
                 triggerAction="hover"
-                headerContent="Image-based system"
+                headerContent={intl.formatMessage({
+                  id: 'inventory.systems.cells.display-name.image-mode.title',
+                  defaultMessage: 'Image-based system',
+                })}
                 bodyContent={
                   <div>
-                    Image mode for Red Hat Enterprise Linux is a
-                    container-native approach that uses the same bits but
-                    delivers them as a container image. Updates are immutable
-                    and the experience is very close to running a containerized
-                    application.
+                    {intl.formatMessage({
+                      id: 'inventory.systems.cells.display-name.image-mode.description',
+                      defaultMessage:
+                        'Image mode for Red Hat Enterprise Linux is a container-native approach that uses the same bits but delivers them as a container image. Updates are immutable and the experience is very close to running a containerized application.',
+                    })}
                   </div>
                 }
               >
-                <Icon aria-label="Image mode icon">
+                <Icon
+                  aria-label={intl.formatMessage({
+                    id: 'inventory.systems.cells.display-name.image-mode.aria-label',
+                    defaultMessage: 'Image mode icon',
+                  })}
+                >
                   <FontAwesomeImageIcon
                     fill="var(--pf-t--global--icon--color--subtle)"
                     margin="0px"
@@ -65,17 +79,26 @@ const DisplayName = ({ value }: DisplayNameProps) => {
             ) : (
               <Popover
                 triggerAction="hover"
-                headerContent="Package-based system"
+                headerContent={intl.formatMessage({
+                  id: 'inventory.systems.cells.display-name.package-mode.title',
+                  defaultMessage: 'Package-based system',
+                })}
                 bodyContent={
                   <div>
-                    Package mode is a familiar RHEL experience across any
-                    footprint where the OS is assembled and updated from rpm
-                    packages. This is traditionally how RHEL is deployed and
-                    will remain the preferred method for many.
+                    {intl.formatMessage({
+                      id: 'inventory.systems.cells.display-name.package-mode.description',
+                      defaultMessage:
+                        'Package mode is a familiar RHEL experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many.',
+                    })}
                   </div>
                 }
               >
-                <Icon aria-label="Package mode icon">
+                <Icon
+                  aria-label={intl.formatMessage({
+                    id: 'inventory.systems.cells.display-name.package-mode.aria-label',
+                    defaultMessage: 'Package mode icon',
+                  })}
+                >
                   <BundleIcon color="var(--pf-t--global--icon--color--subtle)" />
                 </Icon>
               </Popover>

@@ -251,6 +251,54 @@
   "inventory.systems.actions.overflow.aria-label": {
     "defaultMessage": "Actions overflow menu"
   },
+  "inventory.systems.cells.data-collector.aria-label": {
+    "defaultMessage": "Data collectors"
+  },
+  "inventory.systems.cells.data-collector.not-available": {
+    "defaultMessage": "Data collector information is not available for this system"
+  },
+  "inventory.systems.cells.display-name.image-mode.aria-label": {
+    "defaultMessage": "Image mode icon"
+  },
+  "inventory.systems.cells.display-name.image-mode.description": {
+    "defaultMessage": "Image mode for Red Hat Enterprise Linux is a container-native approach that uses the same bits but delivers them as a container image. Updates are immutable and the experience is very close to running a containerized application."
+  },
+  "inventory.systems.cells.display-name.image-mode.title": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.systems.cells.display-name.not-available": {
+    "defaultMessage": "Display name data is not available for this system"
+  },
+  "inventory.systems.cells.display-name.package-mode.aria-label": {
+    "defaultMessage": "Package mode icon"
+  },
+  "inventory.systems.cells.display-name.package-mode.description": {
+    "defaultMessage": "Package mode is a familiar RHEL experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many."
+  },
+  "inventory.systems.cells.display-name.package-mode.title": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.systems.cells.last-seen.not-available": {
+    "defaultMessage": "Last seen date is not available for this system"
+  },
+  "inventory.systems.cells.last-seen.tooltip-prefix": {
+    "defaultMessage": "Last seen:"
+  },
+  "inventory.systems.cells.operating-system.aria-label": {
+    "defaultMessage": "Formatted OS version"
+  },
+  "inventory.systems.cells.operating-system.not-available": {
+    "defaultMessage": "Operating system data is not available for this system"
+  },
+  "inventory.systems.cells.workload.aria-label": {
+    "defaultMessage": "Workloads"
+  },
+  "inventory.systems.cells.workload.empty": {
+    "defaultMessage": "No workloads are present for this system"
+  },
+  "inventory.systems.cells.workload.not-available": {
+    "defaultMessage": "Workload data is not available for this system"
+  },
   "inventory.systems.columns.add-tag": {
     "defaultMessage": "Add column"
   },

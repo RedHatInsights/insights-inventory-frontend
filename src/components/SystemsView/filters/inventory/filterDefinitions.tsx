@@ -141,42 +141,6 @@ const inventoryFilterMessages = defineMessages({
     id: 'inventory.filters.system-type.options.image-based',
     defaultMessage: 'Image-based system',
   },
-  workloadAnsible: {
-    id: 'inventory.filters.workload.options.ansible-automation-platform',
-    defaultMessage: 'Ansible Automation Platform',
-  },
-  workloadCrowdStrike: {
-    id: 'inventory.filters.workload.options.crowdstrike',
-    defaultMessage: 'CrowdStrike',
-  },
-  workloadIbmDb2: {
-    id: 'inventory.filters.workload.options.ibm-db2',
-    defaultMessage: 'IBM DB2',
-  },
-  workloadInterSystems: {
-    id: 'inventory.filters.workload.options.intersystems',
-    defaultMessage: 'InterSystems',
-  },
-  workloadMicrosoftSql: {
-    id: 'inventory.filters.workload.options.microsoft-sql',
-    defaultMessage: 'Microsoft SQL',
-  },
-  workloadOracleDb: {
-    id: 'inventory.filters.workload.options.oracle-db',
-    defaultMessage: 'Oracle DB',
-  },
-  workloadRhelAi: {
-    id: 'inventory.filters.workload.options.rhel-ai',
-    defaultMessage: 'RHEL AI',
-  },
-  workloadSatellite: {
-    id: 'inventory.filters.workload.options.satellite',
-    defaultMessage: 'Satellite',
-  },
-  workloadSap: {
-    id: 'inventory.filters.workload.options.sap',
-    defaultMessage: 'SAP',
-  },
 });
 
 const APP_NAME = 'inventory' as const;
@@ -442,21 +406,6 @@ export const tagsSpec: CustomFilterSpec<string[]> = {
   },
 };
 
-const workloadOptionMessages = {
-  ansible: inventoryFilterMessages.workloadAnsible,
-  crowdstrike: inventoryFilterMessages.workloadCrowdStrike,
-  ibm_db2: inventoryFilterMessages.workloadIbmDb2,
-  intersystems: inventoryFilterMessages.workloadInterSystems,
-  mssql: inventoryFilterMessages.workloadMicrosoftSql,
-  oracle_db: inventoryFilterMessages.workloadOracleDb,
-  rhel_ai: inventoryFilterMessages.workloadRhelAi,
-  satellite: inventoryFilterMessages.workloadSatellite,
-  sap: inventoryFilterMessages.workloadSap,
-} satisfies Record<
-  (typeof WORKLOAD_FILTER_OPTIONS)[number]['value'],
-  { id: string; defaultMessage: string }
->;
-
 export const workloadsSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
@@ -466,10 +415,7 @@ export const workloadsSpec: CheckboxFilterSpec = {
     placeholder: inventoryFilterMessages.workloadPlaceholder,
   },
   defaultValue: [],
-  options: WORKLOAD_FILTER_OPTIONS.map((option) => ({
-    ...option,
-    message: workloadOptionMessages[option.value],
-  })),
+  options: [...WORKLOAD_FILTER_OPTIONS],
 };
 
 /** Current inventory toolbar, in display order. */
