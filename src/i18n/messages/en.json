@@ -38,11 +38,50 @@
   "inventory.access-denied.title": {
     "defaultMessage": "This application requires Inventory permissions"
   },
+  "inventory.filters.data-collector.options.discovery": {
+    "defaultMessage": "Discovery"
+  },
+  "inventory.filters.data-collector.options.insights-client": {
+    "defaultMessage": "insights-client"
+  },
+  "inventory.filters.data-collector.options.insights-client-not-connected": {
+    "defaultMessage": "insights-client not connected"
+  },
+  "inventory.filters.data-collector.options.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.filters.data-collector.options.subscription-manager": {
+    "defaultMessage": "subscription-manager"
+  },
   "inventory.filters.data-collector.placeholder": {
     "defaultMessage": "Filter by data collector"
   },
   "inventory.filters.data-collector.title": {
     "defaultMessage": "Data collector"
+  },
+  "inventory.filters.last-seen.options.custom": {
+    "defaultMessage": "Custom"
+  },
+  "inventory.filters.last-seen.options.more-than-1-day-ago": {
+    "defaultMessage": "More than 1 day ago"
+  },
+  "inventory.filters.last-seen.options.more-than-15-days-ago": {
+    "defaultMessage": "More than 15 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-30-days-ago": {
+    "defaultMessage": "More than 30 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-7-days-ago": {
+    "defaultMessage": "More than 7 days ago"
+  },
+  "inventory.filters.last-seen.options.within-last-24-hours": {
+    "defaultMessage": "Within the last 24 hours"
+  },
+  "inventory.filters.last-seen.placeholder": {
+    "defaultMessage": "Filter by last seen"
+  },
+  "inventory.filters.last-seen.title": {
+    "defaultMessage": "Last seen"
   },
   "inventory.filters.name.chip-title": {
     "defaultMessage": "Display name"
@@ -71,8 +110,23 @@
   "inventory.filters.status.label": {
     "defaultMessage": "Status"
   },
+  "inventory.filters.status.options.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.filters.status.options.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.filters.status.options.stale-warning": {
+    "defaultMessage": "Stale warning"
+  },
   "inventory.filters.status.placeholder": {
     "defaultMessage": "Filter by status"
+  },
+  "inventory.filters.system-type.options.image-based": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.filters.system-type.options.package-based": {
+    "defaultMessage": "Package-based system"
   },
   "inventory.filters.system-type.placeholder": {
     "defaultMessage": "Filter by system type"
@@ -94,6 +148,33 @@
   },
   "inventory.filters.tags.title": {
     "defaultMessage": "Tags"
+  },
+  "inventory.filters.workload.options.ansible-automation-platform": {
+    "defaultMessage": "Ansible Automation Platform"
+  },
+  "inventory.filters.workload.options.crowdstrike": {
+    "defaultMessage": "CrowdStrike"
+  },
+  "inventory.filters.workload.options.ibm-db2": {
+    "defaultMessage": "IBM DB2"
+  },
+  "inventory.filters.workload.options.intersystems": {
+    "defaultMessage": "InterSystems"
+  },
+  "inventory.filters.workload.options.microsoft-sql": {
+    "defaultMessage": "Microsoft SQL"
+  },
+  "inventory.filters.workload.options.oracle-db": {
+    "defaultMessage": "Oracle DB"
+  },
+  "inventory.filters.workload.options.rhel-ai": {
+    "defaultMessage": "RHEL AI"
+  },
+  "inventory.filters.workload.options.sap": {
+    "defaultMessage": "SAP"
+  },
+  "inventory.filters.workload.options.satellite": {
+    "defaultMessage": "Satellite"
   },
   "inventory.filters.workload.placeholder": {
     "defaultMessage": "Filter by workload"

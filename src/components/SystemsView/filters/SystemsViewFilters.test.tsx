@@ -23,6 +23,10 @@ import {
   knownExploitSpec,
 } from './vulnerability/filterDefinitions';
 import { filterCatalog } from './catalog';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../i18n/I18nProvider';
 import { selectLegacyInventoryFilters } from '../../InventoryViews/selectLegacyInventoryFilters';
 import type { FilterSpec } from './types';
 
@@ -56,10 +60,12 @@ const renderFiltersToolbar = (
   resolvedFilters: readonly FilterSpec[],
   initialRoute = '/',
   showFilterGroups = false,
+  messages = englishMessages,
 ) =>
   render(
     <TestWrapper
       client={createTestQueryClient()}
+      messages={messages}
       routerProps={{ initialEntries: [initialRoute] }}
     >
       <FiltersToolbarHarness
@@ -97,6 +103,29 @@ describe('SystemsViewFilters', () => {
     expect(
       screen.queryByRole('menuitem', { name: 'Last seen' }),
     ).not.toBeInTheDocument();
+  });
+
+  it('decorates inventory filter choices in i18n QA mode', async () => {
+    renderFiltersToolbar(
+      [statusSpec],
+      '/',
+      false,
+      decorateEnglishMessages(englishMessages),
+    );
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: '@@@ Status @@@' }));
+    await user.click(screen.getByRole('menuitem', { name: '@@@ Status @@@' }));
+    await user.click(
+      screen.getByRole('button', { name: '@@@ Filter by status @@@' }),
+    );
+
+    expect(
+      await screen.findByRole('menuitem', { name: '@@@ Fresh @@@' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('menuitem', { name: '@@@ Stale warning @@@' }),
+    ).toBeInTheDocument();
   });
 
   it('hides a control when that factory is dropped from the inventory selector', async () => {

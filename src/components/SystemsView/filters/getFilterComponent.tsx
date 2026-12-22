@@ -1,4 +1,4 @@
-import React, { type ReactElement } from 'react';
+import React, { type ReactElement, type ReactNode } from 'react';
 import type { IntlShape } from 'react-intl';
 import { DataViewTextFilter } from '@patternfly/react-data-view';
 import { DataViewCheckboxFilter } from './DataViewCheckboxFilter';
@@ -8,7 +8,7 @@ import {
   DataViewCustomFilter,
   type DataViewCustomFilterProps,
 } from './DataViewCustomFilter';
-import type { BoundFilter, FilterSpec } from './types';
+import type { BoundFilter, FilterMessageDescriptor, FilterSpec } from './types';
 
 /**
  * PatternFly child for `DataViewFilters`. Returns the PF filter element
@@ -40,6 +40,36 @@ export const localizeFilterSpec = (
       title,
       placeholder,
       chipTitle: formatMessage(spec.messages?.chipTitle, spec.chipTitle),
+    };
+  }
+
+  const localizeOption = <
+    T extends {
+      label: ReactNode;
+      message?: FilterMessageDescriptor;
+    },
+  >(
+    option: T,
+  ): T =>
+    option.message
+      ? ({ ...option, label: intl.formatMessage(option.message) } as T)
+      : option;
+
+  if (spec.type === 'date-range') {
+    return {
+      ...spec,
+      title,
+      placeholder,
+      options: spec.options.map(localizeOption),
+    };
+  }
+
+  if ('options' in spec) {
+    return {
+      ...spec,
+      title,
+      placeholder,
+      options: spec.options.map(localizeOption),
     };
   }
 

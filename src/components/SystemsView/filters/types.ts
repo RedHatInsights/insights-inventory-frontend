@@ -23,6 +23,8 @@ export type FilterMessages = {
 export type FilterOption = {
   /** Filter option label */
   label: React.ReactNode;
+  /** Catalog-backed label for this option, when supplied. */
+  message?: FilterMessageDescriptor;
   /** Filter option value */
   value: string;
 };

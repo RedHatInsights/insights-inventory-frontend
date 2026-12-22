@@ -93,6 +93,90 @@ const inventoryFilterMessages = defineMessages({
     id: 'inventory.filters.workload.placeholder',
     defaultMessage: 'Filter by workload',
   },
+  lastSeenTitle: {
+    id: 'inventory.filters.last-seen.title',
+    defaultMessage: 'Last seen',
+  },
+  lastSeenPlaceholder: {
+    id: 'inventory.filters.last-seen.placeholder',
+    defaultMessage: 'Filter by last seen',
+  },
+  statusFresh: {
+    id: 'inventory.filters.status.options.fresh',
+    defaultMessage: 'Fresh',
+  },
+  statusStale: {
+    id: 'inventory.filters.status.options.stale',
+    defaultMessage: 'Stale',
+  },
+  statusStaleWarning: {
+    id: 'inventory.filters.status.options.stale-warning',
+    defaultMessage: 'Stale warning',
+  },
+  dataCollectorInsightsClient: {
+    id: 'inventory.filters.data-collector.options.insights-client',
+    defaultMessage: 'insights-client',
+  },
+  dataCollectorSubscriptionManager: {
+    id: 'inventory.filters.data-collector.options.subscription-manager',
+    defaultMessage: 'subscription-manager',
+  },
+  dataCollectorSatellite: {
+    id: 'inventory.filters.data-collector.options.satellite',
+    defaultMessage: 'Satellite',
+  },
+  dataCollectorDiscovery: {
+    id: 'inventory.filters.data-collector.options.discovery',
+    defaultMessage: 'Discovery',
+  },
+  dataCollectorInsightsClientDisconnected: {
+    id: 'inventory.filters.data-collector.options.insights-client-not-connected',
+    defaultMessage: 'insights-client not connected',
+  },
+  systemTypePackageBased: {
+    id: 'inventory.filters.system-type.options.package-based',
+    defaultMessage: 'Package-based system',
+  },
+  systemTypeImageBased: {
+    id: 'inventory.filters.system-type.options.image-based',
+    defaultMessage: 'Image-based system',
+  },
+  workloadAnsible: {
+    id: 'inventory.filters.workload.options.ansible-automation-platform',
+    defaultMessage: 'Ansible Automation Platform',
+  },
+  workloadCrowdStrike: {
+    id: 'inventory.filters.workload.options.crowdstrike',
+    defaultMessage: 'CrowdStrike',
+  },
+  workloadIbmDb2: {
+    id: 'inventory.filters.workload.options.ibm-db2',
+    defaultMessage: 'IBM DB2',
+  },
+  workloadInterSystems: {
+    id: 'inventory.filters.workload.options.intersystems',
+    defaultMessage: 'InterSystems',
+  },
+  workloadMicrosoftSql: {
+    id: 'inventory.filters.workload.options.microsoft-sql',
+    defaultMessage: 'Microsoft SQL',
+  },
+  workloadOracleDb: {
+    id: 'inventory.filters.workload.options.oracle-db',
+    defaultMessage: 'Oracle DB',
+  },
+  workloadRhelAi: {
+    id: 'inventory.filters.workload.options.rhel-ai',
+    defaultMessage: 'RHEL AI',
+  },
+  workloadSatellite: {
+    id: 'inventory.filters.workload.options.satellite',
+    defaultMessage: 'Satellite',
+  },
+  workloadSap: {
+    id: 'inventory.filters.workload.options.sap',
+    defaultMessage: 'SAP',
+  },
 });
 
 const APP_NAME = 'inventory' as const;
@@ -139,9 +223,21 @@ export const statusSpec: CheckboxFilterSpec = {
   },
   defaultValue: [],
   options: [
-    { label: 'Fresh', value: 'fresh' },
-    { label: 'Stale', value: 'stale' },
-    { label: 'Stale warning', value: 'stale_warning' },
+    {
+      label: 'Fresh',
+      value: 'fresh',
+      message: inventoryFilterMessages.statusFresh,
+    },
+    {
+      label: 'Stale',
+      value: 'stale',
+      message: inventoryFilterMessages.statusStale,
+    },
+    {
+      label: 'Stale warning',
+      value: 'stale_warning',
+      message: inventoryFilterMessages.statusStaleWarning,
+    },
   ],
 };
 
@@ -185,14 +281,28 @@ export const sourceSpec: CheckboxFilterSpec = {
     {
       label: 'insights-client',
       value: 'puptoo',
+      message: inventoryFilterMessages.dataCollectorInsightsClient,
     },
     {
       label: 'subscription-manager',
       value: 'rhsm-conduit',
+      message: inventoryFilterMessages.dataCollectorSubscriptionManager,
     },
-    { label: 'Satellite', value: 'satellite' },
-    { label: 'Discovery', value: 'discovery' },
-    { label: 'insights-client not connected', value: '!puptoo' },
+    {
+      label: 'Satellite',
+      value: 'satellite',
+      message: inventoryFilterMessages.dataCollectorSatellite,
+    },
+    {
+      label: 'Discovery',
+      value: 'discovery',
+      message: inventoryFilterMessages.dataCollectorDiscovery,
+    },
+    {
+      label: 'insights-client not connected',
+      value: '!puptoo',
+      message: inventoryFilterMessages.dataCollectorInsightsClientDisconnected,
+    },
   ],
 };
 
@@ -206,8 +316,16 @@ export const systemTypeSpec: SingleSelectFilterSpec = {
   },
   defaultValue: [],
   options: [
-    { label: 'Package-based system', value: 'conventional' },
-    { label: 'Image-based system', value: 'image' },
+    {
+      label: 'Package-based system',
+      value: 'conventional',
+      message: inventoryFilterMessages.systemTypePackageBased,
+    },
+    {
+      label: 'Image-based system',
+      value: 'image',
+      message: inventoryFilterMessages.systemTypeImageBased,
+    },
   ],
 };
 
@@ -276,6 +394,10 @@ export const lastSeenSpec = dateRangeFilterSpec({
   filterId: 'last_seen',
   title: 'Last seen',
   placeholder: 'Filter by last seen',
+  messages: {
+    title: inventoryFilterMessages.lastSeenTitle,
+    placeholder: inventoryFilterMessages.lastSeenPlaceholder,
+  },
   ouiaId: 'SystemsViewLastSeenFilter',
   options: RELATIVE_DATE_RANGE_OPTIONS,
 });
@@ -320,6 +442,21 @@ export const tagsSpec: CustomFilterSpec<string[]> = {
   },
 };
 
+const workloadOptionMessages = {
+  ansible: inventoryFilterMessages.workloadAnsible,
+  crowdstrike: inventoryFilterMessages.workloadCrowdStrike,
+  ibm_db2: inventoryFilterMessages.workloadIbmDb2,
+  intersystems: inventoryFilterMessages.workloadInterSystems,
+  mssql: inventoryFilterMessages.workloadMicrosoftSql,
+  oracle_db: inventoryFilterMessages.workloadOracleDb,
+  rhel_ai: inventoryFilterMessages.workloadRhelAi,
+  satellite: inventoryFilterMessages.workloadSatellite,
+  sap: inventoryFilterMessages.workloadSap,
+} satisfies Record<
+  (typeof WORKLOAD_FILTER_OPTIONS)[number]['value'],
+  { id: string; defaultMessage: string }
+>;
+
 export const workloadsSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
@@ -329,7 +466,10 @@ export const workloadsSpec: CheckboxFilterSpec = {
     placeholder: inventoryFilterMessages.workloadPlaceholder,
   },
   defaultValue: [],
-  options: [...WORKLOAD_FILTER_OPTIONS],
+  options: WORKLOAD_FILTER_OPTIONS.map((option) => ({
+    ...option,
+    message: workloadOptionMessages[option.value],
+  })),
 };
 
 /** Current inventory toolbar, in display order. */
