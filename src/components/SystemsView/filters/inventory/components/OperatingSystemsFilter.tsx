@@ -1,4 +1,5 @@
 import React, { Ref, useId, useMemo, useState, useRef } from 'react';
+import { useIntl } from 'react-intl';
 import {
   Checkbox,
   Select,
@@ -80,6 +81,7 @@ export const OperatingSystemsFilter = ({
   onChange,
   showCentosOptions = true,
 }: OperatingSystemsFilterProps) => {
+  const intl = useIntl();
   const idPrefix = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -189,11 +191,19 @@ export const OperatingSystemsFilter = ({
         )}
         {isError && !isLoading && (
           <SelectOption isDisabled>
-            Unable to load operating systems
+            {intl.formatMessage({
+              id: 'inventory.filters.operating-systems.error',
+              defaultMessage: 'Unable to load operating systems',
+            })}
           </SelectOption>
         )}
         {!isLoading && !isError && isFetched && groups.length === 0 && (
-          <SelectOption isDisabled>No versions available</SelectOption>
+          <SelectOption isDisabled>
+            {intl.formatMessage({
+              id: 'inventory.filters.operating-systems.empty',
+              defaultMessage: 'No versions available',
+            })}
+          </SelectOption>
         )}
         {!isLoading &&
           !isError &&
@@ -201,7 +211,10 @@ export const OperatingSystemsFilter = ({
           filteredGroups.length === 0 &&
           debouncedSearch && (
             <SelectOption isDisabled>
-              No matching operating systems
+              {intl.formatMessage({
+                id: 'inventory.filters.operating-systems.no-results',
+                defaultMessage: 'No matching operating systems',
+              })}
             </SelectOption>
           )}
         {!isLoading &&

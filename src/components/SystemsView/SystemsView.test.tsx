@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { expect, jest } from '@jest/globals';
 import type { ApiHostGetHostListParams } from '@redhat-cloud-services/host-inventory-client/ApiHostGetHostList';
 import React, { useEffect } from 'react';
-import { IntlProvider } from 'react-intl';
 import { useSearchParams } from 'react-router-dom';
 import {
   SystemsView,
@@ -21,7 +20,10 @@ import type { ColumnSelector } from './columns/resolveColumnSelector';
 import type { FilterSelector } from './filters/resolveFilterSelector';
 import { bindInventoryViewColumns } from './columns/inventoryViewColumns';
 import { selectLegacyInventoryFilters } from '../InventoryViews/selectLegacyInventoryFilters';
-import { englishMessages } from '../../i18n/I18nProvider';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import {
   createTestQueryClient,
@@ -107,26 +109,26 @@ const renderSystemsView = <TFilterParams = unknown,>(
     bulkActions?: readonly ActionSpec<System>[];
     rowActions?: readonly RowAction<System>[];
     exportConfig?: SystemsViewExportConfig<System>;
+    messages?: Record<string, string>;
   },
 ) =>
   render(
-    <IntlProvider locale="en" messages={englishMessages}>
-      <TestWrapper
-        client={client}
-        routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
-      >
-        <RoutePage />
-        <SystemsView
-          queryKeyPrefix={TEST_QUERY_KEY}
-          fetchData={fetchData}
-          columns={selectNameColumn}
-          filters={extra?.filters}
-          bulkActions={extra?.bulkActions}
-          rowActions={extra?.rowActions}
-          exportConfig={extra?.exportConfig}
-        />
-      </TestWrapper>
-    </IntlProvider>,
+    <TestWrapper
+      client={client}
+      messages={extra?.messages ?? englishMessages}
+      routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
+    >
+      <RoutePage />
+      <SystemsView
+        queryKeyPrefix={TEST_QUERY_KEY}
+        fetchData={fetchData}
+        columns={selectNameColumn}
+        filters={extra?.filters}
+        bulkActions={extra?.bulkActions}
+        rowActions={extra?.rowActions}
+        exportConfig={extra?.exportConfig}
+      />
+    </TestWrapper>,
   );
 
 function createPersistentAction(
@@ -156,6 +158,22 @@ describe('SystemsView', () => {
     jest.clearAllMocks();
     localStorage.clear();
     routePage = null;
+  });
+
+  it('decorates per-page options with the active i18n messages', async () => {
+    const user = userEvent.setup();
+    renderSystemsView(() => Promise.resolve(successData), undefined, {
+      messages: decorateEnglishMessages(englishMessages),
+    });
+
+    const toggles = await screen.findAllByRole('button', {
+      name: '@@@ Items per page @@@',
+    });
+    await user.click(toggles[0]);
+
+    expect(
+      await screen.findByRole('menuitem', { name: '10 @@@ per page @@@' }),
+    ).toBeInTheDocument();
   });
 
   it('renders a column when the columns selector includes it', async () => {

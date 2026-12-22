@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { WorkspaceFilter } from './WorkspaceFilter';
 import { UNGROUPED_HOSTS_LABEL } from '../../../constants';
 import {
@@ -23,7 +24,9 @@ const WORKSPACE_FILTER_PLACEHOLDER = 'Filter by workspace';
 
 function renderWorkspaceFilter(props = {}) {
   return render(
-    <WorkspaceFilter placeholder={WORKSPACE_FILTER_PLACEHOLDER} {...props} />,
+    <IntlProvider locale="en">
+      <WorkspaceFilter placeholder={WORKSPACE_FILTER_PLACEHOLDER} {...props} />
+    </IntlProvider>,
   );
 }
 

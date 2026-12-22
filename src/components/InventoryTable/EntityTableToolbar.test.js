@@ -580,7 +580,7 @@ describe('EntityTableToolbar', () => {
         );
         await userEvent.click(
           screen.getByRole('menuitem', {
-            name: /10 per page/i,
+            name: '10 per page',
           }),
         );
         expect(onRefreshData).toHaveBeenCalledWith({ page: 1, per_page: 10 });

@@ -68,6 +68,10 @@ const FooterPagination = ({
           id: 'inventory.table.pagination.items-per-page',
           defaultMessage: 'Items per page',
         }),
+        perPageSuffix: intl.formatMessage({
+          id: 'inventory.table.pagination.per-page-suffix',
+          defaultMessage: 'per page',
+        }),
       }}
       ouiaId={ouiaId}
       {...paginationProps}

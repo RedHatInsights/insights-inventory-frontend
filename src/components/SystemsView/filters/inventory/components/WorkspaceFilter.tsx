@@ -18,6 +18,7 @@ import {
   Flex,
   FlexItem,
 } from '@patternfly/react-core';
+import { useIntl } from 'react-intl';
 import { TypeaheadMenuToggle } from '../../TypeaheadMenuToggle';
 import xor from 'lodash/xor';
 import { useDebouncedValue } from '../../../../../Utilities/hooks/useDebouncedValue';
@@ -72,6 +73,7 @@ export const WorkspaceFilter = ({
   onChange,
   valueKey = 'id',
 }: WorkspaceFilterProps) => {
+  const intl = useIntl();
   const dataViewCtx = useContext(DataViewFiltersContext);
   const ungroupedWorkspaceIdHint = dataViewCtx?.ungroupedWorkspaceId;
 
@@ -208,7 +210,10 @@ export const WorkspaceFilter = ({
           )}
           {visibleOptions.length === 0 && !isPending ? (
             <SelectOption isDisabled={true}>
-              No workspaces available
+              {intl.formatMessage({
+                id: 'inventory.filters.workspaces.empty',
+                defaultMessage: 'No workspaces available',
+              })}
             </SelectOption>
           ) : (
             <Fragment>
@@ -238,7 +243,14 @@ export const WorkspaceFilter = ({
                   onClick={onViewMoreClick}
                   itemId={LOADER_ID}
                 >
-                  {isFetching ? <Spinner size="lg" /> : 'Show more'}
+                  {isFetching ? (
+                    <Spinner size="lg" />
+                  ) : (
+                    intl.formatMessage({
+                      id: 'inventory.filters.workspaces.show-more',
+                      defaultMessage: 'Show more',
+                    })
+                  )}
                 </SelectOption>
               )}
             </Fragment>

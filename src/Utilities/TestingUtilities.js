@@ -46,9 +46,10 @@ export const TestWrapper = ({
   path,
   store = mockStore(),
   client = createTestQueryClient(),
+  messages = englishMessages,
 }) => {
   return (
-    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+    <IntlProvider locale="en" defaultLocale="en" messages={messages}>
       <QueryClientWrapper client={client}>
         <MemoryRouter {...routerProps}>
           <Provider store={store}>
@@ -83,4 +84,5 @@ TestWrapper.propTypes = {
   path: PropTypes.string,
   store: PropTypes.any,
   client: PropTypes.object,
+  messages: PropTypes.objectOf(PropTypes.string),
 };

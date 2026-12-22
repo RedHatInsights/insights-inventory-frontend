@@ -38,8 +38,32 @@
   "inventory.access-denied.title": {
     "defaultMessage": "This application requires Inventory permissions"
   },
+  "inventory.filters.operating-systems.empty": {
+    "defaultMessage": "No versions available"
+  },
+  "inventory.filters.operating-systems.error": {
+    "defaultMessage": "Unable to load operating systems"
+  },
+  "inventory.filters.operating-systems.no-results": {
+    "defaultMessage": "No matching operating systems"
+  },
   "inventory.filters.status.label": {
     "defaultMessage": "Status"
+  },
+  "inventory.filters.tags.applicable-count": {
+    "defaultMessage": "Applicable to {count} {count, plural, one {system} other {systems}}."
+  },
+  "inventory.filters.tags.empty": {
+    "defaultMessage": "No tags available"
+  },
+  "inventory.filters.tags.more-available": {
+    "defaultMessage": "{count} more {count, plural, one {tag} other {tags}} available"
+  },
+  "inventory.filters.workspaces.empty": {
+    "defaultMessage": "No workspaces available"
+  },
+  "inventory.filters.workspaces.show-more": {
+    "defaultMessage": "Show more"
   },
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
@@ -109,6 +133,12 @@
   },
   "inventory.systems.columns.infrastructure": {
     "defaultMessage": "Infrastructure"
+  },
+  "inventory.systems.columns.last-seen": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.systems.columns.last-seen.tooltip": {
+    "defaultMessage": "Last seen represents the most recent time a system checked in and uploaded sufficient data for Red Hat Lightspeed analysis. The timestamps may vary between applications as they rely on different data collectors."
   },
   "inventory.systems.columns.manage.description": {
     "defaultMessage": "Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
@@ -220,5 +250,8 @@
   },
   "inventory.table.pagination.items-per-page": {
     "defaultMessage": "Items per page"
+  },
+  "inventory.table.pagination.per-page-suffix": {
+    "defaultMessage": "per page"
   }
 }

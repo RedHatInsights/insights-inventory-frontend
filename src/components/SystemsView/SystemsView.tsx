@@ -196,6 +196,16 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
   exportConfig,
 }: SystemsViewInnerProps<TItem, TFilterParams>) {
   const intl = useIntl();
+  const paginationTitles = {
+    optionsToggleAriaLabel: intl.formatMessage({
+      id: 'inventory.table.pagination.items-per-page',
+      defaultMessage: 'Items per page',
+    }),
+    perPageSuffix: intl.formatMessage({
+      id: 'inventory.table.pagination.per-page-suffix',
+      defaultMessage: 'per page',
+    }),
+  };
   const queryClient = useQueryClient();
   const {
     filters,
@@ -510,7 +520,12 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
                 />
               }
               pagination={
-                <Pagination isCompact itemCount={total} {...pagination} />
+                <Pagination
+                  isCompact
+                  itemCount={total}
+                  {...pagination}
+                  titles={paginationTitles}
+                />
               }
             />
             {/* PF hides the chip row at 0 chips; this row matches that chip-row layout. */}
@@ -535,7 +550,13 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
             )}
             <DataViewToolbar
               ouiaId="systems-view-footer"
-              pagination={<Pagination itemCount={total} {...pagination} />}
+              pagination={
+                <Pagination
+                  itemCount={total}
+                  {...pagination}
+                  titles={paginationTitles}
+                />
+              }
             />
           </PageSection>
         </DataView>
