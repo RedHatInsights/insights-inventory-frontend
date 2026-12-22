@@ -1,5 +1,5 @@
 import 'node-fetch';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import {
   DOWNLOAD_CHECK_INTERVAL,
@@ -195,8 +195,18 @@ describe('useInventoryExport', () => {
       result.current.onSelect(undefined, FORMAT);
 
       await waitFor(() => expect(axiosPostMock).toHaveBeenCalled());
+      await waitFor(() =>
+        expect(notificationMock).toHaveBeenCalledWith({
+          id: 'inventory-export-success',
+          title:
+            'The requested export is being prepared. When ready, the download will start automatically.',
+          variant: 'info',
+        }),
+      );
       jest.clearAllMocks();
-      jest.advanceTimersByTime(DOWNLOAD_CHECK_INTERVAL * 4);
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(DOWNLOAD_CHECK_INTERVAL * 4);
+      });
 
       await waitFor(() =>
         expect(axiosErrorMock).toHaveBeenCalledWith(
