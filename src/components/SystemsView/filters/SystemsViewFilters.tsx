@@ -4,7 +4,7 @@ import DataViewFilters from '@patternfly/react-data-view/dist/cjs/DataViewFilter
 import { useDataViewFiltersContext } from '../DataViewFiltersContext';
 import { getFilterComponent, localizeFilterSpec } from './getFilterComponent';
 import GroupedDataViewFilters from './GroupedDataViewFilters';
-import { toDataViewFilterGroups } from './filterGroups';
+import { APP_GROUP_MESSAGES, toDataViewFilterGroups } from './filterGroups';
 
 export { isToolbarLabel } from './types';
 
@@ -35,7 +35,9 @@ export const SystemsViewFilters = ({
 
   return showFilterGroups ? (
     <GroupedDataViewFilters
-      groups={toDataViewFilterGroups(resolvedFilters)}
+      groups={toDataViewFilterGroups(resolvedFilters, (appName) =>
+        intl.formatMessage(APP_GROUP_MESSAGES[appName]),
+      )}
       onChange={onChange}
       values={filters}
     >

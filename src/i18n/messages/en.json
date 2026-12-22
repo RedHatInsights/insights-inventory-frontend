@@ -433,5 +433,128 @@
   },
   "inventory.table.pagination.per-page-suffix": {
     "defaultMessage": "per page"
+  },
+  "systems.filters.advisor.incident-status.placeholder": {
+    "defaultMessage": "Filter by incidents"
+  },
+  "systems.filters.advisor.incident-status.title": {
+    "defaultMessage": "Incidents"
+  },
+  "systems.filters.advisor.recommendation-severity.placeholder": {
+    "defaultMessage": "Filter by recommendation severity"
+  },
+  "systems.filters.advisor.recommendation-severity.title": {
+    "defaultMessage": "Recommendation severity"
+  },
+  "systems.filters.content.installable-advisory-type.placeholder": {
+    "defaultMessage": "Filter by installable advisory type"
+  },
+  "systems.filters.content.installable-advisory-type.title": {
+    "defaultMessage": "Installable advisory type"
+  },
+  "systems.filters.content.options.bug-fixes": {
+    "defaultMessage": "Bug fixes"
+  },
+  "systems.filters.content.options.enhancements": {
+    "defaultMessage": "Enhancements"
+  },
+  "systems.filters.content.options.other": {
+    "defaultMessage": "Other"
+  },
+  "systems.filters.content.options.security-advisories": {
+    "defaultMessage": "Security advisories"
+  },
+  "systems.filters.content.template.placeholder": {
+    "defaultMessage": "Filter by template"
+  },
+  "systems.filters.content.template.title": {
+    "defaultMessage": "Template"
+  },
+  "systems.filters.groups.advisor": {
+    "defaultMessage": "Advisor"
+  },
+  "systems.filters.groups.compliance": {
+    "defaultMessage": "Compliance"
+  },
+  "systems.filters.groups.content": {
+    "defaultMessage": "Content"
+  },
+  "systems.filters.groups.inventory": {
+    "defaultMessage": "Inventory"
+  },
+  "systems.filters.groups.malware": {
+    "defaultMessage": "Malware"
+  },
+  "systems.filters.groups.remediations": {
+    "defaultMessage": "Remediations"
+  },
+  "systems.filters.groups.tags": {
+    "defaultMessage": "Tags"
+  },
+  "systems.filters.groups.vulnerability": {
+    "defaultMessage": "Vulnerability"
+  },
+  "systems.filters.malware.last-scan-result.placeholder": {
+    "defaultMessage": "Filter by last scan result"
+  },
+  "systems.filters.malware.last-scan-result.title": {
+    "defaultMessage": "Last scan result"
+  },
+  "systems.filters.malware.last-scan.placeholder": {
+    "defaultMessage": "Filter by last scan"
+  },
+  "systems.filters.malware.last-scan.title": {
+    "defaultMessage": "Last scan"
+  },
+  "systems.filters.malware.options.matches-found": {
+    "defaultMessage": "Matches found"
+  },
+  "systems.filters.malware.options.no-matches-found": {
+    "defaultMessage": "No matches found"
+  },
+  "systems.filters.malware.options.not-scanned": {
+    "defaultMessage": "Not scanned"
+  },
+  "systems.filters.options.critical": {
+    "defaultMessage": "Critical"
+  },
+  "systems.filters.options.important": {
+    "defaultMessage": "Important"
+  },
+  "systems.filters.options.low": {
+    "defaultMessage": "Low"
+  },
+  "systems.filters.options.moderate": {
+    "defaultMessage": "Moderate"
+  },
+  "systems.filters.options.not-analyzed": {
+    "defaultMessage": "Not analyzed"
+  },
+  "systems.filters.options.not-evaluated": {
+    "defaultMessage": "Not evaluated"
+  },
+  "systems.filters.options.not-present": {
+    "defaultMessage": "Not present"
+  },
+  "systems.filters.options.present": {
+    "defaultMessage": "Present"
+  },
+  "systems.filters.vulnerability.cve-severity.placeholder": {
+    "defaultMessage": "Filter by CVE severity"
+  },
+  "systems.filters.vulnerability.cve-severity.title": {
+    "defaultMessage": "CVE severity"
+  },
+  "systems.filters.vulnerability.known-exploit.placeholder": {
+    "defaultMessage": "Filter by known exploit"
+  },
+  "systems.filters.vulnerability.known-exploit.title": {
+    "defaultMessage": "Known exploit"
+  },
+  "systems.filters.vulnerability.security-rule.placeholder": {
+    "defaultMessage": "Filter by CVEs with security rules"
+  },
+  "systems.filters.vulnerability.security-rule.title": {
+    "defaultMessage": "CVEs with security rules"
   }
 }

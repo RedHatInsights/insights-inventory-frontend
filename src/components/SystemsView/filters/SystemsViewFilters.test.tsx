@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, jest } from '@jest/globals';
+import { createIntl } from 'react-intl';
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataViewToolbar } from '@patternfly/react-data-view/dist/dynamic/DataViewToolbar';
@@ -17,10 +18,16 @@ import {
   lastSeenSpec,
   statusSpec,
 } from './inventory/filterDefinitions';
-import { recommendationSeveritySpec } from './advisor/filterDefinitions';
+import {
+  advisorFilterSpecs,
+  recommendationSeveritySpec,
+} from './advisor/filterDefinitions';
+import { contentFilterSpecs } from './content/filterDefinitions';
+import { malwareFilterSpecs } from './malware/filterDefinitions';
 import {
   cveSeveritySpec,
   knownExploitSpec,
+  vulnerabilityFilterSpecs,
 } from './vulnerability/filterDefinitions';
 import { filterCatalog } from './catalog';
 import {
@@ -29,6 +36,7 @@ import {
 } from '../../../i18n/I18nProvider';
 import { selectLegacyInventoryFilters } from '../../InventoryViews/selectLegacyInventoryFilters';
 import type { FilterSpec } from './types';
+import { localizeFilterSpec } from './getFilterComponent';
 
 jest.mock('../../../Utilities/hooks/useConditionalRBAC', () => ({
   useConditionalRBAC: jest.fn(() => ({ hasAccess: true, isOrgAdmin: false })),
@@ -79,7 +87,8 @@ const renderFiltersToolbar = (
 const renderGroupedToolbar = (
   resolvedFilters: readonly FilterSpec[],
   initialRoute = '/',
-) => renderFiltersToolbar(resolvedFilters, initialRoute, true);
+  messages = englishMessages,
+) => renderFiltersToolbar(resolvedFilters, initialRoute, true, messages);
 
 describe('SystemsViewFilters', () => {
   it('renders only the passed specs, in array order', async () => {
@@ -126,6 +135,78 @@ describe('SystemsViewFilters', () => {
     expect(
       screen.getByRole('menuitem', { name: '@@@ Stale warning @@@' }),
     ).toBeInTheDocument();
+  });
+
+  it('decorates service group headings and filter choices in i18n QA mode', async () => {
+    renderGroupedToolbar(
+      [cveSeveritySpec, hostnameSpec, recommendationSeveritySpec],
+      '/',
+      decorateEnglishMessages(englishMessages),
+    );
+
+    const user = userEvent.setup();
+    await user.click(
+      screen.getByRole('button', { name: '@@@ CVE severity @@@' }),
+    );
+
+    expect(
+      screen.getAllByRole('heading').map((heading) => heading.textContent),
+    ).toEqual([
+      '@@@ Inventory @@@',
+      '@@@ Advisor @@@',
+      '@@@ Vulnerability @@@',
+    ]);
+
+    await user.click(
+      screen.getByRole('menuitem', {
+        name: '@@@ Recommendation severity @@@',
+      }),
+    );
+    await user.click(
+      screen.getByRole('button', {
+        name: '@@@ Filter by recommendation severity @@@',
+      }),
+    );
+
+    expect(
+      await screen.findByRole('menuitem', { name: '@@@ Critical @@@' }),
+    ).toBeInTheDocument();
+  });
+
+  it('localizes every service filter title, placeholder, and option', () => {
+    const intl = createIntl({
+      locale: 'en',
+      messages: decorateEnglishMessages(englishMessages),
+    });
+    const serviceSpecs = [
+      ...advisorFilterSpecs,
+      ...contentFilterSpecs,
+      ...malwareFilterSpecs,
+      ...vulnerabilityFilterSpecs,
+    ];
+
+    serviceSpecs.forEach((spec) => {
+      const localized = localizeFilterSpec(spec, intl);
+      if (spec.messages?.title) {
+        expect(localized.title).toBe(
+          `@@@ ${spec.messages.title.defaultMessage} @@@`,
+        );
+      }
+      if (spec.messages?.placeholder) {
+        expect(localized.placeholder).toBe(
+          `@@@ ${spec.messages.placeholder.defaultMessage} @@@`,
+        );
+      }
+      if ('options' in localized) {
+        localized.options.forEach((option) => {
+          if (option.message) {
+            expect(option.label).toBe(
+              `@@@ ${option.message.defaultMessage} @@@`,
+            );
+          }
+        });
+      }
+    });
   });
 
   it('hides a control when that factory is dropped from the inventory selector', async () => {
@@ -263,11 +344,13 @@ describe('SystemsViewFilters', () => {
       const advisorSpec = {
         ...recommendationSeveritySpec,
         title: 'Shared title',
+        messages: undefined,
         placeholder: 'Advisor control',
       };
       const vulnerabilitySpec = {
         ...cveSeveritySpec,
         title: 'Shared title',
+        messages: undefined,
         placeholder: 'Vulnerability control',
       };
       renderGroupedToolbar([advisorSpec, vulnerabilitySpec]);
