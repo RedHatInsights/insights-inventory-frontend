@@ -3,6 +3,21 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import OperatingSystem, { type OperatingSystemValue } from './OperatingSystem';
 import { NOT_AVAILABLE } from '../../CellValue';
+import { TestWrapper } from '../../../../../Utilities/TestingUtilities';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../../../i18n/I18nProvider';
+
+const renderOperatingSystem = (
+  value: OperatingSystemValue | undefined,
+  messages = englishMessages,
+) =>
+  render(
+    <TestWrapper messages={messages}>
+      <OperatingSystem value={value} />
+    </TestWrapper>,
+  );
 
 const rhelOs: OperatingSystemValue = {
   name: 'RHEL',
@@ -17,14 +32,22 @@ const centosOs: OperatingSystemValue = {
 };
 
 describe('OperatingSystem cell', () => {
+  it('decorates the OS accessible label in i18n QA mode', () => {
+    renderOperatingSystem(rhelOs, decorateEnglishMessages(englishMessages));
+
+    expect(
+      screen.getByLabelText('@@@ Formatted OS version @@@'),
+    ).toHaveTextContent('RHEL 8.10');
+  });
+
   it('should show OS version for RHEL', () => {
-    render(<OperatingSystem value={rhelOs} />);
+    renderOperatingSystem(rhelOs);
 
     expect(screen.getByText('RHEL 8.10')).toBeInTheDocument();
   });
 
   it('should show OS version for CentOS Linux', () => {
-    render(<OperatingSystem value={centosOs} />);
+    renderOperatingSystem(centosOs);
 
     expect(screen.getByText('CentOS Linux 7.4')).toBeInTheDocument();
   });
@@ -36,19 +59,19 @@ describe('OperatingSystem cell', () => {
       minor: 4,
     };
 
-    render(<OperatingSystem value={centosStream} />);
+    renderOperatingSystem(centosStream);
 
     expect(screen.getByText('CentOS Stream')).toBeInTheDocument();
   });
 
   it(`should show ${NOT_AVAILABLE} when operating system data is missing`, () => {
-    render(<OperatingSystem value={undefined} />);
+    renderOperatingSystem(undefined);
 
     expect(screen.getByText(NOT_AVAILABLE)).toBeInTheDocument();
   });
 
   it('should show rhsm when name is missing', () => {
-    render(<OperatingSystem value={{ rhsm: '8.10' }} />);
+    renderOperatingSystem({ rhsm: '8.10' });
 
     expect(screen.getByText('8.10')).toBeInTheDocument();
   });

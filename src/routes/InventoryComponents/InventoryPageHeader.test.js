@@ -5,6 +5,12 @@ import '@testing-library/jest-dom';
 import useFeatureFlag from '../../Utilities/useFeatureFlag';
 import InventoryPageHeader from './InventoryPageHeader';
 import { AccountStatContext } from '../../Contexts';
+import I18nProvider from '../../i18n/I18nProvider';
+
+jest.mock('@redhat-cloud-services/frontend-components/useChromeLocale', () => ({
+  __esModule: true,
+  default: () => 'en',
+}));
 
 jest.mock('../../Utilities/useFeatureFlag', () => ({
   __esModule: true,
@@ -29,9 +35,11 @@ const mountWithContext = (
   contextValues = defaultContextValues,
 ) => {
   render(
-    <AccountStatContext.Provider value={{ ...contextValues }}>
-      <InventoryPageHeader {...props} />
-    </AccountStatContext.Provider>,
+    <I18nProvider>
+      <AccountStatContext.Provider value={{ ...contextValues }}>
+        <InventoryPageHeader {...props} />
+      </AccountStatContext.Provider>
+    </I18nProvider>,
   );
 };
 const user = userEvent.setup();

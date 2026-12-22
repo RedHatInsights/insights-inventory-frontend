@@ -1,4 +1,5 @@
 import React, { useMemo, useState, Ref } from 'react';
+import { useIntl } from 'react-intl';
 import {
   MenuToggle,
   TextInputGroup,
@@ -33,6 +34,7 @@ export const TagsFilter = ({
   value = [],
   onChange,
 }: TagsFilterProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search, DEBOUNCE_TIMEOUT_MS);
@@ -126,7 +128,12 @@ export const TagsFilter = ({
           </SelectOption>
         )}
         {tagOptions.length === 0 && !isLoading ? (
-          <SelectOption isDisabled={true}>No tags available</SelectOption>
+          <SelectOption isDisabled={true}>
+            {intl.formatMessage({
+              id: 'inventory.filters.tags.empty',
+              defaultMessage: 'No tags available',
+            })}
+          </SelectOption>
         ) : (
           <>
             {tagOptions.map(([namespace, tags], index) => {
@@ -154,7 +161,14 @@ export const TagsFilter = ({
                             <Tooltip
                               position="right"
                               enableFlip
-                              content={`Applicable to ${tag.count} system${tag.count === 1 ? '' : 's'}.`}
+                              content={intl.formatMessage(
+                                {
+                                  id: 'inventory.filters.tags.applicable-count',
+                                  defaultMessage:
+                                    'Applicable to {count} {count, plural, one {system} other {systems}}.',
+                                },
+                                { count: tag.count },
+                              )}
                             >
                               <Badge isRead>{tag.count}</Badge>
                             </Tooltip>
@@ -178,7 +192,14 @@ export const TagsFilter = ({
                 {isFetching || total == null ? (
                   <Spinner size="lg" />
                 ) : (
-                  `${total - PER_PAGE} more tags available`
+                  intl.formatMessage(
+                    {
+                      id: 'inventory.filters.tags.more-available',
+                      defaultMessage:
+                        '{count} more {count, plural, one {tag} other {tags}} available',
+                    },
+                    { count: total - PER_PAGE },
+                  )
                 )}
               </SelectOption>
             )}

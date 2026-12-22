@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages } from 'react-intl';
 import WorkspaceFilter, {
   WorkspaceNameFilter,
   type WorkspaceFilterValueKey,
@@ -29,6 +30,119 @@ import {
   type TextFilterSpec,
 } from '../types';
 
+const inventoryFilterMessages = defineMessages({
+  nameTitle: { id: 'inventory.filters.name.title', defaultMessage: 'Name' },
+  nameChipTitle: {
+    id: 'inventory.filters.name.chip-title',
+    defaultMessage: 'Display name',
+  },
+  namePlaceholder: {
+    id: 'inventory.filters.name.placeholder',
+    defaultMessage: 'Filter by name',
+  },
+  statusTitle: {
+    id: 'inventory.filters.status.label',
+    defaultMessage: 'Status',
+  },
+  statusPlaceholder: {
+    id: 'inventory.filters.status.placeholder',
+    defaultMessage: 'Filter by status',
+  },
+  operatingSystemTitle: {
+    id: 'inventory.filters.operating-system.title',
+    defaultMessage: 'Operating system',
+  },
+  operatingSystemPlaceholder: {
+    id: 'inventory.filters.operating-system.placeholder',
+    defaultMessage: 'Filter by operating system',
+  },
+  dataCollectorTitle: {
+    id: 'inventory.filters.data-collector.title',
+    defaultMessage: 'Data collector',
+  },
+  dataCollectorPlaceholder: {
+    id: 'inventory.filters.data-collector.placeholder',
+    defaultMessage: 'Filter by data collector',
+  },
+  systemTypeTitle: {
+    id: 'inventory.filters.system-type.title',
+    defaultMessage: 'System type',
+  },
+  systemTypePlaceholder: {
+    id: 'inventory.filters.system-type.placeholder',
+    defaultMessage: 'Filter by system type',
+  },
+  workspaceTitle: {
+    id: 'inventory.filters.workspace.title',
+    defaultMessage: 'Workspace',
+  },
+  workspacePlaceholder: {
+    id: 'inventory.filters.workspace.placeholder',
+    defaultMessage: 'Filter by workspace',
+  },
+  tagsTitle: { id: 'inventory.filters.tags.title', defaultMessage: 'Tags' },
+  tagsPlaceholder: {
+    id: 'inventory.filters.tags.placeholder',
+    defaultMessage: 'Filter by tags',
+  },
+  workloadTitle: {
+    id: 'inventory.filters.workload.title',
+    defaultMessage: 'Workload',
+  },
+  workloadPlaceholder: {
+    id: 'inventory.filters.workload.placeholder',
+    defaultMessage: 'Filter by workload',
+  },
+  lastSeenTitle: {
+    id: 'inventory.filters.last-seen.title',
+    defaultMessage: 'Last seen',
+  },
+  lastSeenPlaceholder: {
+    id: 'inventory.filters.last-seen.placeholder',
+    defaultMessage: 'Filter by last seen',
+  },
+  statusFresh: {
+    id: 'inventory.filters.status.options.fresh',
+    defaultMessage: 'Fresh',
+  },
+  statusStale: {
+    id: 'inventory.filters.status.options.stale',
+    defaultMessage: 'Stale',
+  },
+  statusStaleWarning: {
+    id: 'inventory.filters.status.options.stale-warning',
+    defaultMessage: 'Stale warning',
+  },
+  dataCollectorInsightsClient: {
+    id: 'inventory.filters.data-collector.options.insights-client',
+    defaultMessage: 'insights-client',
+  },
+  dataCollectorSubscriptionManager: {
+    id: 'inventory.filters.data-collector.options.subscription-manager',
+    defaultMessage: 'subscription-manager',
+  },
+  dataCollectorSatellite: {
+    id: 'inventory.filters.data-collector.options.satellite',
+    defaultMessage: 'Satellite',
+  },
+  dataCollectorDiscovery: {
+    id: 'inventory.filters.data-collector.options.discovery',
+    defaultMessage: 'Discovery',
+  },
+  dataCollectorInsightsClientDisconnected: {
+    id: 'inventory.filters.data-collector.options.insights-client-not-connected',
+    defaultMessage: 'insights-client not connected',
+  },
+  systemTypePackageBased: {
+    id: 'inventory.filters.system-type.options.package-based',
+    defaultMessage: 'Package-based system',
+  },
+  systemTypeImageBased: {
+    id: 'inventory.filters.system-type.options.image-based',
+    defaultMessage: 'Image-based system',
+  },
+});
+
 const APP_NAME = 'inventory' as const;
 
 const WorkspaceChip = ({ id }: { id: string }) => {
@@ -54,10 +168,12 @@ export const hostnameSpec: TextFilterSpec = {
   type: 'text',
   appName: APP_NAME,
   filterId: 'hostname_or_id',
-  title: 'Name',
+  messages: {
+    title: inventoryFilterMessages.nameTitle,
+    chipTitle: inventoryFilterMessages.nameChipTitle,
+    placeholder: inventoryFilterMessages.namePlaceholder,
+  },
   defaultValue: '',
-  chipTitle: 'Display name',
-  placeholder: 'Filter by name',
   debounceMs: DEBOUNCE_TIMEOUT_MS,
 };
 
@@ -65,13 +181,27 @@ export const statusSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
   filterId: 'status',
-  title: 'Status',
+  messages: {
+    title: inventoryFilterMessages.statusTitle,
+    placeholder: inventoryFilterMessages.statusPlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by status',
   options: [
-    { label: 'Fresh', value: 'fresh' },
-    { label: 'Stale', value: 'stale' },
-    { label: 'Stale warning', value: 'stale_warning' },
+    {
+      label: 'Fresh',
+      value: 'fresh',
+      message: inventoryFilterMessages.statusFresh,
+    },
+    {
+      label: 'Stale',
+      value: 'stale',
+      message: inventoryFilterMessages.statusStale,
+    },
+    {
+      label: 'Stale warning',
+      value: 'stale_warning',
+      message: inventoryFilterMessages.statusStaleWarning,
+    },
   ],
 };
 
@@ -79,9 +209,11 @@ export const operatingSystemSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
   appName: APP_NAME,
   filterId: 'operating_system',
-  title: 'Operating system',
+  messages: {
+    title: inventoryFilterMessages.operatingSystemTitle,
+    placeholder: inventoryFilterMessages.operatingSystemPlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by operating system',
   ouiaId: 'SystemsViewOperatingSystemsFilter',
   filterComponent: OperatingSystemsFilter,
   createLabel: (value, title) =>
@@ -104,21 +236,37 @@ export const sourceSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
   filterId: 'source',
-  title: 'Data collector',
+  messages: {
+    title: inventoryFilterMessages.dataCollectorTitle,
+    placeholder: inventoryFilterMessages.dataCollectorPlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by data collector',
   options: [
     {
       label: 'insights-client',
       value: 'puptoo',
+      message: inventoryFilterMessages.dataCollectorInsightsClient,
     },
     {
       label: 'subscription-manager',
       value: 'rhsm-conduit',
+      message: inventoryFilterMessages.dataCollectorSubscriptionManager,
     },
-    { label: 'Satellite', value: 'satellite' },
-    { label: 'Discovery', value: 'discovery' },
-    { label: 'insights-client not connected', value: '!puptoo' },
+    {
+      label: 'Satellite',
+      value: 'satellite',
+      message: inventoryFilterMessages.dataCollectorSatellite,
+    },
+    {
+      label: 'Discovery',
+      value: 'discovery',
+      message: inventoryFilterMessages.dataCollectorDiscovery,
+    },
+    {
+      label: 'insights-client not connected',
+      value: '!puptoo',
+      message: inventoryFilterMessages.dataCollectorInsightsClientDisconnected,
+    },
   ],
 };
 
@@ -126,12 +274,22 @@ export const systemTypeSpec: SingleSelectFilterSpec = {
   type: 'single-select',
   appName: APP_NAME,
   filterId: 'system_type',
-  title: 'System type',
+  messages: {
+    title: inventoryFilterMessages.systemTypeTitle,
+    placeholder: inventoryFilterMessages.systemTypePlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by system type',
   options: [
-    { label: 'Package-based system', value: 'conventional' },
-    { label: 'Image-based system', value: 'image' },
+    {
+      label: 'Package-based system',
+      value: 'conventional',
+      message: inventoryFilterMessages.systemTypePackageBased,
+    },
+    {
+      label: 'Image-based system',
+      value: 'image',
+      message: inventoryFilterMessages.systemTypeImageBased,
+    },
   ],
 };
 
@@ -155,9 +313,11 @@ export const workspaceSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
   appName: APP_NAME,
   filterId: SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM,
-  title: 'Workspace',
+  messages: {
+    title: inventoryFilterMessages.workspaceTitle,
+    placeholder: inventoryFilterMessages.workspacePlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by workspace',
   ouiaId: 'SystemsViewWorkspaceFilter',
   filterComponent: WorkspaceFilter,
   createLabel: (value) =>
@@ -172,9 +332,11 @@ const workspaceNameSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
   appName: APP_NAME,
   filterId: SYSTEMS_VIEW_WORKSPACE_NAME_FILTER_PARAM,
-  title: 'Workspace',
+  messages: {
+    title: inventoryFilterMessages.workspaceTitle,
+    placeholder: inventoryFilterMessages.workspacePlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by workspace',
   ouiaId: 'SystemsViewWorkspaceNameFilter',
   filterComponent: WorkspaceNameFilter,
   createLabel: (value) =>
@@ -196,6 +358,10 @@ export const lastSeenSpec = dateRangeFilterSpec({
   filterId: 'last_seen',
   title: 'Last seen',
   placeholder: 'Filter by last seen',
+  messages: {
+    title: inventoryFilterMessages.lastSeenTitle,
+    placeholder: inventoryFilterMessages.lastSeenPlaceholder,
+  },
   ouiaId: 'SystemsViewLastSeenFilter',
   options: RELATIVE_DATE_RANGE_OPTIONS,
 });
@@ -204,9 +370,11 @@ export const tagsSpec: CustomFilterSpec<string[]> = {
   type: 'custom',
   appName: APP_NAME,
   filterId: 'tags',
-  title: 'Tags',
+  messages: {
+    title: inventoryFilterMessages.tagsTitle,
+    placeholder: inventoryFilterMessages.tagsPlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by tags',
   ouiaId: 'SystemsViewTagsFilter',
   isMultiGroup: true,
   filterComponent: TagsFilter,
@@ -242,9 +410,11 @@ export const workloadsSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
   filterId: 'workloads',
-  title: 'Workload',
+  messages: {
+    title: inventoryFilterMessages.workloadTitle,
+    placeholder: inventoryFilterMessages.workloadPlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by workload',
   options: [...WORKLOAD_FILTER_OPTIONS],
 };
 

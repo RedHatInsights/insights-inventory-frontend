@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../i18n/catalog';
 import InventoryGroups from './InventoryGroups';
 
 jest.mock('react-router-dom', () => ({
@@ -35,7 +37,11 @@ jest.mock('../Utilities/useFeatureFlag', () => ({
 
 describe('workspaces route', () => {
   it('renders header and table wrapper', () => {
-    render(<InventoryGroups />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <InventoryGroups />
+      </IntlProvider>,
+    );
 
     screen.getByRole('heading', {
       name: /workspaces/i,
@@ -44,7 +50,11 @@ describe('workspaces route', () => {
   });
 
   it('should contain get help expandable', async () => {
-    render(<InventoryGroups />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <InventoryGroups />
+      </IntlProvider>,
+    );
 
     await userEvent.click(
       screen.getByText(/help get started with new features/i),

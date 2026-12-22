@@ -2,7 +2,9 @@ import React from 'react';
 import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { IntlProvider } from 'react-intl';
 import HostStalenessPopover from './HostStalenessPopover';
+import { englishMessages } from '../../i18n/I18nProvider';
 
 const lifecycleDescriptions = [
   [
@@ -22,7 +24,11 @@ const lifecycleDescriptions = [
 describe('HostStalenessPopover', () => {
   it('shows the literal lifecycle descriptions before the default settings', async () => {
     const user = userEvent.setup();
-    render(<HostStalenessPopover />);
+    render(
+      <IntlProvider locale="en" messages={englishMessages}>
+        <HostStalenessPopover />
+      </IntlProvider>,
+    );
 
     await user.click(
       screen.getByRole('button', { name: 'Organization level popover' }),

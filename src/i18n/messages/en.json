@@ -1,0 +1,644 @@
+{
+  "inventory.about.client-guide-link": {
+    "defaultMessage": "Client configuration guide for Red Hat {platformName}"
+  },
+  "inventory.about.introduction": {
+    "defaultMessage": "Inventory offers a centralized, detailed overview of all systems within your organization, enabling tracking and management of your infrastructure."
+  },
+  "inventory.about.notifications": {
+    "defaultMessage": "To stay informed about changes in your inventory, you can configure notifications for inventory events."
+  },
+  "inventory.about.notifications-guide-link": {
+    "defaultMessage": "Configuring notifications for inventory events"
+  },
+  "inventory.about.open-button-label": {
+    "defaultMessage": "Open Inventory systems popover"
+  },
+  "inventory.about.popover-label": {
+    "defaultMessage": "Inventory popover"
+  },
+  "inventory.about.registration": {
+    "defaultMessage": "To appear in Inventory, systems must first be registered with Red Hat. You can register systems using several methods, including the Red Hat Insights client, Red Hat Satellite, or Red Hat Subscription Manager (RHSM)."
+  },
+  "inventory.about.staleness": {
+    "defaultMessage": "As a systems administrator, you have the flexibility to define when systems are marked as stale, and set the duration for system inactivity before they are automatically removed from the inventory."
+  },
+  "inventory.about.staleness-guide-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.about.title": {
+    "defaultMessage": "About inventory"
+  },
+  "inventory.about.viewing-guide-link": {
+    "defaultMessage": "Viewing and managing system inventory"
+  },
+  "inventory.access-denied.systems-description": {
+    "defaultMessage": "To view the content of this page, you must be granted a minimum of inventory permissions from your Organization Administrator."
+  },
+  "inventory.access-denied.title": {
+    "defaultMessage": "This application requires Inventory permissions"
+  },
+  "inventory.filters.data-collector.options.discovery": {
+    "defaultMessage": "Discovery"
+  },
+  "inventory.filters.data-collector.options.insights-client": {
+    "defaultMessage": "insights-client"
+  },
+  "inventory.filters.data-collector.options.insights-client-not-connected": {
+    "defaultMessage": "insights-client not connected"
+  },
+  "inventory.filters.data-collector.options.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.filters.data-collector.options.subscription-manager": {
+    "defaultMessage": "subscription-manager"
+  },
+  "inventory.filters.data-collector.placeholder": {
+    "defaultMessage": "Filter by data collector"
+  },
+  "inventory.filters.data-collector.title": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.filters.last-seen.options.custom": {
+    "defaultMessage": "Custom"
+  },
+  "inventory.filters.last-seen.options.more-than-1-day-ago": {
+    "defaultMessage": "More than 1 day ago"
+  },
+  "inventory.filters.last-seen.options.more-than-15-days-ago": {
+    "defaultMessage": "More than 15 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-30-days-ago": {
+    "defaultMessage": "More than 30 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-7-days-ago": {
+    "defaultMessage": "More than 7 days ago"
+  },
+  "inventory.filters.last-seen.options.within-last-24-hours": {
+    "defaultMessage": "Within the last 24 hours"
+  },
+  "inventory.filters.last-seen.placeholder": {
+    "defaultMessage": "Filter by last seen"
+  },
+  "inventory.filters.last-seen.title": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.filters.name.chip-title": {
+    "defaultMessage": "Display name"
+  },
+  "inventory.filters.name.placeholder": {
+    "defaultMessage": "Filter by name"
+  },
+  "inventory.filters.name.title": {
+    "defaultMessage": "Name"
+  },
+  "inventory.filters.operating-system.placeholder": {
+    "defaultMessage": "Filter by operating system"
+  },
+  "inventory.filters.operating-system.title": {
+    "defaultMessage": "Operating system"
+  },
+  "inventory.filters.operating-systems.empty": {
+    "defaultMessage": "No versions available"
+  },
+  "inventory.filters.operating-systems.error": {
+    "defaultMessage": "Unable to load operating systems"
+  },
+  "inventory.filters.operating-systems.no-results": {
+    "defaultMessage": "No matching operating systems"
+  },
+  "inventory.filters.status.label": {
+    "defaultMessage": "Status"
+  },
+  "inventory.filters.status.options.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.filters.status.options.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.filters.status.options.stale-warning": {
+    "defaultMessage": "Stale warning"
+  },
+  "inventory.filters.status.placeholder": {
+    "defaultMessage": "Filter by status"
+  },
+  "inventory.filters.system-type.options.image-based": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.filters.system-type.options.package-based": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.filters.system-type.placeholder": {
+    "defaultMessage": "Filter by system type"
+  },
+  "inventory.filters.system-type.title": {
+    "defaultMessage": "System type"
+  },
+  "inventory.filters.tags.applicable-count": {
+    "defaultMessage": "Applicable to {count} {count, plural, one {system} other {systems}}."
+  },
+  "inventory.filters.tags.empty": {
+    "defaultMessage": "No tags available"
+  },
+  "inventory.filters.tags.more-available": {
+    "defaultMessage": "{count} more {count, plural, one {tag} other {tags}} available"
+  },
+  "inventory.filters.tags.placeholder": {
+    "defaultMessage": "Filter by tags"
+  },
+  "inventory.filters.tags.title": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.filters.workload.options.ansible-automation-platform": {
+    "defaultMessage": "Ansible Automation Platform"
+  },
+  "inventory.filters.workload.options.crowdstrike": {
+    "defaultMessage": "CrowdStrike"
+  },
+  "inventory.filters.workload.options.ibm-db2": {
+    "defaultMessage": "IBM DB2"
+  },
+  "inventory.filters.workload.options.intersystems": {
+    "defaultMessage": "InterSystems"
+  },
+  "inventory.filters.workload.options.microsoft-sql": {
+    "defaultMessage": "Microsoft SQL"
+  },
+  "inventory.filters.workload.options.oracle-db": {
+    "defaultMessage": "Oracle DB"
+  },
+  "inventory.filters.workload.options.rhel-ai": {
+    "defaultMessage": "RHEL AI"
+  },
+  "inventory.filters.workload.options.sap": {
+    "defaultMessage": "SAP"
+  },
+  "inventory.filters.workload.options.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.filters.workload.placeholder": {
+    "defaultMessage": "Filter by workload"
+  },
+  "inventory.filters.workload.title": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.filters.workspace.placeholder": {
+    "defaultMessage": "Filter by workspace"
+  },
+  "inventory.filters.workspace.title": {
+    "defaultMessage": "Workspace"
+  },
+  "inventory.filters.workspaces.empty": {
+    "defaultMessage": "No workspaces available"
+  },
+  "inventory.filters.workspaces.show-more": {
+    "defaultMessage": "Show more"
+  },
+  "inventory.outage.title": {
+    "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
+  },
+  "inventory.staleness.description.deletion": {
+    "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
+  },
+  "inventory.staleness.description.fresh": {
+    "defaultMessage": "The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations."
+  },
+  "inventory.staleness.description.stale": {
+    "defaultMessage": "The system has not been reported to the inventory application for some time. This can occur due to inactivity, lack of updates, disconnection, or decommissioning without proper retirement."
+  },
+  "inventory.staleness.description.stale-warning": {
+    "defaultMessage": "The system has not been reported to the inventory application and is flagged for automatic deletion. Once deleted, the system will no longer appear in inventory and analysis results will no longer be available."
+  },
+  "inventory.staleness.popover.aria-label": {
+    "defaultMessage": "Organization level popover"
+  },
+  "inventory.staleness.popover.default-deletion": {
+    "defaultMessage": "- Systems are deleted after 30 days since last check-in."
+  },
+  "inventory.staleness.popover.default-settings": {
+    "defaultMessage": "Default settings:"
+  },
+  "inventory.staleness.popover.default-stale": {
+    "defaultMessage": "- Systems are marked as stale after 1 day since last check-in."
+  },
+  "inventory.staleness.popover.default-stale-warning": {
+    "defaultMessage": "- Systems are marked as stale warning after 7 days since last check-in."
+  },
+  "inventory.staleness.popover.documentation-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.staleness.popover.introduction": {
+    "defaultMessage": "Configure how long systems can go without checking in before they are flagged or removed from your inventory. These settings apply to all systems in your organization."
+  },
+  "inventory.staleness.popover.lifecycle-states": {
+    "defaultMessage": "System lifecycle states"
+  },
+  "inventory.staleness.popover.title": {
+    "defaultMessage": "About system staleness and deletion"
+  },
+  "inventory.staleness.status.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.staleness.status.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.staleness.status.stale-warning": {
+    "defaultMessage": "Stale warning"
+  },
+  "inventory.systems.actions.delete.failed.title": {
+    "defaultMessage": "System(s) failed to be removed from Inventory"
+  },
+  "inventory.systems.actions.delete.finished.description": {
+    "defaultMessage": "{displayName} has been successfully removed."
+  },
+  "inventory.systems.actions.delete.finished.plural-description": {
+    "defaultMessage": "{count, plural, one {# system has been successfully removed.} other {# systems have been successfully removed.}}"
+  },
+  "inventory.systems.actions.delete.finished.title": {
+    "defaultMessage": "Delete operation finished"
+  },
+  "inventory.systems.actions.delete.initiated.description": {
+    "defaultMessage": "Removal of {displayName} started."
+  },
+  "inventory.systems.actions.delete.initiated.plural-description": {
+    "defaultMessage": "Removal of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.delete.initiated.title": {
+    "defaultMessage": "Delete operation initiated"
+  },
+  "inventory.systems.actions.delete.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to delete."
+  },
+  "inventory.systems.actions.generic-system": {
+    "defaultMessage": "system"
+  },
+  "inventory.systems.actions.manage-columns": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.actions.no-systems-selected.title": {
+    "defaultMessage": "No systems selected"
+  },
+  "inventory.systems.actions.overflow.aria-label": {
+    "defaultMessage": "Actions overflow menu"
+  },
+  "inventory.systems.actions.patch.failed.title": {
+    "defaultMessage": "Display name failed to be changed"
+  },
+  "inventory.systems.actions.patch.finished.description": {
+    "defaultMessage": "Display name has been changed to {displayName}"
+  },
+  "inventory.systems.actions.patch.finished.title": {
+    "defaultMessage": "Edit display name operation finished"
+  },
+  "inventory.systems.actions.patch.initiated.description": {
+    "defaultMessage": "Edit of {displayName} started."
+  },
+  "inventory.systems.actions.patch.initiated.plural-description": {
+    "defaultMessage": "Edit of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.patch.initiated.title": {
+    "defaultMessage": "Edit display name operation initiated"
+  },
+  "inventory.systems.actions.patch.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to patch."
+  },
+  "inventory.systems.actions.request-failed.description": {
+    "defaultMessage": "There was an error processing the request. Please try again."
+  },
+  "inventory.systems.cells.data-collector.aria-label": {
+    "defaultMessage": "Data collectors"
+  },
+  "inventory.systems.cells.data-collector.not-available": {
+    "defaultMessage": "Data collector information is not available for this system"
+  },
+  "inventory.systems.cells.display-name.image-mode.aria-label": {
+    "defaultMessage": "Image mode icon"
+  },
+  "inventory.systems.cells.display-name.image-mode.description": {
+    "defaultMessage": "Image mode for Red Hat Enterprise Linux is a container-native approach that uses the same bits but delivers them as a container image. Updates are immutable and the experience is very close to running a containerized application."
+  },
+  "inventory.systems.cells.display-name.image-mode.title": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.systems.cells.display-name.not-available": {
+    "defaultMessage": "Display name data is not available for this system"
+  },
+  "inventory.systems.cells.display-name.package-mode.aria-label": {
+    "defaultMessage": "Package mode icon"
+  },
+  "inventory.systems.cells.display-name.package-mode.description": {
+    "defaultMessage": "Package mode is a familiar RHEL experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many."
+  },
+  "inventory.systems.cells.display-name.package-mode.title": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.systems.cells.last-seen.not-available": {
+    "defaultMessage": "Last seen date is not available for this system"
+  },
+  "inventory.systems.cells.last-seen.tooltip-prefix": {
+    "defaultMessage": "Last seen:"
+  },
+  "inventory.systems.cells.operating-system.aria-label": {
+    "defaultMessage": "Formatted OS version"
+  },
+  "inventory.systems.cells.operating-system.not-available": {
+    "defaultMessage": "Operating system data is not available for this system"
+  },
+  "inventory.systems.cells.workload.aria-label": {
+    "defaultMessage": "Workloads"
+  },
+  "inventory.systems.cells.workload.empty": {
+    "defaultMessage": "No workloads are present for this system"
+  },
+  "inventory.systems.cells.workload.not-available": {
+    "defaultMessage": "Workload data is not available for this system"
+  },
+  "inventory.systems.columns.add-tag": {
+    "defaultMessage": "Add column"
+  },
+  "inventory.systems.columns.created": {
+    "defaultMessage": "Created"
+  },
+  "inventory.systems.columns.data-collector": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.systems.columns.infrastructure": {
+    "defaultMessage": "Infrastructure"
+  },
+  "inventory.systems.columns.last-seen": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.systems.columns.last-seen.tooltip": {
+    "defaultMessage": "Last seen represents the most recent time a system checked in and uploaded sufficient data for Red Hat Lightspeed analysis. The timestamps may vary between applications as they rely on different data collectors."
+  },
+  "inventory.systems.columns.manage.description": {
+    "defaultMessage": "Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
+  },
+  "inventory.systems.columns.manage.title": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.columns.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.columns.os": {
+    "defaultMessage": "OS"
+  },
+  "inventory.systems.columns.status": {
+    "defaultMessage": "Status"
+  },
+  "inventory.systems.columns.tags": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.systems.columns.vendor": {
+    "defaultMessage": "Vendor"
+  },
+  "inventory.systems.columns.workload": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.systems.columns.workspace": {
+    "defaultMessage": "Workspace"
+  },
+  "inventory.systems.export.all.csv": {
+    "defaultMessage": "Export all systems to CSV"
+  },
+  "inventory.systems.export.all.json": {
+    "defaultMessage": "Export all systems to JSON"
+  },
+  "inventory.systems.export.aria-label": {
+    "defaultMessage": "Export"
+  },
+  "inventory.systems.export.csv": {
+    "defaultMessage": "Export to CSV"
+  },
+  "inventory.systems.export.downloading.title": {
+    "defaultMessage": "Downloading export"
+  },
+  "inventory.systems.export.failure.description": {
+    "defaultMessage": "Reinitiate this export to try again."
+  },
+  "inventory.systems.export.failure.title": {
+    "defaultMessage": "Couldn’t download export"
+  },
+  "inventory.systems.export.json": {
+    "defaultMessage": "Export to JSON"
+  },
+  "inventory.systems.export.preparing.description": {
+    "defaultMessage": "Once complete, your download will start automatically."
+  },
+  "inventory.systems.export.preparing.title": {
+    "defaultMessage": "Preparing export"
+  },
+  "inventory.systems.page-title": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.systems.status.unavailable": {
+    "defaultMessage": "Status data is not available for this system"
+  },
+  "inventory.systems.table.aria-label": {
+    "defaultMessage": "Systems table"
+  },
+  "inventory.systems.table.reset-filters": {
+    "defaultMessage": "Reset filters"
+  },
+  "inventory.systems.tags-modal.apply": {
+    "defaultMessage": "Apply"
+  },
+  "inventory.systems.tags-modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.systems.tags-modal.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.systems.tags-modal.column.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.tags-modal.column.source": {
+    "defaultMessage": "Tag source"
+  },
+  "inventory.systems.tags-modal.column.value": {
+    "defaultMessage": "Value"
+  },
+  "inventory.systems.tags-modal.load-error.body": {
+    "defaultMessage": "There was an error retrieving tags. Check your connection and try again."
+  },
+  "inventory.systems.tags-modal.load-error.title": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags-modal.search.aria-label": {
+    "defaultMessage": "Tags search input"
+  },
+  "inventory.systems.tags-modal.search.placeholder": {
+    "defaultMessage": "Filter tags"
+  },
+  "inventory.systems.tags-modal.table.aria-label": {
+    "defaultMessage": "Tags table"
+  },
+  "inventory.systems.tags-modal.title": {
+    "defaultMessage": "All tags in inventory"
+  },
+  "inventory.systems.tags.add-column.aria-label": {
+    "defaultMessage": "Add tag as a column"
+  },
+  "inventory.systems.tags.add-column.placeholder": {
+    "defaultMessage": "Add tag as a column..."
+  },
+  "inventory.systems.tags.load-error": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags.no-matches": {
+    "defaultMessage": "No matching tags"
+  },
+  "inventory.systems.toggle.aria-label": {
+    "defaultMessage": "Inventory content toggle"
+  },
+  "inventory.systems.toggle.images": {
+    "defaultMessage": "View by images"
+  },
+  "inventory.systems.toggle.systems": {
+    "defaultMessage": "View by systems"
+  },
+  "inventory.systems.toggle.view-by": {
+    "defaultMessage": "View by"
+  },
+  "inventory.table.empty.clear-filters": {
+    "defaultMessage": "Clear all filters"
+  },
+  "inventory.table.empty.instructions": {
+    "defaultMessage": "To continue, edit your filter settings and try again"
+  },
+  "inventory.table.empty.title": {
+    "defaultMessage": "No matching {entities, select, systems {systems} workspaces {workspaces} tags {tags} images {images} other {items}} found"
+  },
+  "inventory.table.pagination.items-per-page": {
+    "defaultMessage": "Items per page"
+  },
+  "inventory.table.pagination.of": {
+    "defaultMessage": "of"
+  },
+  "inventory.table.pagination.per-page-suffix": {
+    "defaultMessage": "per page"
+  },
+  "systems.filters.advisor.incident-status.placeholder": {
+    "defaultMessage": "Filter by incidents"
+  },
+  "systems.filters.advisor.incident-status.title": {
+    "defaultMessage": "Incidents"
+  },
+  "systems.filters.advisor.recommendation-severity.placeholder": {
+    "defaultMessage": "Filter by recommendation severity"
+  },
+  "systems.filters.advisor.recommendation-severity.title": {
+    "defaultMessage": "Recommendation severity"
+  },
+  "systems.filters.content.installable-advisory-type.placeholder": {
+    "defaultMessage": "Filter by installable advisory type"
+  },
+  "systems.filters.content.installable-advisory-type.title": {
+    "defaultMessage": "Installable advisory type"
+  },
+  "systems.filters.content.options.bug-fixes": {
+    "defaultMessage": "Bug fixes"
+  },
+  "systems.filters.content.options.enhancements": {
+    "defaultMessage": "Enhancements"
+  },
+  "systems.filters.content.options.other": {
+    "defaultMessage": "Other"
+  },
+  "systems.filters.content.options.security-advisories": {
+    "defaultMessage": "Security advisories"
+  },
+  "systems.filters.content.template.placeholder": {
+    "defaultMessage": "Filter by template"
+  },
+  "systems.filters.content.template.title": {
+    "defaultMessage": "Template"
+  },
+  "systems.filters.groups.advisor": {
+    "defaultMessage": "Advisor"
+  },
+  "systems.filters.groups.compliance": {
+    "defaultMessage": "Compliance"
+  },
+  "systems.filters.groups.content": {
+    "defaultMessage": "Content"
+  },
+  "systems.filters.groups.inventory": {
+    "defaultMessage": "Inventory"
+  },
+  "systems.filters.groups.malware": {
+    "defaultMessage": "Malware"
+  },
+  "systems.filters.groups.remediations": {
+    "defaultMessage": "Remediations"
+  },
+  "systems.filters.groups.tags": {
+    "defaultMessage": "Tags"
+  },
+  "systems.filters.groups.vulnerability": {
+    "defaultMessage": "Vulnerability"
+  },
+  "systems.filters.malware.last-scan-result.placeholder": {
+    "defaultMessage": "Filter by last scan result"
+  },
+  "systems.filters.malware.last-scan-result.title": {
+    "defaultMessage": "Last scan result"
+  },
+  "systems.filters.malware.last-scan.placeholder": {
+    "defaultMessage": "Filter by last scan"
+  },
+  "systems.filters.malware.last-scan.title": {
+    "defaultMessage": "Last scan"
+  },
+  "systems.filters.malware.options.matches-found": {
+    "defaultMessage": "Matches found"
+  },
+  "systems.filters.malware.options.no-matches-found": {
+    "defaultMessage": "No matches found"
+  },
+  "systems.filters.malware.options.not-scanned": {
+    "defaultMessage": "Not scanned"
+  },
+  "systems.filters.options.critical": {
+    "defaultMessage": "Critical"
+  },
+  "systems.filters.options.important": {
+    "defaultMessage": "Important"
+  },
+  "systems.filters.options.low": {
+    "defaultMessage": "Low"
+  },
+  "systems.filters.options.moderate": {
+    "defaultMessage": "Moderate"
+  },
+  "systems.filters.options.not-analyzed": {
+    "defaultMessage": "Not analyzed"
+  },
+  "systems.filters.options.not-evaluated": {
+    "defaultMessage": "Not evaluated"
+  },
+  "systems.filters.options.not-present": {
+    "defaultMessage": "Not present"
+  },
+  "systems.filters.options.present": {
+    "defaultMessage": "Present"
+  },
+  "systems.filters.vulnerability.cve-severity.placeholder": {
+    "defaultMessage": "Filter by CVE severity"
+  },
+  "systems.filters.vulnerability.cve-severity.title": {
+    "defaultMessage": "CVE severity"
+  },
+  "systems.filters.vulnerability.known-exploit.placeholder": {
+    "defaultMessage": "Filter by known exploit"
+  },
+  "systems.filters.vulnerability.known-exploit.title": {
+    "defaultMessage": "Known exploit"
+  },
+  "systems.filters.vulnerability.security-rule.placeholder": {
+    "defaultMessage": "Filter by CVEs with security rules"
+  },
+  "systems.filters.vulnerability.security-rule.title": {
+    "defaultMessage": "CVEs with security rules"
+  }
+}

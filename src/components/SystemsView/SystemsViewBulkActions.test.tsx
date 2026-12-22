@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
 import type { ActionHelpers, ActionSpec } from './actions/types';
 import type { SystemsViewItem } from './types';
@@ -9,6 +10,7 @@ import type {
   SystemsViewExportConfig,
   SystemsViewExportState,
 } from './export/types';
+import { englishMessages } from '../../i18n/I18nProvider';
 
 const mockOpenColumnManagementModal = jest.fn();
 const mockUseInventoryViewsFeatureFlag = jest.fn(() => false);
@@ -77,14 +79,16 @@ function renderBulkActions({
   withExportConfig?: boolean;
 } = {}) {
   return render(
-    <SystemsViewBulkActions
-      selectedSystems={selected}
-      activeState={activeState}
-      bulkActions={bulkActions}
-      actionHelpers={actionHelpers}
-      showColumnManagement={showColumnManagement}
-      {...(withExportConfig && { exportConfig, exportState })}
-    />,
+    <IntlProvider locale="en" messages={englishMessages}>
+      <SystemsViewBulkActions
+        selectedSystems={selected}
+        activeState={activeState}
+        bulkActions={bulkActions}
+        actionHelpers={actionHelpers}
+        showColumnManagement={showColumnManagement}
+        {...(withExportConfig && { exportConfig, exportState })}
+      />
+    </IntlProvider>,
   );
 }
 

@@ -12,6 +12,10 @@ import useFetchOperatingSystems from '../../Utilities/hooks/useFetchOperatingSys
 import { buildOperatingSystems } from '../../__factories__/operatingSystems';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import { TestWrapper } from '../../Utilities/TestingUtilities';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 
 import EntityTableToolbar from './EntityTableToolbar';
 import TitleColumn from './TitleColumn';
@@ -559,10 +563,13 @@ describe('EntityTableToolbar', () => {
         expect(onRefreshData).toHaveBeenCalledWith({ page: 2 });
       });
 
-      it('should set per page ', async () => {
+      it('localizes the range and page-size options in i18n QA mode', async () => {
         const store = mockStore(initialState);
         render(
-          <TestWrapper store={store}>
+          <TestWrapper
+            store={store}
+            messages={decorateEnglishMessages(englishMessages)}
+          >
             <EntityTableToolbar
               page={1}
               total={500}
@@ -575,12 +582,13 @@ describe('EntityTableToolbar', () => {
 
         await userEvent.click(
           screen.getByRole('button', {
-            name: /items per page/i,
+            name: '@@@ Items per page @@@',
           }),
         );
+        expect(document.body).toHaveTextContent('@@@ of @@@');
         await userEvent.click(
           screen.getByRole('menuitem', {
-            name: /10 per page/i,
+            name: '10 @@@ per page @@@',
           }),
         );
         expect(onRefreshData).toHaveBeenCalledWith({ page: 1, per_page: 10 });

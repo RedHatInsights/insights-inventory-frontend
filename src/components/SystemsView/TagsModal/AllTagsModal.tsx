@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useDataViewPagination } from '@patternfly/react-data-view';
 import { useDataViewSelection } from '@patternfly/react-data-view/dist/dynamic/Hooks';
 import { BaseTagsModal } from './BaseTagsModal';
@@ -28,6 +29,7 @@ export const AllTagsModal = ({
   onClose,
   initialTagSearch = '',
 }: AllTagsModalProps) => {
+  const intl = useIntl();
   const { filters, onSetFilters } = useDataViewFiltersContext();
   const [inventorySearch, setInventorySearch] = useState(initialTagSearch);
   const selectedTags = Array.isArray(filters.tags)
@@ -92,7 +94,10 @@ export const AllTagsModal = ({
     <BaseTagsModal
       isOpen={isOpen}
       onClose={onClose}
-      title="All tags in inventory"
+      title={intl.formatMessage({
+        id: 'inventory.systems.tags-modal.title',
+        defaultMessage: 'All tags in inventory',
+      })}
       isClientControlled={false}
       isDirty={isSelectionDirty}
       onConfirm={() => {

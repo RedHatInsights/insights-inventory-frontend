@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import CellValue from '../../CellValue';
 
 export type OperatingSystemValue = {
@@ -34,13 +35,18 @@ const formatOperatingSystem = (
 };
 
 const OperatingSystem = ({ value }: OperatingSystemProps) => {
+  const intl = useIntl();
   const formatted = value ? formatOperatingSystem(value) : undefined;
 
   if (formatted === undefined) {
     return (
       <CellValue
         type="notAvailable"
-        reason="Operating system data is not available for this system"
+        reason={intl.formatMessage({
+          id: 'inventory.systems.cells.operating-system.not-available',
+          defaultMessage:
+            'Operating system data is not available for this system',
+        })}
       />
     );
   }
@@ -48,7 +54,16 @@ const OperatingSystem = ({ value }: OperatingSystemProps) => {
   return (
     <CellValue
       type="present"
-      value={<span aria-label="Formatted OS version">{formatted}</span>}
+      value={
+        <span
+          aria-label={intl.formatMessage({
+            id: 'inventory.systems.cells.operating-system.aria-label',
+            defaultMessage: 'Formatted OS version',
+          })}
+        >
+          {formatted}
+        </span>
+      }
     />
   );
 };

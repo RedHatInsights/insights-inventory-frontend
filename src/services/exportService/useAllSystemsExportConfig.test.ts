@@ -1,7 +1,13 @@
 import { renderHook } from '@testing-library/react';
 import { expect, jest } from '@jest/globals';
+import React from 'react';
+import { IntlProvider } from 'react-intl';
 import type { SystemsViewExportState } from '../../components/SystemsView/export/types';
 import type { SystemsViewItem } from '../../components/SystemsView/types';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 
 // The platform axios interceptors resolve with response.data (NOT the axios
 // response) — the mocks mirror that contract.
@@ -33,6 +39,17 @@ const { useAllSystemsExportConfig } =
   require('./useAllSystemsExportConfig') as typeof import('./useAllSystemsExportConfig');
 
 const exportState = {} as SystemsViewExportState<SystemsViewItem>;
+const createWrapper = (messages = englishMessages) => {
+  function IntlTestWrapper({ children }: { children: React.ReactNode }) {
+    return React.createElement(
+      IntlProvider,
+      { locale: 'en', defaultLocale: 'en', messages },
+      children,
+    );
+  }
+
+  return IntlTestWrapper;
+};
 
 describe('useAllSystemsExportConfig', () => {
   beforeEach(() => {
@@ -43,7 +60,9 @@ describe('useAllSystemsExportConfig', () => {
   });
 
   it('uses the legacy all-systems labels', () => {
-    const { result } = renderHook(() => useAllSystemsExportConfig());
+    const { result } = renderHook(() => useAllSystemsExportConfig(), {
+      wrapper: createWrapper(),
+    });
 
     expect(result.current.itemTexts).toEqual({
       csv: 'Export all systems to CSV',
@@ -51,8 +70,21 @@ describe('useAllSystemsExportConfig', () => {
     });
   });
 
+  it('decorates all-systems labels in i18n QA mode', () => {
+    const { result } = renderHook(() => useAllSystemsExportConfig(), {
+      wrapper: createWrapper(decorateEnglishMessages(englishMessages)),
+    });
+
+    expect(result.current.itemTexts).toEqual({
+      csv: '@@@ Export all systems to CSV @@@',
+      json: '@@@ Export all systems to JSON @@@',
+    });
+  });
+
   it('exports all systems: empty filters, table state ignored', async () => {
-    const { result } = renderHook(() => useAllSystemsExportConfig());
+    const { result } = renderHook(() => useAllSystemsExportConfig(), {
+      wrapper: createWrapper(),
+    });
     expect(result.current.onExport).toBeDefined();
     await result.current.onExport?.('csv', exportState);
 

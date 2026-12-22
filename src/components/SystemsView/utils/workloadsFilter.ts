@@ -1,19 +1,95 @@
 import type { SystemProfileWorkloads } from '@redhat-cloud-services/host-inventory-client';
+import { defineMessages } from 'react-intl';
 
 /**
  * Toolbar workload filter options. `value` is the key under `system_profile.workloads`
  * (see system_profile.spec.yaml → SystemProfile.properties.workloads.properties).
  */
+const workloadMessages = defineMessages({
+  ansible: {
+    id: 'inventory.filters.workload.options.ansible-automation-platform',
+    defaultMessage: 'Ansible Automation Platform',
+  },
+  crowdstrike: {
+    id: 'inventory.filters.workload.options.crowdstrike',
+    defaultMessage: 'CrowdStrike',
+  },
+  ibmDb2: {
+    id: 'inventory.filters.workload.options.ibm-db2',
+    defaultMessage: 'IBM DB2',
+  },
+  interSystems: {
+    id: 'inventory.filters.workload.options.intersystems',
+    defaultMessage: 'InterSystems',
+  },
+  microsoftSql: {
+    id: 'inventory.filters.workload.options.microsoft-sql',
+    defaultMessage: 'Microsoft SQL',
+  },
+  oracleDb: {
+    id: 'inventory.filters.workload.options.oracle-db',
+    defaultMessage: 'Oracle DB',
+  },
+  rhelAi: {
+    id: 'inventory.filters.workload.options.rhel-ai',
+    defaultMessage: 'RHEL AI',
+  },
+  satellite: {
+    id: 'inventory.filters.workload.options.satellite',
+    defaultMessage: 'Satellite',
+  },
+  sap: {
+    id: 'inventory.filters.workload.options.sap',
+    defaultMessage: 'SAP',
+  },
+});
+
 export const WORKLOAD_FILTER_OPTIONS = [
-  { label: 'Ansible Automation Platform', value: 'ansible' },
-  { label: 'CrowdStrike', value: 'crowdstrike' },
-  { label: 'IBM DB2', value: 'ibm_db2' },
-  { label: 'InterSystems', value: 'intersystems' },
-  { label: 'Microsoft SQL', value: 'mssql' },
-  { label: 'Oracle DB', value: 'oracle_db' },
-  { label: 'RHEL AI', value: 'rhel_ai' },
-  { label: 'Satellite', value: 'satellite' },
-  { label: 'SAP', value: 'sap' },
+  {
+    label: workloadMessages.ansible.defaultMessage,
+    value: 'ansible',
+    message: workloadMessages.ansible,
+  },
+  {
+    label: workloadMessages.crowdstrike.defaultMessage,
+    value: 'crowdstrike',
+    message: workloadMessages.crowdstrike,
+  },
+  {
+    label: workloadMessages.ibmDb2.defaultMessage,
+    value: 'ibm_db2',
+    message: workloadMessages.ibmDb2,
+  },
+  {
+    label: workloadMessages.interSystems.defaultMessage,
+    value: 'intersystems',
+    message: workloadMessages.interSystems,
+  },
+  {
+    label: workloadMessages.microsoftSql.defaultMessage,
+    value: 'mssql',
+    message: workloadMessages.microsoftSql,
+  },
+  {
+    label: workloadMessages.oracleDb.defaultMessage,
+    value: 'oracle_db',
+    message: workloadMessages.oracleDb,
+  },
+  {
+    label: workloadMessages.rhelAi.defaultMessage,
+    value: 'rhel_ai',
+    message: workloadMessages.rhelAi,
+  },
+  {
+    label: workloadMessages.satellite.defaultMessage,
+    value: 'satellite',
+    message: workloadMessages.satellite,
+  },
+  {
+    label: workloadMessages.sap.defaultMessage,
+    value: 'sap',
+    message: workloadMessages.sap,
+  },
 ] as const;
 
 /**
