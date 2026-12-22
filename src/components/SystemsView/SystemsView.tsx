@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   DataView,
@@ -33,7 +33,7 @@ import {
   type SystemsViewTableRow,
 } from './utils/mapSystemsToRows';
 import './SystemsView.scss';
-import { InnerScrollContainer } from '@patternfly/react-table';
+import { useTableViewportHeight } from './hooks/useTableViewportHeight';
 import { ColumnManagementModalProvider } from './ColumnManagementModalContext';
 import {
   DataViewFiltersProvider,
@@ -419,11 +419,20 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
     .filter(Boolean)
     .join(' ');
 
+  // Scopes the viewport measurement to this view's own subtree (PF's
+  // PageSection does not forward refs, hence the wrapper div below).
+  const tableViewportContainerRef = useRef<HTMLDivElement>(null);
+  const tableViewportHeight = useTableViewportHeight(
+    isInventoryViewsEnabled,
+    tableViewportContainerRef,
+  );
+
   const systemsTable = (
     <DataViewTable
       aria-label="Systems table"
       variant="compact"
       ouiaId="systems-view-table"
+      isSticky={isInventoryViewsEnabled}
       columns={tableHeaderNodes}
       className={systemsTableClassName}
       rows={rows}
@@ -460,76 +469,86 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
         setColumns={handleApplyColumns}
       >
         <DataView selection={selection} activeState={activeState}>
-          <PageSection hasBodyWrapper={false}>
-            <DataViewToolbar
+          <div ref={tableViewportContainerRef}>
+            <PageSection
+              hasBodyWrapper={false}
               className={
-                !hasFilterChips && filtersDifferFromDefaults
-                  ? 'ins-c-systems-view-toolbar ins-c-systems-view-toolbar--with-reset-row'
-                  : 'ins-c-systems-view-toolbar'
+                isInventoryViewsEnabled
+                  ? 'ins-c-systems-view-section--viewport-bounded'
+                  : undefined
               }
-              ouiaId="systems-view-header"
-              clearAllFilters={clearAllFilters}
-              customLabelGroupContent={
-                // Always pass a node so DataViewToolbar does not fall back to
-                // "Clear filters", which would no-op at spec defaults.
-                <>{hasFilterChips ? resetFiltersButton : null}</>
+              style={
+                isInventoryViewsEnabled && tableViewportHeight !== undefined
+                  ? ({
+                      '--ins-c-systems-view-table-viewport-height': `${tableViewportHeight}px`,
+                    } as React.CSSProperties)
+                  : undefined
               }
-              bulkSelect={
-                <BulkSelect
-                  pageCount={rows.length}
-                  // canSelectAll disabled see JIRA: RHINENG-22312 for details
-                  totalCount={total}
-                  selectedCount={selected.length}
-                  pagePartiallySelected={isPartiallySelected}
-                  pageSelected={isPageSelected}
-                  onSelect={onBulkSelect}
-                />
-              }
-              filters={
-                resolvedFilters.length > 0 ? (
-                  <SystemsViewFilters showFilterGroups={showFilterGroups} />
-                ) : undefined
-              }
-              actions={
-                <SystemsViewBulkActions
-                  selectedSystems={selectedSystems}
-                  activeState={activeState}
-                  bulkActions={bulkActions}
-                  actionHelpers={actionHelpers}
-                  showColumnManagement={showColumnManagement}
-                  exportConfig={exportConfig}
-                  exportState={exportState}
-                />
-              }
-              pagination={
-                <Pagination isCompact itemCount={total} {...pagination} />
-              }
-            />
-            {/* PF hides the chip row at 0 chips; this row matches that chip-row layout. */}
-            {!hasFilterChips && resetFiltersButton ? (
-              <Toolbar
-                className="ins-c-systems-view-reset-filters-row"
-                ouiaId="systems-view-header-reset-row"
-              >
-                <ToolbarContent>
-                  <ToolbarGroup variant="action-group-inline">
-                    {resetFiltersButton}
-                  </ToolbarGroup>
-                </ToolbarContent>
-              </Toolbar>
-            ) : null}
-            {isInventoryViewsEnabled ? (
-              <InnerScrollContainer className="ins-c-systems-view-table-scroll">
-                {systemsTable}
-              </InnerScrollContainer>
-            ) : (
-              systemsTable
-            )}
-            <DataViewToolbar
-              ouiaId="systems-view-footer"
-              pagination={<Pagination itemCount={total} {...pagination} />}
-            />
-          </PageSection>
+            >
+              <DataViewToolbar
+                className={
+                  !hasFilterChips && filtersDifferFromDefaults
+                    ? 'ins-c-systems-view-toolbar ins-c-systems-view-toolbar--with-reset-row'
+                    : 'ins-c-systems-view-toolbar'
+                }
+                ouiaId="systems-view-header"
+                clearAllFilters={clearAllFilters}
+                customLabelGroupContent={
+                  // Always pass a node so DataViewToolbar does not fall back to
+                  // "Clear filters", which would no-op at spec defaults.
+                  <>{hasFilterChips ? resetFiltersButton : null}</>
+                }
+                bulkSelect={
+                  <BulkSelect
+                    pageCount={rows.length}
+                    // canSelectAll disabled see JIRA: RHINENG-22312 for details
+                    totalCount={total}
+                    selectedCount={selected.length}
+                    pagePartiallySelected={isPartiallySelected}
+                    pageSelected={isPageSelected}
+                    onSelect={onBulkSelect}
+                  />
+                }
+                filters={
+                  resolvedFilters.length > 0 ? (
+                    <SystemsViewFilters showFilterGroups={showFilterGroups} />
+                  ) : undefined
+                }
+                actions={
+                  <SystemsViewBulkActions
+                    selectedSystems={selectedSystems}
+                    activeState={activeState}
+                    bulkActions={bulkActions}
+                    actionHelpers={actionHelpers}
+                    showColumnManagement={showColumnManagement}
+                    exportConfig={exportConfig}
+                    exportState={exportState}
+                  />
+                }
+                pagination={
+                  <Pagination isCompact itemCount={total} {...pagination} />
+                }
+              />
+              {/* PF hides the chip row at 0 chips; this row matches that chip-row layout. */}
+              {!hasFilterChips && resetFiltersButton ? (
+                <Toolbar
+                  className="ins-c-systems-view-reset-filters-row"
+                  ouiaId="systems-view-header-reset-row"
+                >
+                  <ToolbarContent>
+                    <ToolbarGroup variant="action-group-inline">
+                      {resetFiltersButton}
+                    </ToolbarGroup>
+                  </ToolbarContent>
+                </Toolbar>
+              ) : null}
+              {systemsTable}
+              <DataViewToolbar
+                ouiaId="systems-view-footer"
+                pagination={<Pagination itemCount={total} {...pagination} />}
+              />
+            </PageSection>
+          </div>
         </DataView>
       </ColumnManagementModalProvider>
     </TagsModalProvider>
