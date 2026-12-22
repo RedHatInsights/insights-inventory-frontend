@@ -245,11 +245,65 @@
   "inventory.staleness.status.stale-warning": {
     "defaultMessage": "Stale warning"
   },
+  "inventory.systems.actions.delete.failed.title": {
+    "defaultMessage": "System(s) failed to be removed from Inventory"
+  },
+  "inventory.systems.actions.delete.finished.description": {
+    "defaultMessage": "{displayName} has been successfully removed."
+  },
+  "inventory.systems.actions.delete.finished.plural-description": {
+    "defaultMessage": "{count, plural, one {# system has been successfully removed.} other {# systems have been successfully removed.}}"
+  },
+  "inventory.systems.actions.delete.finished.title": {
+    "defaultMessage": "Delete operation finished"
+  },
+  "inventory.systems.actions.delete.initiated.description": {
+    "defaultMessage": "Removal of {displayName} started."
+  },
+  "inventory.systems.actions.delete.initiated.plural-description": {
+    "defaultMessage": "Removal of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.delete.initiated.title": {
+    "defaultMessage": "Delete operation initiated"
+  },
+  "inventory.systems.actions.delete.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to delete."
+  },
+  "inventory.systems.actions.generic-system": {
+    "defaultMessage": "system"
+  },
   "inventory.systems.actions.manage-columns": {
     "defaultMessage": "Manage columns"
   },
+  "inventory.systems.actions.no-systems-selected.title": {
+    "defaultMessage": "No systems selected"
+  },
   "inventory.systems.actions.overflow.aria-label": {
     "defaultMessage": "Actions overflow menu"
+  },
+  "inventory.systems.actions.patch.failed.title": {
+    "defaultMessage": "Display name failed to be changed"
+  },
+  "inventory.systems.actions.patch.finished.description": {
+    "defaultMessage": "Display name has been changed to {displayName}"
+  },
+  "inventory.systems.actions.patch.finished.title": {
+    "defaultMessage": "Edit display name operation finished"
+  },
+  "inventory.systems.actions.patch.initiated.description": {
+    "defaultMessage": "Edit of {displayName} started."
+  },
+  "inventory.systems.actions.patch.initiated.plural-description": {
+    "defaultMessage": "Edit of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.patch.initiated.title": {
+    "defaultMessage": "Edit display name operation initiated"
+  },
+  "inventory.systems.actions.patch.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to patch."
+  },
+  "inventory.systems.actions.request-failed.description": {
+    "defaultMessage": "There was an error processing the request. Please try again."
   },
   "inventory.systems.cells.data-collector.aria-label": {
     "defaultMessage": "Data collectors"
@@ -343,6 +397,36 @@
   },
   "inventory.systems.columns.workspace": {
     "defaultMessage": "Workspace"
+  },
+  "inventory.systems.export.all.csv": {
+    "defaultMessage": "Export all systems to CSV"
+  },
+  "inventory.systems.export.all.json": {
+    "defaultMessage": "Export all systems to JSON"
+  },
+  "inventory.systems.export.aria-label": {
+    "defaultMessage": "Export"
+  },
+  "inventory.systems.export.csv": {
+    "defaultMessage": "Export to CSV"
+  },
+  "inventory.systems.export.downloading.title": {
+    "defaultMessage": "Downloading export"
+  },
+  "inventory.systems.export.failure.description": {
+    "defaultMessage": "Reinitiate this export to try again."
+  },
+  "inventory.systems.export.failure.title": {
+    "defaultMessage": "Couldn’t download export"
+  },
+  "inventory.systems.export.json": {
+    "defaultMessage": "Export to JSON"
+  },
+  "inventory.systems.export.preparing.description": {
+    "defaultMessage": "Once complete, your download will start automatically."
+  },
+  "inventory.systems.export.preparing.title": {
+    "defaultMessage": "Preparing export"
   },
   "inventory.systems.page-title": {
     "defaultMessage": "Systems"

@@ -1,9 +1,48 @@
 import { useMutation } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
+import { defineMessages, useIntl, type IntlShape } from 'react-intl';
 import { deleteSystemsById } from '../../InventoryTable/utils/api';
 import { getDeleteErrorDescription } from '../../InventoryTable/utils/errorUtils';
 import { type System } from '../../InventoryViews/hostsQueryOptions';
 import { useMemo } from 'react';
+import { systemMutationMessages } from './mutationMessages';
+
+const deleteMessages = defineMessages({
+  initiatedTitle: {
+    id: 'inventory.systems.actions.delete.initiated.title',
+    defaultMessage: 'Delete operation initiated',
+  },
+  initiatedDescription: {
+    id: 'inventory.systems.actions.delete.initiated.description',
+    defaultMessage: 'Removal of {displayName} started.',
+  },
+  initiatedPluralDescription: {
+    id: 'inventory.systems.actions.delete.initiated.plural-description',
+    defaultMessage:
+      'Removal of {count, plural, one {# system} other {# systems}} started.',
+  },
+  finishedTitle: {
+    id: 'inventory.systems.actions.delete.finished.title',
+    defaultMessage: 'Delete operation finished',
+  },
+  finishedDescription: {
+    id: 'inventory.systems.actions.delete.finished.description',
+    defaultMessage: '{displayName} has been successfully removed.',
+  },
+  finishedPluralDescription: {
+    id: 'inventory.systems.actions.delete.finished.plural-description',
+    defaultMessage:
+      '{count, plural, one {# system has been successfully removed.} other {# systems have been successfully removed.}}',
+  },
+  failedTitle: {
+    id: 'inventory.systems.actions.delete.failed.title',
+    defaultMessage: 'System(s) failed to be removed from Inventory',
+  },
+  noSystemsSelectedDescription: {
+    id: 'inventory.systems.actions.delete.no-systems-selected.description',
+    defaultMessage: 'Please select at least one system to delete.',
+  },
+});
 
 interface UseDeleteSystemsMutationParams {
   systems: System[];
@@ -13,11 +52,9 @@ interface UseDeleteSystemsMutationParams {
   onMutate?: () => void;
 }
 
-const getDisplayName = (systems: System[]): string => {
-  return systems.length > 1
-    ? `${systems.length} systems`
-    : (systems[0]?.display_name ?? 'system');
-};
+const getDisplayName = (systems: System[], intl: IntlShape): string =>
+  systems[0]?.display_name ??
+  intl.formatMessage(systemMutationMessages.genericSystem);
 
 export const useDeleteSystemsMutation = ({
   systems,
@@ -26,9 +63,13 @@ export const useDeleteSystemsMutation = ({
   onError,
   onMutate,
 }: UseDeleteSystemsMutationParams) => {
+  const intl = useIntl();
   const addNotification = useAddNotification();
 
-  const displayName = useMemo(() => getDisplayName(systems), [systems]);
+  const displayName = useMemo(
+    () => getDisplayName(systems, intl),
+    [systems, intl],
+  );
 
   const deleteMutation = useMutation({
     mutationFn: async (ids: string[]) => {
@@ -38,8 +79,15 @@ export const useDeleteSystemsMutation = ({
       onMutate?.();
       addNotification({
         variant: 'info',
-        title: 'Delete operation initiated',
-        description: `Removal of ${displayName} started.`,
+        title: intl.formatMessage(deleteMessages.initiatedTitle),
+        description:
+          systems.length > 1
+            ? intl.formatMessage(deleteMessages.initiatedPluralDescription, {
+                count: systems.length,
+              })
+            : intl.formatMessage(deleteMessages.initiatedDescription, {
+                displayName,
+              }),
         dismissable: true,
       });
     },
@@ -47,8 +95,15 @@ export const useDeleteSystemsMutation = ({
       onSuccess?.();
       addNotification({
         variant: 'success',
-        title: 'Delete operation finished',
-        description: `${displayName} has been successfully removed.`,
+        title: intl.formatMessage(deleteMessages.finishedTitle),
+        description:
+          systems.length > 1
+            ? intl.formatMessage(deleteMessages.finishedPluralDescription, {
+                count: systems.length,
+              })
+            : intl.formatMessage(deleteMessages.finishedDescription, {
+                displayName,
+              }),
         dismissable: true,
       });
 
@@ -59,8 +114,11 @@ export const useDeleteSystemsMutation = ({
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'System(s) failed to be removed from Inventory',
-        description: getDeleteErrorDescription(error),
+        title: intl.formatMessage(deleteMessages.failedTitle),
+        description: getDeleteErrorDescription(
+          error,
+          intl.formatMessage(systemMutationMessages.requestFailedDescription),
+        ),
         dismissable: true,
       });
 
@@ -72,8 +130,12 @@ export const useDeleteSystemsMutation = ({
     if (systems.length === 0) {
       addNotification({
         variant: 'warning',
-        title: 'No systems selected',
-        description: 'Please select at least one system to delete.',
+        title: intl.formatMessage(
+          systemMutationMessages.noSystemsSelectedTitle,
+        ),
+        description: intl.formatMessage(
+          deleteMessages.noSystemsSelectedDescription,
+        ),
         dismissable: true,
       });
       return;

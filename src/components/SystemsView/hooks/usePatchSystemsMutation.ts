@@ -1,11 +1,45 @@
 import { useMutation } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
+import { defineMessages, useIntl, type IntlShape } from 'react-intl';
 import { type System } from '../../InventoryViews/hostsQueryOptions';
 import { useMemo } from 'react';
 import { patchHostById } from '../../../api/hostInventoryApiTyped';
 import { PatchHostIn } from '@redhat-cloud-services/host-inventory-client';
+import { systemMutationMessages } from './mutationMessages';
 
-interface usePatchSystemsMutationParams {
+const patchMessages = defineMessages({
+  initiatedTitle: {
+    id: 'inventory.systems.actions.patch.initiated.title',
+    defaultMessage: 'Edit display name operation initiated',
+  },
+  initiatedDescription: {
+    id: 'inventory.systems.actions.patch.initiated.description',
+    defaultMessage: 'Edit of {displayName} started.',
+  },
+  initiatedPluralDescription: {
+    id: 'inventory.systems.actions.patch.initiated.plural-description',
+    defaultMessage:
+      'Edit of {count, plural, one {# system} other {# systems}} started.',
+  },
+  finishedTitle: {
+    id: 'inventory.systems.actions.patch.finished.title',
+    defaultMessage: 'Edit display name operation finished',
+  },
+  finishedDescription: {
+    id: 'inventory.systems.actions.patch.finished.description',
+    defaultMessage: 'Display name has been changed to {displayName}',
+  },
+  failedTitle: {
+    id: 'inventory.systems.actions.patch.failed.title',
+    defaultMessage: 'Display name failed to be changed',
+  },
+  noSystemsSelectedDescription: {
+    id: 'inventory.systems.actions.patch.no-systems-selected.description',
+    defaultMessage: 'Please select at least one system to patch.',
+  },
+});
+
+interface UsePatchSystemsMutationParams {
   systems: System[];
   onInvalidate: () => void | Promise<void>;
   onSuccess?: () => void;
@@ -13,11 +47,9 @@ interface usePatchSystemsMutationParams {
   onMutate?: () => void;
 }
 
-const getDisplayName = (systems: System[]): string => {
-  return systems.length > 1
-    ? `${systems.length} systems`
-    : (systems[0]?.display_name ?? 'system');
-};
+const getDisplayName = (systems: System[], intl: IntlShape): string =>
+  systems[0]?.display_name ??
+  intl.formatMessage(systemMutationMessages.genericSystem);
 
 export const usePatchSystemsMutation = ({
   systems,
@@ -25,10 +57,14 @@ export const usePatchSystemsMutation = ({
   onSuccess,
   onError,
   onMutate,
-}: usePatchSystemsMutationParams) => {
+}: UsePatchSystemsMutationParams) => {
+  const intl = useIntl();
   const addNotification = useAddNotification();
 
-  const displayName = useMemo(() => getDisplayName(systems), [systems]);
+  const displayName = useMemo(
+    () => getDisplayName(systems, intl),
+    [systems, intl],
+  );
 
   const patchMutation = useMutation<
     void,
@@ -46,8 +82,15 @@ export const usePatchSystemsMutation = ({
       onMutate?.();
       addNotification({
         variant: 'info',
-        title: 'Edit display name operation initiated',
-        description: `Edit of ${displayName} started.`,
+        title: intl.formatMessage(patchMessages.initiatedTitle),
+        description:
+          systems.length > 1
+            ? intl.formatMessage(patchMessages.initiatedPluralDescription, {
+                count: systems.length,
+              })
+            : intl.formatMessage(patchMessages.initiatedDescription, {
+                displayName,
+              }),
         dismissable: true,
       });
     },
@@ -57,8 +100,10 @@ export const usePatchSystemsMutation = ({
 
       addNotification({
         variant: 'success',
-        title: 'Edit display name operation finished',
-        description: `Display name has been changed to ${newDisplayName}`,
+        title: intl.formatMessage(patchMessages.finishedTitle),
+        description: intl.formatMessage(patchMessages.finishedDescription, {
+          displayName: newDisplayName,
+        }),
         dismissable: true,
       });
 
@@ -69,9 +114,10 @@ export const usePatchSystemsMutation = ({
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'Display name failed to be changed',
-        description:
-          'There was an error processing the request. Please try again.',
+        title: intl.formatMessage(patchMessages.failedTitle),
+        description: intl.formatMessage(
+          systemMutationMessages.requestFailedDescription,
+        ),
         dismissable: true,
       });
     },
@@ -81,8 +127,12 @@ export const usePatchSystemsMutation = ({
     if (systems.length === 0) {
       addNotification({
         variant: 'warning',
-        title: 'No systems selected',
-        description: 'Please select at least one system to patch.',
+        title: intl.formatMessage(
+          systemMutationMessages.noSystemsSelectedTitle,
+        ),
+        description: intl.formatMessage(
+          patchMessages.noSystemsSelectedDescription,
+        ),
         dismissable: true,
       });
       return;
