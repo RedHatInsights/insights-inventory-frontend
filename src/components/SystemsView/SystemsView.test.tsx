@@ -174,6 +174,7 @@ describe('SystemsView', () => {
     expect(
       await screen.findByRole('menuitem', { name: '10 @@@ per page @@@' }),
     ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent('@@@ of @@@');
   });
 
   it('renders a column when the columns selector includes it', async () => {

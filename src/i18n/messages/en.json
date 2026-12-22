@@ -38,6 +38,27 @@
   "inventory.access-denied.title": {
     "defaultMessage": "This application requires Inventory permissions"
   },
+  "inventory.filters.data-collector.placeholder": {
+    "defaultMessage": "Filter by data collector"
+  },
+  "inventory.filters.data-collector.title": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.filters.name.chip-title": {
+    "defaultMessage": "Display name"
+  },
+  "inventory.filters.name.placeholder": {
+    "defaultMessage": "Filter by name"
+  },
+  "inventory.filters.name.title": {
+    "defaultMessage": "Name"
+  },
+  "inventory.filters.operating-system.placeholder": {
+    "defaultMessage": "Filter by operating system"
+  },
+  "inventory.filters.operating-system.title": {
+    "defaultMessage": "Operating system"
+  },
   "inventory.filters.operating-systems.empty": {
     "defaultMessage": "No versions available"
   },
@@ -50,6 +71,15 @@
   "inventory.filters.status.label": {
     "defaultMessage": "Status"
   },
+  "inventory.filters.status.placeholder": {
+    "defaultMessage": "Filter by status"
+  },
+  "inventory.filters.system-type.placeholder": {
+    "defaultMessage": "Filter by system type"
+  },
+  "inventory.filters.system-type.title": {
+    "defaultMessage": "System type"
+  },
   "inventory.filters.tags.applicable-count": {
     "defaultMessage": "Applicable to {count} {count, plural, one {system} other {systems}}."
   },
@@ -58,6 +88,24 @@
   },
   "inventory.filters.tags.more-available": {
     "defaultMessage": "{count} more {count, plural, one {tag} other {tags}} available"
+  },
+  "inventory.filters.tags.placeholder": {
+    "defaultMessage": "Filter by tags"
+  },
+  "inventory.filters.tags.title": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.filters.workload.placeholder": {
+    "defaultMessage": "Filter by workload"
+  },
+  "inventory.filters.workload.title": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.filters.workspace.placeholder": {
+    "defaultMessage": "Filter by workspace"
+  },
+  "inventory.filters.workspace.title": {
+    "defaultMessage": "Workspace"
   },
   "inventory.filters.workspaces.empty": {
     "defaultMessage": "No workspaces available"
@@ -250,6 +298,9 @@
   },
   "inventory.table.pagination.items-per-page": {
     "defaultMessage": "Items per page"
+  },
+  "inventory.table.pagination.of": {
+    "defaultMessage": "of"
   },
   "inventory.table.pagination.per-page-suffix": {
     "defaultMessage": "per page"

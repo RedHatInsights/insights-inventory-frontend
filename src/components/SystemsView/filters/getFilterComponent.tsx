@@ -1,4 +1,5 @@
 import React, { type ReactElement } from 'react';
+import type { IntlShape } from 'react-intl';
 import { DataViewTextFilter } from '@patternfly/react-data-view';
 import { DataViewCheckboxFilter } from './DataViewCheckboxFilter';
 import { DataViewSingleSelectFilter } from './DataViewSingleSelectFilter';
@@ -16,6 +17,35 @@ import type { BoundFilter, FilterSpec } from './types';
  *  @param spec - Discriminated filter spec (`text` | `checkbox` | `custom`)
  *  @returns    A `DataViewTextFilter`, `DataViewCheckboxFilter`, `DataViewSingleSelectFilter`, or `DataViewCustomFilter` element
  */
+
+/** Resolve catalog-backed filter labels before passing them to PatternFly. */
+export const localizeFilterSpec = (
+  spec: FilterSpec | BoundFilter,
+  intl: IntlShape,
+): FilterSpec | BoundFilter => {
+  const formatMessage = (
+    message: NonNullable<typeof spec.messages>['title'],
+    fallback?: string,
+  ) => (message ? intl.formatMessage(message) : (fallback ?? ''));
+
+  const title = formatMessage(spec.messages?.title, spec.title);
+  const placeholder = formatMessage(
+    spec.messages?.placeholder,
+    spec.placeholder,
+  );
+
+  if (spec.type === 'text') {
+    return {
+      ...spec,
+      title,
+      placeholder,
+      chipTitle: formatMessage(spec.messages?.chipTitle, spec.chipTitle),
+    };
+  }
+
+  return { ...spec, title, placeholder };
+};
+
 export const getFilterComponent = (
   spec: FilterSpec | BoundFilter,
 ): ReactElement => {
@@ -25,9 +55,11 @@ export const getFilterComponent = (
         <DataViewTextFilter
           key={spec.filterId}
           filterId={spec.filterId}
-          title={spec.title}
-          chipTitle={spec.chipTitle}
-          placeholder={spec.placeholder}
+          title={spec.title ?? spec.messages?.title?.defaultMessage ?? ''}
+          chipTitle={spec.chipTitle ?? spec.messages?.chipTitle?.defaultMessage}
+          placeholder={
+            spec.placeholder ?? spec.messages?.placeholder?.defaultMessage
+          }
         />
       );
     case 'checkbox':
@@ -35,8 +67,10 @@ export const getFilterComponent = (
         <DataViewCheckboxFilter
           key={spec.filterId}
           filterId={spec.filterId}
-          title={spec.title}
-          placeholder={spec.placeholder}
+          title={spec.title ?? spec.messages?.title?.defaultMessage ?? ''}
+          placeholder={
+            spec.placeholder ?? spec.messages?.placeholder?.defaultMessage
+          }
           options={spec.options}
         />
       );
@@ -45,8 +79,10 @@ export const getFilterComponent = (
         <DataViewSingleSelectFilter
           key={spec.filterId}
           filterId={spec.filterId}
-          title={spec.title}
-          placeholder={spec.placeholder}
+          title={spec.title ?? spec.messages?.title?.defaultMessage ?? ''}
+          placeholder={
+            spec.placeholder ?? spec.messages?.placeholder?.defaultMessage
+          }
           options={spec.options}
         />
       );
@@ -55,8 +91,10 @@ export const getFilterComponent = (
         <DateRangeToolbarFilter
           key={spec.filterId}
           filterId={spec.filterId}
-          title={spec.title}
-          placeholder={spec.placeholder}
+          title={spec.title ?? spec.messages?.title?.defaultMessage ?? ''}
+          placeholder={
+            spec.placeholder ?? spec.messages?.placeholder?.defaultMessage
+          }
           ouiaId={spec.ouiaId}
           options={spec.options}
         />
@@ -66,8 +104,10 @@ export const getFilterComponent = (
         <DataViewCustomFilter<unknown>
           key={spec.filterId}
           filterId={spec.filterId}
-          title={spec.title}
-          placeholder={spec.placeholder}
+          title={spec.title ?? spec.messages?.title?.defaultMessage ?? ''}
+          placeholder={
+            spec.placeholder ?? spec.messages?.placeholder?.defaultMessage
+          }
           ouiaId={spec.ouiaId}
           isMultiGroup={spec.isMultiGroup}
           filterComponent={

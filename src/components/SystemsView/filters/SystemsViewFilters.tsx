@@ -1,7 +1,8 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import DataViewFilters from '@patternfly/react-data-view/dist/cjs/DataViewFilters';
 import { useDataViewFiltersContext } from '../DataViewFiltersContext';
-import { getFilterComponent } from './getFilterComponent';
+import { getFilterComponent, localizeFilterSpec } from './getFilterComponent';
 import GroupedDataViewFilters from './GroupedDataViewFilters';
 import { toDataViewFilterGroups } from './filterGroups';
 
@@ -19,12 +20,15 @@ export interface SystemsViewFiltersProps {
 export const SystemsViewFilters = ({
   showFilterGroups = false,
 }: SystemsViewFiltersProps) => {
+  const intl = useIntl();
   const { filters, onSetFilters, resolvedFilters } =
     useDataViewFiltersContext();
 
   // Both components pass filter values to children implicitly, and take the
   // same `onChange` / `values` contract, so the children are built once.
-  const filterChildren = resolvedFilters.map(getFilterComponent);
+  const filterChildren = resolvedFilters.map((spec) =>
+    getFilterComponent(localizeFilterSpec(spec, intl)),
+  );
   const onChange = (_key: string, values: Record<string, unknown>) => {
     onSetFilters(values);
   };

@@ -748,6 +748,10 @@ const EntityTableToolbar = ({
                   id: 'inventory.table.pagination.per-page-suffix',
                   defaultMessage: 'per page',
                 }),
+                ofWord: intl.formatMessage({
+                  id: 'inventory.table.pagination.of',
+                  defaultMessage: 'of',
+                }),
               },
               ...paginationProps,
             }
