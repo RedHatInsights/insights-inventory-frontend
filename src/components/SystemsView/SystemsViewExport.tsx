@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import {
   Dropdown,
   DropdownItem,
@@ -16,23 +17,40 @@ import type {
 } from './export/types';
 import type { SystemsViewItem } from './types';
 
-// Generic default labels. Consumers exporting all systems regardless of
-// filters (e.g. InventoryHosts) override these with "Export all systems …"
-// to keep the legacy wording honest about the export's scope.
-const DEFAULT_ITEM_TEXTS = {
-  csv: 'Export to CSV',
-  json: 'Export to JSON',
-} as const;
-
-// Every toast stage removes the previous one so stage transitions and
-// repeated exports replace (rather than stack) notifications. The
-// notifications store always generates fresh ids, so previous toasts are
-// matched by title instead.
-const EXPORT_TOAST_TITLES = [
-  'Preparing export',
-  'Downloading export',
-  'Couldn’t download export',
-] as const;
+const exportMessages = defineMessages({
+  csv: {
+    id: 'inventory.systems.export.csv',
+    defaultMessage: 'Export to CSV',
+  },
+  json: {
+    id: 'inventory.systems.export.json',
+    defaultMessage: 'Export to JSON',
+  },
+  ariaLabel: {
+    id: 'inventory.systems.export.aria-label',
+    defaultMessage: 'Export',
+  },
+  preparingTitle: {
+    id: 'inventory.systems.export.preparing.title',
+    defaultMessage: 'Preparing export',
+  },
+  preparingDescription: {
+    id: 'inventory.systems.export.preparing.description',
+    defaultMessage: 'Once complete, your download will start automatically.',
+  },
+  downloadingTitle: {
+    id: 'inventory.systems.export.downloading.title',
+    defaultMessage: 'Downloading export',
+  },
+  failureTitle: {
+    id: 'inventory.systems.export.failure.title',
+    defaultMessage: 'Couldn’t download export',
+  },
+  failureDescription: {
+    id: 'inventory.systems.export.failure.description',
+    defaultMessage: 'Reinitiate this export to try again.',
+  },
+});
 
 interface SystemsViewExportProps<TItem extends SystemsViewItem> {
   exportConfig: SystemsViewExportConfig<TItem>;
@@ -53,11 +71,20 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
   exportConfig,
   exportState,
 }: SystemsViewExportProps<TItem>) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const { addNotification, removeNotification, notifications } =
     useNotifications();
   const isMounted = useRef(true);
+  const exportToastTitles = useMemo(
+    () => [
+      intl.formatMessage(exportMessages.preparingTitle),
+      intl.formatMessage(exportMessages.downloadingTitle),
+      intl.formatMessage(exportMessages.failureTitle),
+    ],
+    [intl],
+  );
   // Kept current for the unmount cleanup below.
   const latestNotifications = useRef(notifications);
 
@@ -73,15 +100,17 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
       // cannot keep promising a download that will never happen.
       latestNotifications.current
         .filter((notification) =>
-          (EXPORT_TOAST_TITLES as readonly string[]).includes(
-            String(notification.title),
-          ),
+          exportToastTitles.includes(String(notification.title)),
         )
         .forEach((notification) => removeNotification(notification.id));
     };
-  }, [removeNotification]);
+  }, [exportToastTitles, removeNotification]);
 
-  const itemTexts = { ...DEFAULT_ITEM_TEXTS, ...exportConfig.itemTexts };
+  const itemTexts = {
+    csv: exportConfig.itemTexts?.csv ?? intl.formatMessage(exportMessages.csv),
+    json:
+      exportConfig.itemTexts?.json ?? intl.formatMessage(exportMessages.json),
+  };
   const isDisabledByConfig =
     typeof exportConfig.isDisabled === 'function'
       ? exportConfig.isDisabled(exportState)
@@ -93,9 +122,7 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
   ) => {
     notifications
       .filter((notification) =>
-        (EXPORT_TOAST_TITLES as readonly string[]).includes(
-          String(notification.title),
-        ),
+        exportToastTitles.includes(String(notification.title)),
       )
       .forEach((notification) => removeNotification(notification.id));
     addNotification(config);
@@ -113,8 +140,8 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
     setIsExporting(true);
     replaceExportToasts({
       variant: 'info',
-      title: 'Preparing export',
-      description: 'Once complete, your download will start automatically.',
+      title: intl.formatMessage(exportMessages.preparingTitle),
+      description: intl.formatMessage(exportMessages.preparingDescription),
     });
     try {
       await exportConfig.onExport(format, exportState);
@@ -123,15 +150,15 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
       if (isMounted.current) {
         replaceExportToasts({
           variant: 'success',
-          title: 'Downloading export',
+          title: intl.formatMessage(exportMessages.downloadingTitle),
         });
       }
     } catch {
       if (isMounted.current) {
         replaceExportToasts({
           variant: 'danger',
-          title: 'Couldn’t download export',
-          description: 'Reinitiate this export to try again.',
+          title: intl.formatMessage(exportMessages.failureTitle),
+          description: intl.formatMessage(exportMessages.failureDescription),
         });
       }
     } finally {
@@ -147,7 +174,7 @@ export const SystemsViewExport = <TItem extends SystemsViewItem>({
           toggle={(toggleRef) => (
             <MenuToggle
               ref={toggleRef}
-              aria-label="Export"
+              aria-label={intl.formatMessage(exportMessages.ariaLabel)}
               ouiaId="Export"
               variant="plain"
               onClick={() => setIsOpen(!isOpen)}

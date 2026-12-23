@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import {
   Label,
@@ -12,7 +13,23 @@ import {
 
 import { useSelector } from 'react-redux';
 
+const messages = defineMessages({
+  openInInventory: {
+    id: 'inventory.system-details.drawer.open-in-inventory',
+    defaultMessage: 'Open in Inventory',
+  },
+  tags: {
+    id: 'inventory.system-details.drawer.tags',
+    defaultMessage: 'Tags:',
+  },
+  noTags: {
+    id: 'inventory.system-details.drawer.no-tags',
+    defaultMessage: 'No tags',
+  },
+});
+
 const BasicInfo = ({ hideInvLink = false, showTags = false }) => {
+  const intl = useIntl();
   const displayName = useSelector(
     ({ entityDetails: { entity } }) => entity?.display_name,
   );
@@ -33,7 +50,7 @@ const BasicInfo = ({ hideInvLink = false, showTags = false }) => {
                 className="ins-c-entity-detail__inv-link"
                 href={`./insights/inventory/${systemId}`}
               >
-                Open in Inventory
+                {intl.formatMessage(messages.openInInventory)}
               </a>
             </SplitItem>
           )}
@@ -42,7 +59,7 @@ const BasicInfo = ({ hideInvLink = false, showTags = false }) => {
       {showTags && (
         <StackItem>
           <Split hasGutter>
-            <SplitItem>Tags:</SplitItem>
+            <SplitItem>{intl.formatMessage(messages.tags)}</SplitItem>
             <SplitItem>
               <LabelGroup>
                 {tags?.length !== 0
@@ -53,7 +70,7 @@ const BasicInfo = ({ hideInvLink = false, showTags = false }) => {
                         {item?.value && `=${item?.value}`}
                       </Label>
                     ))
-                  : 'No tags'}
+                  : intl.formatMessage(messages.noTags)}
               </LabelGroup>
             </SplitItem>
           </Split>

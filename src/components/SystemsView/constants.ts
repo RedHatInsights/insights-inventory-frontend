@@ -1,4 +1,5 @@
 import moment from 'moment';
+import { defineMessages } from 'react-intl';
 
 /** URL query key / DataView `filterId` for workspace filter (`GET /hosts?group_id=`). */
 export const SYSTEMS_VIEW_WORKSPACE_FILTER_PARAM = 'group_id';
@@ -127,16 +128,68 @@ export const resolveDateRangeKeyFromBounds = (
 export type DateRangeOption<TKey extends string = DateRangeKey> = {
   label: string;
   key: TKey;
+  message?: { id: string; defaultMessage: string };
 };
+
+const relativeDateRangeMessages = defineMessages({
+  withinLast24Hours: {
+    id: 'inventory.filters.last-seen.options.within-last-24-hours',
+    defaultMessage: 'Within the last 24 hours',
+  },
+  moreThan1DayAgo: {
+    id: 'inventory.filters.last-seen.options.more-than-1-day-ago',
+    defaultMessage: 'More than 1 day ago',
+  },
+  moreThan7DaysAgo: {
+    id: 'inventory.filters.last-seen.options.more-than-7-days-ago',
+    defaultMessage: 'More than 7 days ago',
+  },
+  moreThan15DaysAgo: {
+    id: 'inventory.filters.last-seen.options.more-than-15-days-ago',
+    defaultMessage: 'More than 15 days ago',
+  },
+  moreThan30DaysAgo: {
+    id: 'inventory.filters.last-seen.options.more-than-30-days-ago',
+    defaultMessage: 'More than 30 days ago',
+  },
+  custom: {
+    id: 'inventory.filters.last-seen.options.custom',
+    defaultMessage: 'Custom',
+  },
+});
 
 /** Shared relative-date presets, reused by every date-range filter (Last seen, Last scan, ...). */
 export const RELATIVE_DATE_RANGE_OPTIONS: DateRangeOption<DateRangeKey>[] = [
-  { label: 'Within the last 24 hours', key: 'last24' },
-  { label: 'More than 1 day ago', key: '24more' },
-  { label: 'More than 7 days ago', key: '7more' },
-  { label: 'More than 15 days ago', key: '15more' },
-  { label: 'More than 30 days ago', key: '30more' },
-  { label: 'Custom', key: 'custom' },
+  {
+    label: relativeDateRangeMessages.withinLast24Hours.defaultMessage,
+    key: 'last24',
+    message: relativeDateRangeMessages.withinLast24Hours,
+  },
+  {
+    label: relativeDateRangeMessages.moreThan1DayAgo.defaultMessage,
+    key: '24more',
+    message: relativeDateRangeMessages.moreThan1DayAgo,
+  },
+  {
+    label: relativeDateRangeMessages.moreThan7DaysAgo.defaultMessage,
+    key: '7more',
+    message: relativeDateRangeMessages.moreThan7DaysAgo,
+  },
+  {
+    label: relativeDateRangeMessages.moreThan15DaysAgo.defaultMessage,
+    key: '15more',
+    message: relativeDateRangeMessages.moreThan15DaysAgo,
+  },
+  {
+    label: relativeDateRangeMessages.moreThan30DaysAgo.defaultMessage,
+    key: '30more',
+    message: relativeDateRangeMessages.moreThan30DaysAgo,
+  },
+  {
+    label: relativeDateRangeMessages.custom.defaultMessage,
+    key: 'custom',
+    message: relativeDateRangeMessages.custom,
+  },
 ];
 
 export const SORT_URL_PARAM = 'sort';

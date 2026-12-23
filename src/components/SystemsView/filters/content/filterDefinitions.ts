@@ -1,24 +1,83 @@
+import { defineMessages } from 'react-intl';
 import type {
   CheckboxFilterSpec,
   FilterSpec,
   SingleSelectFilterSpec,
 } from '../types';
+import { commonFilterOptionMessages } from '../commonFilterOptionMessages';
 
 const APP_NAME = 'content' as const;
+
+const contentFilterMessages = defineMessages({
+  installableAdvisoryTypeTitle: {
+    id: 'systems.filters.content.installable-advisory-type.title',
+    defaultMessage: 'Installable advisory type',
+  },
+  installableAdvisoryTypePlaceholder: {
+    id: 'systems.filters.content.installable-advisory-type.placeholder',
+    defaultMessage: 'Filter by installable advisory type',
+  },
+  templateTitle: {
+    id: 'systems.filters.content.template.title',
+    defaultMessage: 'Template',
+  },
+  templatePlaceholder: {
+    id: 'systems.filters.content.template.placeholder',
+    defaultMessage: 'Filter by template',
+  },
+  securityAdvisories: {
+    id: 'systems.filters.content.options.security-advisories',
+    defaultMessage: 'Security advisories',
+  },
+  bugFixes: {
+    id: 'systems.filters.content.options.bug-fixes',
+    defaultMessage: 'Bug fixes',
+  },
+  enhancements: {
+    id: 'systems.filters.content.options.enhancements',
+    defaultMessage: 'Enhancements',
+  },
+  other: {
+    id: 'systems.filters.content.options.other',
+    defaultMessage: 'Other',
+  },
+});
 
 export const installableAdvisoryTypeSpec: CheckboxFilterSpec = {
   type: 'checkbox',
   appName: APP_NAME,
   filterId: 'installable_advisory_type',
-  title: 'Installable advisory type',
+  messages: {
+    title: contentFilterMessages.installableAdvisoryTypeTitle,
+    placeholder: contentFilterMessages.installableAdvisoryTypePlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by installable advisory type',
   options: [
-    { label: 'Security advisories', value: 'security' },
-    { label: 'Bug fixes', value: 'bugfix' },
-    { label: 'Enhancements', value: 'enhancement' },
-    { label: 'Other', value: 'other' },
-    { label: 'Not evaluated', value: 'not_evaluated' },
+    {
+      label: contentFilterMessages.securityAdvisories.defaultMessage,
+      value: 'security',
+      message: contentFilterMessages.securityAdvisories,
+    },
+    {
+      label: contentFilterMessages.bugFixes.defaultMessage,
+      value: 'bugfix',
+      message: contentFilterMessages.bugFixes,
+    },
+    {
+      label: contentFilterMessages.enhancements.defaultMessage,
+      value: 'enhancement',
+      message: contentFilterMessages.enhancements,
+    },
+    {
+      label: contentFilterMessages.other.defaultMessage,
+      value: 'other',
+      message: contentFilterMessages.other,
+    },
+    {
+      label: commonFilterOptionMessages.notEvaluated.defaultMessage,
+      value: 'not_evaluated',
+      message: commonFilterOptionMessages.notEvaluated,
+    },
   ],
 };
 
@@ -26,12 +85,22 @@ export const templateSpec: SingleSelectFilterSpec = {
   type: 'single-select',
   appName: APP_NAME,
   filterId: 'template',
-  title: 'Template',
+  messages: {
+    title: contentFilterMessages.templateTitle,
+    placeholder: contentFilterMessages.templatePlaceholder,
+  },
   defaultValue: [],
-  placeholder: 'Filter by template',
   options: [
-    { label: 'Present', value: 'present' },
-    { label: 'Not present', value: 'not_present' },
+    {
+      label: commonFilterOptionMessages.present.defaultMessage,
+      value: 'present',
+      message: commonFilterOptionMessages.present,
+    },
+    {
+      label: commonFilterOptionMessages.notPresent.defaultMessage,
+      value: 'not_present',
+      message: commonFilterOptionMessages.notPresent,
+    },
   ],
 };
 

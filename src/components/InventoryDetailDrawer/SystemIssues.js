@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -24,7 +25,49 @@ import {
   SecurityIcon,
 } from '@patternfly/react-icons';
 
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.drawer.issues.title',
+    defaultMessage: 'Top system issues',
+  },
+  applicableCves: {
+    id: 'inventory.system-details.drawer.issues.applicable-cves',
+    defaultMessage: 'Applicable CVEs',
+  },
+  criticalCves: {
+    id: 'inventory.system-details.drawer.issues.critical-cves',
+    defaultMessage: '{count} critical',
+  },
+  importantCves: {
+    id: 'inventory.system-details.drawer.issues.important-cves',
+    defaultMessage: '{count} important',
+  },
+  moderateCves: {
+    id: 'inventory.system-details.drawer.issues.moderate-cves',
+    defaultMessage: '{count} moderate',
+  },
+  lowCves: {
+    id: 'inventory.system-details.drawer.issues.low-cves',
+    defaultMessage: '{count} low',
+  },
+  applicableAdvisories: {
+    id: 'inventory.system-details.drawer.issues.applicable-advisories',
+    defaultMessage: 'Applicable advisories',
+  },
+  advisorRecommendations: {
+    id: 'inventory.system-details.drawer.issues.advisor-recommendations',
+    defaultMessage:
+      '<critical>{count} critical</critical> recommendations in <advisor>Advisor</advisor>',
+  },
+  complianceThreshold: {
+    id: 'inventory.system-details.drawer.issues.compliance-threshold',
+    defaultMessage:
+      'System above compliance threshold for <policies>{count, plural, one {# policy} other {# policies}}</policies>',
+  },
+});
+
 const SystemIssues = ({ isOpened }) => {
+  const intl = useIntl();
   const dispatch = useDispatch();
   const systemId = useSelector(({ entityDetails: { entity } }) => entity?.id);
   const advisor = useSelector(
@@ -52,7 +95,7 @@ const SystemIssues = ({ isOpened }) => {
     <Stack hasGutter className="ins-c-inventory__drawer-system-issues">
       <StackItem>
         <Title headingLevel="h4" size="lg">
-          Top system issues
+          {intl.formatMessage(messages.title)}
         </Title>
       </StackItem>
       <StackItem>
@@ -60,7 +103,7 @@ const SystemIssues = ({ isOpened }) => {
           <LevelItem>
             <Stack hasGutter>
               <StackItem className="ins-c-inventory__drawer--title">
-                Applicable CVEs
+                {intl.formatMessage(messages.applicableCves)}
               </StackItem>
               <StackItem>
                 {cve?.isLoaded ? (
@@ -69,28 +112,36 @@ const SystemIssues = ({ isOpened }) => {
                       <a
                         href={`/insights/vulnerability/systems/${systemId}?impact=7`}
                       >
-                        {cve?.critical?.count || 0} critical
+                        {intl.formatMessage(messages.criticalCves, {
+                          count: cve?.critical?.count || 0,
+                        })}
                       </a>
                     </LevelItem>
                     <LevelItem className="ins-m-important">
                       <a
                         href={`/insights/vulnerability/systems/${systemId}?impact=5`}
                       >
-                        {cve?.important?.count || 0} important
+                        {intl.formatMessage(messages.importantCves, {
+                          count: cve?.important?.count || 0,
+                        })}
                       </a>
                     </LevelItem>
                     <LevelItem className="ins-m-moderate">
                       <a
                         href={`/insights/vulnerability/systems/${systemId}?impact=4`}
                       >
-                        {cve?.moderate?.count || 0} moderate
+                        {intl.formatMessage(messages.moderateCves, {
+                          count: cve?.moderate?.count || 0,
+                        })}
                       </a>
                     </LevelItem>
                     <LevelItem className="ins-m-low">
                       <a
                         href={`/insights/vulnerability/systems/${systemId}?impact=2`}
                       >
-                        {cve?.low?.count || 0} low
+                        {intl.formatMessage(messages.lowCves, {
+                          count: cve?.low?.count || 0,
+                        })}
                       </a>
                     </LevelItem>
                   </Level>
@@ -103,7 +154,7 @@ const SystemIssues = ({ isOpened }) => {
           <LevelItem>
             <Stack hasGutter>
               <StackItem className="ins-c-inventory__drawer--title">
-                Applicable advisories
+                {intl.formatMessage(messages.applicableAdvisories)}
               </StackItem>
               <StackItem>
                 {patch?.isLoaded ? (
@@ -141,11 +192,15 @@ const SystemIssues = ({ isOpened }) => {
       <StackItem>
         {advisor?.isLoaded ? (
           <span>
-            <span className="ins-m-critical">
-              {advisor?.criticalCount?.length || 0} critical
-            </span>{' '}
-            recommendations in{' '}
-            <a href={`./insights/advisor/systems/${systemId}`}>Advisor</a>
+            {intl.formatMessage(messages.advisorRecommendations, {
+              count: advisor?.criticalCount?.length || 0,
+              critical: (chunks) => (
+                <span className="ins-m-critical">{chunks}</span>
+              ),
+              advisor: (chunks) => (
+                <a href={`./insights/advisor/systems/${systemId}`}>{chunks}</a>
+              ),
+            })}
           </span>
         ) : (
           <Skeleton size={SkeletonSize.md} />
@@ -154,11 +209,12 @@ const SystemIssues = ({ isOpened }) => {
       {compliance?.isLoaded ? (
         compliance?.profiles && (
           <span>
-            System above compliance threshold for{' '}
-            <a href={'./insights/compliance/reports/'}>
-              {compliance?.profiles?.length}{' '}
-              {compliance?.profiles?.length > 1 ? 'policies' : 'policy'}
-            </a>
+            {intl.formatMessage(messages.complianceThreshold, {
+              count: compliance.profiles.length,
+              policies: (chunks) => (
+                <a href="./insights/compliance/reports/">{chunks}</a>
+              ),
+            })}
           </span>
         )
       ) : (

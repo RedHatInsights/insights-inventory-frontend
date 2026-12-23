@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 import { AddTagColumn } from './AddTagColumn';
 
 jest.mock('../InventoryViews/hooks/useAccountTagCatalog', () => ({
@@ -29,11 +31,18 @@ jest.mock('../InventoryViews/hooks/useAccountTagCatalog', () => ({
   }),
 }));
 
+const renderWithIntl = (ui: React.ReactNode) =>
+  render(
+    <IntlProvider locale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
+
 describe('AddTagColumn', () => {
   it('keeps Add disabled until a tag is selected, then adds it once', async () => {
     const user = userEvent.setup();
     const onAdd = jest.fn();
-    render(<AddTagColumn columns={[]} onAdd={onAdd} />);
+    renderWithIntl(<AddTagColumn columns={[]} onAdd={onAdd} />);
 
     expect(screen.getByRole('button', { name: 'Add column' })).toBeDisabled();
     expect(screen.queryByText('Tag to add as column')).not.toBeInTheDocument();
@@ -72,7 +81,7 @@ describe('AddTagColumn', () => {
 
   it('does not offer a tag column that is already in the list', async () => {
     const user = userEvent.setup();
-    render(
+    renderWithIntl(
       <AddTagColumn
         columns={[{ key: 'tag:satellite/owner' }]}
         onAdd={jest.fn()}

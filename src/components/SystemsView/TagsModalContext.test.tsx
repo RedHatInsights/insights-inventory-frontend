@@ -3,7 +3,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
+import { englishMessages } from '../../i18n/catalog';
 import { createTestQueryClient } from '../../Utilities/TestingUtilities';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import {
@@ -57,9 +59,11 @@ function renderWithProvider(
 ) {
   const onSetFilters = jest.fn();
   const provider = (
-    <QueryClientProvider client={createTestQueryClient()}>
-      <TagsModalProvider>{ui}</TagsModalProvider>
-    </QueryClientProvider>
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <QueryClientProvider client={createTestQueryClient()}>
+        <TagsModalProvider>{ui}</TagsModalProvider>
+      </QueryClientProvider>
+    </IntlProvider>
   );
 
   const tree = withFilters ? (

@@ -2,8 +2,10 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { TAGS_SAMPLE } from './__fixtures__/tags';
 import { SingleHostTagsModal } from './SingleHostTagsModal';
+import { englishMessages } from '../../../i18n/I18nProvider';
 
 function minimalSystem(overrides = {}) {
   return {
@@ -13,6 +15,13 @@ function minimalSystem(overrides = {}) {
     ...overrides,
   };
 }
+
+const renderWithIntl = (ui) =>
+  render(
+    <IntlProvider locale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 describe('SingleHostTagsModal', () => {
   const mockOnClose = jest.fn();
@@ -26,7 +35,7 @@ describe('SingleHostTagsModal', () => {
       display_name: 'Production host',
       tags: TAGS_SAMPLE,
     });
-    render(
+    renderWithIntl(
       <SingleHostTagsModal isOpen system={system} onClose={mockOnClose} />,
     );
     expect(
@@ -37,7 +46,7 @@ describe('SingleHostTagsModal', () => {
   it('renders Close footer without Apply', async () => {
     const user = userEvent.setup();
     const system = minimalSystem();
-    render(
+    renderWithIntl(
       <SingleHostTagsModal isOpen system={system} onClose={mockOnClose} />,
     );
     expect(
@@ -53,7 +62,7 @@ describe('SingleHostTagsModal', () => {
   });
 
   it('does not show modal when isOpen is false', () => {
-    render(
+    renderWithIntl(
       <SingleHostTagsModal
         isOpen={false}
         system={minimalSystem({ display_name: 'X' })}

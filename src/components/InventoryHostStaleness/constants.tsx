@@ -1,6 +1,6 @@
 import React from 'react';
 import { Staleness } from './HostStalenessCard';
-import { STALENESS_DESCRIPTIONS } from '../../Utilities/staleness';
+import { STALENESS_MESSAGES } from '../../Utilities/staleness';
 
 export const GENERAL_HOST_STALENESS_WRITE_PERMISSION =
   'staleness:staleness:write';
@@ -140,7 +140,7 @@ export const fields = [
         value,
       }));
     },
-    modalMessage: STALENESS_DESCRIPTIONS.stale,
+    modalMessage: STALENESS_MESSAGES.stale.description,
   },
   {
     title: 'System stale warning',
@@ -152,7 +152,7 @@ export const fields = [
         value,
       }));
     },
-    modalMessage: STALENESS_DESCRIPTIONS.stale_warning,
+    modalMessage: STALENESS_MESSAGES.staleWarning.description,
   },
   {
     title: 'System deletion',
@@ -171,8 +171,7 @@ export const fields = [
         value,
       }));
     },
-    modalMessage:
-      'This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory.',
+    modalMessage: STALENESS_MESSAGES.deletion.description,
   },
 ] as const;
 

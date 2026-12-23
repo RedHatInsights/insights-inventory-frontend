@@ -39,6 +39,12 @@ describe('getDeleteErrorDescription', () => {
     );
   });
 
+  it('uses a caller-provided fallback message when no detail is available', () => {
+    expect(getDeleteErrorDescription(undefined, 'Localized fallback')).toBe(
+      'Localized fallback',
+    );
+  });
+
   it('uses first element when given array of responses', () => {
     const responses = [
       { data: { detail: 'First batch failed' } },

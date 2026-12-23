@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
@@ -6,15 +7,74 @@ import { generalMapper, repositoriesMapper } from '../dataMapper';
 import { configurationSelector } from '../selectors';
 import { extraShape } from '../../../constants';
 
-export function enabledRepos(repositories) {
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.configuration.title',
+    defaultMessage: 'Configuration',
+  },
+  installedPackages: {
+    id: 'inventory.system-details.configuration.installed-packages',
+    defaultMessage: 'Installed packages',
+  },
+  packageCount: {
+    id: 'inventory.system-details.configuration.package-count',
+    defaultMessage: '{count, plural, one {# package} other {# packages}}',
+  },
+  packageName: {
+    id: 'inventory.system-details.configuration.package-name',
+    defaultMessage: 'Package name',
+  },
+  services: {
+    id: 'inventory.system-details.configuration.services',
+    defaultMessage: 'Services',
+  },
+  serviceCount: {
+    id: 'inventory.system-details.configuration.service-count',
+    defaultMessage: '{count, plural, one {# service} other {# services}}',
+  },
+  serviceName: {
+    id: 'inventory.system-details.configuration.service-name',
+    defaultMessage: 'Service name',
+  },
+  runningProcesses: {
+    id: 'inventory.system-details.configuration.running-processes',
+    defaultMessage: 'Running processes',
+  },
+  processCount: {
+    id: 'inventory.system-details.configuration.process-count',
+    defaultMessage: '{count, plural, one {# process} other {# processes}}',
+  },
+  processName: {
+    id: 'inventory.system-details.configuration.process-name',
+    defaultMessage: 'Process name',
+  },
+  repositories: {
+    id: 'inventory.system-details.configuration.repositories',
+    defaultMessage: 'Repositories',
+  },
+  enabledRepositories: {
+    id: 'inventory.system-details.configuration.enabled-repositories',
+    defaultMessage: '{count} enabled',
+  },
+  disabledRepositories: {
+    id: 'inventory.system-details.configuration.disabled-repositories',
+    defaultMessage: '{count} disabled',
+  },
+});
+
+export function enabledRepos(repositories, intl) {
   if (repositories) {
     return [
       repositories.enabled &&
         repositories.enabled.length > 0 &&
-        `${repositories.enabled.length} enabled`,
+        intl.formatMessage(messages.enabledRepositories, {
+          count: repositories.enabled.length,
+        }),
       repositories.disabled &&
         repositories.disabled.length > 0 &&
-        `${repositories.disabled.length} disabled`,
+        intl.formatMessage(messages.disabledRepositories, {
+          count: repositories.disabled.length,
+        }),
     ]
       .filter(Boolean)
       .join(' / ');
@@ -31,18 +91,22 @@ const ConfigurationCardCore = ({
   hasRepositories = true,
   extra = [],
 }) => {
+  const intl = useIntl();
   const items = [
     ...(hasPackages
       ? [
           {
-            title: 'Installed packages',
+            title: intl.formatMessage(messages.installedPackages),
             value: configuration.packages?.length,
-            singular: 'package',
+            countMessage: messages.packageCount,
             target: 'installed_packages',
             onClick: () => {
               handleClick(
-                'Installed packages',
-                generalMapper(configuration.packages, 'Package name'),
+                intl.formatMessage(messages.installedPackages),
+                generalMapper(
+                  configuration.packages,
+                  intl.formatMessage(messages.packageName),
+                ),
               );
             },
           },
@@ -51,14 +115,17 @@ const ConfigurationCardCore = ({
     ...(hasServices
       ? [
           {
-            title: 'Services',
+            title: intl.formatMessage(messages.services),
             value: configuration.services?.length,
-            singular: 'service',
+            countMessage: messages.serviceCount,
             target: 'services',
             onClick: () => {
               handleClick(
-                'Services',
-                generalMapper(configuration.services, 'Service name'),
+                intl.formatMessage(messages.services),
+                generalMapper(
+                  configuration.services,
+                  intl.formatMessage(messages.serviceName),
+                ),
               );
             },
           },
@@ -67,15 +134,17 @@ const ConfigurationCardCore = ({
     ...(hasProcesses
       ? [
           {
-            title: 'Running processes',
+            title: intl.formatMessage(messages.runningProcesses),
             value: configuration.processes?.length,
-            singular: 'process',
-            plural: 'processes',
+            countMessage: messages.processCount,
             target: 'running_processes',
             onClick: () => {
               handleClick(
-                'Running processes',
-                generalMapper(configuration.processes, 'Process name'),
+                intl.formatMessage(messages.runningProcesses),
+                generalMapper(
+                  configuration.processes,
+                  intl.formatMessage(messages.processName),
+                ),
               );
             },
           },
@@ -84,13 +153,13 @@ const ConfigurationCardCore = ({
     ...(hasRepositories
       ? [
           {
-            title: 'Repositories',
-            value: enabledRepos(configuration.repositories),
+            title: intl.formatMessage(messages.repositories),
+            value: enabledRepos(configuration.repositories, intl),
             target: 'repositories',
             onClick: () => {
               handleClick(
-                'Repositories',
-                repositoriesMapper(configuration.repositories),
+                intl.formatMessage(messages.repositories),
+                repositoriesMapper(configuration.repositories, intl),
                 'medium',
               );
             },
@@ -104,7 +173,7 @@ const ConfigurationCardCore = ({
   ];
   return (
     <LoadingCard
-      title="Configuration"
+      title={intl.formatMessage(messages.title)}
       isLoading={!detailLoaded}
       cardId="configuration-card"
       columnModifier={getDefaultColumnModifier(items)}

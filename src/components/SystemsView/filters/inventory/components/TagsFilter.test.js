@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { TagsFilter } from './TagsFilter';
 import { TagsModalContext } from '../../../TagsModalContext';
 import { useTagsQuery } from '../../../hooks/useTagsQuery';
@@ -18,13 +19,15 @@ const mockOpenTagsModal = jest.fn();
 
 function renderTagsFilter(props = {}) {
   return render(
-    <TagsModalContext.Provider
-      value={{
-        openTagsModal: mockOpenTagsModal,
-      }}
-    >
-      <TagsFilter placeholder="Filter by tags" {...props} />
-    </TagsModalContext.Provider>,
+    <IntlProvider locale="en">
+      <TagsModalContext.Provider
+        value={{
+          openTagsModal: mockOpenTagsModal,
+        }}
+      >
+        <TagsFilter placeholder="Filter by tags" {...props} />
+      </TagsModalContext.Provider>
+    </IntlProvider>,
   );
 }
 
@@ -73,6 +76,22 @@ describe('TagsFilter', () => {
     expect(screen.getByText('No tags available')).toBeInTheDocument();
   });
 
+  it('uses singular wording when one more tag is available', async () => {
+    useTagsQuery.mockReturnValue({
+      data: Array.from({ length: 50 }, (_, i) => ({
+        tag: { namespace: 'ns', key: `k${i}`, value: `v${i}` },
+        count: 1,
+      })),
+      total: 51,
+      isLoading: false,
+      isFetching: false,
+    });
+    const user = userEvent.setup();
+    renderTagsFilter();
+    await user.click(screen.getByPlaceholderText('Filter by tags'));
+    expect(await screen.findByText('1 more tag available')).toBeInTheDocument();
+  });
+
   it('groups options by namespace and calls onChange when an option is selected', async () => {
     useTagsQuery.mockReturnValue({
       data: [
@@ -110,7 +129,7 @@ describe('TagsFilter', () => {
     const user = userEvent.setup();
     renderTagsFilter();
     await user.click(screen.getByPlaceholderText('Filter by tags'));
-    await user.click(await screen.findByText(/^\d+ more tags available$/));
+    await user.click(await screen.findByText('5 more tags available'));
     expect(mockOpenTagsModal).toHaveBeenCalledWith([], {
       initialTagSearch: '',
     });
