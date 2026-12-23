@@ -1,4 +1,5 @@
 import { useConditionalRBAC } from './Utilities/hooks/useConditionalRBAC';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import React from 'react';
 import AccessDenied from './Utilities/AccessDenied';
@@ -11,12 +12,25 @@ import {
 } from './components/SystemDetails';
 import { TAB_REQUIRED_PERMISSIONS } from './constants';
 
+const messages = defineMessages({
+  accessDeniedTitle: {
+    id: 'inventory.system-details.tab-access-denied.title',
+    defaultMessage: 'You do not have access to {tabTitle}',
+  },
+  accessDeniedDescription: {
+    id: 'inventory.system-details.tab-access-denied.description',
+    defaultMessage:
+      'Contact your organization administrator(s) for more information.',
+  },
+});
+
 const ApplicationTab = ({
   appName,
   title,
   insightsDisconnected = false,
   ...props
 }) => {
+  const intl = useIntl();
   const { hasAccess, isOrgAdmin } = useConditionalRBAC(
     TAB_REQUIRED_PERMISSIONS[appName],
     true, // all must be fulfilled
@@ -37,11 +51,11 @@ const ApplicationTab = ({
       <AccessDenied
         requiredPermission={TAB_REQUIRED_PERMISSIONS[appName].join(', ')}
         description={
-          <div>
-            Contact your organization administrator(s) for more information.
-          </div>
+          <div>{intl.formatMessage(messages.accessDeniedDescription)}</div>
         }
-        title={`You do not have access to ${title}`}
+        title={intl.formatMessage(messages.accessDeniedTitle, {
+          tabTitle: title,
+        })}
       />
     );
   }

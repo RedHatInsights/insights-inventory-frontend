@@ -1,4 +1,5 @@
 import React, { Fragment, useCallback, useMemo, useState } from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { Pagination } from '@patternfly/react-core';
 import PrimaryToolbar from '@redhat-cloud-services/frontend-components/PrimaryToolbar';
@@ -11,6 +12,7 @@ import {
 } from '@patternfly/react-table/deprecated';
 import flatMap from 'lodash/flatMap';
 import { filterRows, generateFilters, prepareRows } from '../../../constants';
+import { generalInfoMessages } from '../messages';
 
 const InfoTable = ({
   cells = [],
@@ -20,6 +22,7 @@ const InfoTable = ({
   onSort = undefined,
   showPagination = true,
 }) => {
+  const intl = useIntl();
   // States
   const [sortBy, setSortBy] = useState({
     index: 0,
@@ -126,7 +129,9 @@ const InfoTable = ({
               onPerPageSelect: (_e, perPage) =>
                 onUpdatePagination({ ...pagination, page: 1, perPage }),
               titles: {
-                optionsToggleAriaLabel: 'Items per page',
+                optionsToggleAriaLabel: intl.formatMessage(
+                  generalInfoMessages.itemsPerPage,
+                ),
               },
             },
           })}
@@ -144,12 +149,12 @@ const InfoTable = ({
                 : [{ name: filter.value || '' }],
             })),
             onDelete: onDeleteFilter,
-            deleteTitle: 'Reset filters',
+            deleteTitle: intl.formatMessage(generalInfoMessages.resetFilters),
           }}
         />
       )}
       <Table
-        aria-label="General information dialog table"
+        aria-label={intl.formatMessage(generalInfoMessages.tableAriaLabel)}
         variant={TableVariant.compact}
         cells={cells}
         rows={mappedRows}
@@ -176,7 +181,9 @@ const InfoTable = ({
               onUpdatePagination({ ...pagination, page: 1, perPage })
             }
             titles={{
-              optionsToggleAriaLabel: 'Items per page',
+              optionsToggleAriaLabel: intl.formatMessage(
+                generalInfoMessages.itemsPerPage,
+              ),
             }}
           />
         </TableToolbar>

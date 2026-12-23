@@ -1,4 +1,5 @@
 import React, { Fragment, useMemo } from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { workloadConfigs } from './SystemCardConfigs';
 import { Clickable } from '../LoadingCard/LoadingCard';
@@ -9,11 +10,12 @@ const WorkloadsSection = ({
   workloadsTypes,
   entity,
 }) => {
+  const intl = useIntl();
   const filteredConfigs = useMemo(() => {
-    return workloadConfigs(handleClick, workloadsData, entity).filter(
+    return workloadConfigs(handleClick, workloadsData, entity, intl).filter(
       ({ type }) => workloadsTypes.includes(type),
     );
-  }, [handleClick, workloadsData, workloadsTypes, entity]);
+  }, [handleClick, workloadsData, workloadsTypes, entity, intl]);
 
   return filteredConfigs.map(
     ({ type, title, onClick, target, customRender }, index) => {

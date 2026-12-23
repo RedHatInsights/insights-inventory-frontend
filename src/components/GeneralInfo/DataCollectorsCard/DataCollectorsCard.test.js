@@ -130,4 +130,53 @@ describe('DataCollectorsCard', () => {
     );
     expect(view.asFragment()).toMatchSnapshot();
   });
+
+  it('translates the built-in reporter and reporter ID labels', () => {
+    const translatedMessages = {
+      'inventory.system-details.data-collectors.reporter.insights-client':
+        'translated insights-client',
+      'inventory.system-details.data-collectors.reporter.subscription-manager':
+        'translated subscription-manager',
+      'inventory.system-details.data-collectors.reporter.satellite':
+        'translated Satellite',
+      'inventory.system-details.data-collectors.reporter.discovery':
+        'translated Discovery',
+      'inventory.system-details.data-collectors.id.insights-client':
+        'translated Insights Client ID',
+      'inventory.system-details.data-collectors.id.subscription-manager':
+        'translated Subscription Manager ID',
+      'inventory.system-details.data-collectors.id.satellite':
+        'translated Satellite ID',
+      'inventory.system-details.data-collectors.id.discovery':
+        'translated Discovery ID',
+    };
+    const collectors = [
+      {
+        name: 'insights-client',
+        details: { name: 'Insights Client ID', id: 'insights-id' },
+      },
+      {
+        name: 'subscription-manager',
+        details: { name: 'Subscription Manager ID', id: 'subscription-id' },
+      },
+      { name: 'Satellite', details: { name: 'Satellite ID', id: 'sat-id' } },
+      {
+        name: 'Discovery',
+        details: { name: 'Discovery ID', id: 'discovery-id' },
+      },
+    ].map((collector) => ({ ...collector, status: 'N/A' }));
+    const store = mockStore(initialState);
+
+    render(
+      <TestWrapper store={store} messages={translatedMessages}>
+        <DataCollectorsCard entity={entity} collectors={collectors} />
+      </TestWrapper>,
+    );
+
+    Object.values(translatedMessages).forEach((label) => {
+      expect(
+        screen.queryAllByText(label, { exact: false }).length,
+      ).toBeGreaterThan(0);
+    });
+  });
 });

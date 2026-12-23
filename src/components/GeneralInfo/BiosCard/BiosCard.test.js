@@ -1,7 +1,12 @@
-import { render } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { render, screen } from '@testing-library/react';
 import React from 'react';
 import configureStore from 'redux-mock-store';
 import { TestWrapper } from '../../../Utilities/TestingUtilities';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../i18n/I18nProvider';
 import { biosTest } from '../../../__mocks__/selectors';
 import BiosCard from './BiosCard';
 
@@ -92,5 +97,20 @@ describe('BiosCard', () => {
     );
 
     expect(view.asFragment()).toMatchSnapshot();
+  });
+
+  it('decorates BIOS card labels in i18n QA mode', () => {
+    const store = mockStore(initialState);
+    render(
+      <TestWrapper
+        store={store}
+        messages={decorateEnglishMessages(englishMessages)}
+      >
+        <BiosCard />
+      </TestWrapper>,
+    );
+
+    expect(screen.getByText('@@@ BIOS @@@')).toBeInTheDocument();
+    expect(screen.getByText('@@@ Vendor @@@')).toBeInTheDocument();
   });
 });

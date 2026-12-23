@@ -1,7 +1,17 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
+import { render as rtlRender, screen } from '@testing-library/react';
 import React from 'react';
+import { englishMessages } from '../../i18n/catalog';
 import OsModeLabel from './OsModeLabel';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 describe('OsModeLabel', () => {
   afterEach(() => {

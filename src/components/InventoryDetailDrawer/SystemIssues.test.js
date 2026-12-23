@@ -1,10 +1,20 @@
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import SystemIssues from './SystemIssues';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-redux';
 import { createPromise as promiseMiddleware } from 'redux-promise-middleware';
 import { mock } from '../../__mocks__/systemIssues';
-import { render } from '@testing-library/react';
+import { render as rtlRender } from '@testing-library/react';
+import { englishMessages } from '../../i18n/catalog';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 describe('SystemIssues', () => {
   let initialState;

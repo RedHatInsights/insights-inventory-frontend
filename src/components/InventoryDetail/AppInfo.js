@@ -2,10 +2,18 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { useLocation } from 'react-router-dom';
 import { useSelector, useStore } from 'react-redux';
+import { defineMessages, useIntl } from 'react-intl';
 import {
   Skeleton,
   SkeletonSize,
 } from '@redhat-cloud-services/frontend-components/Skeleton';
+
+const messages = defineMessages({
+  missingComponent: {
+    id: 'inventory.system-details.missing-component',
+    defaultMessage: 'This system view is unavailable.',
+  },
+});
 
 /**
  * Small component that just renders active detail with some specific class.
@@ -17,6 +25,7 @@ import {
  *  @returns {React.ReactElement}                       Returns the app information for the active app
  */
 const AppInfo = ({ componentMapper: Cmp, activeApp }) => {
+  const intl = useIntl();
   const store = useStore();
   const loaded = useSelector(({ entityDetails }) => entityDetails?.loaded);
   const entity = useSelector(({ entityDetails }) => entityDetails?.entity);
@@ -37,7 +46,7 @@ const AppInfo = ({ componentMapper: Cmp, activeApp }) => {
                 appName={activeApp?.name}
               />
             ) : (
-              'missing component'
+              intl.formatMessage(messages.missingComponent)
             )}
           </div>
         )

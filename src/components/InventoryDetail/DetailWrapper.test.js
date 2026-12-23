@@ -1,12 +1,22 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { Provider } from 'react-redux';
+import { IntlProvider } from 'react-intl';
 import configureStore from 'redux-mock-store';
 import { createPromise as promiseMiddleware } from 'redux-promise-middleware';
+import { englishMessages } from '../../i18n/catalog';
 import { mock } from '../../__mocks__/systemIssues';
 import DetailWrapper from './DetailWrapper';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 jest.mock('../../Utilities/useFeatureFlag');
 

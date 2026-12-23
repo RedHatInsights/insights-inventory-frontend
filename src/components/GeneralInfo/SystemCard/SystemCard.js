@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
 import TitleWithPopover from '../TitleWithPopover';
@@ -10,6 +11,68 @@ import { useSelector } from 'react-redux';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { patchHostById } from '../../../api/hostInventoryApi';
 import { ClipboardCopy } from '@patternfly/react-core';
+import { generalInfoMessages } from '../messages';
+import { commonMessages } from '../../../i18n/commonMessages';
+
+const messages = defineMessages({
+  cardTitle: {
+    id: 'inventory.system-details.system-card.title',
+    defaultMessage: 'System properties',
+  },
+  hostName: {
+    id: 'inventory.system-details.system-card.host-name',
+    defaultMessage: 'Host name',
+  },
+  hostNameHelp: {
+    id: 'inventory.system-details.system-card.host-name-help',
+    defaultMessage: 'Name imported from the system.',
+  },
+  displayName: {
+    id: 'inventory.system-details.system-card.display-name',
+    defaultMessage: 'Display name',
+  },
+  displayNameHelp: {
+    id: 'inventory.system-details.system-card.display-name-help',
+    defaultMessage: 'System name displayed in an inventory list.',
+  },
+  workloads: {
+    id: 'inventory.system-details.system-card.workloads',
+    defaultMessage: 'Workloads',
+  },
+  workspace: {
+    id: 'inventory.system-details.system-card.workspace',
+    defaultMessage: 'Workspace',
+  },
+  ansibleHostname: {
+    id: 'inventory.system-details.system-card.ansible-hostname',
+    defaultMessage: 'Ansible hostname',
+  },
+  ansibleHostnameHelp: {
+    id: 'inventory.system-details.system-card.ansible-hostname-help',
+    defaultMessage: 'Hostname that is used in playbooks by Remediations.',
+  },
+  editInitiatedTitle: {
+    id: 'inventory.system-details.system-card.edit-initiated.title',
+    defaultMessage: 'Display name change operation initiated',
+  },
+  editInitiatedDescription: {
+    id: 'inventory.system-details.system-card.edit-initiated.description',
+    defaultMessage: 'Display name change of {displayName} started.',
+  },
+  editFinished: {
+    id: 'inventory.system-details.system-card.edit-finished',
+    defaultMessage: 'Display name has been changed to {displayName}',
+  },
+  editFailedTitle: {
+    id: 'inventory.system-details.system-card.edit-failed.title',
+    defaultMessage: 'Display name failed to be changed',
+  },
+  requestFailed: {
+    id: 'inventory.system-details.system-card.request-failed',
+    defaultMessage:
+      'There was an error processing the request. Please try again.',
+  },
+});
 
 const SystemCard = ({
   writePermissions,
@@ -22,6 +85,7 @@ const SystemCard = ({
   entity,
   fetchEntity,
 }) => {
+  const intl = useIntl();
   const addNotification = useAddNotification();
 
   const systemProfile = useSelector(
@@ -35,8 +99,10 @@ const SystemCard = ({
     addNotification({
       id: 'change-display-name-initiated',
       variant: 'info',
-      title: 'Display name change operation initiated',
-      description: `Display name change of ${entity?.display_name} started.`,
+      title: intl.formatMessage(messages.editInitiatedTitle),
+      description: intl.formatMessage(messages.editInitiatedDescription, {
+        displayName: entity?.display_name,
+      }),
       dismissable: true,
     });
 
@@ -50,7 +116,9 @@ const SystemCard = ({
 
       addNotification({
         variant: 'success',
-        title: `Display name has been changed to ${value}`,
+        title: intl.formatMessage(messages.editFinished, {
+          displayName: value,
+        }),
         dismissable: true,
       });
 
@@ -58,9 +126,8 @@ const SystemCard = ({
     } catch (error) {
       addNotification({
         variant: 'danger',
-        title: 'Display name failed to be changed',
-        description:
-          'There was an error processing the request. Please try again.',
+        title: intl.formatMessage(messages.editFailedTitle),
+        description: intl.formatMessage(messages.requestFailed),
         dismissable: true,
       });
 
@@ -86,8 +153,8 @@ const SystemCard = ({
           {
             title: (
               <TitleWithPopover
-                title="Host name"
-                content="Name imported from the system."
+                title={intl.formatMessage(messages.hostName)}
+                content={intl.formatMessage(messages.hostNameHelp)}
               />
             ),
             value:
@@ -96,6 +163,13 @@ const SystemCard = ({
                   isReadOnly
                   variant="inline-compact"
                   truncation={{ maxCharsDisplayed: 32 }}
+                  copyAriaLabel={intl.formatMessage(
+                    commonMessages.copyToClipboard,
+                  )}
+                  hoverTip={intl.formatMessage(commonMessages.copyToClipboard)}
+                  clickTip={intl.formatMessage(
+                    commonMessages.copiedToClipboard,
+                  )}
                 >
                   {entity.fqdn}
                 </ClipboardCopy>
@@ -110,7 +184,7 @@ const SystemCard = ({
     ...(workloadsTypes.length > 0
       ? [
           {
-            title: 'Workloads',
+            title: intl.formatMessage(messages.workloads),
             size: 'md',
             value: (
               <WorkloadsSection
@@ -124,9 +198,9 @@ const SystemCard = ({
         ]
       : [
           {
-            title: 'Workloads',
+            title: intl.formatMessage(messages.workloads),
             size: 'md',
-            value: 'Not available',
+            value: intl.formatMessage(generalInfoMessages.notAvailable),
           },
         ]),
     ...(hasDisplayName
@@ -134,8 +208,8 @@ const SystemCard = ({
           {
             title: (
               <TitleWithPopover
-                title="Display name"
-                content="System name displayed in an inventory list."
+                title={intl.formatMessage(messages.displayName)}
+                content={intl.formatMessage(messages.displayNameHelp)}
               />
             ),
             value: (
@@ -154,7 +228,7 @@ const SystemCard = ({
     ...(hasWorkspace
       ? [
           {
-            title: 'Workspace',
+            title: intl.formatMessage(messages.workspace),
             value:
               (entity?.groups?.length > 0 && entity?.groups?.[0]?.name) || '',
             size: 'md',
@@ -168,8 +242,8 @@ const SystemCard = ({
           {
             title: (
               <TitleWithPopover
-                title="Ansible hostname"
-                content="Hostname that is used in playbooks by Remediations."
+                title={intl.formatMessage(messages.ansibleHostname)}
+                content={intl.formatMessage(messages.ansibleHostnameHelp)}
               />
             ),
             value: (
@@ -202,7 +276,7 @@ const SystemCard = ({
 
   return (
     <LoadingCard
-      title="System properties"
+      title={intl.formatMessage(messages.cardTitle)}
       isLoading={!detailLoaded}
       cardId="system-card"
       columnModifier={getDefaultColumnModifier(items)}

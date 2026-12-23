@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
@@ -7,6 +8,46 @@ import { operatingSystem } from '../selectors';
 import DateFormat from '@redhat-cloud-services/frontend-components/DateFormat';
 import { extraShape, isDate } from '../../../constants';
 import OperatingSystemFormatter from '../../../Utilities/OperatingSystemFormatter';
+import { generalInfoMessages } from '../messages';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.operating-system.title',
+    defaultMessage: 'Operating system',
+  },
+  architecture: {
+    id: 'inventory.system-details.operating-system.architecture',
+    defaultMessage: 'Architecture',
+  },
+  release: {
+    id: 'inventory.system-details.operating-system.release',
+    defaultMessage: 'Release',
+  },
+  kernelModules: {
+    id: 'inventory.system-details.operating-system.kernel-modules',
+    defaultMessage: 'Kernel modules',
+  },
+  kernelModuleCount: {
+    id: 'inventory.system-details.operating-system.kernel-module-count',
+    defaultMessage: '{count, plural, one {# module} other {# modules}}',
+  },
+  lastBootTime: {
+    id: 'inventory.system-details.operating-system.last-boot-time',
+    defaultMessage: 'Last boot time',
+  },
+  kernelRelease: {
+    id: 'inventory.system-details.operating-system.kernel-release',
+    defaultMessage: 'Kernel release',
+  },
+  updateMethod: {
+    id: 'inventory.system-details.operating-system.update-method',
+    defaultMessage: 'Update method',
+  },
+  moduleName: {
+    id: 'inventory.system-details.operating-system.module-name',
+    defaultMessage: 'Module',
+  },
+});
 
 const OperatingSystemCardCore = ({
   detailLoaded = false,
@@ -20,15 +61,21 @@ const OperatingSystemCardCore = ({
   extra = [],
   systemProfile,
 }) => {
+  const intl = useIntl();
   const systemInfo = operatingSystem(systemProfile, entity);
   const items = [
     ...(hasArchitecture
-      ? [{ title: 'Architecture', value: systemInfo.architecture }]
+      ? [
+          {
+            title: intl.formatMessage(messages.architecture),
+            value: systemInfo.architecture,
+          },
+        ]
       : []),
     ...(hasRelease
       ? [
           {
-            title: 'Release',
+            title: intl.formatMessage(messages.release),
             value: (
               <OperatingSystemFormatter operatingSystem={systemInfo.release} />
             ),
@@ -38,14 +85,17 @@ const OperatingSystemCardCore = ({
     ...(hasKernelModules
       ? [
           {
-            title: 'Kernel modules',
+            title: intl.formatMessage(messages.kernelModules),
             value: systemInfo.kernelModules?.length,
-            singular: 'module',
+            countMessage: messages.kernelModuleCount,
             target: 'kernel_modules',
             onClick: () => {
               handleClick(
-                'Kernel modules',
-                generalMapper(systemInfo.kernelModules, 'Module'),
+                intl.formatMessage(messages.kernelModules),
+                generalMapper(
+                  systemInfo.kernelModules,
+                  intl.formatMessage(messages.moduleName),
+                ),
               );
             },
           },
@@ -54,20 +104,30 @@ const OperatingSystemCardCore = ({
     ...(hasLastBoot
       ? [
           {
-            title: 'Last boot time',
+            title: intl.formatMessage(messages.lastBootTime),
             value: isDate(systemInfo.bootTime) ? (
               <DateFormat date={systemInfo.bootTime} type="onlyDate" />
             ) : (
-              'Not available'
+              intl.formatMessage(generalInfoMessages.notAvailable)
             ),
           },
         ]
       : []),
     ...(hasKernelRelease
-      ? [{ title: 'Kernel release', value: systemInfo.kernelRelease }]
+      ? [
+          {
+            title: intl.formatMessage(messages.kernelRelease),
+            value: systemInfo.kernelRelease,
+          },
+        ]
       : []),
     ...(systemInfo.systemUpdateMethod
-      ? [{ title: 'Update method', value: systemInfo.systemUpdateMethod }]
+      ? [
+          {
+            title: intl.formatMessage(messages.updateMethod),
+            value: systemInfo.systemUpdateMethod,
+          },
+        ]
       : []),
     ...extra.map(({ onClick, ...item }) => ({
       ...item,
@@ -77,7 +137,7 @@ const OperatingSystemCardCore = ({
 
   return (
     <LoadingCard
-      title="Operating system"
+      title={intl.formatMessage(messages.title)}
       cardId="os-card"
       isLoading={!detailLoaded}
       columnModifier={getDefaultColumnModifier(items)}

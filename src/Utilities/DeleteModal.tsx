@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import {
   Button,
   ClipboardCopy,
@@ -14,6 +15,37 @@ import {
   StackItem,
 } from '@patternfly/react-core';
 import { System } from '../components/InventoryViews/hostsQueryOptions';
+import { commonMessages } from '../i18n/commonMessages';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.delete-modal.title',
+    defaultMessage:
+      'Delete {count, plural, one {system} other {systems}} from inventory?',
+  },
+  systemCount: {
+    id: 'inventory.delete-modal.system-count',
+    defaultMessage: '{count} systems',
+  },
+  description: {
+    id: 'inventory.delete-modal.description',
+    defaultMessage:
+      '{systemName} will be removed from all {host} applications and services. You need to re-register the {count, plural, one {system} other {systems}} to add it back to your inventory.',
+  },
+  disableUpload: {
+    id: 'inventory.delete-modal.disable-upload',
+    defaultMessage:
+      'To disable the daily upload for {count, plural, one {this system} other {these systems}}, use the following command:',
+  },
+  delete: {
+    id: 'inventory.delete-modal.delete',
+    defaultMessage: 'Delete',
+  },
+  cancel: {
+    id: 'inventory.delete-modal.cancel',
+    defaultMessage: 'Cancel',
+  },
+});
 
 export interface DeleteModalProps {
   handleModalToggle?: (open: boolean) => void;
@@ -28,20 +60,17 @@ const DeleteModal = ({
   currentSystems,
   onConfirm = () => undefined,
 }: DeleteModalProps) => {
-  let systemToRemove: string | undefined;
-  let systemLabel: 'system' | 'systems' = 'system';
-  let systemPronoun: 'this' | 'these' = 'this';
-
-  if (Array.isArray(currentSystems)) {
-    systemToRemove =
-      currentSystems.length === 1
-        ? (currentSystems[0].display_name ?? undefined)
-        : `${currentSystems.length} systems`;
-    systemLabel = currentSystems.length === 1 ? 'system' : 'systems';
-    systemPronoun = currentSystems.length === 1 ? 'this' : 'these';
-  } else {
-    systemToRemove = currentSystems?.display_name ?? undefined;
-  }
+  const intl = useIntl();
+  const systems = Array.isArray(currentSystems)
+    ? currentSystems
+    : currentSystems
+      ? [currentSystems]
+      : [];
+  const count = systems.length;
+  const systemToRemove =
+    count > 1
+      ? intl.formatMessage(messages.systemCount, { count })
+      : systems[0]?.display_name;
 
   return (
     <Modal
@@ -52,7 +81,7 @@ const DeleteModal = ({
       onClose={() => handleModalToggle(false)}
     >
       <ModalHeader
-        title={`Delete ${Array.isArray(currentSystems) && currentSystems.length > 1 ? 'systems' : 'system'} from inventory?`}
+        title={intl.formatMessage(messages.title, { count })}
         titleIconVariant="warning"
       />
       <ModalBody>
@@ -60,16 +89,27 @@ const DeleteModal = ({
           <SplitItem isFilled>
             <Stack hasGutter>
               <StackItem>
-                {systemToRemove} will be removed from all {location.host}{' '}
-                applications and services. You need to re-register the{' '}
-                {systemLabel} to add it back to your inventory.
+                {intl.formatMessage(messages.description, {
+                  systemName: systemToRemove,
+                  host: window.location.host,
+                  count,
+                })}
               </StackItem>
               <StackItem>
-                To disable the daily upload for {systemPronoun} {systemLabel},
-                use the following command:
+                {intl.formatMessage(messages.disableUpload, { count })}
               </StackItem>
               <StackItem>
-                <ClipboardCopy isReadOnly isCode>
+                <ClipboardCopy
+                  isReadOnly
+                  isCode
+                  copyAriaLabel={intl.formatMessage(
+                    commonMessages.copyToClipboard,
+                  )}
+                  hoverTip={intl.formatMessage(commonMessages.copyToClipboard)}
+                  clickTip={intl.formatMessage(
+                    commonMessages.copiedToClipboard,
+                  )}
+                >
                   insights-client --unregister
                 </ClipboardCopy>
               </StackItem>
@@ -86,7 +126,7 @@ const DeleteModal = ({
               data-testid="confirm-inventory-delete"
               onClick={onConfirm}
             >
-              Delete
+              {intl.formatMessage(messages.delete)}
             </Button>
           </FlexItem>
           <FlexItem>
@@ -95,7 +135,7 @@ const DeleteModal = ({
               ouiaId="cancel-inventory-delete"
               onClick={() => handleModalToggle(false)}
             >
-              Cancel
+              {intl.formatMessage(messages.cancel)}
             </Button>
           </FlexItem>
         </Flex>

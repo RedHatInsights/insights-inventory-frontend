@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
@@ -8,19 +9,68 @@ import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
 import { collectionInformationSelector } from '../selectors';
 import DateFormat from '@redhat-cloud-services/frontend-components/DateFormat';
 import { extraShape } from '../../../constants';
+import { generalInfoMessages } from '../messages';
 
-const VersionTooltip = ({ egg, client }) => (
-  <Tooltip
-    content={
-      <React.Fragment>
-        <p>RPM version: {client || 'Not available'}</p>
-        <p>Dynamic update version: {egg || 'Not available'}</p>
-      </React.Fragment>
-    }
-  >
-    <span>{client || egg || 'Not available'}</span>
-  </Tooltip>
-);
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.collection.title',
+    defaultMessage: 'Collection information',
+  },
+  rpmVersion: {
+    id: 'inventory.system-details.collection.rpm-version',
+    defaultMessage: 'RPM version: {version}',
+  },
+  dynamicUpdateVersion: {
+    id: 'inventory.system-details.collection.dynamic-update-version',
+    defaultMessage: 'Dynamic update version: {version}',
+  },
+  client: {
+    id: 'inventory.system-details.collection.client',
+    defaultMessage: 'Insights client',
+  },
+  lastCheckIn: {
+    id: 'inventory.system-details.collection.last-check-in',
+    defaultMessage: 'Last check-in',
+  },
+  registered: {
+    id: 'inventory.system-details.collection.registered',
+    defaultMessage: 'Registered',
+  },
+  insightsId: {
+    id: 'inventory.system-details.collection.insights-id',
+    defaultMessage: 'Insights id',
+  },
+  reporter: {
+    id: 'inventory.system-details.collection.reporter',
+    defaultMessage: 'Reporter',
+  },
+});
+
+const VersionTooltip = ({ egg, client }) => {
+  const intl = useIntl();
+  const notAvailable = intl.formatMessage(generalInfoMessages.notAvailable);
+
+  return (
+    <Tooltip
+      content={
+        <React.Fragment>
+          <p>
+            {intl.formatMessage(messages.rpmVersion, {
+              version: client || notAvailable,
+            })}
+          </p>
+          <p>
+            {intl.formatMessage(messages.dynamicUpdateVersion, {
+              version: egg || notAvailable,
+            })}
+          </p>
+        </React.Fragment>
+      }
+    >
+      <span>{client || egg || notAvailable}</span>
+    </Tooltip>
+  );
+};
 
 VersionTooltip.propTypes = {
   egg: PropTypes.string,
@@ -39,11 +89,12 @@ const CollectionCard = ({
   hasReporter = true,
   extra = [],
 }) => {
+  const intl = useIntl();
   const items = [
     ...(hasClient
       ? [
           {
-            title: 'Insights client',
+            title: intl.formatMessage(messages.client),
             value: (
               <VersionTooltip
                 egg={collectionInformation.egg}
@@ -56,7 +107,7 @@ const CollectionCard = ({
     ...(hasLastCheckIn
       ? [
           {
-            title: 'Last check-in',
+            title: intl.formatMessage(messages.lastCheckIn),
             value:
               entity &&
               (DateFormat ? (
@@ -70,7 +121,7 @@ const CollectionCard = ({
     ...(hasRegistered
       ? [
           {
-            title: 'Registered',
+            title: intl.formatMessage(messages.registered),
             value:
               entity &&
               (DateFormat ? (
@@ -82,10 +133,20 @@ const CollectionCard = ({
         ]
       : []),
     ...(hasInsightsId
-      ? [{ title: 'Insights id', value: entity && entity.insights_id }]
+      ? [
+          {
+            title: intl.formatMessage(messages.insightsId),
+            value: entity && entity.insights_id,
+          },
+        ]
       : []),
     ...(hasReporter
-      ? [{ title: 'Reporter', value: entity && entity.reporter }]
+      ? [
+          {
+            title: intl.formatMessage(messages.reporter),
+            value: entity && entity.reporter,
+          },
+        ]
       : []),
     ...extra.map(({ onClick, ...item }) => ({
       ...item,
@@ -94,7 +155,7 @@ const CollectionCard = ({
   ];
   return (
     <LoadingCard
-      title="Collection information"
+      title={intl.formatMessage(messages.title)}
       isLoading={!detailLoaded}
       cardId="collection-card"
       columnModifier={getDefaultColumnModifier(items)}

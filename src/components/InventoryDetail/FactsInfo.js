@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import {
   ClipboardCopy,
@@ -19,6 +20,18 @@ import InsightsDisconnected from '../../Utilities/InsightsDisconnected';
 import { verifyCulledReporter } from '../../Utilities/sharedFunctions';
 import { REPORTER_PUPTOO } from '../../Utilities/constants';
 import OsModeLabel from './OsModeLabel';
+import { commonMessages } from '../../i18n/commonMessages';
+
+const messages = defineMessages({
+  uuid: {
+    id: 'inventory.system-details.facts.uuid',
+    defaultMessage: 'UUID:',
+  },
+  lastSeen: {
+    id: 'inventory.system-details.facts.last-seen',
+    defaultMessage: 'Last seen:',
+  },
+});
 
 /**
  * Basic information about system.
@@ -35,6 +48,7 @@ const FactsInfo = ({
   LastSeenWrapper = Fragment,
   ...props
 }) => {
+  const intl = useIntl();
   const [id, setId] = useState(null);
 
   useEffect(() => {
@@ -45,11 +59,21 @@ const FactsInfo = ({
     <Grid className="ins-entity-facts" {...props}>
       <GridItem md={6}>
         <Flex>
-          <FlexItem>UUID:</FlexItem>
+          <FlexItem>{intl.formatMessage(messages.uuid)}</FlexItem>
           <FlexItem grow={{ default: 'grow' }}>
             {loaded ? (
               id ? (
-                <ClipboardCopy variant="inline-compact" ouiaId="system-uuid">
+                <ClipboardCopy
+                  variant="inline-compact"
+                  ouiaId="system-uuid"
+                  copyAriaLabel={intl.formatMessage(
+                    commonMessages.copyToClipboard,
+                  )}
+                  hoverTip={intl.formatMessage(commonMessages.copyToClipboard)}
+                  clickTip={intl.formatMessage(
+                    commonMessages.copiedToClipboard,
+                  )}
+                >
                   {id}
                 </ClipboardCopy>
               ) : (
@@ -61,7 +85,7 @@ const FactsInfo = ({
           </FlexItem>
         </Flex>
         <Flex>
-          <FlexItem>Last seen:</FlexItem>
+          <FlexItem>{intl.formatMessage(messages.lastSeen)}</FlexItem>
           <FlexItem grow={{ default: 'grow' }}>
             {loaded ? (
               <LastSeenWrapper>

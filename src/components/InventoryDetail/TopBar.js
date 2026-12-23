@@ -1,4 +1,5 @@
 import React, { Fragment, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { DeleteModal, TagWithDialog, TagsModal } from '../../Utilities/index';
@@ -20,9 +21,40 @@ import {
 } from '@patternfly/react-core';
 import { useDispatch } from 'react-redux';
 import { toggleDrawer } from '../../store/actions';
-import { NO_MODIFY_HOST_TOOLTIP_MESSAGE } from '../../constants';
 import NoAccessTooltipWrap from '../NoAccessTooltipWrap';
 import useInsightsNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate';
+
+const messages = defineMessages({
+  viewSystem: {
+    id: 'inventory.system-details.actions.view-system',
+    defaultMessage: 'View system in Inventory',
+  },
+  delete: {
+    id: 'inventory.system-details.actions.delete',
+    defaultMessage: 'Delete',
+  },
+  actions: {
+    id: 'inventory.system-details.actions.menu',
+    defaultMessage: 'Actions',
+  },
+  showMoreInformation: {
+    id: 'inventory.system-details.actions.show-more-information',
+    defaultMessage: 'Show more information',
+  },
+  deletePermission: {
+    id: 'inventory.system-details.actions.delete-permission',
+    defaultMessage:
+      'You do not have the necessary permissions to modify this host. Contact your organization administrator.',
+  },
+  deleteInitiated: {
+    id: 'inventory.system-details.actions.delete-initiated',
+    defaultMessage: 'Delete operation initiated',
+  },
+  deleteStarted: {
+    id: 'inventory.system-details.actions.delete-started',
+    defaultMessage: 'Removal of {displayName} started.',
+  },
+});
 
 /**
  * Top inventory bar with title, buttons (namely remove from inventory and inventory detail button) and actions.
@@ -64,6 +96,7 @@ const TopBar = ({
   ActionsWrapper = Fragment,
   showTags,
 }) => {
+  const intl = useIntl();
   const dispatch = useDispatch();
   const navigate = useInsightsNavigate('inventory');
   const navigateWithinInventory = useNavigate();
@@ -74,7 +107,7 @@ const TopBar = ({
       ? []
       : [
           {
-            title: 'View system in Inventory',
+            title: intl.formatMessage(messages.viewSystem),
             onClick: () => navigate(`/${entity?.id}`),
           },
         ]),
@@ -122,7 +155,9 @@ const TopBar = ({
                   <DeleteWrapper>
                     <NoAccessTooltipWrap
                       isEnabled={showDelete}
-                      tooltipContent={NO_MODIFY_HOST_TOOLTIP_MESSAGE}
+                      tooltipContent={intl.formatMessage(
+                        messages.deletePermission,
+                      )}
                     >
                       <Button
                         onClick={
@@ -131,7 +166,7 @@ const TopBar = ({
                         variant="secondary"
                         {...(!showDelete ? { isAriaDisabled: true } : {})}
                       >
-                        Delete
+                        {intl.formatMessage(messages.delete)}
                       </Button>
                     </NoAccessTooltipWrap>
                   </DeleteWrapper>
@@ -149,7 +184,7 @@ const TopBar = ({
                           onClick={() => setIsOpen(!isOpen)}
                           isExpanded={isOpen}
                         >
-                          Actions
+                          {intl.formatMessage(messages.actions)}
                         </MenuToggle>
                       )}
                       popperProps={{
@@ -176,7 +211,7 @@ const TopBar = ({
               <FlexItem>
                 {showInventoryDrawer && (
                   <Button onClick={() => dispatch(toggleDrawer(true))}>
-                    Show more information
+                    {intl.formatMessage(messages.showMoreInformation)}
                   </Button>
                 )}
               </FlexItem>
@@ -210,8 +245,10 @@ const TopBar = ({
             addNotification({
               id: 'remove-initiated',
               variant: 'info',
-              title: 'Delete operation initiated',
-              description: `Removal of ${entity.display_name} started.`,
+              title: intl.formatMessage(messages.deleteInitiated),
+              description: intl.formatMessage(messages.deleteStarted, {
+                displayName: entity.display_name,
+              }),
               dismissable: true,
             });
             deleteEntity([entity.id], entity.display_name, handleDeleteSuccess);

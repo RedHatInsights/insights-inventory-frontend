@@ -1,4 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import {
   Button,
@@ -16,8 +17,28 @@ import {
 } from '@patternfly/react-core';
 import { TimesIcon, CheckIcon } from '@patternfly/react-icons';
 import EditButton from '../EditButton';
+import { commonMessages } from '../../../i18n/commonMessages';
 
 const ensureString = (v) => (typeof v === 'string' ? v : '');
+
+const messages = defineMessages({
+  name: {
+    id: 'inventory.system-details.name-inline-edit.input-label',
+    defaultMessage: 'name',
+  },
+  nameCannotBeBlank: {
+    id: 'inventory.system-details.name-inline-edit.name-required',
+    defaultMessage: 'Name cannot be blank',
+  },
+  submit: {
+    id: 'inventory.system-details.name-inline-edit.submit',
+    defaultMessage: 'submit',
+  },
+  cancel: {
+    id: 'inventory.system-details.name-inline-edit.cancel',
+    defaultMessage: 'cancel',
+  },
+});
 
 export const NameInlineEdit = ({
   textValue,
@@ -25,6 +46,7 @@ export const NameInlineEdit = ({
   writePermissions,
   showCopyButton = false,
 }) => {
+  const intl = useIntl();
   const value = ensureString(textValue);
   const [currentValue, setCurrentValue] = useState(value);
   const [isEditingOpen, setEditingOpen] = useState(false);
@@ -40,7 +62,7 @@ export const NameInlineEdit = ({
       <div className="pf-v6-c-inline-edit__group">
         <div style={{ width: '100%' }}>
           <TextInput
-            aria-label="name"
+            aria-label={intl.formatMessage(messages.name)}
             value={currentValue}
             onChange={(_e, value) => setCurrentValue(value)}
             validated={!isValid && ValidatedOptions.error}
@@ -49,7 +71,7 @@ export const NameInlineEdit = ({
             <HelperText aria-live="polite">
               {!isValid && (
                 <HelperTextItem variant="error">
-                  Name cannot be blank
+                  {intl.formatMessage(messages.nameCannotBeBlank)}
                 </HelperTextItem>
               )}
             </HelperText>
@@ -61,7 +83,7 @@ export const NameInlineEdit = ({
               icon={<CheckIcon />}
               variant="plain"
               type="button"
-              aria-label="submit"
+              aria-label={intl.formatMessage(messages.submit)}
               onClick={() => {
                 onSubmit(currentValue);
                 setEditingOpen(false);
@@ -85,7 +107,7 @@ export const NameInlineEdit = ({
               }
               variant="plain"
               type="button"
-              aria-label="cancel"
+              aria-label={intl.formatMessage(messages.cancel)}
               onClick={() => {
                 setEditingOpen(false);
                 setCurrentValue(value);
@@ -108,6 +130,9 @@ export const NameInlineEdit = ({
               isReadOnly
               variant="inline-compact"
               truncation={{ maxCharsDisplayed: 32 }}
+              copyAriaLabel={intl.formatMessage(commonMessages.copyToClipboard)}
+              hoverTip={intl.formatMessage(commonMessages.copyToClipboard)}
+              clickTip={intl.formatMessage(commonMessages.copiedToClipboard)}
             >
               {value || ''}
             </ClipboardCopy>

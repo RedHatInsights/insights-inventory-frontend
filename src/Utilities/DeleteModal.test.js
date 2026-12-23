@@ -1,7 +1,17 @@
 import React from 'react';
 import DeleteModal from './DeleteModal';
-import { render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
+import { render as rtlRender, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { englishMessages } from '../i18n/catalog';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 describe('DeleteModal', () => {
   describe('DOM', () => {
@@ -17,6 +27,7 @@ describe('DeleteModal', () => {
       screen.getByText(
         /something will be removed from all localhost:5000 applications and services/i,
       );
+      screen.getByRole('button', { name: 'Copy to clipboard' });
     });
 
     it('should render correctly with multiple systems', () => {

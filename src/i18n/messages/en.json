@@ -38,6 +38,30 @@
   "inventory.access-denied.title": {
     "defaultMessage": "This application requires Inventory permissions"
   },
+  "inventory.common.copied-to-clipboard": {
+    "defaultMessage": "Copied"
+  },
+  "inventory.common.copy-to-clipboard": {
+    "defaultMessage": "Copy to clipboard"
+  },
+  "inventory.delete-modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.delete-modal.delete": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.delete-modal.description": {
+    "defaultMessage": "{systemName} will be removed from all {host} applications and services. You need to re-register the {count, plural, one {system} other {systems}} to add it back to your inventory."
+  },
+  "inventory.delete-modal.disable-upload": {
+    "defaultMessage": "To disable the daily upload for {count, plural, one {this system} other {these systems}}, use the following command:"
+  },
+  "inventory.delete-modal.system-count": {
+    "defaultMessage": "{count} systems"
+  },
+  "inventory.delete-modal.title": {
+    "defaultMessage": "Delete {count, plural, one {system} other {systems}} from inventory?"
+  },
   "inventory.filters.data-collector.options.discovery": {
     "defaultMessage": "Discovery"
   },
@@ -244,6 +268,846 @@
   },
   "inventory.staleness.status.stale-warning": {
     "defaultMessage": "Stale warning"
+  },
+  "inventory.system-details.access-denied.description": {
+    "defaultMessage": "You do not have permission to view this system in inventory."
+  },
+  "inventory.system-details.access-denied.title": {
+    "defaultMessage": "You do not have access to this system"
+  },
+  "inventory.system-details.actions.delete": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.system-details.actions.delete-initiated": {
+    "defaultMessage": "Delete operation initiated"
+  },
+  "inventory.system-details.actions.delete-permission": {
+    "defaultMessage": "You do not have the necessary permissions to modify this host. Contact your organization administrator."
+  },
+  "inventory.system-details.actions.delete-started": {
+    "defaultMessage": "Removal of {displayName} started."
+  },
+  "inventory.system-details.actions.menu": {
+    "defaultMessage": "Actions"
+  },
+  "inventory.system-details.actions.show-more-information": {
+    "defaultMessage": "Show more information"
+  },
+  "inventory.system-details.actions.view-system": {
+    "defaultMessage": "View system in Inventory"
+  },
+  "inventory.system-details.bios.release-date": {
+    "defaultMessage": "Release date"
+  },
+  "inventory.system-details.bios.title": {
+    "defaultMessage": "BIOS"
+  },
+  "inventory.system-details.bios.vendor": {
+    "defaultMessage": "Vendor"
+  },
+  "inventory.system-details.bios.version": {
+    "defaultMessage": "Version"
+  },
+  "inventory.system-details.bootc.available-image": {
+    "defaultMessage": "Available Image"
+  },
+  "inventory.system-details.bootc.available-image-digest": {
+    "defaultMessage": "Available Image Digest"
+  },
+  "inventory.system-details.bootc.booted-image": {
+    "defaultMessage": "Booted Image"
+  },
+  "inventory.system-details.bootc.booted-image-digest": {
+    "defaultMessage": "Booted Image Digest"
+  },
+  "inventory.system-details.bootc.rollback-image": {
+    "defaultMessage": "Rollback Image"
+  },
+  "inventory.system-details.bootc.rollback-image-digest": {
+    "defaultMessage": "Rollback Image Digest"
+  },
+  "inventory.system-details.bootc.staged-image": {
+    "defaultMessage": "Staged Image"
+  },
+  "inventory.system-details.bootc.staged-image-digest": {
+    "defaultMessage": "Staged Image Digest"
+  },
+  "inventory.system-details.bootc.title": {
+    "defaultMessage": "BOOTC"
+  },
+  "inventory.system-details.collection.client": {
+    "defaultMessage": "Insights client"
+  },
+  "inventory.system-details.collection.dynamic-update-version": {
+    "defaultMessage": "Dynamic update version: {version}"
+  },
+  "inventory.system-details.collection.insights-id": {
+    "defaultMessage": "Insights id"
+  },
+  "inventory.system-details.collection.last-check-in": {
+    "defaultMessage": "Last check-in"
+  },
+  "inventory.system-details.collection.registered": {
+    "defaultMessage": "Registered"
+  },
+  "inventory.system-details.collection.reporter": {
+    "defaultMessage": "Reporter"
+  },
+  "inventory.system-details.collection.rpm-version": {
+    "defaultMessage": "RPM version: {version}"
+  },
+  "inventory.system-details.collection.title": {
+    "defaultMessage": "Collection information"
+  },
+  "inventory.system-details.configuration.disabled-repositories": {
+    "defaultMessage": "{count} disabled"
+  },
+  "inventory.system-details.configuration.enabled-repositories": {
+    "defaultMessage": "{count} enabled"
+  },
+  "inventory.system-details.configuration.installed-packages": {
+    "defaultMessage": "Installed packages"
+  },
+  "inventory.system-details.configuration.package-count": {
+    "defaultMessage": "{count, plural, one {# package} other {# packages}}"
+  },
+  "inventory.system-details.configuration.package-name": {
+    "defaultMessage": "Package name"
+  },
+  "inventory.system-details.configuration.process-count": {
+    "defaultMessage": "{count, plural, one {# process} other {# processes}}"
+  },
+  "inventory.system-details.configuration.process-name": {
+    "defaultMessage": "Process name"
+  },
+  "inventory.system-details.configuration.repositories": {
+    "defaultMessage": "Repositories"
+  },
+  "inventory.system-details.configuration.running-processes": {
+    "defaultMessage": "Running processes"
+  },
+  "inventory.system-details.configuration.service-count": {
+    "defaultMessage": "{count, plural, one {# service} other {# services}}"
+  },
+  "inventory.system-details.configuration.service-name": {
+    "defaultMessage": "Service name"
+  },
+  "inventory.system-details.configuration.services": {
+    "defaultMessage": "Services"
+  },
+  "inventory.system-details.configuration.title": {
+    "defaultMessage": "Configuration"
+  },
+  "inventory.system-details.conversion-alert.first-paragraph": {
+    "defaultMessage": "As of June 30, 2024, CentOS Linux 7 has reached end of life (EOL). Convert your system to RHEL using the Convert2RHEL tool to migrate your system to a fully supported production-grade operating system while maintaining existing OS customizations, configurations, and preferences."
+  },
+  "inventory.system-details.conversion-alert.learn-more": {
+    "defaultMessage": "Learn more about CentOS Migration here."
+  },
+  "inventory.system-details.conversion-alert.second-paragraph": {
+    "defaultMessage": "Red Hat can help migrate CentOS Linux 7 users to maintain continuity in their environment after the EOL date, whether they are on premise or in the cloud."
+  },
+  "inventory.system-details.conversion-alert.title": {
+    "defaultMessage": "Convert this CentOS system to RHEL"
+  },
+  "inventory.system-details.data-collectors.id.discovery": {
+    "defaultMessage": "Discovery ID"
+  },
+  "inventory.system-details.data-collectors.id.insights-client": {
+    "defaultMessage": "Insights Client ID"
+  },
+  "inventory.system-details.data-collectors.id.satellite": {
+    "defaultMessage": "Satellite ID"
+  },
+  "inventory.system-details.data-collectors.id.subscription-manager": {
+    "defaultMessage": "Subscription Manager ID"
+  },
+  "inventory.system-details.data-collectors.last-upload": {
+    "defaultMessage": "Last upload:"
+  },
+  "inventory.system-details.data-collectors.reporter.discovery": {
+    "defaultMessage": "Discovery"
+  },
+  "inventory.system-details.data-collectors.reporter.insights-client": {
+    "defaultMessage": "insights-client"
+  },
+  "inventory.system-details.data-collectors.reporter.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.system-details.data-collectors.reporter.subscription-manager": {
+    "defaultMessage": "subscription-manager"
+  },
+  "inventory.system-details.data-collectors.status": {
+    "defaultMessage": "Status:"
+  },
+  "inventory.system-details.data-collectors.title": {
+    "defaultMessage": "Data collectors"
+  },
+  "inventory.system-details.disconnected.aria-label": {
+    "defaultMessage": "Disconnected indicator"
+  },
+  "inventory.system-details.disconnected.not-reporting": {
+    "defaultMessage": "Insights client not reporting"
+  },
+  "inventory.system-details.disconnected.setup": {
+    "defaultMessage": "From the main navigation, open \"Registration Assistant\" to learn how to set up {platformName}."
+  },
+  "inventory.system-details.drawer.issues.advisor-recommendations": {
+    "defaultMessage": "<critical>{count} critical</critical> recommendations in <advisor>Advisor</advisor>"
+  },
+  "inventory.system-details.drawer.issues.applicable-advisories": {
+    "defaultMessage": "Applicable advisories"
+  },
+  "inventory.system-details.drawer.issues.applicable-cves": {
+    "defaultMessage": "Applicable CVEs"
+  },
+  "inventory.system-details.drawer.issues.compliance-threshold": {
+    "defaultMessage": "System above compliance threshold for <policies>{count, plural, one {# policy} other {# policies}}</policies>"
+  },
+  "inventory.system-details.drawer.issues.critical-cves": {
+    "defaultMessage": "{count} critical"
+  },
+  "inventory.system-details.drawer.issues.important-cves": {
+    "defaultMessage": "{count} important"
+  },
+  "inventory.system-details.drawer.issues.low-cves": {
+    "defaultMessage": "{count} low"
+  },
+  "inventory.system-details.drawer.issues.moderate-cves": {
+    "defaultMessage": "{count} moderate"
+  },
+  "inventory.system-details.drawer.issues.title": {
+    "defaultMessage": "Top system issues"
+  },
+  "inventory.system-details.drawer.no-tags": {
+    "defaultMessage": "No tags"
+  },
+  "inventory.system-details.drawer.open-in-inventory": {
+    "defaultMessage": "Open in Inventory"
+  },
+  "inventory.system-details.drawer.tags": {
+    "defaultMessage": "Tags:"
+  },
+  "inventory.system-details.facts.last-seen": {
+    "defaultMessage": "Last seen:"
+  },
+  "inventory.system-details.facts.uuid": {
+    "defaultMessage": "UUID:"
+  },
+  "inventory.system-details.hardware.cores-per-socket": {
+    "defaultMessage": "Cores per socket"
+  },
+  "inventory.system-details.hardware.cpu-count": {
+    "defaultMessage": "Number of CPUs"
+  },
+  "inventory.system-details.hardware.cpu-flag-count": {
+    "defaultMessage": "{count, plural, one {# flag} other {# flags}}"
+  },
+  "inventory.system-details.hardware.cpu-flag-name": {
+    "defaultMessage": "Flag name"
+  },
+  "inventory.system-details.hardware.cpu-flags": {
+    "defaultMessage": "CPU flags"
+  },
+  "inventory.system-details.hardware.physical": {
+    "defaultMessage": "physical"
+  },
+  "inventory.system-details.hardware.ram": {
+    "defaultMessage": "RAM"
+  },
+  "inventory.system-details.hardware.sockets": {
+    "defaultMessage": "Sockets"
+  },
+  "inventory.system-details.hardware.title": {
+    "defaultMessage": "Hardware properties"
+  },
+  "inventory.system-details.hardware.type": {
+    "defaultMessage": "Type"
+  },
+  "inventory.system-details.hardware.vendor": {
+    "defaultMessage": "Vendor"
+  },
+  "inventory.system-details.hardware.virtual": {
+    "defaultMessage": "virtual"
+  },
+  "inventory.system-details.image-builder.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.system-details.image-builder.target": {
+    "defaultMessage": "Target"
+  },
+  "inventory.system-details.image-builder.target.aws": {
+    "defaultMessage": "Amazon Web Services"
+  },
+  "inventory.system-details.image-builder.target.azure": {
+    "defaultMessage": "Microsoft Azure"
+  },
+  "inventory.system-details.image-builder.target.gcp": {
+    "defaultMessage": "Google Cloud"
+  },
+  "inventory.system-details.image-builder.target.guest-image": {
+    "defaultMessage": "Virtualization - Guest image (.qcow2)"
+  },
+  "inventory.system-details.image-builder.target.image-installer": {
+    "defaultMessage": "Bare metal - Installer (.iso)"
+  },
+  "inventory.system-details.image-builder.target.network-installer": {
+    "defaultMessage": "Network - Installer (.iso)"
+  },
+  "inventory.system-details.image-builder.target.oci": {
+    "defaultMessage": "Oracle Cloud Infrastructure"
+  },
+  "inventory.system-details.image-builder.target.pxe-tar-xz": {
+    "defaultMessage": "Network - PXE boot (.tar.xz)"
+  },
+  "inventory.system-details.image-builder.target.rhel-image-mode": {
+    "defaultMessage": "RHEL Image Mode"
+  },
+  "inventory.system-details.image-builder.target.vsphere": {
+    "defaultMessage": "VMware vSphere - Virtual disk (.vmdk)"
+  },
+  "inventory.system-details.image-builder.target.vsphere-ova": {
+    "defaultMessage": "VMware vSphere - Open virtualization format (.ova)"
+  },
+  "inventory.system-details.image-builder.target.wsl": {
+    "defaultMessage": "WSL - Windows Subsystem for Linux (.wsl)"
+  },
+  "inventory.system-details.image-builder.title": {
+    "defaultMessage": "Image builder"
+  },
+  "inventory.system-details.insights-prompt.client-setup": {
+    "defaultMessage": "Client setup"
+  },
+  "inventory.system-details.insights-prompt.client-setup-description": {
+    "defaultMessage": "Make sure the client is properly installed and registered"
+  },
+  "inventory.system-details.insights-prompt.data-security": {
+    "defaultMessage": "How does Red Hat keep data secure?"
+  },
+  "inventory.system-details.insights-prompt.how-to-register": {
+    "defaultMessage": "How to register with insights-client?"
+  },
+  "inventory.system-details.insights-prompt.introduction": {
+    "defaultMessage": "With {platformName} you can easily:"
+  },
+  "inventory.system-details.insights-prompt.not-reporting": {
+    "defaultMessage": "Host not reporting data to Red Hat {platformName}"
+  },
+  "inventory.system-details.insights-prompt.optimize": {
+    "defaultMessage": "Optimize your IT Operations"
+  },
+  "inventory.system-details.insights-prompt.resolve": {
+    "defaultMessage": "Resolve operational issues quickly"
+  },
+  "inventory.system-details.insights-prompt.security": {
+    "defaultMessage": "Manage your security and compliance"
+  },
+  "inventory.system-details.insights-prompt.title": {
+    "defaultMessage": "Your insights-client is not reporting"
+  },
+  "inventory.system-details.insights-prompt.troubleshooting": {
+    "defaultMessage": "Configure troubleshooting"
+  },
+  "inventory.system-details.insights-prompt.troubleshooting-description": {
+    "defaultMessage": "Proceed with verification on the client to ensure insights-client is properly running and collecting data"
+  },
+  "inventory.system-details.loading-permissions": {
+    "defaultMessage": "Loading permissions"
+  },
+  "inventory.system-details.loading-system": {
+    "defaultMessage": "Loading system"
+  },
+  "inventory.system-details.mapper.device": {
+    "defaultMessage": "Device"
+  },
+  "inventory.system-details.mapper.enabled": {
+    "defaultMessage": "Enabled"
+  },
+  "inventory.system-details.mapper.gpg-check": {
+    "defaultMessage": "GPG check"
+  },
+  "inventory.system-details.mapper.is-enabled": {
+    "defaultMessage": "Is enabled"
+  },
+  "inventory.system-details.mapper.label": {
+    "defaultMessage": "Label"
+  },
+  "inventory.system-details.mapper.mac-address": {
+    "defaultMessage": "MAC address"
+  },
+  "inventory.system-details.mapper.mount-point": {
+    "defaultMessage": "Mount point"
+  },
+  "inventory.system-details.mapper.mtu": {
+    "defaultMessage": "MTU"
+  },
+  "inventory.system-details.mapper.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.system-details.mapper.not-enabled": {
+    "defaultMessage": "Not enabled"
+  },
+  "inventory.system-details.mapper.service-running": {
+    "defaultMessage": "Service is running"
+  },
+  "inventory.system-details.mapper.service-stopped": {
+    "defaultMessage": "Service has stopped"
+  },
+  "inventory.system-details.mapper.source-disabled": {
+    "defaultMessage": "Source disabled"
+  },
+  "inventory.system-details.mapper.source-enabled": {
+    "defaultMessage": "Source enabled"
+  },
+  "inventory.system-details.mapper.state": {
+    "defaultMessage": "State"
+  },
+  "inventory.system-details.mapper.status": {
+    "defaultMessage": "Status"
+  },
+  "inventory.system-details.mapper.type": {
+    "defaultMessage": "Type"
+  },
+  "inventory.system-details.mapper.unknown-service-status": {
+    "defaultMessage": "Unknown service status"
+  },
+  "inventory.system-details.mapper.value": {
+    "defaultMessage": "Value"
+  },
+  "inventory.system-details.missing-component": {
+    "defaultMessage": "This system view is unavailable."
+  },
+  "inventory.system-details.modal.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.system-details.modal.title": {
+    "defaultMessage": "System details"
+  },
+  "inventory.system-details.name-inline-edit.cancel": {
+    "defaultMessage": "cancel"
+  },
+  "inventory.system-details.name-inline-edit.input-label": {
+    "defaultMessage": "name"
+  },
+  "inventory.system-details.name-inline-edit.name-required": {
+    "defaultMessage": "Name cannot be blank"
+  },
+  "inventory.system-details.name-inline-edit.submit": {
+    "defaultMessage": "submit"
+  },
+  "inventory.system-details.network.address-count": {
+    "defaultMessage": "{count, plural, one {# address} other {# addresses}}"
+  },
+  "inventory.system-details.network.fqdn": {
+    "defaultMessage": "FQDN"
+  },
+  "inventory.system-details.network.interfaces": {
+    "defaultMessage": "Interfaces/NICs"
+  },
+  "inventory.system-details.network.ip-address": {
+    "defaultMessage": "IP address"
+  },
+  "inventory.system-details.network.ipv4": {
+    "defaultMessage": "IPv4"
+  },
+  "inventory.system-details.network.ipv4-addresses": {
+    "defaultMessage": "IPv4 addresses"
+  },
+  "inventory.system-details.network.ipv6": {
+    "defaultMessage": "IPv6"
+  },
+  "inventory.system-details.network.ipv6-addresses": {
+    "defaultMessage": "IPv6 addresses"
+  },
+  "inventory.system-details.network.nic-count": {
+    "defaultMessage": "{count, plural, one {# NIC} other {# NICs}}"
+  },
+  "inventory.system-details.network.title": {
+    "defaultMessage": "Network interfaces"
+  },
+  "inventory.system-details.not-found.back": {
+    "defaultMessage": "Back to previous page"
+  },
+  "inventory.system-details.not-found.description": {
+    "defaultMessage": "System with ID {inventoryId} does not exist"
+  },
+  "inventory.system-details.not-found.title": {
+    "defaultMessage": "System not found"
+  },
+  "inventory.system-details.operating-system.architecture": {
+    "defaultMessage": "Architecture"
+  },
+  "inventory.system-details.operating-system.kernel-module-count": {
+    "defaultMessage": "{count, plural, one {# module} other {# modules}}"
+  },
+  "inventory.system-details.operating-system.kernel-modules": {
+    "defaultMessage": "Kernel modules"
+  },
+  "inventory.system-details.operating-system.kernel-release": {
+    "defaultMessage": "Kernel release"
+  },
+  "inventory.system-details.operating-system.last-boot-time": {
+    "defaultMessage": "Last boot time"
+  },
+  "inventory.system-details.operating-system.module-name": {
+    "defaultMessage": "Module"
+  },
+  "inventory.system-details.operating-system.release": {
+    "defaultMessage": "Release"
+  },
+  "inventory.system-details.operating-system.title": {
+    "defaultMessage": "Operating system"
+  },
+  "inventory.system-details.operating-system.update-method": {
+    "defaultMessage": "Update method"
+  },
+  "inventory.system-details.os-mode.image-description-one": {
+    "defaultMessage": "Image mode for Red Hat Enterprise Linux and Immutable (OSTree) are version-controlled deployment models that support atomic updates and rollbacks."
+  },
+  "inventory.system-details.os-mode.image-description-two": {
+    "defaultMessage": "Image mode delivers the OS as a container image, while Immutable (OSTree) manages it as a versioned file system tree – both providing consistency and reliability similar to containerized applications."
+  },
+  "inventory.system-details.os-mode.image-header": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.system-details.os-mode.image-label": {
+    "defaultMessage": "Image-based"
+  },
+  "inventory.system-details.os-mode.package-description": {
+    "defaultMessage": "Package-based deployment is a familiar Red Hat Enterprise Linux (RHEL) experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many."
+  },
+  "inventory.system-details.os-mode.package-header": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.system-details.os-mode.package-label": {
+    "defaultMessage": "Package-based"
+  },
+  "inventory.system-details.page-title": {
+    "defaultMessage": "{displayName} | Systems | Red Hat {platformName}"
+  },
+  "inventory.system-details.popover.action": {
+    "defaultMessage": "Action for {title}"
+  },
+  "inventory.system-details.rhel-ai.gpu-manufacturer": {
+    "defaultMessage": "GPU manufacturer"
+  },
+  "inventory.system-details.rhel-ai.gpu-memory": {
+    "defaultMessage": "GPU memory"
+  },
+  "inventory.system-details.rhel-ai.gpu-model": {
+    "defaultMessage": "GPU model"
+  },
+  "inventory.system-details.rhel-ai.model-name": {
+    "defaultMessage": "Model name"
+  },
+  "inventory.system-details.rhel-ai.models-available": {
+    "defaultMessage": "Models available"
+  },
+  "inventory.system-details.rhel-ai.number-of-gpus": {
+    "defaultMessage": "Number of GPUs"
+  },
+  "inventory.system-details.rhel-ai.title": {
+    "defaultMessage": "RHEL AI"
+  },
+  "inventory.system-details.rhel-ai.version": {
+    "defaultMessage": "Version"
+  },
+  "inventory.system-details.satellite.activation-key": {
+    "defaultMessage": "Activation key"
+  },
+  "inventory.system-details.satellite.content-view": {
+    "defaultMessage": "Content view"
+  },
+  "inventory.system-details.satellite.host-collection": {
+    "defaultMessage": "Host collection"
+  },
+  "inventory.system-details.satellite.hostgroup": {
+    "defaultMessage": "Hostgroup"
+  },
+  "inventory.system-details.satellite.instance-id": {
+    "defaultMessage": "Satellite instance ID"
+  },
+  "inventory.system-details.satellite.lifecycle-environment": {
+    "defaultMessage": "Lifecycle environment"
+  },
+  "inventory.system-details.satellite.location": {
+    "defaultMessage": "Location"
+  },
+  "inventory.system-details.satellite.organization": {
+    "defaultMessage": "Organization"
+  },
+  "inventory.system-details.satellite.organization-id": {
+    "defaultMessage": "Organization ID"
+  },
+  "inventory.system-details.satellite.organization-label": {
+    "defaultMessage": "Organization label"
+  },
+  "inventory.system-details.satellite.title": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.system-details.status.active": {
+    "defaultMessage": "Active"
+  },
+  "inventory.system-details.status.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.system-details.subscriptions.role": {
+    "defaultMessage": "Role"
+  },
+  "inventory.system-details.subscriptions.sla": {
+    "defaultMessage": "SLA"
+  },
+  "inventory.system-details.subscriptions.title": {
+    "defaultMessage": "Subscriptions"
+  },
+  "inventory.system-details.subscriptions.usage": {
+    "defaultMessage": "Usage"
+  },
+  "inventory.system-details.system-card.ansible-hostname": {
+    "defaultMessage": "Ansible hostname"
+  },
+  "inventory.system-details.system-card.ansible-hostname-help": {
+    "defaultMessage": "Hostname that is used in playbooks by Remediations."
+  },
+  "inventory.system-details.system-card.display-name": {
+    "defaultMessage": "Display name"
+  },
+  "inventory.system-details.system-card.display-name-help": {
+    "defaultMessage": "System name displayed in an inventory list."
+  },
+  "inventory.system-details.system-card.edit-failed.title": {
+    "defaultMessage": "Display name failed to be changed"
+  },
+  "inventory.system-details.system-card.edit-finished": {
+    "defaultMessage": "Display name has been changed to {displayName}"
+  },
+  "inventory.system-details.system-card.edit-initiated.description": {
+    "defaultMessage": "Display name change of {displayName} started."
+  },
+  "inventory.system-details.system-card.edit-initiated.title": {
+    "defaultMessage": "Display name change operation initiated"
+  },
+  "inventory.system-details.system-card.host-name": {
+    "defaultMessage": "Host name"
+  },
+  "inventory.system-details.system-card.host-name-help": {
+    "defaultMessage": "Name imported from the system."
+  },
+  "inventory.system-details.system-card.request-failed": {
+    "defaultMessage": "There was an error processing the request. Please try again."
+  },
+  "inventory.system-details.system-card.title": {
+    "defaultMessage": "System properties"
+  },
+  "inventory.system-details.system-card.workloads": {
+    "defaultMessage": "Workloads"
+  },
+  "inventory.system-details.system-card.workspace": {
+    "defaultMessage": "Workspace"
+  },
+  "inventory.system-details.system-status.current-state": {
+    "defaultMessage": "Current state"
+  },
+  "inventory.system-details.system-status.last-seen": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.system-details.system-status.last-updated": {
+    "defaultMessage": "Last updated"
+  },
+  "inventory.system-details.system-status.registered": {
+    "defaultMessage": "Registered"
+  },
+  "inventory.system-details.system-status.title": {
+    "defaultMessage": "System status"
+  },
+  "inventory.system-details.tab-access-denied.description": {
+    "defaultMessage": "Contact your organization administrator(s) for more information."
+  },
+  "inventory.system-details.tab-access-denied.title": {
+    "defaultMessage": "You do not have access to {tabTitle}"
+  },
+  "inventory.system-details.table.aria-label": {
+    "defaultMessage": "General information dialog table"
+  },
+  "inventory.system-details.table.items-per-page": {
+    "defaultMessage": "Items per page"
+  },
+  "inventory.system-details.table.reset-filters": {
+    "defaultMessage": "Reset filters"
+  },
+  "inventory.system-details.tabs.advisor": {
+    "defaultMessage": "Advisor"
+  },
+  "inventory.system-details.tabs.compliance": {
+    "defaultMessage": "Compliance"
+  },
+  "inventory.system-details.tabs.content": {
+    "defaultMessage": "Content"
+  },
+  "inventory.system-details.tabs.details": {
+    "defaultMessage": "Details"
+  },
+  "inventory.system-details.tabs.overview": {
+    "defaultMessage": "Overview"
+  },
+  "inventory.system-details.tabs.vulnerability": {
+    "defaultMessage": "Vulnerability"
+  },
+  "inventory.system-details.text-input-modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.system-details.text-input-modal.input-label": {
+    "defaultMessage": "input text"
+  },
+  "inventory.system-details.text-input-modal.modal-label-with-name": {
+    "defaultMessage": "{label} - modal"
+  },
+  "inventory.system-details.text-input-modal.name-required": {
+    "defaultMessage": "Name cannot be blank"
+  },
+  "inventory.system-details.text-input-modal.save": {
+    "defaultMessage": "Save"
+  },
+  "inventory.system-details.value.none": {
+    "defaultMessage": "None"
+  },
+  "inventory.system-details.value.not-applicable": {
+    "defaultMessage": "N/A"
+  },
+  "inventory.system-details.value.not-available": {
+    "defaultMessage": "Not available"
+  },
+  "inventory.system-details.workload.amd-gpu-models": {
+    "defaultMessage": "AMD GPU models"
+  },
+  "inventory.system-details.workload.ansible": {
+    "defaultMessage": "Ansible Automation Platform"
+  },
+  "inventory.system-details.workload.crowdstrike": {
+    "defaultMessage": "CrowdStrike"
+  },
+  "inventory.system-details.workload.failed": {
+    "defaultMessage": "Failed"
+  },
+  "inventory.system-details.workload.falcon-aid": {
+    "defaultMessage": "Falcon AID"
+  },
+  "inventory.system-details.workload.falcon-backend": {
+    "defaultMessage": "Falcon backend"
+  },
+  "inventory.system-details.workload.falcon-version": {
+    "defaultMessage": "Falcon version"
+  },
+  "inventory.system-details.workload.ibm-db2": {
+    "defaultMessage": "IBM Db2"
+  },
+  "inventory.system-details.workload.instance-name": {
+    "defaultMessage": "Instance name"
+  },
+  "inventory.system-details.workload.intel-gaudi-hpu-models": {
+    "defaultMessage": "Intel Gaudi HPU models"
+  },
+  "inventory.system-details.workload.intersystems": {
+    "defaultMessage": "InterSystems"
+  },
+  "inventory.system-details.workload.microsoft-sql": {
+    "defaultMessage": "Microsoft SQL"
+  },
+  "inventory.system-details.workload.nvidia-gpu-models": {
+    "defaultMessage": "Nvidia GPU models"
+  },
+  "inventory.system-details.workload.oracle-database": {
+    "defaultMessage": "Oracle Database"
+  },
+  "inventory.system-details.workload.product": {
+    "defaultMessage": "Product"
+  },
+  "inventory.system-details.workload.rhel-ai": {
+    "defaultMessage": "RHEL AI"
+  },
+  "inventory.system-details.workload.rhel-ai-version-id": {
+    "defaultMessage": "RHEL AI version ID"
+  },
+  "inventory.system-details.workload.running": {
+    "defaultMessage": "Running"
+  },
+  "inventory.system-details.workload.sap": {
+    "defaultMessage": "SAP"
+  },
+  "inventory.system-details.workload.sap-ids": {
+    "defaultMessage": "SAP IDs (SID)"
+  },
+  "inventory.system-details.workload.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.system-details.workload.sid": {
+    "defaultMessage": "SID"
+  },
+  "inventory.system-details.workload.variant": {
+    "defaultMessage": "Variant"
+  },
+  "inventory.system-details.workload.version": {
+    "defaultMessage": "Version"
+  },
+  "inventory.system-details.workloads.ansible-containers": {
+    "defaultMessage": "Containerized Ansible workloads"
+  },
+  "inventory.system-details.workloads.catalog-worker-rpm": {
+    "defaultMessage": "Catalog worker RPM"
+  },
+  "inventory.system-details.workloads.container-image": {
+    "defaultMessage": "Image"
+  },
+  "inventory.system-details.workloads.container-name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.system-details.workloads.container-running": {
+    "defaultMessage": "Running"
+  },
+  "inventory.system-details.workloads.container-state": {
+    "defaultMessage": "State"
+  },
+  "inventory.system-details.workloads.controller-rpm": {
+    "defaultMessage": "Controller RPM"
+  },
+  "inventory.system-details.workloads.eda-controller-rpm": {
+    "defaultMessage": "EDA controller RPM"
+  },
+  "inventory.system-details.workloads.foremanctl-rpm": {
+    "defaultMessage": "foremanctl RPM"
+  },
+  "inventory.system-details.workloads.gateway-rpm": {
+    "defaultMessage": "Gateway RPM"
+  },
+  "inventory.system-details.workloads.hub-rpm": {
+    "defaultMessage": "Hub RPM"
+  },
+  "inventory.system-details.workloads.last-seen": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.system-details.workloads.receptor-rpm": {
+    "defaultMessage": "Receptor RPM"
+  },
+  "inventory.system-details.workloads.rpm-versions": {
+    "defaultMessage": "RPM package versions"
+  },
+  "inventory.system-details.workloads.runner-rpm": {
+    "defaultMessage": "Runner RPM"
+  },
+  "inventory.system-details.workloads.satellite-containers": {
+    "defaultMessage": "Containerized Satellite workloads"
+  },
+  "inventory.system-details.workloads.satellite-rpm": {
+    "defaultMessage": "Satellite RPM"
+  },
+  "inventory.system-details.workloads.sso-rpm": {
+    "defaultMessage": "SSO RPM"
+  },
+  "inventory.system-details.workloads.type": {
+    "defaultMessage": "Type"
+  },
+  "inventory.system-details.workloads.value-label": {
+    "defaultMessage": "value"
   },
   "inventory.systems.actions.delete.failed.title": {
     "defaultMessage": "System(s) failed to be removed from Inventory"

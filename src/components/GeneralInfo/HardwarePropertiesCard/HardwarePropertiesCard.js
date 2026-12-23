@@ -1,10 +1,62 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import LoadingCard from '../LoadingCard';
 import { generalMapper } from '../dataMapper';
 import { propertiesSelector, infrastructureSelector } from '../selectors';
 import { extraShape } from '../../../constants';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.hardware.title',
+    defaultMessage: 'Hardware properties',
+  },
+  cpuCount: {
+    id: 'inventory.system-details.hardware.cpu-count',
+    defaultMessage: 'Number of CPUs',
+  },
+  ram: {
+    id: 'inventory.system-details.hardware.ram',
+    defaultMessage: 'RAM',
+  },
+  sockets: {
+    id: 'inventory.system-details.hardware.sockets',
+    defaultMessage: 'Sockets',
+  },
+  type: {
+    id: 'inventory.system-details.hardware.type',
+    defaultMessage: 'Type',
+  },
+  virtual: {
+    id: 'inventory.system-details.hardware.virtual',
+    defaultMessage: 'virtual',
+  },
+  physical: {
+    id: 'inventory.system-details.hardware.physical',
+    defaultMessage: 'physical',
+  },
+  coresPerSocket: {
+    id: 'inventory.system-details.hardware.cores-per-socket',
+    defaultMessage: 'Cores per socket',
+  },
+  vendor: {
+    id: 'inventory.system-details.hardware.vendor',
+    defaultMessage: 'Vendor',
+  },
+  cpuFlags: {
+    id: 'inventory.system-details.hardware.cpu-flags',
+    defaultMessage: 'CPU flags',
+  },
+  cpuFlagCount: {
+    id: 'inventory.system-details.hardware.cpu-flag-count',
+    defaultMessage: '{count, plural, one {# flag} other {# flags}}',
+  },
+  cpuFlagName: {
+    id: 'inventory.system-details.hardware.cpu-flag-name',
+    defaultMessage: 'Flag name',
+  },
+});
 
 const HardwarePropertiesCardCore = ({
   handleClick = () => undefined,
@@ -21,48 +73,78 @@ const HardwarePropertiesCardCore = ({
   infrastructure = {},
   entity,
 }) => {
+  const intl = useIntl();
   const type =
     infrastructure.infrastructure_type ||
     (entity?.facts?.rhsm?.IS_VIRTUAL !== undefined &&
-      (entity?.facts?.rhsm?.IS_VIRTUAL ? 'virtual' : 'physical')) ||
+      intl.formatMessage(
+        entity?.facts?.rhsm?.IS_VIRTUAL ? messages.virtual : messages.physical,
+      )) ||
     undefined;
 
   return (
     <LoadingCard
-      title="Hardware properties"
+      title={intl.formatMessage(messages.title)}
       isLoading={!detailLoaded}
       cardId="hardware-properties-card"
       items={[
         ...(hasCPUs
-          ? [{ title: 'Number of CPUs', value: properties.cpuNumber }]
+          ? [
+              {
+                title: intl.formatMessage(messages.cpuCount),
+                value: properties.cpuNumber,
+              },
+            ]
           : []),
-        ...(hasRAM ? [{ title: 'RAM', value: properties.ramSize }] : []),
+        ...(hasRAM
+          ? [
+              {
+                title: intl.formatMessage(messages.ram),
+                value: properties.ramSize,
+              },
+            ]
+          : []),
         ...(hasSockets
-          ? [{ title: 'Sockets', value: properties.sockets }]
+          ? [
+              {
+                title: intl.formatMessage(messages.sockets),
+                value: properties.sockets,
+              },
+            ]
           : []),
-        ...(hasType ? [{ title: 'Type', value: type }] : []),
+        ...(hasType
+          ? [{ title: intl.formatMessage(messages.type), value: type }]
+          : []),
         ...(hasCores
           ? [
               {
-                title: 'Cores per socket',
+                title: intl.formatMessage(messages.coresPerSocket),
                 value: properties.coresPerSocket,
               },
             ]
           : []),
         ...(hasVendor
-          ? [{ title: 'Vendor', value: infrastructure.vendor }]
+          ? [
+              {
+                title: intl.formatMessage(messages.vendor),
+                value: infrastructure.vendor,
+              },
+            ]
           : []),
         ...(hasCPUFlags
           ? [
               {
-                title: 'CPU flags',
+                title: intl.formatMessage(messages.cpuFlags),
                 value: properties?.cpuFlags?.length,
-                singular: 'flag',
+                countMessage: messages.cpuFlagCount,
                 target: 'flag',
                 onClick: () =>
                   handleClick(
-                    'CPU flags',
-                    generalMapper(properties.cpuFlags, 'Flag name'),
+                    intl.formatMessage(messages.cpuFlags),
+                    generalMapper(
+                      properties.cpuFlags,
+                      intl.formatMessage(messages.cpuFlagName),
+                    ),
                   ),
               },
             ]

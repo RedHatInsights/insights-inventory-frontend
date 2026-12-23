@@ -3,6 +3,10 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { TestWrapper } from '../../../Utilities/TestingUtilities';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../i18n/I18nProvider';
 import LoadingCard, {
   Clickable,
   getDefaultColumnModifier,
@@ -99,6 +103,24 @@ describe('LoadingCard', () => {
   });
 
   describe('none/not available', () => {
+    it('decorates empty values in i18n QA mode', () => {
+      render(
+        <TestWrapper messages={decorateEnglishMessages(englishMessages)}>
+          <LoadingCard
+            isLoading={false}
+            title="Some title"
+            items={[
+              { title: 'no value', value: 0 },
+              { title: 'missing value' },
+            ]}
+          />
+        </TestWrapper>,
+      );
+
+      expect(screen.getByText('@@@ None @@@')).toBeInTheDocument();
+      expect(screen.getByText('@@@ Not available @@@')).toBeInTheDocument();
+    });
+
     it(`should not be clickable when the value is 0`, () => {
       render(
         <TestWrapper>
