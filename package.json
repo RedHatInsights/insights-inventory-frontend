@@ -116,7 +116,7 @@
     "@faker-js/faker": "^10.5.0",
     "@playwright/test": "^1.59.1",
     "@redhat-cloud-services/eslint-config-redhat-cloud-services": "^3.3.17",
-    "@redhat-cloud-services/frontend-components-config": "^6.14.23",
+    "@redhat-cloud-services/frontend-components-config": "^6.14.29",
     "@redhat-cloud-services/tsc-transform-imports": "^1.3.17",
     "@stoplight/prism-cli": "^5.15.10",
     "@swc/jest": "^0.2.37",
