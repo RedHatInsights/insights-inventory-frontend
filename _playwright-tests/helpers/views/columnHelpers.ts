@@ -129,9 +129,11 @@ export async function isTableHorizontallyScrollable(
   page: Page,
 ): Promise<boolean> {
   return await page.evaluate(() => {
-    const scrollContainer = document.querySelector(
-      '.ins-c-systems-view-table-scroll',
-    );
+    // The scrollport is PatternFly's InnerScrollContainer wrapping the table
+    // (the table itself carries the scroll-layout modifier class).
+    const scrollContainer = document
+      .querySelector('.ins-c-systems-view-table--scroll-layout')
+      ?.closest('.pf-v6-c-scroll-inner-wrapper');
     if (!scrollContainer) return false;
     return scrollContainer.scrollWidth > scrollContainer.clientWidth;
   });
@@ -144,9 +146,9 @@ export async function isTableHorizontallyScrollable(
  */
 export async function scrollTableToPosition(page: Page, position: number) {
   await page.evaluate((pos) => {
-    const scrollContainer = document.querySelector(
-      '.ins-c-systems-view-table-scroll',
-    );
+    const scrollContainer = document
+      .querySelector('.ins-c-systems-view-table--scroll-layout')
+      ?.closest('.pf-v6-c-scroll-inner-wrapper');
     if (scrollContainer) {
       scrollContainer.scrollLeft = scrollContainer.scrollWidth * pos;
     }
@@ -160,9 +162,9 @@ export async function scrollTableToPosition(page: Page, position: number) {
 export async function scrollColumnIntoView(element: Locator) {
   await element.evaluate((el) => {
     const cell = el.closest('th') || el.closest('td');
-    const scrollContainer = document.querySelector(
-      '.ins-c-systems-view-table-scroll',
-    );
+    const scrollContainer = document
+      .querySelector('.ins-c-systems-view-table--scroll-layout')
+      ?.closest('.pf-v6-c-scroll-inner-wrapper');
     if (!cell || !scrollContainer) return;
 
     const containerRect = scrollContainer.getBoundingClientRect();

@@ -232,10 +232,10 @@ test.describe('Filtering Systems Tests', { tag: ['@systems-table'] }, () => {
       // open Tags modal
       const tagButton = page.locator('[data-ouia-component-id="TagCount"]');
 
-      // When INVENTORY_VIEWS is enabled, scroll the Tags column into view
-      if (isInventoryViewsEnabled) {
-        await scrollColumnIntoView(tagButton.first());
-      }
+      // Scroll the Tags column clear of the sticky Name/actions columns
+      // before clicking. No-op when the table has no scroll container
+      // (sticky layout off / Gen 1), so it is safe to call unconditionally.
+      await scrollColumnIntoView(tagButton.first());
 
       await tagButton.first().click();
       const dialog = page.locator('[role="dialog"]');

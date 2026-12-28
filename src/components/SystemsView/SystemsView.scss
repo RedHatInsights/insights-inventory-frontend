@@ -6,11 +6,14 @@
   padding-block-start: var(--pf-t--global--spacer--md);
 }
 
-.ins-c-systems-view-table-scroll {
-  overflow-x: auto;
-  overflow-y: visible;
-  min-width: 0;
-  max-width: 100%;
+.ins-c-systems-view-section--viewport-bounded {
+  .pf-v6-c-scroll-outer-wrapper {
+    max-height: var(--ins-c-systems-view-table-viewport-height, 100%);
+    min-height: min(
+      var(--pf-v6-c-scroll-outer-wrapper--MinHeight, 25rem),
+      var(--ins-c-systems-view-table-viewport-height, 25rem)
+    );
+  }
 }
 
 .ins-c-systems-view-table {
@@ -26,7 +29,6 @@
 
   // Scroll layout, min-width-driven columns, checkbox/name/actions stacking — gated by inventory views feature flag in SystemsView.tsx.
   &--scroll-layout {
-    // Grow with column min-widths; horizontal scroll is on `.ins-c-systems-view-table-scroll`.
     width: max-content;
     min-width: 100%;
 
@@ -61,6 +63,16 @@
     // DataViewTh forces modifier="truncate" on headers; nowrap pairs with sticky + horizontal scroll per PF guidance.
     thead tr th:nth-child(2).pf-v6-c-table__sticky-cell {
       white-space: nowrap;
+    }
+
+    // The sticky thead must stack above every sticky body cell. PatternFly
+    // pins the header at sticky-cell + 1 while the name/actions body cells
+    // sit at +1/+2 for horizontal-scroll layering — DOM order then lets
+    // scrolled rows paint over the sticky name/actions headers. Keep the
+    // whole header one rung above every sticky cell. NOTE: pf-m-sticky-header
+    // lives on the SAME table element as this modifier — match with &.
+    &.pf-m-sticky-header > thead.pf-v6-c-table__thead {
+      z-index: calc(var(--pf-v6-c-table__sticky-cell--ZIndex) + 3);
     }
   }
 }
