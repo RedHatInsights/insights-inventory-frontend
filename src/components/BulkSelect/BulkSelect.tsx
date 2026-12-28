@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 /**
  * Vendored from PatternFly `react-component-groups` (BulkSelect).
  * Source: https://github.com/patternfly/react-component-groups/blob/main/packages/module/src/BulkSelect/BulkSelect.tsx
@@ -30,13 +32,6 @@ export type BulkSelectValue =
   (typeof BulkSelectValue)[keyof typeof BulkSelectValue];
 
 export type BulkSelectSource = 'checkbox' | 'dropdown';
-
-const defaultSelectPageLabel = (pageCount?: number) =>
-  `Select page${pageCount ? ` (${pageCount})` : ''}`;
-const defaultSelectAllLabel = (totalCount?: number) =>
-  `Select all${totalCount ? ` (${totalCount})` : ''}`;
-const defaultSelectedLabel = (selectedCount: number) =>
-  `${selectedCount} selected`;
 
 /** extends DropdownProps */
 export interface BulkSelectProps extends Omit<
@@ -98,12 +93,13 @@ export const BulkSelect: FC<BulkSelectProps> = ({
   menuToggleCheckboxProps,
   dropdownListProps,
   menuToggleProps,
-  selectNoneLabel = 'Select none (0)',
-  selectPageLabel = defaultSelectPageLabel,
-  selectAllLabel = defaultSelectAllLabel,
-  selectedLabel = defaultSelectedLabel,
+  selectNoneLabel,
+  selectPageLabel,
+  selectAllLabel,
+  selectedLabel,
   ...props
 }: BulkSelectProps) => {
+  const intl = useIntl();
   const [isOpen, setOpen] = useState(false);
 
   const splitButtonDropdownItems = useMemo(
@@ -115,7 +111,7 @@ export const BulkSelect: FC<BulkSelectProps> = ({
           key={BulkSelectValue.none}
           isDisabled={selectedCount === 0}
         >
-          {selectNoneLabel}
+          {selectNoneLabel ?? intl.formatMessage(sharedMessages.bulkSelectNone)}
         </DropdownItem>
         {isDataPaginated && (
           <DropdownItem
@@ -123,7 +119,12 @@ export const BulkSelect: FC<BulkSelectProps> = ({
             value={BulkSelectValue.page}
             key={BulkSelectValue.page}
           >
-            {selectPageLabel(pageCount)}
+            {selectPageLabel?.(pageCount) ??
+              (pageCount
+                ? intl.formatMessage(sharedMessages.bulkSelectPageCount, {
+                    count: pageCount,
+                  })
+                : intl.formatMessage(sharedMessages.bulkSelectPage))}
           </DropdownItem>
         )}
         {canSelectAll && (
@@ -132,12 +133,18 @@ export const BulkSelect: FC<BulkSelectProps> = ({
             value={BulkSelectValue.all}
             key={BulkSelectValue.all}
           >
-            {selectAllLabel(totalCount)}
+            {selectAllLabel?.(totalCount) ??
+              (totalCount
+                ? intl.formatMessage(sharedMessages.bulkSelectAllCount, {
+                    count: totalCount,
+                  })
+                : intl.formatMessage(sharedMessages.bulkSelectAll))}
           </DropdownItem>
         )}
       </>
     ),
     [
+      intl,
       isDataPaginated,
       canSelectAll,
       ouiaId,
@@ -150,7 +157,9 @@ export const BulkSelect: FC<BulkSelectProps> = ({
     ],
   );
 
-  const selectedLabelText = selectedLabel(selectedCount);
+  const selectedLabelText =
+    selectedLabel?.(selectedCount) ??
+    intl.formatMessage(sharedMessages.bulkSelected, { count: selectedCount });
 
   const allOption = isDataPaginated
     ? BulkSelectValue.page
@@ -176,14 +185,18 @@ export const BulkSelect: FC<BulkSelectProps> = ({
           ref={toggleRef}
           isExpanded={isOpen}
           onClick={onToggleClick}
-          aria-label="Bulk select toggle"
+          aria-label={intl.formatMessage(sharedMessages.bulkToggle)}
           ouiaId={`${ouiaId}-toggle`}
           splitButtonItems={[
             <MenuToggleCheckbox
               ouiaId={`${ouiaId}-checkbox`}
               id={`${ouiaId}-checkbox`}
               key="bulk-select-checkbox"
-              aria-label={`Select ${allOption}`}
+              aria-label={intl.formatMessage(
+                isDataPaginated
+                  ? sharedMessages.bulkSelectPage
+                  : sharedMessages.bulkSelectAll,
+              )}
               isChecked={
                 (isDataPaginated && pagePartiallySelected) ||
                 (!isDataPaginated &&

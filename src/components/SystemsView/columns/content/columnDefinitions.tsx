@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../../../../i18n/sharedMessages';
 import React from 'react';
 import type { Column, ColumnSpec } from '../types';
 import { bindColumn } from '../bindColumn';
@@ -17,7 +19,7 @@ type InstallableAdvisoriesValue = {
 
 const installableAdvisoriesSpec: ColumnSpec<InstallableAdvisoriesValue> = {
   appName: APP_NAME,
-  title: 'Installable advisories',
+  title: <FormattedMessage {...sharedMessages.installableAdvisories} />,
   key: ApiHostViewsGetHostViewsOrderByEnum.PatchadvisoriesRhsaInstallable,
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.PatchadvisoriesRhsaInstallable,
   minWidth: '12rem',
@@ -33,7 +35,7 @@ type PackagesInstalledValue = {
 
 const packagesInstalledSpec: ColumnSpec<PackagesInstalledValue> = {
   appName: APP_NAME,
-  title: 'Installed packages',
+  title: <FormattedMessage {...sharedMessages.installedPackages} />,
   key: ApiHostViewsGetHostViewsOrderByEnum.PatchpackagesInstalled,
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.PatchpackagesInstalled,
   minWidth: '12rem',
@@ -44,7 +46,7 @@ const packagesInstalledSpec: ColumnSpec<PackagesInstalledValue> = {
 
 const templateSpec: ColumnSpec<PatchAppData | undefined> = {
   appName: APP_NAME,
-  title: 'Template',
+  title: <FormattedMessage {...sharedMessages.template} />,
   key: ApiHostViewsGetHostViewsOrderByEnum.PatchtemplateName,
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.PatchtemplateName,
   minWidth: '9rem',

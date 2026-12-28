@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
-import { render, screen, within, waitFor } from '@testing-library/react';
+import { screen, within, waitFor } from '@testing-library/react';
+import { renderWithIntl as render } from '../../../Utilities/IntlTestingUtilities';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import ViewSelector from './ViewSelector';

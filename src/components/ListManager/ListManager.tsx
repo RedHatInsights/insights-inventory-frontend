@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 /**
  * Vendored from PatternFly `react-component-groups` (ListManager).
  * Source: https://github.com/patternfly/react-component-groups/blob/main/packages/module/src/ListManager/ListManager.tsx
@@ -29,15 +31,9 @@ import {
   Droppable,
   type DraggableObject,
 } from '@patternfly/react-drag-drop';
-import {
-  BulkSelect,
-  type BulkSelectValue,
-} from '@patternfly/react-component-groups';
+import { BulkSelect, type BulkSelectValue } from '../BulkSelect';
 import { LockIcon } from '@patternfly/react-icons';
-import {
-  DISABLED_TEXT_COLOR,
-  noServicePermissionTooltip,
-} from '../../constants';
+import { DISABLED_TEXT_COLOR } from '../../constants';
 
 export interface ListManagerItem {
   /** Internal identifier of a column by which table displayed columns are filtered. */
@@ -92,10 +88,11 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
   onSave,
   onCancel,
   enableDragDrop = true,
-  dataListAriaLabel = 'Selected columns',
+  dataListAriaLabel,
   showActions = true,
   onRemove,
 }: ListManagerProps) => {
+  const intl = useIntl();
   const [currentColumns, setCurrentColumns] = useState(() =>
     columns.map((column) => ({
       ...column,
@@ -181,10 +178,14 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
     index: number,
   ) => {
     const capitalizedApp =
-      (column.appName ?? 'service').charAt(0).toUpperCase() +
-      (column.appName ?? 'service').slice(1);
+      (column.appName ?? intl.formatMessage(sharedMessages.service))
+        .charAt(0)
+        .toUpperCase() +
+      (column.appName ?? intl.formatMessage(sharedMessages.service)).slice(1);
     const permissionLabel = column.isPermissionLocked
-      ? noServicePermissionTooltip(capitalizedApp)
+      ? intl.formatMessage(sharedMessages.missingServicePermission, {
+          service: capitalizedApp,
+        })
       : undefined;
 
     return (
@@ -228,9 +229,14 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
                     event.stopPropagation();
                     onRemove(column.key);
                   }}
-                  aria-label={`Remove ${typeof column.title === 'string' ? column.title : column.key}`}
+                  aria-label={intl.formatMessage(sharedMessages.removeColumn, {
+                    column:
+                      typeof column.title === 'string'
+                        ? column.title
+                        : column.key,
+                  })}
                 >
-                  Remove
+                  {intl.formatMessage(sharedMessages.remove)}
                 </Button>
               )}
             </Flex>
@@ -313,7 +319,10 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
             }))}
             wrapper={
               <DataList
-                aria-label={dataListAriaLabel}
+                aria-label={
+                  dataListAriaLabel ??
+                  intl.formatMessage(sharedMessages.selectedColumns)
+                }
                 isCompact
                 data-ouia-component-id={`${ouiaId}-column-list`}
               />
@@ -322,7 +331,10 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
         </DragDropSort>
       ) : (
         <DataList
-          aria-label={dataListAriaLabel}
+          aria-label={
+            dataListAriaLabel ??
+            intl.formatMessage(sharedMessages.selectedColumns)
+          }
           isCompact
           data-ouia-component-id={`${ouiaId}-column-list`}
         >
@@ -345,7 +357,7 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
                 onClick={handleSave}
                 ouiaId={`${ouiaId}-save-button`}
               >
-                Save
+                {intl.formatMessage(sharedMessages.save)}
               </Button>
             </ActionListItem>
             <ActionListItem>
@@ -355,7 +367,7 @@ const ListManager: FunctionComponent<ListManagerProps> = ({
                 onClick={onCancel}
                 ouiaId={`${ouiaId}-cancel-button`}
               >
-                Cancel
+                {intl.formatMessage(sharedMessages.cancel)}
               </Button>
             </ActionListItem>
           </ActionListGroup>

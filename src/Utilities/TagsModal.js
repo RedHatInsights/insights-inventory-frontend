@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import React, {
   useCallback,
   useEffect,
@@ -22,6 +24,7 @@ const TagsModal = ({
   getTags,
   selected: preselectedTags = [],
 }) => {
+  const intl = useIntl();
   const dispatch = useDispatch();
   const [filterBy, setFilterBy] = useState('');
   const [selected, setSelected] = useState();
@@ -180,8 +183,8 @@ const TagsModal = ({
       }}
       filters={[
         {
-          label: 'Tags filter',
-          placeholder: 'Filter tags',
+          label: intl.formatMessage(sharedMessages.tagsSearchLabel),
+          placeholder: intl.formatMessage(sharedMessages.tagsSearchPlaceholder),
           value: 'tags-filter',
           type: 'text',
           filterValues: {
@@ -199,9 +202,15 @@ const TagsModal = ({
       ]}
       onUpdateData={onUpdateData}
       columns={[
-        { title: 'Name' },
-        { title: 'Value', transforms: [cellWidth(30)] },
-        { title: 'Tag source', transforms: [cellWidth(30)] },
+        { title: intl.formatMessage(sharedMessages.name) },
+        {
+          title: intl.formatMessage(sharedMessages.columnValue),
+          transforms: [cellWidth(30)],
+        },
+        {
+          title: intl.formatMessage(sharedMessages.columnTagSource),
+          transforms: [cellWidth(30)],
+        },
       ]}
       {...(!activeSystemTag && {
         onSelect: (selected) => setSelected(selected),
@@ -211,10 +220,13 @@ const TagsModal = ({
       bulkSelect={{ id: 'bulk-select-tags' }}
       title={
         activeSystemTag
-          ? `${
-              activeSystemTag.display_name || activeSystemTag.name
-            } (${tagsCount})`
-          : `All tags in inventory (${tagsCount})`
+          ? intl.formatMessage(sharedMessages.tagsSystemTitle, {
+              name: activeSystemTag.display_name || activeSystemTag.name,
+              count: tagsCount,
+            })
+          : intl.formatMessage(sharedMessages.tagsAllTitle, {
+              count: tagsCount,
+            })
       }
     />
   );

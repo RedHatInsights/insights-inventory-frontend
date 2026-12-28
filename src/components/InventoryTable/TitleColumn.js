@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 /* eslint-disable react/prop-types */
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -41,6 +43,7 @@ const onRowClick = (event, id, { loaded, onRowClick: rowClick, noDetail }) => {
  *  @returns {React.node}          React node with information that will be shown to user as column title.
  */
 const TitleColumn = ({ children, id, item, ...props }) => {
+  const intl = useIntl();
   return (
     <div className="ins-composed-col sentry-mask data-hj-suppress">
       {item?.os_release && <div key="os_release">{item?.os_release}</div>}
@@ -53,12 +56,14 @@ const TitleColumn = ({ children, id, item, ...props }) => {
             item?.system_profile?.host_type === 'edge' ? (
               <Popover
                 triggerAction="hover"
-                headerContent="Image-based system"
+                headerContent={intl.formatMessage(
+                  sharedMessages.imageModeSystem,
+                )}
                 bodyContent={<div>{systemTypeContent.imageContent}</div>}
               >
                 <Icon
                   style={{ marginRight: '8px' }}
-                  aria-label="Image mode icon"
+                  aria-label={intl.formatMessage(sharedMessages.imageModeIcon)}
                 >
                   <FontAwesomeImageIcon
                     fill="var(--pf-t--global--icon--color--subtle)"
@@ -69,12 +74,16 @@ const TitleColumn = ({ children, id, item, ...props }) => {
             ) : (
               <Popover
                 triggerAction="hover"
-                headerContent="Package-based system"
+                headerContent={intl.formatMessage(
+                  sharedMessages.packageModeSystem,
+                )}
                 bodyContent={<div>{systemTypeContent.packageContent}</div>}
               >
                 <Icon
                   style={{ marginRight: '8px' }}
-                  aria-label="Package mode icon"
+                  aria-label={intl.formatMessage(
+                    sharedMessages.packageModeIcon,
+                  )}
                 >
                   <BundleIcon color="var(--pf-t--global--icon--color--subtle)" />
                 </Icon>

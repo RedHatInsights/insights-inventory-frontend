@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderWithIntl as render } from '../../Utilities/IntlTestingUtilities';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
@@ -7,7 +8,7 @@ import { collectInfoTest, testProperties } from '../../__mocks__/selectors';
 import Overview from './Overview';
 
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { cloneDeep } from 'lodash';
 import { TestWrapper } from '../../Utilities/TestingUtilities';
 

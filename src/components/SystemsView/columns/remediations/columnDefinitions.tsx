@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../../../../i18n/sharedMessages';
 import React from 'react';
 import type { Column, ColumnSpec } from '../types';
 import { bindColumn } from '../bindColumn';
@@ -10,7 +12,7 @@ const APP_NAME = 'remediations' as const;
 
 const remediationPlansSpec: ColumnSpec<RemediationsAppData | undefined> = {
   appName: APP_NAME,
-  title: 'Remediation plans',
+  title: <FormattedMessage {...sharedMessages.remediationPlans} />,
   key: ApiHostViewsGetHostViewsOrderByEnum.RemediationsremediationsPlans,
   minWidth: '12rem',
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.RemediationsremediationsPlans,

@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
+import { act } from '@testing-library/react';
+import { renderHookWithIntl as renderHook } from '../../Utilities/IntlTestingUtilities';
 import { useTagsFilter } from './useTagsFilter';
 
 describe('useTagsFilter', () => {

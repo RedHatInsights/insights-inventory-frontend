@@ -1,3 +1,5 @@
+import { FormattedMessage, useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { selectEntity, changeSort } from '../../store/actions';
@@ -58,6 +60,7 @@ const EntityTable = ({
   columnsCounter,
   lastSeenOverride,
 }) => {
+  const intl = useIntl();
   const isExpandable = expandable;
   const dispatch = useDispatch();
   const columns = useColumns(columnsProp, {
@@ -116,7 +119,7 @@ const EntityTable = ({
         PfTable && (
           <PfTable
             variant={variant}
-            aria-label="Host inventory"
+            aria-label={intl.formatMessage(sharedMessages.hostInventory)}
             data-ouia-component-id="systems-table"
             cells={cells}
             rows={createRows(rows, columns, {
@@ -162,7 +165,13 @@ const EntityTable = ({
         )
       ) : (
         <SkeletonTable
-          columns={columns.map(({ title, dataLabel }) => dataLabel || title)}
+          columns={columns.map(
+            ({ title, dataLabel }) =>
+              dataLabel ||
+              (React.isValidElement(title) && title.type === FormattedMessage
+                ? intl.formatMessage(title.props)
+                : title),
+          )}
           rows={15}
           variant={variant ?? modifiedTableProps.variant}
         />

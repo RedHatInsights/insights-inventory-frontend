@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import React from 'react';
 import {
   ACTION_TYPES,
@@ -42,7 +44,7 @@ export const DEFAULT_COLUMNS = [
   {
     key: 'display_name',
     sortKey: 'display_name',
-    title: 'Name',
+    title: <FormattedMessage {...sharedMessages.name} />,
     renderFunc: (display_name, id, item, props) => (
       <TitleColumn {...{ ...props, id, item }}>{display_name}</TitleColumn>
     ),
@@ -50,7 +52,7 @@ export const DEFAULT_COLUMNS = [
   {
     key: 'groups',
     sortKey: 'group_name',
-    title: 'Workspace',
+    title: <FormattedMessage {...sharedMessages.group} />,
     props: { width: 10 },
 
     renderFunc: (groups) => groups?.[0]?.name,
@@ -58,7 +60,7 @@ export const DEFAULT_COLUMNS = [
   },
   {
     key: 'tags',
-    title: 'Tags',
+    title: <FormattedMessage {...sharedMessages.tags} />,
     props: { width: 10, isStatic: true },
 
     renderFunc: (value, systemId) => (
@@ -70,8 +72,16 @@ export const DEFAULT_COLUMNS = [
     sortKey: 'operating_system',
     dataLabel: 'OS',
     title: (
-      <Tooltip content={<span>Operating system</span>}>
-        <span>OS</span>
+      <Tooltip
+        content={
+          <span>
+            <FormattedMessage {...sharedMessages.operatingSystem} />
+          </span>
+        }
+      >
+        <span>
+          <FormattedMessage {...sharedMessages.osShort} />
+        </span>
       </Tooltip>
     ),
 
@@ -110,7 +120,7 @@ export const DEFAULT_COLUMNS = [
                 extraTitle={
                   <React.Fragment>
                     <div>{msg}</div>
-                    Last seen:{` `}
+                    <FormattedMessage {...sharedMessages.lastSeenPrefix} />{' '}
                   </React.Fragment>
                 }
               />

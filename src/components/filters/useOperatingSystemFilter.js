@@ -1,3 +1,5 @@
+import { useInventoryIntl } from '../../i18n/InventoryIntlBoundary';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import { useCallback, useState } from 'react';
 import { appendGroupSelection, toOsFilterGroups } from './helpers';
 import useFetchOperatingSystems from '../../Utilities/hooks/useFetchOperatingSystems';
@@ -20,6 +22,7 @@ export const useOperatingSystemFilter = (
   fetchCustomOSes,
   axios,
 ) => {
+  const intl = useInventoryIntl();
   const [operatingSystemsStateValue, setStateValue] = useState({});
   const operatingSystemsValue = dispatch
     ? state.operatingSystemFilter
@@ -34,7 +37,11 @@ export const useOperatingSystemFilter = (
     },
   );
 
-  const groups = toOsFilterGroups(operatingSystems, operatingSystemsLoaded);
+  const groups = toOsFilterGroups(
+    operatingSystems,
+    operatingSystemsLoaded,
+    intl.formatMessage(sharedMessages.noVersions),
+  );
 
   const setOsValue = useCallback(
     (payload) =>
@@ -76,7 +83,7 @@ export const useOperatingSystemFilter = (
   );
 
   const filter = {
-    label: 'Operating system',
+    label: intl.formatMessage(sharedMessages.operatingSystem),
     value: 'operating-system-filter',
     type: 'group',
     filterValues: {
@@ -109,7 +116,7 @@ export const useOperatingSystemFilter = (
     Object.values(operatingSystemsValue).length > 0
       ? [
           {
-            category: 'Operating system',
+            category: intl.formatMessage(sharedMessages.operatingSystem),
             type: OS_CHIP,
             chips,
           },

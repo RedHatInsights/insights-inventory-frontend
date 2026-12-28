@@ -29,9 +29,15 @@ describe('bindContentColumns', () => {
     const columns = bindContentColumns();
 
     expect(columns).toHaveLength(3);
-    expect(columns[0].title).toBe('Installable advisories');
-    expect(columns[1].title).toBe('Installed packages');
-    expect(columns[2].title).toBe('Template');
+    expect(columns[0].title).toMatchObject({
+      props: { defaultMessage: 'Installable advisories' },
+    });
+    expect(columns[1].title).toMatchObject({
+      props: { defaultMessage: 'Installed packages' },
+    });
+    expect(columns[2].title).toMatchObject({
+      props: { defaultMessage: 'Template' },
+    });
   });
 
   it('sets appName to "content" for all columns', () => {

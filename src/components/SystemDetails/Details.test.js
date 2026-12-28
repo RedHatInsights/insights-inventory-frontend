@@ -13,7 +13,8 @@ import {
 import Details from './Details';
 
 import '@testing-library/jest-dom';
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import { renderWithIntl as render } from '../../Utilities/IntlTestingUtilities';
 import userEvent from '@testing-library/user-event';
 
 jest.mock(

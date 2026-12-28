@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithIntl as render } from '../../Utilities/IntlTestingUtilities';
 import '@testing-library/jest-dom';
 import NestedHashTable from './NestedHashTable';
 import mockedBootCImageData from '../../__mocks__/mockedBootCImageData.json';

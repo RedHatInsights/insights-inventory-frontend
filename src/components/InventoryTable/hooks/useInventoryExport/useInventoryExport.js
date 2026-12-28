@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../../../i18n/sharedMessages';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { useCallback, useState } from 'react';
 import {
@@ -11,9 +13,6 @@ import {
 import useExportApi from '../../../../services/exportService/useExportApi';
 import useExportDownloadCheck from '../../../../services/exportService/useExportDownloadCheck';
 
-const CSV_ITEM_TEXT = 'Export all systems to CSV';
-const JSON_ITEM_TEXT = 'Export all systems to JSON';
-
 /**
  * A hook encapsulating functionality to provide an export configuration for the InventoryTable to request an export.
  *
@@ -25,6 +24,7 @@ const JSON_ITEM_TEXT = 'Export all systems to JSON';
  *
  */
 const useInventoryExport = ({ filters = {}, axios } = {}) => {
+  const intl = useIntl();
   const { create } = useExportApi(axios);
   const addNotification = useAddNotification();
   const [isDisabled, setIsDisabled] = useState(false);
@@ -32,7 +32,7 @@ const useInventoryExport = ({ filters = {}, axios } = {}) => {
     addNotification({
       id: 'inventory-export-error',
       variant: 'danger',
-      title: 'The requested export could not be created. Please try again.',
+      title: intl.formatMessage(sharedMessages.legacyExportError),
     });
   };
   const checkForDownload = useExportDownloadCheck({
@@ -48,7 +48,7 @@ const useInventoryExport = ({ filters = {}, axios } = {}) => {
         addNotification({
           id: 'inventory-export-download',
           variant: 'success',
-          title: 'The requested export is being downloaded.',
+          title: intl.formatMessage(sharedMessages.legacyExportDownloading),
         });
       } catch {
         onError();
@@ -68,20 +68,19 @@ const useInventoryExport = ({ filters = {}, axios } = {}) => {
           addNotification({
             id: 'inventory-export-success',
             variant: 'info',
-            title:
-              'The requested export is being prepared. When ready, the download will start automatically.',
+            title: intl.formatMessage(sharedMessages.legacyExportPreparing),
           });
           checkForDownload(data.id);
         },
       });
     },
-    [filters, setIsDisabled],
+    [filters, intl, setIsDisabled],
   );
 
   return {
     itemTexts: {
-      csv: CSV_ITEM_TEXT,
-      json: JSON_ITEM_TEXT,
+      csv: intl.formatMessage(sharedMessages.legacyExportCsv),
+      json: intl.formatMessage(sharedMessages.legacyExportJson),
     },
     onSelect,
     isDisabled,

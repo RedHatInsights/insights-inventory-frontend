@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React, { Ref } from 'react';
 import {
   Button,
@@ -36,48 +38,51 @@ export const TypeaheadMenuToggle = ({
   inputRef,
   onClear,
   'data-testid': dataTestId,
-}: TypeaheadMenuToggleProps) => (
-  <MenuToggle
-    variant="typeahead"
-    onClick={onToggleClick}
-    innerRef={toggleRef}
-    isExpanded={isExpanded}
-    data-testid={dataTestId}
-  >
-    <TextInputGroup isPlain>
-      <TextInputGroupMain
-        ref={inputRef}
-        value={searchValue}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (!isExpanded) {
-            onToggleClick();
-          }
-        }}
-        onChange={(_event, val) => onSearchChange(val)}
-        onFocus={() => {
-          if (!isExpanded) {
-            onToggleClick();
-          }
-        }}
-        id={inputId}
-        aria-label={inputAriaLabel}
-        autoComplete="off"
-        placeholder={placeholder}
-      />
-      {onClear && searchValue && (
-        <TextInputGroupUtilities>
-          <Button
-            variant="plain"
-            icon={<TimesIcon />}
-            aria-label="Clear input value"
-            onClick={(event) => {
-              event.stopPropagation();
-              onClear();
-            }}
-          />
-        </TextInputGroupUtilities>
-      )}
-    </TextInputGroup>
-  </MenuToggle>
-);
+}: TypeaheadMenuToggleProps) => {
+  const intl = useIntl();
+  return (
+    <MenuToggle
+      variant="typeahead"
+      onClick={onToggleClick}
+      innerRef={toggleRef}
+      isExpanded={isExpanded}
+      data-testid={dataTestId}
+    >
+      <TextInputGroup isPlain>
+        <TextInputGroupMain
+          ref={inputRef}
+          value={searchValue}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (!isExpanded) {
+              onToggleClick();
+            }
+          }}
+          onChange={(_event, val) => onSearchChange(val)}
+          onFocus={() => {
+            if (!isExpanded) {
+              onToggleClick();
+            }
+          }}
+          id={inputId}
+          aria-label={inputAriaLabel}
+          autoComplete="off"
+          placeholder={placeholder}
+        />
+        {onClear && searchValue && (
+          <TextInputGroupUtilities>
+            <Button
+              variant="plain"
+              icon={<TimesIcon />}
+              aria-label={intl.formatMessage(sharedMessages.clearInput)}
+              onClick={(event) => {
+                event.stopPropagation();
+                onClear();
+              }}
+            />
+          </TextInputGroupUtilities>
+        )}
+      </TextInputGroup>
+    </MenuToggle>
+  );
+};

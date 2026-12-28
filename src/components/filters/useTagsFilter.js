@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import { useTagsFilter as tagsFilter } from '@redhat-cloud-services/frontend-components/FilterHooks';
 
 export const useTagsFilter = (
@@ -7,6 +9,7 @@ export const useTagsFilter = (
   onShowMoreClick,
   stateMapper,
 ) => {
+  const intl = useIntl();
   const {
     filter,
     chips,
@@ -26,10 +29,10 @@ export const useTagsFilter = (
 
   return {
     tagsFilter: {
-      label: 'Tags',
+      label: intl.formatMessage(sharedMessages.tags),
       value: 'tags',
       type: 'group',
-      placeholder: 'Filter system by tag',
+      placeholder: intl.formatMessage(sharedMessages.tagFilterPlaceholder),
       filterValues: {
         ...filter,
       },

@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React, { useState, useCallback } from 'react';
 import { DatePicker, Split, SplitItem } from '@patternfly/react-core';
 import PropTypes from 'prop-types';
@@ -9,6 +11,7 @@ import {
 } from './dateHelpers';
 
 export const DateRangePicker = ({ dateRange, onDateRangeChange }) => {
+  const intl = useIntl();
   const [startDate, setStartDate] = useState(dateRange?.start);
   const [endDate, setEndDate] = useState(dateRange?.end);
 
@@ -65,23 +68,29 @@ export const DateRangePicker = ({ dateRange, onDateRangeChange }) => {
         <SplitItem>
           <DatePicker
             value={startDate}
-            invalidFormatText="Invalid date YYYY-MM-DD"
+            invalidFormatText={intl.formatMessage(
+              sharedMessages.invalidIsoDate,
+            )}
             onChange={onStartDateChange}
-            aria-label="Start date"
-            validators={[startDateValidator(endDate ?? '')]}
-            placeholder="Start"
+            aria-label={intl.formatMessage(sharedMessages.startDate)}
+            validators={[startDateValidator(endDate ?? '', intl)]}
+            placeholder={intl.formatMessage(sharedMessages.start)}
           />
         </SplitItem>
-        <SplitItem style={{ padding: '6px 12px 0 12px' }}>{'to'}</SplitItem>
+        <SplitItem style={{ padding: '6px 12px 0 12px' }}>
+          {intl.formatMessage(sharedMessages.dateRangeTo)}
+        </SplitItem>
         <SplitItem>
           <DatePicker
             value={endDate}
-            invalidFormatText="Invalid date YYYY-MM-DD"
+            invalidFormatText={intl.formatMessage(
+              sharedMessages.invalidIsoDate,
+            )}
             onChange={onEndDateChange}
             rangeStart={startDate ? new Date(startDate) : new Date()}
-            validators={[endDateValidator(startDate ?? '')]}
-            aria-label="End date"
-            placeholder="End"
+            validators={[endDateValidator(startDate ?? '', intl)]}
+            aria-label={intl.formatMessage(sharedMessages.endDate)}
+            placeholder={intl.formatMessage(sharedMessages.end)}
           />
         </SplitItem>
       </Split>

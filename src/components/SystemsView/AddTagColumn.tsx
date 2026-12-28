@@ -1,4 +1,5 @@
 import React, { useMemo, useState, type Ref } from 'react';
+import { useIntl } from 'react-intl';
 import {
   Button,
   Flex,
@@ -35,6 +36,7 @@ const labelForColumnKey = (columnKey: string): string => {
 };
 
 export const AddTagColumn = ({ columns, onAdd }: AddTagColumnProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [filterValue, setFilterValue] = useState('');
@@ -79,9 +81,15 @@ export const AddTagColumn = ({ columns, onAdd }: AddTagColumnProps) => {
       searchValue={inputValue}
       onSearchChange={onSearchChange}
       onClear={clearInput}
-      placeholder="Add tag as a column..."
+      placeholder={intl.formatMessage({
+        id: 'inventory.systems.tags.add-column.placeholder',
+        defaultMessage: 'Add tag as a column...',
+      })}
       inputId="add-tag-column-search"
-      inputAriaLabel="Add tag as a column"
+      inputAriaLabel={intl.formatMessage({
+        id: 'inventory.systems.tags.add-column.aria-label',
+        defaultMessage: 'Add tag as a column',
+      })}
       data-testid="add-tag-column-search"
     />
   );
@@ -131,10 +139,20 @@ export const AddTagColumn = ({ columns, onAdd }: AddTagColumnProps) => {
               </SelectOption>
             )}
             {isError && !isLoading && (
-              <SelectOption isDisabled>Unable to load tags</SelectOption>
+              <SelectOption isDisabled>
+                {intl.formatMessage({
+                  id: 'inventory.systems.tags.load-error',
+                  defaultMessage: 'Unable to load tags',
+                })}
+              </SelectOption>
             )}
             {!isLoading && !isError && matches.length === 0 && (
-              <SelectOption isDisabled>No matching tags</SelectOption>
+              <SelectOption isDisabled>
+                {intl.formatMessage({
+                  id: 'inventory.systems.tags.no-matches',
+                  defaultMessage: 'No matching tags',
+                })}
+              </SelectOption>
             )}
             {matches.map((identity) => {
               const label = tagIdentity(identity.namespace, identity.key);
@@ -154,7 +172,10 @@ export const AddTagColumn = ({ columns, onAdd }: AddTagColumnProps) => {
           onClick={addSelected}
           isDisabled={!selectedKey}
         >
-          Add column
+          {intl.formatMessage({
+            id: 'inventory.systems.columns.add-tag',
+            defaultMessage: 'Add column',
+          })}
         </Button>
       </FlexItem>
     </Flex>

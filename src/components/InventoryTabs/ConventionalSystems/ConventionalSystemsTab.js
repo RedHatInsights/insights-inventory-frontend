@@ -1,3 +1,5 @@
+import { FormattedMessage, useIntl } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React, {
   Fragment,
   useContext,
@@ -44,7 +46,7 @@ const BulkDeleteButton = ({ selectedSystems, ...props }) => (
     ouiaId="bulk-delete-button"
     {...props}
   >
-    Delete
+    <FormattedMessage {...sharedMessages.delete} />
   </ActionButton>
 );
 
@@ -87,7 +89,7 @@ const buildKesselActions = ({
     isAriaDisabled={!hasSelection}
     ouiaId="bulk-move-button"
   >
-    Move
+    <FormattedMessage {...sharedMessages.move} />
   </ActionButton>,
   <BulkDeleteButton
     key="bulk-systems-delete"
@@ -132,7 +134,7 @@ const buildLegacyActions = ({
         }}
         ignoreResourceDefinitions
       >
-        Add to workspace
+        <FormattedMessage {...sharedMessages.addToWorkspace} />
       </ActionDropdownItem>
     ),
   },
@@ -149,7 +151,7 @@ const buildLegacyActions = ({
         }}
         ignoreResourceDefinitions
       >
-        Remove from workspace
+        <FormattedMessage {...sharedMessages.removeFromWorkspace} />
       </ActionDropdownItem>
     ),
   },
@@ -172,6 +174,7 @@ const ConventionalSystemsTab = ({
   workloadFilter,
   sortBy,
 }) => {
+  const intl = useIntl();
   const addNotification = useAddNotification();
   const chrome = useChrome();
   const inventory = useRef(null);
@@ -263,7 +266,9 @@ const ConventionalSystemsTab = ({
 
       addNotification({
         variant: 'success',
-        title: `Display name has been changed to ${value}`,
+        title: intl.formatMessage(sharedMessages.displayNameUpdated, {
+          name: value,
+        }),
         dismissable: true,
       });
 
@@ -271,9 +276,8 @@ const ConventionalSystemsTab = ({
     } catch (error) {
       addNotification({
         variant: 'danger',
-        title: 'Display name failed to be changed',
-        description:
-          'There was an error processing the request. Please try again.',
+        title: intl.formatMessage(sharedMessages.displayNameFailed),
+        description: intl.formatMessage(sharedMessages.requestFailed),
         dismissable: true,
       });
 
@@ -356,19 +360,24 @@ const ConventionalSystemsTab = ({
           addNotification({
             id: 'remove-initiated',
             variant: 'info',
-            title: 'Delete operation initiated',
+            title: intl.formatMessage(sharedMessages.deleteInitiated),
             description: `Removal of ${displayName} started.`,
             dismissable: true,
           });
           dispatch(
-            actions.deleteEntity(removeSystems, displayName, addNotification),
+            actions.deleteEntity(
+              removeSystems,
+              displayName,
+              addNotification,
+              intl,
+            ),
           );
           handleModalToggle(false);
         }}
       />
       {editOpen && (
         <TextInputModal
-          title="Edit display name"
+          title={intl.formatMessage(sharedMessages.editDisplayName)}
           isOpen={editOpen}
           value={currentSystem.display_name}
           onCancel={() => onEditOpen(false)}

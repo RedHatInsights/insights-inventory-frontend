@@ -1,3 +1,5 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import '@testing-library/jest-dom';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -174,6 +176,13 @@ function renderHostActions(
         }}
       </Actions>
     </QueryClientProvider>,
+    {
+      wrapper: ({ children }: React.PropsWithChildren) => (
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          {children}
+        </IntlProvider>
+      ),
+    },
   );
 }
 

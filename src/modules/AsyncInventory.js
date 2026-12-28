@@ -1,3 +1,4 @@
+import { InventoryIntlBoundary } from '../i18n/InventoryIntlBoundary';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
@@ -31,17 +32,19 @@ const AsyncInventory = ({ component, onLoad, store, innerRef, ...props }) => {
   }, []);
 
   const content = (
-    <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <RenderWrapper
-          {...props}
-          isRbacEnabled
-          inventoryRef={innerRef}
-          store={store}
-          cmp={component}
-        />
-      </QueryClientProvider>
-    </Provider>
+    <InventoryIntlBoundary>
+      <Provider store={store}>
+        <QueryClientProvider client={queryClient}>
+          <RenderWrapper
+            {...props}
+            isRbacEnabled
+            inventoryRef={innerRef}
+            store={store}
+            cmp={component}
+          />
+        </QueryClientProvider>
+      </Provider>
+    </InventoryIntlBoundary>
   );
 
   const loadingFallback = (

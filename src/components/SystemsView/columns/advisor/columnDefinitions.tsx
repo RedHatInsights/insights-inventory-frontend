@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../../../../i18n/sharedMessages';
 import React from 'react';
 import { Icon, Tooltip } from '@patternfly/react-core';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
@@ -26,7 +28,7 @@ type AdvisorRecommendationsValue = {
 
 const recommendationsSpec: ColumnSpec<AdvisorRecommendationsValue> = {
   appName: APP_NAME,
-  title: 'Recommendations',
+  title: <FormattedMessage {...sharedMessages.advisorRecommendations} />,
   key: ApiHostViewsGetHostViewsOrderByEnum.Advisorrecommendations,
   minWidth: '12rem',
   sortBy: ApiHostViewsGetHostViewsOrderByEnum.AdvisorseverityPriority,
@@ -39,8 +41,8 @@ const incidentsSpec: ColumnSpec<AdvisorAppData | undefined> = {
   appName: APP_NAME,
   title: (
     <span>
-      Incidents
-      <Tooltip content="Indicates configurations that are currently affecting your system.">
+      <FormattedMessage {...sharedMessages.incidents} />
+      <Tooltip content={<FormattedMessage {...sharedMessages.incidentsHelp} />}>
         <Icon status="custom" className="pf-v6-u-ml-xs">
           <OutlinedQuestionCircleIcon color="var(--pf-t--global--icon--color--subtle)" />
         </Icon>

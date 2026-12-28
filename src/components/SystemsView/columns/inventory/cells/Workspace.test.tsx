@@ -1,5 +1,6 @@
+import { renderWithIntl as render } from '../../../../../Utilities/IntlTestingUtilities';
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import React from 'react';
 import Workspace from './Workspace';
 import { NOT_AVAILABLE } from '../../CellValue';

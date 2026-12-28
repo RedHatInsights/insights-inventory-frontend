@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types -- inline ActionWithRBAC stubs */
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithIntl as render } from '../../../Utilities/IntlTestingUtilities';
 import userEvent from '@testing-library/user-event';
 import { renderHook } from '@testing-library/react';
 import React from 'react';

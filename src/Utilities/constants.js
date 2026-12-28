@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import React from 'react';
 import { Content } from '@patternfly/react-core';
 
@@ -38,36 +40,36 @@ function subtractDate(days) {
 }
 
 export const staleness = [
-  { label: 'Fresh', value: 'fresh' },
-  { label: 'Stale', value: 'stale' },
-  { label: 'Stale warning', value: 'stale_warning' },
+  { label: sharedMessages.fresh.defaultMessage, value: 'fresh' },
+  { label: sharedMessages.stale.defaultMessage, value: 'stale' },
+  { label: sharedMessages.staleWarning.defaultMessage, value: 'stale_warning' },
 ];
 
 const currentDate = new Date().toISOString();
 export const lastSeenFilterItems = [
   {
     value: 'last24',
-    label: 'Within the last 24 hours',
+    label: sharedMessages.lastSeenOption1.defaultMessage,
   },
   {
     value: '24more',
-    label: 'More than 1 day ago',
+    label: sharedMessages.lastSeenOption2.defaultMessage,
   },
   {
     value: '7more',
-    label: 'More than 7 days ago',
+    label: sharedMessages.lastSeenOption3.defaultMessage,
   },
   {
     value: '15more',
-    label: 'More than 15 days ago',
+    label: sharedMessages.lastSeenOption4.defaultMessage,
   },
   {
     value: '30more',
-    label: 'More than 30 days ago',
+    label: sharedMessages.lastSeenOption5.defaultMessage,
   },
   {
     value: 'custom',
-    label: 'Custom',
+    label: sharedMessages.lastSeenOption6.defaultMessage,
   },
 ];
 export const lastSeenDefaults = {
@@ -91,55 +93,64 @@ export const lastSeenDefaults = {
 };
 export const registered = [
   {
-    label: 'insights-client',
+    label: sharedMessages.dataCollectorOption1.defaultMessage,
     value: 'puptoo',
     idName: 'Insights Client ID',
     idValue: 'insights_id',
   },
   {
-    label: 'subscription-manager',
+    label: sharedMessages.dataCollectorOption2.defaultMessage,
     value: 'rhsm-conduit',
     idName: 'Subscription Manager ID',
     idValue: 'subscription_manager_id',
   },
   {
-    label: 'Satellite',
+    label: sharedMessages.dataCollectorOption3.defaultMessage,
     value: 'satellite',
     idName: 'Satellite ID',
     idValue: 'satellite_id',
   },
   {
-    label: 'Discovery',
+    label: sharedMessages.dataCollectorOption4.defaultMessage,
     value: 'discovery',
     idName: 'Discovery ID',
     idValue: 'discovery_id',
   },
-  { label: 'insights-client not connected', value: '!puptoo' },
+  {
+    label: sharedMessages.dataCollectorOption5.defaultMessage,
+    value: '!puptoo',
+  },
 ];
 
 export const systemTypeOptions = [
   {
-    label: 'Package-based system',
+    label: sharedMessages.systemTypeOption1.defaultMessage,
     value: 'conventional',
     packageBasedValues: ['conventional'],
   },
   {
-    label: 'Image-based system',
+    label: sharedMessages.systemTypeOption2.defaultMessage,
     value: 'bootc',
     imageBasedValues: ['bootc', 'edge'],
   },
 ];
 
 export const workloadOptions = [
-  { label: 'Ansible Automation Platform', value: 'ansible' },
-  { label: 'CrowdStrike', value: 'crowdstrike' },
-  { label: 'IBM DB2', value: 'ibm_db2' },
-  { label: 'InterSystems', value: 'intersystems' },
-  { label: 'Microsoft SQL', value: 'mssql' },
-  { label: 'Oracle DB', value: 'oracle_db' },
-  { label: 'RHEL AI', value: 'rhel_ai' },
-  { label: 'SAP', value: 'sap' },
-  { label: 'Satellite', value: 'satellite' },
+  { label: sharedMessages.workloadOption1.defaultMessage, value: 'ansible' },
+  {
+    label: sharedMessages.workloadOption2.defaultMessage,
+    value: 'crowdstrike',
+  },
+  { label: sharedMessages.workloadOption3.defaultMessage, value: 'ibm_db2' },
+  {
+    label: sharedMessages.workloadOption4.defaultMessage,
+    value: 'intersystems',
+  },
+  { label: sharedMessages.workloadOption5.defaultMessage, value: 'mssql' },
+  { label: sharedMessages.workloadOption6.defaultMessage, value: 'oracle_db' },
+  { label: sharedMessages.workloadOption7.defaultMessage, value: 'rhel_ai' },
+  { label: sharedMessages.workloadOption8.defaultMessage, value: 'sap' },
+  { label: sharedMessages.workloadOption9.defaultMessage, value: 'satellite' },
 ];
 
 /** Maps workload filter keys to system_profile.workloads.* API filter shapes (presence). */
@@ -323,29 +334,22 @@ export const generateFilter = (
   ].filter(Boolean);
 
 export const systemTypeContent = {
-  imageLabel: 'Image-based',
-  packageLabel: 'Package-based',
+  imageLabel: sharedMessages.imageModeLabel.defaultMessage,
+  packageLabel: sharedMessages.packageModeLabel.defaultMessage,
   imageContent: (
     <Content>
       <Content component="p">
-        Image mode for Red Hat Enterprise Linux and Immutable (OSTree) are
-        version-controlled deployment models that support atomic updates and
-        rollbacks.
+        <FormattedMessage {...sharedMessages.imageModeExplanation} />
       </Content>
       <Content component="p">
-        Image mode delivers the OS as a container image, while Immutable
-        (OSTree) manages it as a versioned file system tree – both providing
-        consistency and reliability similar to containerized applications.
+        <FormattedMessage {...sharedMessages.imageModeDetails} />
       </Content>
     </Content>
   ),
   packageContent: (
     <Content>
       <Content component="p">
-        Package-based deployment is a familiar Red Hat Enterprise Linux (RHEL)
-        experience across any footprint where the OS is assembled and updated
-        from rpm packages. This is traditionally how RHEL is deployed and will
-        remain the preferred method for many.
+        <FormattedMessage {...sharedMessages.packageModeExplanation} />
       </Content>
     </Content>
   ),

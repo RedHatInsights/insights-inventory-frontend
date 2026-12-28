@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Badge,
@@ -33,6 +35,7 @@ const SearchableGroupFilter = ({
   showNoGroupOption,
   ungroupedWorkspace,
 }) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [focusedItemIndex, setFocusedItemIndex] = useState(null);
   const [visibleCount, setVisibleCount] = useState(VISIBLE_LIMIT);
@@ -224,7 +227,7 @@ const SearchableGroupFilter = ({
           onKeyDown={onInputKeyDown}
           id="multi-typeahead-select-input"
           autoComplete="off"
-          placeholder="Filter by workspace"
+          placeholder={intl.formatMessage(sharedMessages.workspacePlaceholder)}
         />
       </TextInputGroup>
     </MenuToggle>
@@ -249,7 +252,13 @@ const SearchableGroupFilter = ({
       >
         <SelectList isAriaMultiselectable>
           {selectOptions.length === 0 && !isLoading ? (
-            <SelectOption key="none">{`${searchQuery ? 'No workspaces found' : 'No workspaces available'}`}</SelectOption>
+            <SelectOption key="none">
+              {intl.formatMessage(
+                searchQuery
+                  ? sharedMessages.workspaceNoMatches
+                  : sharedMessages.workspacesUnavailable,
+              )}
+            </SelectOption>
           ) : (
             selectOptions.map((option, index) => (
               <div key={option.itemId || option.children}>
@@ -282,7 +291,7 @@ const SearchableGroupFilter = ({
                 {isFetchingNextPage || isLoading ? (
                   <Spinner size="lg" />
                 ) : (
-                  'View more'
+                  intl.formatMessage(sharedMessages.viewMore)
                 )}
               </SelectOption>
             )

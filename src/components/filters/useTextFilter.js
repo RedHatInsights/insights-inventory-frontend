@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import { useState } from 'react';
 import { TEXTUAL_CHIP } from '../../Utilities/index';
 
@@ -10,6 +12,7 @@ export const textFilterReducer = (_state, { type, payload }) => ({
 });
 
 export const useTextFilter = ([state, dispatch] = [textFilterState]) => {
+  const intl = useIntl();
   const [stateValue, setStateValue] = useState('');
   const value = dispatch ? state.textFilter : stateValue;
   const setValue = dispatch
@@ -17,12 +20,12 @@ export const useTextFilter = ([state, dispatch] = [textFilterState]) => {
     : setStateValue;
 
   const filter = {
-    label: 'Name',
+    label: intl.formatMessage(sharedMessages.name),
     value: 'name-filter',
     default: true,
     type: 'text',
     filterValues: {
-      placeholder: 'Filter by name',
+      placeholder: intl.formatMessage(sharedMessages.nameFilterPlaceholder),
       value,
       onChange: (_e, value) => setValue(value),
     },
@@ -31,7 +34,7 @@ export const useTextFilter = ([state, dispatch] = [textFilterState]) => {
     value?.trim().length > 0
       ? [
           {
-            category: 'Display name',
+            category: intl.formatMessage(sharedMessages.displayName),
             type: TEXTUAL_CHIP,
             chips: [{ name: value }],
           },

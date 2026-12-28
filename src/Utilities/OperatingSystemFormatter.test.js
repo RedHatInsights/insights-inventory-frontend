@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithIntl as render } from './IntlTestingUtilities';
 import React from 'react';
 import OperatingSystemFormatter from './OperatingSystemFormatter';
 

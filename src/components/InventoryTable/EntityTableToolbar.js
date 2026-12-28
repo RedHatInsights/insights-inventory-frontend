@@ -1,5 +1,7 @@
+import { sharedMessages } from '../../i18n/sharedMessages';
 import './EntityTableToolbar.scss';
 import React, { Fragment, useEffect, useMemo, useReducer, useRef } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import {
@@ -136,6 +138,7 @@ const EntityTableToolbar = ({
   axios,
   ...props
 }) => {
+  const intl = useIntl();
   const dispatch = useDispatch();
   const reducer = useReducer(
     filtersReducer([
@@ -738,7 +741,18 @@ const EntityTableToolbar = ({
               onPerPageSelect: (_e, newPerPage) =>
                 onRefreshData({ page: 1, per_page: newPerPage }),
               titles: {
-                optionsToggleAriaLabel: 'Items per page',
+                optionsToggleAriaLabel: intl.formatMessage({
+                  id: 'inventory.table.pagination.items-per-page',
+                  defaultMessage: 'Items per page',
+                }),
+                perPageSuffix: intl.formatMessage({
+                  id: 'inventory.table.pagination.per-page-suffix',
+                  defaultMessage: 'per page',
+                }),
+                ofWord: intl.formatMessage({
+                  id: 'inventory.table.pagination.of',
+                  defaultMessage: 'of',
+                }),
               },
               ...paginationProps,
             }
@@ -759,12 +773,14 @@ const EntityTableToolbar = ({
             <SplitItem>
               <DatePicker
                 onChange={onFromChange}
-                aria-label="Start date"
+                aria-label={intl.formatMessage(sharedMessages.startDate)}
                 validators={[fromValidator(endDate)]}
-                placeholder="Start"
+                placeholder={intl.formatMessage(sharedMessages.start)}
               />
             </SplitItem>
-            <SplitItem style={{ padding: '6px 12px 0 12px' }}>to</SplitItem>
+            <SplitItem style={{ padding: '6px 12px 0 12px' }}>
+              {intl.formatMessage(sharedMessages.dateRangeTo)}
+            </SplitItem>
             <SplitItem>
               <DatePicker
                 value={endDate}
@@ -773,8 +789,8 @@ const EntityTableToolbar = ({
                   startDate === UNIX_EPOCH ? new Date() : new Date(startDate)
                 }
                 validators={[toValidator(startDate)]}
-                aria-label="End date"
-                placeholder="End"
+                aria-label={intl.formatMessage(sharedMessages.endDate)}
+                placeholder={intl.formatMessage(sharedMessages.end)}
               />
             </SplitItem>
           </Split>

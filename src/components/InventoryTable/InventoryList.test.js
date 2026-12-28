@@ -1,10 +1,26 @@
 import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
 import { createPromise as promiseMiddleware } from 'redux-promise-middleware';
 import InventoryList from './InventoryList';
+
+const renderWithIntl = (ui) => {
+  const wrapWithIntl = (element) => (
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {element}
+    </IntlProvider>
+  );
+  const utils = render(wrapWithIntl(ui));
+
+  return {
+    ...utils,
+    rerender: (element) => utils.rerender(wrapWithIntl(element)),
+  };
+};
 
 jest.mock('../../Utilities/useFeatureFlag.js');
 jest.mock('../../store/actions', () => {
@@ -47,7 +63,7 @@ describe('InventoryList', () => {
 
   it('should render correctly', () => {
     const store = mockStore(initialState);
-    render(
+    renderWithIntl(
       <MemoryRouter>
         <Provider store={store}>
           <InventoryList ref={ref} onRefreshData={onRefreshData} loaded />
@@ -69,7 +85,7 @@ describe('InventoryList', () => {
 
   it('should render correctly - with no access', () => {
     const store = mockStore(initialState);
-    render(
+    renderWithIntl(
       <MemoryRouter>
         <Provider store={store}>
           <InventoryList
@@ -115,7 +131,7 @@ describe('InventoryList', () => {
           </Provider>
         </MemoryRouter>
       );
-      const { rerender } = render(<Cmp sortBy={sortBy} />);
+      const { rerender } = renderWithIntl(<Cmp sortBy={sortBy} />);
 
       rerender(
         <Cmp
@@ -147,7 +163,7 @@ describe('InventoryList', () => {
           </Provider>
         </MemoryRouter>
       );
-      const { rerender } = render(<Cmp sortBy={sortBy} />);
+      const { rerender } = renderWithIntl(<Cmp sortBy={sortBy} />);
 
       rerender(<Cmp sortBy={sortBy} showTags />);
       expect(onRefreshData).toHaveBeenCalledTimes(0);
@@ -167,7 +183,7 @@ describe('InventoryList', () => {
           </Provider>
         </MemoryRouter>
       );
-      const { rerender } = render(
+      const { rerender } = renderWithIntl(
         <Cmp
           items={[
             { children: () => <div>test</div>, isOpen: false, id: 'fff' },
@@ -201,7 +217,7 @@ describe('InventoryList', () => {
           </Provider>
         </MemoryRouter>
       );
-      render(
+      renderWithIntl(
         <Cmp
           items={[
             { children: () => <div>test</div>, isOpen: false, id: 'fff' },

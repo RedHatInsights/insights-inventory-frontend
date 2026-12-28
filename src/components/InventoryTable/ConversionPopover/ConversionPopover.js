@@ -1,27 +1,28 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import { Label, Popover, Content } from '@patternfly/react-core';
 import React from 'react';
 
 const ConversionPopover = () => {
+  const intl = useIntl();
   return (
     <Popover
       hasAutoWidth
-      aria-label="CentOS conversion alert popover"
-      headerContent={'Convert this system to RHEL'}
+      aria-label={intl.formatMessage(sharedMessages.centosPopover)}
+      headerContent={intl.formatMessage(sharedMessages.centosTitle)}
       bodyContent={
         <Content>
           <Content
             component="p"
             style={{ maxWidth: '380px', fontSize: '14px' }}
           >
-            As of June 30, 2024, CentOS Linux 7 has reached end of life (EOL).
+            {intl.formatMessage(sharedMessages.centosEol)}
           </Content>
           <Content
             component="p"
             style={{ maxWidth: '380px', fontSize: '14px' }}
           >
-            Red Hat can help migrate CentOS Linux 7 users to maintain continuity
-            in their environment after the EOL date, whether they’re on premise
-            or in the cloud.
+            {intl.formatMessage(sharedMessages.centosMigration)}
           </Content>
           <Content component="p" style={{ fontSize: '14px' }}>
             <a
@@ -29,7 +30,7 @@ const ConversionPopover = () => {
               target="_blank"
               rel="noreferrer"
             >
-              Learn more about CentOS Migration
+              {intl.formatMessage(sharedMessages.centosLearnMore)}
             </a>
           </Content>
         </Content>
@@ -40,7 +41,7 @@ const ConversionPopover = () => {
         color="teal"
         style={{ cursor: 'pointer', marginLeft: '8px' }}
       >
-        Convert system to RHEL
+        {intl.formatMessage(sharedMessages.centosConvert)}
       </Label>
     </Popover>
   );
