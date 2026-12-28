@@ -1,3 +1,5 @@
+import { useInventoryIntl } from '../../../i18n/InventoryIntlBoundary';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
@@ -8,11 +10,7 @@ import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 
 import { useConditionalRBAC } from '../../../Utilities/hooks/useConditionalRBAC';
 import { useKesselMigrationFeatureFlag } from '../../../Utilities/hooks/useKesselMigrationFeatureFlag';
-import {
-  NO_MODIFY_HOST_KESSEL_TOOLTIP_MESSAGE,
-  NO_MODIFY_HOST_TOOLTIP_MESSAGE,
-  REQUIRED_PERMISSION_TO_MODIFY_HOST_IN_GROUP,
-} from '../../../constants';
+import { REQUIRED_PERMISSION_TO_MODIFY_HOST_IN_GROUP } from '../../../constants';
 import NoAccessTooltipWrap from '../../NoAccessTooltipWrap';
 
 const EditButton = ({
@@ -23,6 +21,7 @@ const EditButton = ({
   noAccessTooltip,
   ...rest
 }) => {
+  const intl = useInventoryIntl();
   const { isProd } = useChrome();
   const isKesselEnabled = useKesselMigrationFeatureFlag();
   const entity = useSelector(({ entityDetails }) => entityDetails?.entity);
@@ -41,8 +40,8 @@ const EditButton = ({
   const permissionDeniedTooltip =
     noAccessTooltip ??
     (isKesselEnabled && writePermissions === false
-      ? NO_MODIFY_HOST_KESSEL_TOOLTIP_MESSAGE
-      : NO_MODIFY_HOST_TOOLTIP_MESSAGE);
+      ? intl.formatMessage(sharedMessages.editHostKessel)
+      : intl.formatMessage(sharedMessages.hostWrite));
 
   const button = (
     <Button
@@ -50,7 +49,7 @@ const EditButton = ({
       icon={<PencilAltIcon />}
       type="button"
       className={classnames('ins-c-inventory__detail--action', className)}
-      aria-label="Edit"
+      aria-label={intl.formatMessage(sharedMessages.edit)}
       variant={variant}
       onClick={isEnabled ? onClick : undefined}
       isAriaDisabled={!isEnabled}

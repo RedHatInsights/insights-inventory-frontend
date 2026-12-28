@@ -1,12 +1,10 @@
 import React from 'react';
 import '@testing-library/jest-dom';
+import { act, waitFor, screen } from '@testing-library/react';
 import {
-  act,
-  render,
-  renderHook,
-  waitFor,
-  screen,
-} from '@testing-library/react';
+  renderWithIntl as render,
+  renderHookWithIntl as renderHook,
+} from '../../Utilities/IntlTestingUtilities';
 import userEvent from '@testing-library/user-event';
 import {
   QueryClientWrapper,

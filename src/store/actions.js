@@ -1,3 +1,5 @@
+import { englishIntl } from '../i18n/englishIntl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import {
   ACTION_TYPES,
   CLEAR_ENTITIES,
@@ -14,7 +16,12 @@ import { patchHostById } from '../api/hostInventoryApi';
 export * from './system-issues-actions';
 export * from './inventory-actions';
 
-export const deleteEntity = (systems, displayName, addNotification) => ({
+export const deleteEntity = (
+  systems,
+  displayName,
+  addNotification,
+  intl = englishIntl,
+) => ({
   type: ACTION_TYPES.REMOVE_ENTITY,
   payload: deleteSystemsById(systems),
   meta: {
@@ -22,15 +29,21 @@ export const deleteEntity = (systems, displayName, addNotification) => ({
       fulfilled: () =>
         addNotification({
           variant: 'success',
-          title: 'Delete operation finished',
-          description: `${displayName} has been successfully removed.`,
+          title: intl.formatMessage(sharedMessages.hostDeleted),
+          description: intl.formatMessage(
+            sharedMessages.hostDeletedDescription,
+            { name: displayName },
+          ),
           dismissable: true,
         }),
       rejected: (error) =>
         addNotification({
           variant: 'danger',
-          title: 'System failed to be removed from Inventory',
-          description: getDeleteErrorDescription(error),
+          title: intl.formatMessage(sharedMessages.hostDeleteFailed),
+          description: getDeleteErrorDescription(
+            error,
+            intl.formatMessage(sharedMessages.requestFailed),
+          ),
           dismissable: true,
         }),
     },
@@ -85,7 +98,13 @@ export const systemProfile = (itemId) => ({
   payload: getEntitySystemProfile(itemId, {}),
 });
 
-export const editAnsibleHost = (id, value, origValue, addNotification) => ({
+export const editAnsibleHost = (
+  id,
+  value,
+  origValue,
+  addNotification,
+  intl = englishIntl,
+) => ({
   type: ACTION_TYPES.SET_ANSIBLE_HOST,
   payload: patchHostById({
     hostIdList: [id],
@@ -99,15 +118,16 @@ export const editAnsibleHost = (id, value, origValue, addNotification) => ({
       fulfilled: () =>
         addNotification({
           variant: 'success',
-          title: `Ansible hostname has been changed to ${value}`,
+          title: intl.formatMessage(sharedMessages.ansibleHostChanged, {
+            hostname: value,
+          }),
           dismissable: true,
         }),
       rejected: () =>
         addNotification({
           variant: 'danger',
-          title: 'Ansible hostname failed to be changed',
-          description:
-            'There was an error processing the request. Please try again.',
+          title: intl.formatMessage(sharedMessages.ansibleHostFailed),
+          description: intl.formatMessage(sharedMessages.requestFailed),
           dismissable: true,
         }),
     },

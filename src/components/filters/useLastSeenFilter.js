@@ -1,3 +1,6 @@
+import { formatOptionLabel } from './formatOptionLabel';
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import { useState } from 'react';
 import {
   LAST_SEEN_CHIP,
@@ -6,6 +9,15 @@ import {
 } from '../../Utilities/constants';
 import moment from 'moment';
 import { containsSpecialChars, UNIX_EPOCH } from './helpers.js';
+const lastSeenLabels = new Map([
+  ['last24', sharedMessages.lastSeenOption1],
+  ['24more', sharedMessages.lastSeenOption2],
+  ['7more', sharedMessages.lastSeenOption3],
+  ['15more', sharedMessages.lastSeenOption4],
+  ['30more', sharedMessages.lastSeenOption5],
+  ['custom', sharedMessages.lastSeenOption6],
+]);
+
 export const lastSeenFilterState = { lastSeenFilter: [] };
 export const LAST_SEEN_FILTER = 'LAST_SEEN_FILTER';
 export const DEFAULT_DATE_LENGTH = 9;
@@ -18,6 +30,7 @@ export const lastSeenFilterReducer = (_state, { type, payload }) => ({
 export const useLastSeenFilter = (
   [state, dispatch] = [lastSeenFilterState],
 ) => {
+  const intl = useIntl();
   let [lastSeenStateValue, setLastSeenValue] = useState({});
   const lastSeenValue = dispatch ? state.lastSeenFilter : [lastSeenStateValue];
   const setValue = dispatch
@@ -25,13 +38,21 @@ export const useLastSeenFilter = (
     : setLastSeenValue;
 
   const filter = {
-    label: 'Last seen',
+    label: intl.formatMessage(sharedMessages.lastSeen),
     value: 'last_seen',
     type: 'singleSelect',
     filterValues: {
       value: lastSeenValue?.mark,
       onChange: (_e, mark) => setValue({ ...lastSeenDefaults[mark], mark }),
-      items: lastSeenFilterItems,
+      items: lastSeenFilterItems.map((option) => ({
+        ...option,
+        label: formatOptionLabel(
+          lastSeenLabels,
+          intl,
+          option.value,
+          option.label,
+        ),
+      })),
     },
   };
 
@@ -39,15 +60,17 @@ export const useLastSeenFilter = (
     !Array.isArray(lastSeenValue) && lastSeenValue !== undefined
       ? [
           {
-            category: 'Last seen',
+            category: intl.formatMessage(sharedMessages.lastSeen),
             type: LAST_SEEN_CHIP,
             chips: [
               lastSeenFilterItems.find(
                 ({ value }) => value === lastSeenValue?.mark,
-              )?.label,
+              ),
             ]
               .filter(Boolean)
-              .map((name) => ({ name })),
+              .map(({ value, label }) => ({
+                name: formatOptionLabel(lastSeenLabels, intl, value, label),
+              })),
           },
         ]
       : [];
@@ -122,7 +145,7 @@ export const useLastSeenFilter = (
     ) {
       if (date > newToDate) {
         setStartDate();
-        return 'End date must be later than Start date.';
+        return intl.formatMessage(sharedMessages.endMustFollowStart);
       }
 
       setStartDate(date);
@@ -138,9 +161,9 @@ export const useLastSeenFilter = (
       date.length === 0
     ) {
       if (startDate > moment(date)) {
-        return 'Start date must be earlier than End date.';
+        return intl.formatMessage(sharedMessages.startMustPrecedeEnd);
       } else if (moment(date) > todaysDate) {
-        return 'End date must be later than Start date.';
+        return intl.formatMessage(sharedMessages.endMustFollowStart);
       } else {
         setEndDate(date);
         const apiEndDate = moment(date).endOf('day');

@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import React, { useState } from 'react';
 import propTypes from 'prop-types';
 import {
@@ -15,6 +17,7 @@ import NestedHashTable from './NestedHashTable';
 import BifrostTableRows from './BifrostTableRows';
 
 const BifrostTable = ({ bootcImages, loaded }) => {
+  const intl = useIntl();
   const [expandedImageNames, setExpandedImageNames] = useState([]);
 
   const setImageExpanded = (image, isExpanding = true) =>
@@ -32,17 +35,17 @@ const BifrostTable = ({ bootcImages, loaded }) => {
   return (
     <>
       {loaded ? (
-        <Table aria-label="Bootc image table">
+        <Table aria-label={intl.formatMessage(sharedMessages.bootcTable)}>
           <Thead>
             <Tr>
               <Td />
               {imageTableColumns.map((col) => (
                 <Th
-                  key={col.title}
+                  key={col.ref}
                   colSpan={col.colSpan}
                   className={col.classname}
                 >
-                  {col.title}
+                  {intl.formatMessage(col.title)}
                 </Th>
               ))}
             </Tr>
@@ -66,8 +69,8 @@ const BifrostTable = ({ bootcImages, loaded }) => {
                   )}
                   {imageTableColumns.map((col) => (
                     <BifrostTableRows
-                      key={`${image.image}-${col.title}`}
-                      column={col}
+                      key={`${image.image}-${col.ref}`}
+                      column={{ ...col, title: intl.formatMessage(col.title) }}
                       data={image}
                     />
                   ))}
@@ -75,7 +78,12 @@ const BifrostTable = ({ bootcImages, loaded }) => {
                 {image.hashes ? (
                   <Tr isExpanded={isImageExpanded(image)}>
                     <Td
-                      dataLabel={`${imageTableColumns[0].title} expanded`}
+                      dataLabel={intl.formatMessage(
+                        sharedMessages.expandedColumn,
+                        {
+                          name: intl.formatMessage(imageTableColumns[0].title),
+                        },
+                      )}
                       colSpan={12}
                       style={{ paddingRight: '0px' }}
                     >
@@ -93,7 +101,9 @@ const BifrostTable = ({ bootcImages, loaded }) => {
         </Table>
       ) : (
         <SkeletonTable
-          columns={imageTableColumns.map(({ title }) => title)}
+          columns={imageTableColumns.map(({ title }) =>
+            intl.formatMessage(title),
+          )}
           rows={15}
           variant={'compact'}
         />

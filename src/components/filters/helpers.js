@@ -1,3 +1,4 @@
+import { sharedMessages } from '../../i18n/sharedMessages';
 import moment from 'moment';
 
 export const UNIX_EPOCH = new Date(0);
@@ -88,9 +89,10 @@ export const orderArrayByProp = (property, objects, direction) => {
 export const toOsFilterGroups = (
   operatingSystems = [],
   operatingSystemsLoaded,
+  emptyLabel = sharedMessages.noVersions.defaultMessage,
 ) => {
   if (operatingSystems.length === 0 || !operatingSystemsLoaded) {
-    return [{ items: [{ isDisabled: true, label: 'No versions available' }] }];
+    return [{ items: [{ isDisabled: true, label: emptyLabel }] }];
   } else {
     return orderArrayByProp(
       'major',

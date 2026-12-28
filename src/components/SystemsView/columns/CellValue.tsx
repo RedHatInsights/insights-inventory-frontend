@@ -1,10 +1,9 @@
 import React from 'react';
 import { Tooltip } from '@patternfly/react-core';
 import { LockIcon } from '@patternfly/react-icons';
-import {
-  DISABLED_TEXT_COLOR,
-  noServicePermissionTooltip,
-} from '../../../constants';
+import { useIntl } from 'react-intl';
+import { DISABLED_TEXT_COLOR } from '../../../constants';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 
 export const NOT_APPLICABLE = 'N/A';
 export const NOT_AVAILABLE = '--';
@@ -53,11 +52,8 @@ type CellValueProps =
   | NotApplicableCellValueProps
   | NoPermissionCellValueProps;
 
-const notApplicableLabel = (reason: string) => `Not applicable. ${reason}`;
-const notAvailableLabel = (reason: string, value?: string) =>
-  `${value ?? 'Not available'}. ${reason}`;
-
 const CellValue = (props: CellValueProps) => {
+  const intl = useIntl();
   switch (props.type) {
     case 'present':
       return <span>{props.value}</span>;
@@ -69,7 +65,11 @@ const CellValue = (props: CellValueProps) => {
       return (
         <Tooltip content={props.reason}>
           <span
-            aria-label={notAvailableLabel(props.reason, props.value)}
+            aria-label={intl.formatMessage(sharedMessages.cellExplanation, {
+              label:
+                props.value ?? intl.formatMessage(sharedMessages.notAvailable),
+              reason: props.reason,
+            })}
             style={{ color: DISABLED_TEXT_COLOR }}
           >
             {props.value ?? NOT_AVAILABLE}
@@ -81,10 +81,13 @@ const CellValue = (props: CellValueProps) => {
       return (
         <Tooltip content={props.reason}>
           <span
-            aria-label={notApplicableLabel(props.reason)}
+            aria-label={intl.formatMessage(sharedMessages.cellExplanation, {
+              label: intl.formatMessage(sharedMessages.notApplicable),
+              reason: props.reason,
+            })}
             style={{ color: DISABLED_TEXT_COLOR }}
           >
-            {NOT_APPLICABLE}
+            {intl.formatMessage(sharedMessages.notApplicableAbbreviation)}
           </span>
         </Tooltip>
       );
@@ -92,7 +95,10 @@ const CellValue = (props: CellValueProps) => {
     case 'noPermission': {
       const name =
         props.appName.charAt(0).toUpperCase() + props.appName.slice(1);
-      const label = noServicePermissionTooltip(name);
+      const label = intl.formatMessage(
+        sharedMessages.missingServicePermission,
+        { service: name },
+      );
       return (
         <Tooltip content={label}>
           <span

@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom';
 import { expect } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import React from 'react';
+import { renderWithIntl as render } from '../../../Utilities/IntlTestingUtilities';
 import CellValue, { NOT_APPLICABLE, NOT_AVAILABLE } from './CellValue';
 
 describe('CellValue', () => {

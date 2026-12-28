@@ -1,7 +1,10 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import React from 'react';
 import PropTypes from 'prop-types';
 
 const OperatingSystemFormatter = ({ operatingSystem }) => {
+  const intl = useIntl();
   if (
     operatingSystem?.name === 'RHEL' ||
     operatingSystem?.name === 'CentOS Linux' ||
@@ -14,15 +17,15 @@ const OperatingSystemFormatter = ({ operatingSystem }) => {
       null;
 
     return (
-      <span aria-label="Formatted OS version">
+      <span aria-label={intl.formatMessage(sharedMessages.osVersion)}>
         {operatingSystem.name} {version}
       </span>
     );
   }
 
   return (
-    <span aria-label="Formatted OS version">
-      {operatingSystem?.name || 'Not available'}
+    <span aria-label={intl.formatMessage(sharedMessages.osVersion)}>
+      {operatingSystem?.name || intl.formatMessage(sharedMessages.notAvailable)}
     </span>
   );
 };

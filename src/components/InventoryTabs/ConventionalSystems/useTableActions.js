@@ -1,3 +1,5 @@
+import { FormattedMessage } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React, { useCallback } from 'react';
 import {
   GENERAL_GROUPS_WRITE_PERMISSION,
@@ -112,7 +114,7 @@ const buildGroupActions = (row, { isKesselEnabled, onMove, onRemove }) => {
           ignoreResourceDefinitions
           isAriaDisabled={inGroup}
         >
-          Add to workspace
+          <FormattedMessage {...sharedMessages.addToWorkspace} />
         </ActionDropdownItem>
       ),
     },
@@ -126,7 +128,7 @@ const buildGroupActions = (row, { isKesselEnabled, onMove, onRemove }) => {
           ignoreResourceDefinitions
           isAriaDisabled={isUngrouped}
         >
-          Remove from workspace
+          <FormattedMessage {...sharedMessages.removeFromWorkspace} />
         </ActionDropdownItem>
       ),
     },

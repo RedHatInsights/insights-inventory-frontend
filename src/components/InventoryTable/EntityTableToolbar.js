@@ -1,3 +1,4 @@
+import { sharedMessages } from '../../i18n/sharedMessages';
 import './EntityTableToolbar.scss';
 import React, { Fragment, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useIntl } from 'react-intl';
@@ -772,12 +773,14 @@ const EntityTableToolbar = ({
             <SplitItem>
               <DatePicker
                 onChange={onFromChange}
-                aria-label="Start date"
+                aria-label={intl.formatMessage(sharedMessages.startDate)}
                 validators={[fromValidator(endDate)]}
-                placeholder="Start"
+                placeholder={intl.formatMessage(sharedMessages.start)}
               />
             </SplitItem>
-            <SplitItem style={{ padding: '6px 12px 0 12px' }}>to</SplitItem>
+            <SplitItem style={{ padding: '6px 12px 0 12px' }}>
+              {intl.formatMessage(sharedMessages.dateRangeTo)}
+            </SplitItem>
             <SplitItem>
               <DatePicker
                 value={endDate}
@@ -786,8 +789,8 @@ const EntityTableToolbar = ({
                   startDate === UNIX_EPOCH ? new Date() : new Date(startDate)
                 }
                 validators={[toValidator(startDate)]}
-                aria-label="End date"
-                placeholder="End"
+                aria-label={intl.formatMessage(sharedMessages.endDate)}
+                placeholder={intl.formatMessage(sharedMessages.end)}
               />
             </SplitItem>
           </Split>

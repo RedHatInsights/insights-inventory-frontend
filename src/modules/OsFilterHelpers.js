@@ -1,3 +1,4 @@
+import { sharedMessages } from '../i18n/sharedMessages';
 import { compareVersions } from '../Utilities/OperatingSystemFilterHelpers';
 
 export * from '../Utilities/OperatingSystemFilterHelpers';
@@ -64,10 +65,17 @@ const groupOSVersions = (versions) => {
  *  @returns {object}                  the OS filter config
  *  @param   {object} config           the config object
  *  @param   {Array}  operatingSystems the operating systems
+ *  @param            intl
  */
-export const buildOSFilterConfig = (config = {}, operatingSystems = []) => ({
+export const buildOSFilterConfig = (
+  config = {},
+  operatingSystems = [],
+  intl,
+) => ({
   ...config,
-  label: 'Operating system',
+  label:
+    intl?.formatMessage(sharedMessages.operatingSystem) ??
+    sharedMessages.operatingSystem.defaultMessage,
   value: 'os-filter',
   type: 'group',
   filterValues: {
@@ -88,7 +96,17 @@ export const buildOSFilterConfig = (config = {}, operatingSystems = []) => ({
       ),
     groups:
       operatingSystems.length === 0
-        ? [{ items: [{ label: 'No versions available' }] }]
+        ? [
+            {
+              items: [
+                {
+                  label:
+                    intl?.formatMessage(sharedMessages.noVersions) ??
+                    sharedMessages.noVersions.defaultMessage,
+                },
+              ],
+            },
+          ]
         : groupOSVersions(operatingSystems),
   },
 });

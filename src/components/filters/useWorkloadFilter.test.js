@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react';
+import { act } from '@testing-library/react';
+import { renderHookWithIntl as renderHook } from '../../Utilities/IntlTestingUtilities';
 import { WORKLOAD_FILTER_KEY, workloadOptions } from '../../Utilities';
 import { useWorkloadFilter } from './useWorkloadFilter';
 import useFeatureFlag from '../../Utilities/useFeatureFlag';

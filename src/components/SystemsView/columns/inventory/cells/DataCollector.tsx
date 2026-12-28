@@ -1,5 +1,6 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
+import { dataCollectorLabels } from '../../../../filters/useRegisteredWithFilter';
 import LabelWithOverflow from '../../LabelWithOverflow';
 import {
   registered,
@@ -32,9 +33,16 @@ const DataCollector = ({ value }: DataCollectorProps) => {
   const intl = useIntl();
   const collectors = Array.from(
     new Set(
-      Object.keys(value ?? {}).map(
-        (reporter) => REPORTER_LABELS[reporter] ?? reporter,
-      ),
+      Object.keys(value ?? {}).map((reporter) => {
+        const key =
+          reporter === REPORTER_RHSM_PROFILE_BRIDGE
+            ? REPORTER_RHSM_CONDUIT
+            : reporter;
+        const message = dataCollectorLabels.get(key);
+        return message
+          ? intl.formatMessage(message)
+          : (REPORTER_LABELS[reporter] ?? reporter);
+      }),
     ),
   );
 

@@ -1,9 +1,7 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
-import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
-import { englishMessages } from '../i18n/I18nProvider';
 import type { SystemsViewExportConfig } from '../components/SystemsView/export/types';
 import type { SystemsViewItem } from '../components/SystemsView/types';
 
@@ -68,15 +66,13 @@ const lastCapturedProps = () => capturedProps.at(-1);
 
 const renderWrapper = (props: Record<string, unknown> = {}) =>
   render(
-    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
-      <SystemsViewModule.default
-        queryKeyPrefix="wrapper-test"
-        fetchData={jest.fn()}
-        columns={jest.fn()}
-        filters={jest.fn()}
-        {...props}
-      />
-    </IntlProvider>,
+    <SystemsViewModule.default
+      queryKeyPrefix="wrapper-test"
+      fetchData={jest.fn()}
+      columns={jest.fn()}
+      filters={jest.fn()}
+      {...props}
+    />,
   );
 
 describe('modules/SystemsView (federated wrapper)', () => {

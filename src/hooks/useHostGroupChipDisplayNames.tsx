@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../i18n/sharedMessages';
 import { Spinner } from '@patternfly/react-core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import React, { useMemo } from 'react';
@@ -58,8 +60,9 @@ export function HostGroupChipNode({
   ids,
   pendingLabelFetchIds,
 }: HostGroupChipNodeProps) {
+  const intl = useIntl();
   if (!id) {
-    return <>{UNGROUPED_HOSTS_LABEL}</>;
+    return <>{intl.formatMessage(sharedMessages.ungrouped)}</>;
   }
 
   const name = names[id];
@@ -73,7 +76,7 @@ export function HostGroupChipNode({
         <Spinner
           size="sm"
           className="pf-v6-u-mr-sm"
-          aria-label="Loading workspace name"
+          aria-label={intl.formatMessage(sharedMessages.loadingWorkspace)}
         />
         <span className="pf-v6-u-screen-reader">{id}</span>
       </span>

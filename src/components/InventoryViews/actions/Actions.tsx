@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import DeleteModal from '../../../Utilities/DeleteModal';
 import { useConditionalRBAC } from '../../../Utilities/hooks/useConditionalRBAC';
@@ -42,6 +44,7 @@ export type ActionsProps<TItem extends ActionItem> = {
 export function Actions<TItem extends ActionItem>({
   children,
 }: ActionsProps<TItem>) {
+  const intl = useIntl();
   const isKesselEnabled = useKesselMigrationFeatureFlag();
   const { hasAccess: hasGroupsWrite } = useConditionalRBAC(
     [GENERAL_GROUPS_WRITE_PERMISSION],
@@ -163,8 +166,9 @@ export function Actions<TItem extends ActionItem>({
         hasGroupsWrite,
         hasHostsWrite,
         callbacks,
+        intl,
       }),
-    [callbacks, hasGroupsWrite, hasHostsWrite, isKesselEnabled],
+    [callbacks, hasGroupsWrite, hasHostsWrite, intl, isKesselEnabled],
   );
 
   const rowActions = useMemo(
@@ -174,8 +178,9 @@ export function Actions<TItem extends ActionItem>({
         hasGroupsWrite,
         hasHostsWrite,
         callbacks,
+        intl,
       }),
-    [callbacks, hasGroupsWrite, hasHostsWrite, isKesselEnabled],
+    [callbacks, hasGroupsWrite, hasHostsWrite, intl, isKesselEnabled],
   );
 
   const systemsForMoveModal = useMemo(
@@ -223,7 +228,7 @@ export function Actions<TItem extends ActionItem>({
       )}
       {editModalOpen && (
         <TextInputModal
-          title="Edit display name"
+          title={intl.formatMessage(sharedMessages.editDisplayName)}
           isOpen={editModalOpen}
           value={systems[0]?.display_name}
           onCancel={() => setEditModalOpen(false)}

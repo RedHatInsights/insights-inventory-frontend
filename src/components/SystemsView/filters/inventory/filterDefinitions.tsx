@@ -188,17 +188,17 @@ export const statusSpec: CheckboxFilterSpec = {
   defaultValue: [],
   options: [
     {
-      label: 'Fresh',
+      label: inventoryFilterMessages.statusFresh.defaultMessage,
       value: 'fresh',
       message: inventoryFilterMessages.statusFresh,
     },
     {
-      label: 'Stale',
+      label: inventoryFilterMessages.statusStale.defaultMessage,
       value: 'stale',
       message: inventoryFilterMessages.statusStale,
     },
     {
-      label: 'Stale warning',
+      label: inventoryFilterMessages.statusStaleWarning.defaultMessage,
       value: 'stale_warning',
       message: inventoryFilterMessages.statusStaleWarning,
     },
@@ -243,27 +243,30 @@ export const sourceSpec: CheckboxFilterSpec = {
   defaultValue: [],
   options: [
     {
-      label: 'insights-client',
+      label: inventoryFilterMessages.dataCollectorInsightsClient.defaultMessage,
       value: 'puptoo',
       message: inventoryFilterMessages.dataCollectorInsightsClient,
     },
     {
-      label: 'subscription-manager',
+      label:
+        inventoryFilterMessages.dataCollectorSubscriptionManager.defaultMessage,
       value: 'rhsm-conduit',
       message: inventoryFilterMessages.dataCollectorSubscriptionManager,
     },
     {
-      label: 'Satellite',
+      label: inventoryFilterMessages.dataCollectorSatellite.defaultMessage,
       value: 'satellite',
       message: inventoryFilterMessages.dataCollectorSatellite,
     },
     {
-      label: 'Discovery',
+      label: inventoryFilterMessages.dataCollectorDiscovery.defaultMessage,
       value: 'discovery',
       message: inventoryFilterMessages.dataCollectorDiscovery,
     },
     {
-      label: 'insights-client not connected',
+      label:
+        inventoryFilterMessages.dataCollectorInsightsClientDisconnected
+          .defaultMessage,
       value: '!puptoo',
       message: inventoryFilterMessages.dataCollectorInsightsClientDisconnected,
     },
@@ -281,12 +284,12 @@ export const systemTypeSpec: SingleSelectFilterSpec = {
   defaultValue: [],
   options: [
     {
-      label: 'Package-based system',
+      label: inventoryFilterMessages.systemTypePackageBased.defaultMessage,
       value: 'conventional',
       message: inventoryFilterMessages.systemTypePackageBased,
     },
     {
-      label: 'Image-based system',
+      label: inventoryFilterMessages.systemTypeImageBased.defaultMessage,
       value: 'image',
       message: inventoryFilterMessages.systemTypeImageBased,
     },
@@ -356,8 +359,8 @@ export const workspaceSpecFor = (
 export const lastSeenSpec = dateRangeFilterSpec({
   appName: APP_NAME,
   filterId: 'last_seen',
-  title: 'Last seen',
-  placeholder: 'Filter by last seen',
+  title: inventoryFilterMessages.lastSeenTitle.defaultMessage,
+  placeholder: inventoryFilterMessages.lastSeenPlaceholder.defaultMessage,
   messages: {
     title: inventoryFilterMessages.lastSeenTitle,
     placeholder: inventoryFilterMessages.lastSeenPlaceholder,

@@ -1,6 +1,6 @@
 import { lastSeenFilterItems } from '../../Utilities';
 import { useLastSeenFilter } from './useLastSeenFilter';
-import { renderHook } from '@testing-library/react';
+import { renderHookWithIntl as renderHook } from '../../Utilities/IntlTestingUtilities';
 
 const mockDispatch = jest.fn();
 

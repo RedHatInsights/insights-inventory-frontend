@@ -1,12 +1,5 @@
-import {
-  MOVE_SYSTEM_MENU_TEXT,
-  NO_MODIFY_HOSTS_TOOLTIP_MESSAGE,
-  NO_MODIFY_HOST_TOOLTIP_MESSAGE,
-  SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE,
-  NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE,
-  NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE,
-  NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE,
-} from '../../../constants';
+import type { IntlShape, MessageDescriptor } from 'react-intl';
+import { sharedMessages } from '../../../i18n/sharedMessages';
 import {
   isKesselBulkMoveSystemsDisabled,
   isKesselMoveSystemRowDisabled,
@@ -32,7 +25,13 @@ export type BuildHostActionsParams<TItem extends ActionItem> = {
   hasGroupsWrite: boolean;
   hasHostsWrite: boolean;
   callbacks: HostActionCallbacks<TItem>;
+  intl?: IntlShape;
 };
+
+const formatAction = (
+  intl: IntlShape | undefined,
+  message: MessageDescriptor,
+) => (intl ? intl.formatMessage(message) : String(message.defaultMessage));
 
 const isEmptySelection = <TItem>(items: TItem[]) => items.length === 0;
 
@@ -47,21 +46,22 @@ export const buildBulkActions = <TItem extends ActionItem>({
   hasGroupsWrite,
   hasHostsWrite,
   callbacks,
+  intl,
 }: BuildHostActionsParams<TItem>): BulkAction<TItem>[] => {
   if (isKesselEnabled) {
     return [
       {
         id: ACTION_IDS.move,
-        label: 'Move',
+        label: formatAction(intl, sharedMessages.move),
         isPersistent: true,
         variant: 'primary',
         isDisabled: (items) => isKesselBulkMoveSystemsDisabled(true, items),
         tooltip: (items) => {
           if (isEmptySelection(items)) {
-            return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+            return formatAction(intl, sharedMessages.selectOne);
           }
           if (isKesselBulkMoveSystemsDisabled(true, items)) {
-            return NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE;
+            return formatAction(intl, sharedMessages.workspaceMove);
           }
           return undefined;
         },
@@ -69,17 +69,17 @@ export const buildBulkActions = <TItem extends ActionItem>({
       },
       {
         id: ACTION_IDS.delete,
-        label: 'Delete',
+        label: formatAction(intl, sharedMessages.delete),
         isPersistent: true,
         variant: 'secondary',
         ouiaId: 'bulk-delete-button',
         isDisabled: isKesselBulkDeleteDisabled,
         tooltip: (items) => {
           if (isEmptySelection(items)) {
-            return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+            return formatAction(intl, sharedMessages.selectOne);
           }
           if (isKesselBulkDeleteDisabled(items)) {
-            return NO_MODIFY_HOSTS_TOOLTIP_MESSAGE;
+            return formatAction(intl, sharedMessages.hostsWrite);
           }
           return undefined;
         },
@@ -91,17 +91,17 @@ export const buildBulkActions = <TItem extends ActionItem>({
   return [
     {
       id: ACTION_IDS.delete,
-      label: 'Delete',
+      label: formatAction(intl, sharedMessages.delete),
       isPersistent: true,
       variant: 'secondary',
       ouiaId: 'bulk-delete-button',
       isDisabled: (items) => isEmptySelection(items) || !hasHostsWrite,
       tooltip: (items) => {
         if (!hasHostsWrite) {
-          return NO_MODIFY_HOSTS_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.hostsWrite);
         }
         if (isEmptySelection(items)) {
-          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.selectOne);
         }
         return undefined;
       },
@@ -109,17 +109,17 @@ export const buildBulkActions = <TItem extends ActionItem>({
     },
     {
       id: ACTION_IDS.addToWorkspace,
-      label: 'Add to workspace',
+      label: formatAction(intl, sharedMessages.addToWorkspace),
       isDisabled: (items) =>
         isEmptySelection(items) ||
         !hasGroupsWrite ||
         items.some((item) => hasWorkspace(item)),
       tooltip: (items) => {
         if (!hasGroupsWrite) {
-          return NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.workspacesWrite);
         }
         if (isEmptySelection(items)) {
-          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.selectOne);
         }
         return undefined;
       },
@@ -127,17 +127,17 @@ export const buildBulkActions = <TItem extends ActionItem>({
     },
     {
       id: ACTION_IDS.removeFromWorkspace,
-      label: 'Remove from workspace',
+      label: formatAction(intl, sharedMessages.removeFromWorkspace),
       isDisabled: (items) =>
         isEmptySelection(items) ||
         !hasGroupsWrite ||
         items.some((item) => !hasWorkspace(item)),
       tooltip: (items) => {
         if (!hasGroupsWrite) {
-          return NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.workspaceWrite);
         }
         if (isEmptySelection(items)) {
-          return SELECT_AT_LEAST_ONE_SYSTEM_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.selectOne);
         }
         return undefined;
       },
@@ -151,12 +151,13 @@ export const buildRowActions = <TItem extends ActionItem>({
   hasGroupsWrite,
   hasHostsWrite,
   callbacks,
+  intl,
 }: BuildHostActionsParams<TItem>): RowAction<TItem>[] => {
   if (isKesselEnabled) {
     return [
       {
         id: ACTION_IDS.move,
-        label: MOVE_SYSTEM_MENU_TEXT,
+        label: formatAction(intl, sharedMessages.moveSystem),
         isDisabled: (items) => {
           const item = firstItem(items);
           return !item || isKesselMoveSystemRowDisabled(item, true);
@@ -166,32 +167,32 @@ export const buildRowActions = <TItem extends ActionItem>({
           if (!item || !isKesselMoveSystemRowDisabled(item, true)) {
             return undefined;
           }
-          return NO_MOVE_SYSTEM_KESSEL_TOOLTIP_MESSAGE;
+          return formatAction(intl, sharedMessages.workspaceMove);
         },
         onAction: callbacks.onMove,
       },
       {
         id: ACTION_IDS.edit,
-        label: 'Edit',
+        label: formatAction(intl, sharedMessages.edit),
         isDisabled: (items) =>
           !(firstItem(items)?.permissions?.hasUpdate ?? false),
         tooltip: (items) =>
           firstItem(items)?.permissions?.hasUpdate
             ? undefined
-            : NO_MODIFY_HOST_TOOLTIP_MESSAGE,
+            : formatAction(intl, sharedMessages.hostWrite),
         onAction: callbacks.onEdit,
       },
       { id: ACTION_IDS.deleteSeparator, isSeparator: true },
       {
         id: ACTION_IDS.delete,
-        label: 'Delete',
+        label: formatAction(intl, sharedMessages.delete),
         isDanger: true,
         isDisabled: (items) =>
           !(firstItem(items)?.permissions?.hasDelete ?? false),
         tooltip: (items) =>
           firstItem(items)?.permissions?.hasDelete
             ? undefined
-            : NO_MODIFY_HOST_TOOLTIP_MESSAGE,
+            : formatAction(intl, sharedMessages.hostWrite),
         onAction: callbacks.onDelete,
       },
     ];
@@ -200,40 +201,48 @@ export const buildRowActions = <TItem extends ActionItem>({
   return [
     {
       id: ACTION_IDS.addToWorkspace,
-      label: 'Add to workspace',
+      label: formatAction(intl, sharedMessages.addToWorkspace),
       isDisabled: (items) => {
         const item = firstItem(items);
         return !item || !hasGroupsWrite || hasWorkspace(item);
       },
       tooltip: (items) =>
-        hasGroupsWrite ? undefined : NO_MODIFY_WORKSPACES_TOOLTIP_MESSAGE,
+        hasGroupsWrite
+          ? undefined
+          : formatAction(intl, sharedMessages.workspacesWrite),
       onAction: callbacks.onAddToWorkspace,
     },
     {
       id: ACTION_IDS.removeFromWorkspace,
-      label: 'Remove from workspace',
+      label: formatAction(intl, sharedMessages.removeFromWorkspace),
       isDisabled: (items) => {
         const item = firstItem(items);
         return !item || !hasGroupsWrite || !hasWorkspace(item);
       },
       tooltip: (items) =>
-        hasGroupsWrite ? undefined : NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE,
+        hasGroupsWrite
+          ? undefined
+          : formatAction(intl, sharedMessages.workspaceWrite),
       onAction: callbacks.onRemoveFromWorkspace,
     },
     {
       id: ACTION_IDS.edit,
-      label: 'Edit display name',
+      label: formatAction(intl, sharedMessages.editDisplayName),
       isDisabled: () => !hasHostsWrite,
       tooltip: () =>
-        hasHostsWrite ? undefined : NO_MODIFY_HOST_TOOLTIP_MESSAGE,
+        hasHostsWrite
+          ? undefined
+          : formatAction(intl, sharedMessages.hostWrite),
       onAction: callbacks.onEdit,
     },
     {
       id: ACTION_IDS.delete,
-      label: 'Delete from inventory',
+      label: formatAction(intl, sharedMessages.deleteFromInventory),
       isDisabled: () => !hasHostsWrite,
       tooltip: () =>
-        hasHostsWrite ? undefined : NO_MODIFY_HOST_TOOLTIP_MESSAGE,
+        hasHostsWrite
+          ? undefined
+          : formatAction(intl, sharedMessages.hostWrite),
       onAction: callbacks.onDelete,
     },
   ];

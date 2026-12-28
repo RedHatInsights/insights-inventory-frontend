@@ -1,24 +1,25 @@
+import { sharedMessages } from '../../i18n/sharedMessages';
 const ImageColumn = {
-  title: 'Image name',
+  title: sharedMessages.bootcImageName,
   colSpan: 8,
   ref: 'image',
 };
 
 const HashCommitsColumn = {
-  title: 'Hash commits',
+  title: sharedMessages.hashCommits,
   colSpan: 2,
   ref: 'hashCommitCount',
 };
 
 const SystemsColumn = {
-  title: 'Systems',
+  title: sharedMessages.systems,
   colSpan: 2,
   ref: 'systemCount',
   classname: 'ins-c-inventory__bootc-systems-count-cell',
 };
 
 const HashCommitColumn = {
-  title: 'Hash commit',
+  title: sharedMessages.hashCommit,
   colSpan: 2,
   ref: 'image_digest',
 };

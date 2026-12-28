@@ -25,7 +25,7 @@ jest.mock('../../Utilities/useFeatureFlag');
 
 jest.mock('../../Utilities/constants', () => ({
   ...jest.requireActual('../../Utilities/constants'),
-  lastSeenFilterItems: jest.fn().mockReturnValue([]),
+  lastSeenFilterItems: [],
 }));
 
 jest.mock('../../Utilities/hooks/useFetchOperatingSystems');

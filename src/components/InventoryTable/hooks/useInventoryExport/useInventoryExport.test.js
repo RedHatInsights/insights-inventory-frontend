@@ -1,5 +1,6 @@
 import 'node-fetch';
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, waitFor } from '@testing-library/react';
+import { renderHookWithIntl as renderHook } from '../../../../Utilities/IntlTestingUtilities';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import {
   DOWNLOAD_CHECK_INTERVAL,

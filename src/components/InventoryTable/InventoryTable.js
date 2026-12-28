@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import React, {
   Fragment,
   forwardRef,
@@ -96,6 +98,7 @@ const InventoryTable = forwardRef(
     },
     ref,
   ) => {
+    const intl = useIntl();
     const hasItems = Boolean(items);
     const rows = useSelector(
       ({ entities: { rows: invRows } }) => invRows ?? [],
@@ -302,11 +305,10 @@ const InventoryTable = forwardRef(
 
     return hasAccess === false && isFullView ? (
       <AccessDenied
-        title="This application requires Inventory permissions"
+        title={intl.formatMessage(sharedMessages.inventoryPermissionTitle)}
         description={
           <div>
-            To view the content of this page, you must be granted a minimum of
-            inventory permissions from your Organization Administrator.
+            {intl.formatMessage(sharedMessages.inventoryPermissionBody)}
           </div>
         }
       />

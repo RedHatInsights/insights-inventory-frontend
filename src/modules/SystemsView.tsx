@@ -1,3 +1,4 @@
+import { InventoryIntlBoundary } from '../i18n/InventoryIntlBoundary';
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RBACProvider } from '@redhat-cloud-services/frontend-components/RBACProvider';
@@ -33,7 +34,10 @@ export type {
 export { filterCatalog } from '../components/SystemsView/filters/catalog';
 export { bindFilter as custom } from '../components/SystemsView/filters/bindFilter';
 
-function SystemsView<TItem extends SystemsViewItem, TFilterParams = unknown>({
+function SystemsViewWithProviders<
+  TItem extends SystemsViewItem,
+  TFilterParams = unknown,
+>({
   queryClient,
   queryKeyPrefix,
   fetchData,
@@ -84,6 +88,16 @@ function SystemsView<TItem extends SystemsViewItem, TFilterParams = unknown>({
         )}
       </AccessCheck.Provider>
     </QueryClientProvider>
+  );
+}
+
+function SystemsView<TItem extends SystemsViewItem, TFilterParams = unknown>(
+  props: SystemsViewProps<TItem, TFilterParams>,
+) {
+  return (
+    <InventoryIntlBoundary>
+      <SystemsViewWithProviders {...props} />
+    </InventoryIntlBoundary>
   );
 }
 

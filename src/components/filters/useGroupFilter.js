@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import debounce from 'lodash/debounce';
 import { useConditionalRBAC } from '../../Utilities/hooks/useConditionalRBAC';
@@ -32,7 +34,7 @@ export const hostGroupFilterToApiValues = (selectedGroups = []) =>
     return group;
   });
 
-export const buildHostGroupChips = (selectedGroups = []) => {
+export const buildHostGroupChips = (selectedGroups = [], intl) => {
   const chips = selectedGroups.map((group) => {
     if (typeof group === 'string') {
       const isUngrouped = group === '' || group === UNGROUPED_HOSTS_LABEL;
@@ -50,7 +52,9 @@ export const buildHostGroupChips = (selectedGroups = []) => {
   return chips?.length > 0
     ? [
         {
-          category: 'Workspace',
+          category:
+            intl?.formatMessage(sharedMessages.group) ??
+            sharedMessages.group.defaultMessage,
           type: HOST_GROUP_CHIP,
           chips,
         },
@@ -207,6 +211,7 @@ const useGroupsQueryWithFilter = ({
 };
 
 const useGroupFilter = (showNoGroupOption = true) => {
+  const intl = useIntl();
   const [selectedGroupNames, setSelectedGroupNames] = useState([]);
 
   const { hasAccess } = useConditionalRBAC(
@@ -247,8 +252,8 @@ const useGroupFilter = (showNoGroupOption = true) => {
   });
 
   const chips = useMemo(
-    () => buildHostGroupChips(selectedGroupNames),
-    [selectedGroupNames],
+    () => buildHostGroupChips(selectedGroupNames, intl),
+    [selectedGroupNames, intl],
   );
 
   const hostGroupFilterValue = useMemo(
@@ -310,7 +315,7 @@ const useGroupFilter = (showNoGroupOption = true) => {
 
   return [
     {
-      label: 'Workspace',
+      label: intl.formatMessage(sharedMessages.group),
       value: 'group-host-filter',
       type: 'custom',
       filterValues: {

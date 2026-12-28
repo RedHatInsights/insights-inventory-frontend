@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { sharedMessages } from '../../i18n/sharedMessages';
 /**
  * Vendored from PatternFly `react-component-groups` (ColumnManagementModal).
  * Source: https://github.com/patternfly/react-component-groups/blob/main/packages/module/src/ColumnManagementModal/ColumnManagementModal.tsx
@@ -83,8 +85,8 @@ const getColumnSnapshot = <
 export function ColumnManagementModal<
   T extends ColumnManagementModalColumn = ColumnManagementModalColumn,
 >({
-  title = 'Manage columns',
-  description = 'Selected categories will be displayed in the table.',
+  title,
+  description,
   isOpen = false,
   onClose = () => undefined,
   appliedColumns,
@@ -95,6 +97,7 @@ export function ColumnManagementModal<
   listFooter,
   ...props
 }: ColumnManagementModalProps<T>) {
+  const intl = useIntl();
   const [currentColumns, setCurrentColumns] = useState<T[]>(() =>
     appliedColumns.map((column) => ({
       ...column,
@@ -235,22 +238,28 @@ export function ColumnManagementModal<
       {...props}
     >
       <ModalHeader
-        title={title}
+        title={title ?? intl.formatMessage(sharedMessages.manageColumns)}
         description={
           <>
-            <Content component={ContentVariants.p}>{description}</Content>
+            <Content component={ContentVariants.p}>
+              {description ??
+                intl.formatMessage(sharedMessages.manageColumnsDescription)}
+            </Content>
             <Button
               isInline
               onClick={resetToDefault}
               variant={ButtonVariant.link}
               ouiaId={`${ouiaId}-reset-button`}
             >
-              Reset to default
+              {intl.formatMessage(sharedMessages.reset)}
             </Button>
           </>
         }
       />
-      <ModalBody tabIndex={0} aria-label="Column selection list">
+      <ModalBody
+        tabIndex={0}
+        aria-label={intl.formatMessage(sharedMessages.columnSelection)}
+      >
         <ListManager
           columns={listManagerItems}
           ouiaId={ouiaId}
@@ -278,7 +287,7 @@ export function ColumnManagementModal<
               isDisabled={!hasChanges}
               ouiaId={`${ouiaId}-save-button`}
             >
-              Save
+              {intl.formatMessage(sharedMessages.save)}
             </Button>
           </FlexItem>
           <FlexItem>
@@ -287,7 +296,7 @@ export function ColumnManagementModal<
               onClick={handleCancel}
               ouiaId={`${ouiaId}-cancel-button`}
             >
-              Cancel
+              {intl.formatMessage(sharedMessages.cancel)}
             </Button>
           </FlexItem>
         </Flex>

@@ -1,3 +1,5 @@
+import { englishIntl } from '../../../../i18n/englishIntl';
+import { sharedMessages } from '../../../../i18n/sharedMessages';
 import React from 'react';
 import validatorTypes from '@data-driven-forms/react-form-renderer/validator-types';
 import componentTypes from '@data-driven-forms/react-form-renderer/component-types';
@@ -36,18 +38,19 @@ export const createGroupSchema = (namePresenceValidator) => ({
   ],
 });
 
-export const confirmSystemsAddSchema = (hostsNumber) => ({
+export const confirmSystemsAddSchema = (hostsNumber, intl = englishIntl) => ({
   fields: [
     {
       component: componentTypes.PLAIN_TEXT,
       name: 'warning-message',
-      label: `${hostsNumber} of the systems you selected already belong to a workspace.
-        Moving them to a different workspace will impact their configuration.`,
+      label: intl.formatMessage(sharedMessages.movedHostConfirm, {
+        count: hostsNumber,
+      }),
     },
     {
       component: componentTypes.CHECKBOX,
       name: 'confirmation',
-      label: 'I acknowledge that this action cannot be undone.',
+      label: intl.formatMessage(sharedMessages.acknowledgeMove),
       validate: [{ type: validatorTypes.REQUIRED }],
     },
   ],

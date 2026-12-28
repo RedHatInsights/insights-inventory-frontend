@@ -197,6 +197,390 @@
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
   },
+  "inventory.shared.acknowledge-move": {
+    "defaultMessage": "I acknowledge that this action cannot be undone."
+  },
+  "inventory.shared.advisor-recommendations": {
+    "defaultMessage": "Recommendations"
+  },
+  "inventory.shared.ansible-host-changed": {
+    "defaultMessage": "Ansible hostname has been changed to {hostname}"
+  },
+  "inventory.shared.ansible-host-failed": {
+    "defaultMessage": "Ansible hostname failed to be changed"
+  },
+  "inventory.shared.bootc-image-name": {
+    "defaultMessage": "Image name"
+  },
+  "inventory.shared.bootc-table": {
+    "defaultMessage": "Bootc image table"
+  },
+  "inventory.shared.bulk-select-all": {
+    "defaultMessage": "Select all"
+  },
+  "inventory.shared.bulk-select-all-count": {
+    "defaultMessage": "Select all ({count, number})"
+  },
+  "inventory.shared.bulk-select-none": {
+    "defaultMessage": "Select none (0)"
+  },
+  "inventory.shared.bulk-select-page": {
+    "defaultMessage": "Select page"
+  },
+  "inventory.shared.bulk-select-page-count": {
+    "defaultMessage": "Select page ({count, number})"
+  },
+  "inventory.shared.bulk-selected": {
+    "defaultMessage": "{count, number} selected"
+  },
+  "inventory.shared.bulk-toggle": {
+    "defaultMessage": "Bulk select toggle"
+  },
+  "inventory.shared.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.shared.cell-explanation": {
+    "defaultMessage": "{label}. {reason}"
+  },
+  "inventory.shared.centos-convert": {
+    "defaultMessage": "Convert system to RHEL"
+  },
+  "inventory.shared.centos-eol": {
+    "defaultMessage": "As of June 30, 2024, CentOS Linux 7 has reached end of life (EOL)."
+  },
+  "inventory.shared.centos-learn-more": {
+    "defaultMessage": "Learn more about CentOS Migration"
+  },
+  "inventory.shared.centos-migration": {
+    "defaultMessage": "Red Hat can help migrate CentOS Linux 7 users to maintain continuity in their environment after the EOL date, whether they’re on premise or in the cloud."
+  },
+  "inventory.shared.centos-popover": {
+    "defaultMessage": "CentOS conversion alert popover"
+  },
+  "inventory.shared.centos-title": {
+    "defaultMessage": "Convert this system to RHEL"
+  },
+  "inventory.shared.clear-input": {
+    "defaultMessage": "Clear input value"
+  },
+  "inventory.shared.column-selection": {
+    "defaultMessage": "Column selection list"
+  },
+  "inventory.shared.column-tag-source": {
+    "defaultMessage": "Tag source"
+  },
+  "inventory.shared.column-value": {
+    "defaultMessage": "Value"
+  },
+  "inventory.shared.critical-cves": {
+    "defaultMessage": "Critical CVEs"
+  },
+  "inventory.shared.date-in-future": {
+    "defaultMessage": "Date cannot be later than today."
+  },
+  "inventory.shared.date-range-to": {
+    "defaultMessage": "to"
+  },
+  "inventory.shared.date-too-early": {
+    "defaultMessage": "Date cannot be earlier than 1970."
+  },
+  "inventory.shared.delete-initiated": {
+    "defaultMessage": "Delete operation initiated"
+  },
+  "inventory.shared.display-name-failed": {
+    "defaultMessage": "Display name failed to be changed"
+  },
+  "inventory.shared.display-name-updated": {
+    "defaultMessage": "Display name has been changed to {name}"
+  },
+  "inventory.shared.edit-host-kessel": {
+    "defaultMessage": "You do not have permission to edit this host. Contact your organization administrator."
+  },
+  "inventory.shared.end": {
+    "defaultMessage": "End"
+  },
+  "inventory.shared.end-before-start": {
+    "defaultMessage": "End date cannot be earlier than Start date."
+  },
+  "inventory.shared.end-date": {
+    "defaultMessage": "End date"
+  },
+  "inventory.shared.end-must-follow-start": {
+    "defaultMessage": "End date must be later than Start date."
+  },
+  "inventory.shared.expanded-column": {
+    "defaultMessage": "{name} expanded"
+  },
+  "inventory.shared.hash-commit": {
+    "defaultMessage": "Hash commit"
+  },
+  "inventory.shared.hash-commits": {
+    "defaultMessage": "Hash commits"
+  },
+  "inventory.shared.hash-table": {
+    "defaultMessage": "Hash commit table"
+  },
+  "inventory.shared.host-actions.add-to-workspace": {
+    "defaultMessage": "Add to workspace"
+  },
+  "inventory.shared.host-actions.delete": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.shared.host-actions.delete-from-inventory": {
+    "defaultMessage": "Delete from inventory"
+  },
+  "inventory.shared.host-actions.edit": {
+    "defaultMessage": "Edit"
+  },
+  "inventory.shared.host-actions.edit-display-name": {
+    "defaultMessage": "Edit display name"
+  },
+  "inventory.shared.host-actions.host-write": {
+    "defaultMessage": "You do not have the necessary permissions to modify this host. Contact your organization administrator."
+  },
+  "inventory.shared.host-actions.hosts-write": {
+    "defaultMessage": "You do not have the necessary permissions to modify hosts. Contact your organization administrator."
+  },
+  "inventory.shared.host-actions.move": {
+    "defaultMessage": "Move"
+  },
+  "inventory.shared.host-actions.move-system": {
+    "defaultMessage": "Move system"
+  },
+  "inventory.shared.host-actions.remove-from-workspace": {
+    "defaultMessage": "Remove from workspace"
+  },
+  "inventory.shared.host-actions.select-one": {
+    "defaultMessage": "Select at least one system."
+  },
+  "inventory.shared.host-actions.workspace-move": {
+    "defaultMessage": "You do not have permission to move systems from this workspace. Contact your organization administrator."
+  },
+  "inventory.shared.host-actions.workspace-write": {
+    "defaultMessage": "You do not have the necessary permissions to modify this workspace. Contact your organization administrator."
+  },
+  "inventory.shared.host-actions.workspaces-write": {
+    "defaultMessage": "You do not have the necessary permissions to modify workspaces. Contact your organization administrator."
+  },
+  "inventory.shared.host-delete-failed": {
+    "defaultMessage": "System failed to be removed from Inventory"
+  },
+  "inventory.shared.host-deleted": {
+    "defaultMessage": "Delete operation finished"
+  },
+  "inventory.shared.host-deleted-description": {
+    "defaultMessage": "{name} has been successfully removed."
+  },
+  "inventory.shared.host-inventory": {
+    "defaultMessage": "Host inventory"
+  },
+  "inventory.shared.image-mode-details": {
+    "defaultMessage": "Image mode delivers the OS as a container image, while Immutable (OSTree) manages it as a versioned file system tree – both providing consistency and reliability similar to containerized applications."
+  },
+  "inventory.shared.image-mode-explanation": {
+    "defaultMessage": "Image mode for Red Hat Enterprise Linux and Immutable (OSTree) are version-controlled deployment models that support atomic updates and rollbacks."
+  },
+  "inventory.shared.image-mode-icon": {
+    "defaultMessage": "Image mode icon"
+  },
+  "inventory.shared.image-mode-label": {
+    "defaultMessage": "Image-based"
+  },
+  "inventory.shared.image-mode-system": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.shared.important-cves": {
+    "defaultMessage": "Important CVEs"
+  },
+  "inventory.shared.incidents": {
+    "defaultMessage": "Incidents"
+  },
+  "inventory.shared.incidents-help": {
+    "defaultMessage": "Indicates configurations that are currently affecting your system."
+  },
+  "inventory.shared.installable-advisories": {
+    "defaultMessage": "Installable advisories"
+  },
+  "inventory.shared.installed-packages": {
+    "defaultMessage": "Installed packages"
+  },
+  "inventory.shared.invalid-iso-date": {
+    "defaultMessage": "Invalid date YYYY-MM-DD"
+  },
+  "inventory.shared.inventory-access-required": {
+    "defaultMessage": "To view your systems, you must be granted inventory access from your Organization Administrator."
+  },
+  "inventory.shared.inventory-permission-body": {
+    "defaultMessage": "To view the content of this page, you must be granted a minimum of inventory permissions from your Organization Administrator."
+  },
+  "inventory.shared.inventory-permission-title": {
+    "defaultMessage": "This application requires Inventory permissions"
+  },
+  "inventory.shared.known-exploit-cves": {
+    "defaultMessage": "CVEs with known exploits"
+  },
+  "inventory.shared.last-compliance-scan": {
+    "defaultMessage": "Last compliance scan"
+  },
+  "inventory.shared.last-malware-scan": {
+    "defaultMessage": "Last malware scan"
+  },
+  "inventory.shared.last-malware-status": {
+    "defaultMessage": "Last malware status"
+  },
+  "inventory.shared.last-seen-prefix": {
+    "defaultMessage": "Last seen:"
+  },
+  "inventory.shared.legacy-deselect-page": {
+    "defaultMessage": "Deselect page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.shared.legacy-export-csv": {
+    "defaultMessage": "Export all systems to CSV"
+  },
+  "inventory.shared.legacy-export-downloading": {
+    "defaultMessage": "The requested export is being downloaded."
+  },
+  "inventory.shared.legacy-export-error": {
+    "defaultMessage": "The requested export could not be created. Please try again."
+  },
+  "inventory.shared.legacy-export-json": {
+    "defaultMessage": "Export all systems to JSON"
+  },
+  "inventory.shared.legacy-export-preparing": {
+    "defaultMessage": "The requested export is being prepared. When ready, the download will start automatically."
+  },
+  "inventory.shared.legacy-select-all": {
+    "defaultMessage": "Select all ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.shared.legacy-select-none": {
+    "defaultMessage": "Select none (0 items)"
+  },
+  "inventory.shared.legacy-select-page": {
+    "defaultMessage": "Select page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.shared.loading-workspace": {
+    "defaultMessage": "Loading workspace name"
+  },
+  "inventory.shared.manage-columns": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.shared.manage-columns-description": {
+    "defaultMessage": "Selected categories will be displayed in the table."
+  },
+  "inventory.shared.missing-service-permission": {
+    "defaultMessage": "To view this data, contact your Organization Administrator to request {service} read access."
+  },
+  "inventory.shared.moved-host-confirm": {
+    "defaultMessage": "{count, number} of the systems you selected already belong to a workspace. Moving them to a different workspace will impact their configuration."
+  },
+  "inventory.shared.not-applicable": {
+    "defaultMessage": "Not applicable"
+  },
+  "inventory.shared.not-applicable-abbreviation": {
+    "defaultMessage": "N/A"
+  },
+  "inventory.shared.not-available": {
+    "defaultMessage": "Not available"
+  },
+  "inventory.shared.os-short": {
+    "defaultMessage": "OS"
+  },
+  "inventory.shared.os-version": {
+    "defaultMessage": "Formatted OS version"
+  },
+  "inventory.shared.package-mode-explanation": {
+    "defaultMessage": "Package-based deployment is a familiar Red Hat Enterprise Linux (RHEL) experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many."
+  },
+  "inventory.shared.package-mode-icon": {
+    "defaultMessage": "Package mode icon"
+  },
+  "inventory.shared.package-mode-label": {
+    "defaultMessage": "Package-based"
+  },
+  "inventory.shared.package-mode-system": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.shared.policies": {
+    "defaultMessage": "Policies"
+  },
+  "inventory.shared.remediation-plans": {
+    "defaultMessage": "Remediation plans"
+  },
+  "inventory.shared.remove": {
+    "defaultMessage": "Remove"
+  },
+  "inventory.shared.remove-column": {
+    "defaultMessage": "Remove {column}"
+  },
+  "inventory.shared.request-failed": {
+    "defaultMessage": "There was an error processing the request. Please try again."
+  },
+  "inventory.shared.reset": {
+    "defaultMessage": "Reset to default"
+  },
+  "inventory.shared.save": {
+    "defaultMessage": "Save"
+  },
+  "inventory.shared.security-rules-cves": {
+    "defaultMessage": "CVEs with security rules"
+  },
+  "inventory.shared.selected-columns": {
+    "defaultMessage": "Selected columns"
+  },
+  "inventory.shared.service": {
+    "defaultMessage": "service"
+  },
+  "inventory.shared.start": {
+    "defaultMessage": "Start"
+  },
+  "inventory.shared.start-after-end": {
+    "defaultMessage": "Start date cannot be later than End date."
+  },
+  "inventory.shared.start-date": {
+    "defaultMessage": "Start date"
+  },
+  "inventory.shared.start-must-precede-end": {
+    "defaultMessage": "Start date must be earlier than End date."
+  },
+  "inventory.shared.systems": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.shared.tag-filter-placeholder": {
+    "defaultMessage": "Filter system by tag"
+  },
+  "inventory.shared.tags-all-title": {
+    "defaultMessage": "All tags in inventory ({count, number})"
+  },
+  "inventory.shared.tags-search-label": {
+    "defaultMessage": "Tags filter"
+  },
+  "inventory.shared.tags-search-placeholder": {
+    "defaultMessage": "Filter tags"
+  },
+  "inventory.shared.tags-system-title": {
+    "defaultMessage": "{name} ({count, number})"
+  },
+  "inventory.shared.template": {
+    "defaultMessage": "Template"
+  },
+  "inventory.shared.total-malware-matches": {
+    "defaultMessage": "Total malware matches"
+  },
+  "inventory.shared.ungrouped": {
+    "defaultMessage": "Ungrouped Hosts"
+  },
+  "inventory.shared.view-more": {
+    "defaultMessage": "View more"
+  },
+  "inventory.shared.vulnerabilities": {
+    "defaultMessage": "Vulnerabilities"
+  },
+  "inventory.shared.workspace-no-matches": {
+    "defaultMessage": "No workspaces found"
+  },
+  "inventory.shared.workspaces-unavailable": {
+    "defaultMessage": "No workspaces available"
+  },
   "inventory.staleness.description.deletion": {
     "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
   },
