@@ -1,8 +1,20 @@
 import '@testing-library/jest-dom';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render as rtlRender, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import PropTypes from 'prop-types';
+import { IntlProvider } from 'react-intl';
 import TextInputModal from './TextInputModal';
+
+const IntlWrapper = ({ children }) => (
+  <IntlProvider locale="en" defaultLocale="en">
+    {children}
+  </IntlProvider>
+);
+IntlWrapper.propTypes = { children: PropTypes.node.isRequired };
+
+const render = (ui, options) =>
+  rtlRender(ui, { wrapper: IntlWrapper, ...options });
 
 describe('TextInputModal', () => {
   describe('State management with props', () => {

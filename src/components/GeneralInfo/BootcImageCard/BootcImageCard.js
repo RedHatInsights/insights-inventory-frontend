@@ -1,14 +1,55 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
 import { bootcSelector } from '../selectors';
 import { extraShape } from '../../../constants';
 
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.bootc.title',
+    defaultMessage: 'BOOTC',
+  },
+  bootedImage: {
+    id: 'inventory.system-details.bootc.booted-image',
+    defaultMessage: 'Booted Image',
+  },
+  bootedImageDigest: {
+    id: 'inventory.system-details.bootc.booted-image-digest',
+    defaultMessage: 'Booted Image Digest',
+  },
+  stagedImage: {
+    id: 'inventory.system-details.bootc.staged-image',
+    defaultMessage: 'Staged Image',
+  },
+  stagedImageDigest: {
+    id: 'inventory.system-details.bootc.staged-image-digest',
+    defaultMessage: 'Staged Image Digest',
+  },
+  availableImage: {
+    id: 'inventory.system-details.bootc.available-image',
+    defaultMessage: 'Available Image',
+  },
+  availableImageDigest: {
+    id: 'inventory.system-details.bootc.available-image-digest',
+    defaultMessage: 'Available Image Digest',
+  },
+  rollbackImage: {
+    id: 'inventory.system-details.bootc.rollback-image',
+    defaultMessage: 'Rollback Image',
+  },
+  rollbackImageDigest: {
+    id: 'inventory.system-details.bootc.rollback-image-digest',
+    defaultMessage: 'Rollback Image Digest',
+  },
+});
+
 export const BootcImageCard = ({
   handleClick = () => undefined,
   extra = [],
 }) => {
+  const intl = useIntl();
   const { detailLoaded, bootc } = useSelector(
     ({ systemProfileStore: { systemProfile } }) => ({
       detailLoaded: systemProfile && systemProfile.loaded,
@@ -17,19 +58,54 @@ export const BootcImageCard = ({
   );
 
   const items = [
-    ...[{ title: 'Booted Image', value: bootc.bootedImage }],
-    ...[{ title: 'Booted Image Digest', value: bootc.bootedImageDigest }],
-    ...[{ title: 'Staged Image', value: bootc.stagedImage }],
-    ...[{ title: 'Staged Image Digest', value: bootc.stagedImageDigest }],
-    ...[{ title: 'Available Image', value: bootc.availableImage }],
     ...[
       {
-        title: 'Available Image Digest',
+        title: intl.formatMessage(messages.bootedImage),
+        value: bootc.bootedImage,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.bootedImageDigest),
+        value: bootc.bootedImageDigest,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.stagedImage),
+        value: bootc.stagedImage,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.stagedImageDigest),
+        value: bootc.stagedImageDigest,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.availableImage),
+        value: bootc.availableImage,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.availableImageDigest),
         value: bootc.availableImageDigest,
       },
     ],
-    ...[{ title: 'Rollback Image', value: bootc.rollbackImage }],
-    ...[{ title: 'Rollback Image Digest', value: bootc.rollbackImageDigest }],
+    ...[
+      {
+        title: intl.formatMessage(messages.rollbackImage),
+        value: bootc.rollbackImage,
+      },
+    ],
+    ...[
+      {
+        title: intl.formatMessage(messages.rollbackImageDigest),
+        value: bootc.rollbackImageDigest,
+      },
+    ],
     ...extra.map(({ onClick, ...item }) => ({
       ...item,
       ...(onClick && { onClick: (e) => onClick(e, handleClick) }),
@@ -37,7 +113,7 @@ export const BootcImageCard = ({
   ];
   return (
     <LoadingCard
-      title="BOOTC"
+      title={intl.formatMessage(messages.title)}
       isLoading={!detailLoaded}
       cardId="bootmc-card"
       columnModifier={getDefaultColumnModifier(items)}

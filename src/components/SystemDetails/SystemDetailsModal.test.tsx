@@ -2,9 +2,11 @@ import React from 'react';
 import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { IntlProvider } from 'react-intl';
 import SystemDetailsModal, {
   SystemDetailsModalProps,
 } from './SystemDetailsModal';
+import { englishMessages } from '../../i18n/I18nProvider';
 
 describe('SystemDetailsModal', () => {
   const mockHandleModalToggle = jest.fn();
@@ -31,7 +33,11 @@ describe('SystemDetailsModal', () => {
   const renderModal = (
     overrides: Partial<SystemDetailsModalProps> = {},
   ): ReturnType<typeof render> =>
-    render(<SystemDetailsModal {...defaultProps} {...overrides} />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <SystemDetailsModal {...defaultProps} {...overrides} />
+      </IntlProvider>,
+    );
 
   const getModal = () => screen.getByRole('dialog');
 
@@ -91,7 +97,11 @@ describe('SystemDetailsModal', () => {
       await userEvent.click(getPrimaryCloseButton());
 
       // Simulate parent component updating isModalOpen to false
-      rerender(<SystemDetailsModal {...defaultProps} isModalOpen={false} />);
+      rerender(
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          <SystemDetailsModal {...defaultProps} isModalOpen={false} />
+        </IntlProvider>,
+      );
 
       // Modal should be closed
       await waitFor(() => {

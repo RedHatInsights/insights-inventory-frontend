@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import {
   Card,
@@ -19,8 +20,13 @@ import {
 } from '@redhat-cloud-services/frontend-components/Skeleton';
 import { Link, useLocation } from 'react-router-dom';
 import InsightsLink from '@redhat-cloud-services/frontend-components/InsightsLink';
+import { generalInfoMessages } from '../messages';
 
-const valueToText = (value, singular, plural) => {
+const valueToText = (value, singular, plural, countMessage, intl) => {
+  if (typeof value === 'number' && countMessage) {
+    return intl.formatMessage(countMessage, { count: value });
+  }
+
   if ((value || value === 0) && singular) {
     return value === 1
       ? `1 ${singular}`
@@ -28,10 +34,10 @@ const valueToText = (value, singular, plural) => {
   }
 
   if (value === 0) {
-    return 'None';
+    return intl.formatMessage(generalInfoMessages.none);
   }
 
-  return value || 'Not available';
+  return value || intl.formatMessage(generalInfoMessages.notAvailable);
 };
 
 export const Clickable = ({
@@ -39,10 +45,12 @@ export const Clickable = ({
   target,
   plural,
   singular,
+  countMessage,
   onClick,
   workload,
   title,
 }) => {
+  const intl = useIntl();
   const location = useLocation();
   // const { modalId } = useParams(); is causing regression when using LoadingCard derived components in Federated mode
   const modalId = location.pathname.split('/').pop();
@@ -58,7 +66,9 @@ export const Clickable = ({
   if (target?.[0] === '/') {
     return (
       <InsightsLink to={target} app="inventory">
-        {workload ? title : valueToText(value, singular, plural)}
+        {workload
+          ? title
+          : valueToText(value, singular, plural, countMessage, intl)}
       </InsightsLink>
     );
   }
@@ -70,7 +80,9 @@ export const Clickable = ({
         pathname: `${location.pathname}/${target}`,
       }}
     >
-      {workload ? title : valueToText(value, singular, plural)}
+      {workload
+        ? title
+        : valueToText(value, singular, plural, countMessage, intl)}
     </Link>
   );
 };
@@ -81,6 +93,7 @@ Clickable.propTypes = {
   onClick: PropTypes.func,
   plural: PropTypes.string,
   singular: PropTypes.string,
+  countMessage: PropTypes.object,
   title: PropTypes.string,
   workload: PropTypes.string,
 };
@@ -93,6 +106,7 @@ const LoadingCard = ({
   children,
   columnModifier: columnModifierProp,
 }) => {
+  const intl = useIntl();
   const [isExpanded, setIsExpanded] = useState(true);
   const columnMod = columnModifierProp ?? '2Col';
   return (
@@ -122,6 +136,7 @@ const LoadingCard = ({
                         target,
                         plural,
                         singular,
+                        countMessage,
                         size,
                         title: itemTitle,
                         customClass,
@@ -152,10 +167,17 @@ const LoadingCard = ({
                                     target={target}
                                     plural={plural}
                                     singular={singular}
+                                    countMessage={countMessage}
                                   />
                                 </div>
                               ) : (
-                                valueToText(value, singular, plural)
+                                valueToText(
+                                  value,
+                                  singular,
+                                  plural,
+                                  countMessage,
+                                  intl,
+                                )
                               ))}
                           </DescriptionListDescription>
                         </DescriptionListGroup>
@@ -199,6 +221,7 @@ LoadingCard.propTypes = {
       size: PropTypes.oneOf(Object.values(SkeletonSize)),
       plural: PropTypes.string,
       singular: PropTypes.string,
+      countMessage: PropTypes.object,
       customClass: PropTypes.string,
     }),
   ),

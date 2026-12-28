@@ -2,9 +2,11 @@ import '@testing-library/jest-dom';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { expect, jest } from '@jest/globals';
-import { createTestQueryClient } from '../../../Utilities/TestingUtilities';
+import {
+  createTestQueryClient,
+  TestWrapper,
+} from '../../../Utilities/TestingUtilities';
 import type {
   ActionHelpers,
   ActionSpec,
@@ -160,7 +162,7 @@ function renderHostActions(
   }) => void,
 ) {
   return render(
-    <QueryClientProvider client={createTestQueryClient()}>
+    <TestWrapper client={createTestQueryClient()}>
       <Actions>
         {({ bulkActions, rowActions }) => {
           onReady({
@@ -173,7 +175,7 @@ function renderHostActions(
           return <div>host actions ready</div>;
         }}
       </Actions>
-    </QueryClientProvider>,
+    </TestWrapper>,
   );
 }
 

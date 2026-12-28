@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import {
   Button,
@@ -11,6 +12,21 @@ import { CubesIcon } from '@patternfly/react-icons';
 import { redirectToInventoryList } from './helpers';
 import useInsightsNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate/useInsightsNavigate';
 
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.not-found.title',
+    defaultMessage: 'System not found',
+  },
+  description: {
+    id: 'inventory.system-details.not-found.description',
+    defaultMessage: 'System with ID {inventoryId} does not exist',
+  },
+  back: {
+    id: 'inventory.system-details.not-found.back',
+    defaultMessage: 'Back to previous page',
+  },
+});
+
 /**
  * Empty state when system was not found in inventory.
  *  @param   {object}          props                   - inventoryId and onBackToListClick.
@@ -19,16 +35,17 @@ import useInsightsNavigate from '@redhat-cloud-services/frontend-components-util
  *  @returns {React.ReactNode}                         the system not found component
  */
 const SystemNotFound = ({ inventoryId, onBackToListClick }) => {
+  const intl = useIntl();
   const navigate = useInsightsNavigate();
   return (
     <EmptyState
       headingLevel="h5"
       icon={CubesIcon}
-      titleText="System not found"
+      titleText={intl.formatMessage(messages.title)}
       variant={EmptyStateVariant.full}
     >
       <EmptyStateBody>
-        System with ID {inventoryId} does not exist
+        {intl.formatMessage(messages.description, { inventoryId })}
       </EmptyStateBody>
       <EmptyStateFooter>
         <Button
@@ -37,7 +54,7 @@ const SystemNotFound = ({ inventoryId, onBackToListClick }) => {
             redirectToInventoryList(inventoryId, onBackToListClick, navigate)
           }
         >
-          Back to previous page
+          {intl.formatMessage(messages.back)}
         </Button>
       </EmptyStateFooter>
     </EmptyState>

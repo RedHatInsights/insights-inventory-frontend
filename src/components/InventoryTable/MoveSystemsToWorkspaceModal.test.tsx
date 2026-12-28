@@ -2,7 +2,9 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
+import { englishMessages } from '../../i18n/I18nProvider';
 import MoveSystemsToWorkspaceModal, {
   type SystemForWorkspace,
 } from './MoveSystemsToWorkspaceModal';
@@ -37,6 +39,17 @@ const multipleSystems: SystemForWorkspace[] = [
   },
 ];
 
+const renderWithIntl = (
+  ui: React.ReactElement,
+  options?: Parameters<typeof render>[1],
+) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
+
 function renderModal(
   props: {
     isModalOpen?: boolean;
@@ -51,7 +64,7 @@ function renderModal(
     setIsModalOpen = mockSetIsModalOpen,
     reloadData = mockReloadData as () => void | Promise<void>,
   } = props;
-  return render(
+  return renderWithIntl(
     <MoveSystemsToWorkspaceModal
       isModalOpen={isModalOpen}
       setIsModalOpen={setIsModalOpen}
@@ -86,7 +99,7 @@ describe('MoveSystemsToWorkspaceModal', () => {
       inventoryRoot.className = 'inventory';
       document.body.appendChild(inventoryRoot);
 
-      const { unmount } = render(
+      const { unmount } = renderWithIntl(
         <MoveSystemsToWorkspaceModal
           isModalOpen
           setIsModalOpen={mockSetIsModalOpen}

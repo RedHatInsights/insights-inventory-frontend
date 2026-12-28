@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import InsightsDisconnected from './InsightsDisconnected';
 import { useLightspeedFeatureFlag } from './hooks/useLightspeedFeatureFlag';
+import { TestWrapper } from './TestingUtilities';
 
 jest.mock('./hooks/useLightspeedFeatureFlag', () => ({
   useLightspeedFeatureFlag: jest.fn(),
@@ -17,7 +18,11 @@ describe('InsightsDisconnected', () => {
   it('renders disconnected indicator and shows Registration Assistant in tooltip for Insights', async () => {
     useLightspeedFeatureFlag.mockReturnValue('Insights');
 
-    render(<InsightsDisconnected />);
+    render(
+      <TestWrapper>
+        <InsightsDisconnected />
+      </TestWrapper>,
+    );
 
     const indicator = screen.getByLabelText('Disconnected indicator');
     expect(indicator).toBeInTheDocument();
@@ -37,7 +42,11 @@ describe('InsightsDisconnected', () => {
   it('renders disconnected indicator and shows Registration Assistant in tooltip for Lightspeed', async () => {
     useLightspeedFeatureFlag.mockReturnValue('Lightspeed');
 
-    render(<InsightsDisconnected />);
+    render(
+      <TestWrapper>
+        <InsightsDisconnected />
+      </TestWrapper>,
+    );
 
     const indicator = screen.getByLabelText('Disconnected indicator');
     await userEvent.hover(indicator);

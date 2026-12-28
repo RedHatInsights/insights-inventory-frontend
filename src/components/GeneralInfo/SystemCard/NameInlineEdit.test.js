@@ -1,8 +1,17 @@
 import React from 'react';
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import { NameInlineEdit } from './NameInlineEdit';
 import userEvent from '@testing-library/user-event';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en">
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/RBACHook',

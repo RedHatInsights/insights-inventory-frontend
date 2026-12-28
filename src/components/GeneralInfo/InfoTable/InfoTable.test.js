@@ -3,7 +3,19 @@ import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../i18n/I18nProvider';
 import InfoTable from './InfoTable';
+
+const renderInfoTable = (ui, messages = englishMessages) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={messages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 const paginationShouldExist = () => {
   expect(
@@ -29,7 +41,7 @@ const paginationShouldExist = () => {
 describe('InfoTable', () => {
   describe('should render', () => {
     it('no data', () => {
-      render(<InfoTable />);
+      renderInfoTable(<InfoTable />);
 
       paginationShouldExist();
       screen.getByRole('grid', {
@@ -38,8 +50,21 @@ describe('InfoTable', () => {
       expect(screen.getByRole('row')).toBeVisible(); // only header
     });
 
+    it('decorates shared table labels in i18n QA mode', () => {
+      renderInfoTable(<InfoTable />, decorateEnglishMessages(englishMessages));
+
+      expect(
+        screen.getByRole('grid', {
+          name: '@@@ General information dialog table @@@',
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getAllByRole('button', { name: '@@@ Items per page @@@' }),
+      ).toHaveLength(2);
+    });
+
     it('one cell', () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={['One cell']}
           rows={[['first'], [{ title: 'second from title' }], ['third']]}
@@ -61,7 +86,7 @@ describe('InfoTable', () => {
     });
 
     it('multiple cells', () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={['One cell', 'Second one']}
           rows={[
@@ -90,7 +115,7 @@ describe('InfoTable', () => {
     });
 
     it('expandable set to true', () => {
-      render(
+      renderInfoTable(
         <InfoTable
           expandable
           cells={['One cell', 'Second one']}
@@ -133,7 +158,7 @@ describe('InfoTable', () => {
 
     it('onSort set', async () => {
       const onSort = jest.fn();
-      render(
+      renderInfoTable(
         <InfoTable
           onSort={onSort}
           cells={[{ title: 'One cell', transforms: [sortable] }, 'Second one']}
@@ -157,7 +182,7 @@ describe('InfoTable', () => {
   describe('api', () => {
     it('onSort with expandable', async () => {
       const onSort = jest.fn();
-      render(
+      renderInfoTable(
         <InfoTable
           expandable
           onSort={onSort}
@@ -189,7 +214,7 @@ describe('InfoTable', () => {
     });
 
     it('should limit number of rows', () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map(() => [...new Array(2)])}
@@ -200,7 +225,7 @@ describe('InfoTable', () => {
     });
 
     it('should paginate to next page', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -231,7 +256,7 @@ describe('InfoTable', () => {
     });
 
     it('should paginate to 1 when filtering', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -263,7 +288,7 @@ describe('InfoTable', () => {
     });
 
     it('should paginate to 1 when removing filters', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map(() =>
@@ -300,7 +325,7 @@ describe('InfoTable', () => {
     });
 
     it('should change per page count', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -321,7 +346,7 @@ describe('InfoTable', () => {
     });
 
     it('should paginate to last page', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -354,7 +379,7 @@ describe('InfoTable', () => {
     });
 
     it('should change per page count - bottom pagination', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -375,7 +400,7 @@ describe('InfoTable', () => {
     });
 
     it('should filter away all items', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map(() => [...new Array(2)])}
@@ -393,7 +418,7 @@ describe('InfoTable', () => {
     });
 
     it('should filter away items but left one', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>
@@ -413,7 +438,7 @@ describe('InfoTable', () => {
     });
 
     it('should remove filter chip', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map(() => [...new Array(2)])}
@@ -437,7 +462,7 @@ describe('InfoTable', () => {
     });
 
     it('should add checkbox filter', async () => {
-      render(
+      renderInfoTable(
         <InfoTable
           cells={[{ title: 'One cell' }, 'Second one']}
           rows={[...new Array(50)].map((_e, index) =>

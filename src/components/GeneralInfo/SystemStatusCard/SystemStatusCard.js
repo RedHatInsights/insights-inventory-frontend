@@ -1,9 +1,34 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
 import DateFormat from '@redhat-cloud-services/frontend-components/DateFormat';
 import { systemStatus } from '../selectors';
+import { generalInfoMessages } from '../messages';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.system-status.title',
+    defaultMessage: 'System status',
+  },
+  currentState: {
+    id: 'inventory.system-details.system-status.current-state',
+    defaultMessage: 'Current state',
+  },
+  registered: {
+    id: 'inventory.system-details.system-status.registered',
+    defaultMessage: 'Registered',
+  },
+  lastSeen: {
+    id: 'inventory.system-details.system-status.last-seen',
+    defaultMessage: 'Last seen',
+  },
+  lastUpdated: {
+    id: 'inventory.system-details.system-status.last-updated',
+    defaultMessage: 'Last updated',
+  },
+});
 
 const SystemStatusCardCore = ({
   detailLoaded = false,
@@ -13,20 +38,25 @@ const SystemStatusCardCore = ({
   hasLastUpdated = true,
   entity,
 }) => {
+  const intl = useIntl();
   const status = systemStatus(entity);
   const items = [
     ...(hasState
       ? [
           {
-            title: 'Current state',
-            value: status.stale ? 'Stale' : 'Active',
+            title: intl.formatMessage(messages.currentState),
+            value: intl.formatMessage(
+              status.stale
+                ? generalInfoMessages.stale
+                : generalInfoMessages.active,
+            ),
           },
         ]
       : []),
     ...(hasRegistered
       ? [
           {
-            title: 'Registered',
+            title: intl.formatMessage(messages.registered),
             value: entity && <DateFormat date={entity.created} type="exact" />,
           },
         ]
@@ -34,7 +64,7 @@ const SystemStatusCardCore = ({
     ...(hasLastCheckIn
       ? [
           {
-            title: 'Last seen',
+            title: intl.formatMessage(messages.lastSeen),
             value:
               entity && entity.per_reporter_staleness ? (
                 <DateFormat
@@ -47,7 +77,7 @@ const SystemStatusCardCore = ({
                   type="exact"
                 />
               ) : (
-                'Not available'
+                intl.formatMessage(generalInfoMessages.notAvailable)
               ),
           },
         ]
@@ -55,12 +85,12 @@ const SystemStatusCardCore = ({
     ...(hasLastUpdated
       ? [
           {
-            title: 'Last updated',
+            title: intl.formatMessage(messages.lastUpdated),
             value:
               entity && entity.updated ? (
                 <DateFormat date={entity.updated} type="exact" />
               ) : (
-                'Not available'
+                intl.formatMessage(generalInfoMessages.notAvailable)
               ),
           },
         ]
@@ -68,7 +98,7 @@ const SystemStatusCardCore = ({
   ];
   return (
     <LoadingCard
-      title="System status"
+      title={intl.formatMessage(messages.title)}
       cardId="system-status-card"
       isLoading={!detailLoaded}
       columnModifier={getDefaultColumnModifier(items)}

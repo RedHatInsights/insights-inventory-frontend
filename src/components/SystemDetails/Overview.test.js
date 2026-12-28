@@ -3,13 +3,23 @@ import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
 import promiseMiddleware from 'redux-promise-middleware';
+import { IntlProvider } from 'react-intl';
 import { collectInfoTest, testProperties } from '../../__mocks__/selectors';
 import Overview from './Overview';
 
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import { cloneDeep } from 'lodash';
 import { TestWrapper } from '../../Utilities/TestingUtilities';
+import { englishMessages } from '../../i18n/catalog';
+
+const render = (ui, options) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+    options,
+  );
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/RBACHook',

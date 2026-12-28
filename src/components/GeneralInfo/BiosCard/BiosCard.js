@@ -1,10 +1,31 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import LoadingCard, { getDefaultColumnModifier } from '../LoadingCard';
 import { biosSelector } from '../selectors';
 import DateFormat from '@redhat-cloud-services/frontend-components/DateFormat';
 import { extraShape, isDate } from '../../../constants';
+import { generalInfoMessages } from '../messages';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.bios.title',
+    defaultMessage: 'BIOS',
+  },
+  vendor: {
+    id: 'inventory.system-details.bios.vendor',
+    defaultMessage: 'Vendor',
+  },
+  version: {
+    id: 'inventory.system-details.bios.version',
+    defaultMessage: 'Version',
+  },
+  releaseDate: {
+    id: 'inventory.system-details.bios.release-date',
+    defaultMessage: 'Release date',
+  },
+});
 
 const BiosCardCore = ({
   bios,
@@ -15,17 +36,22 @@ const BiosCardCore = ({
   hasReleaseDate = true,
   extra = [],
 }) => {
+  const intl = useIntl();
   const items = [
-    ...(hasVendor ? [{ title: 'Vendor', value: bios.vendor }] : []),
-    ...(hasVersion ? [{ title: 'Version', value: bios.version }] : []),
+    ...(hasVendor
+      ? [{ title: intl.formatMessage(messages.vendor), value: bios.vendor }]
+      : []),
+    ...(hasVersion
+      ? [{ title: intl.formatMessage(messages.version), value: bios.version }]
+      : []),
     ...(hasReleaseDate
       ? [
           {
-            title: 'Release date',
+            title: intl.formatMessage(messages.releaseDate),
             value: isDate(bios.releaseDate) ? (
               <DateFormat date={new Date(bios.releaseDate)} type="onlyDate" />
             ) : (
-              'Not available'
+              intl.formatMessage(generalInfoMessages.notAvailable)
             ),
           },
         ]
@@ -37,7 +63,7 @@ const BiosCardCore = ({
   ];
   return (
     <LoadingCard
-      title="BIOS"
+      title={intl.formatMessage(messages.title)}
       cardId="bios-card"
       isLoading={!detailLoaded}
       columnModifier={getDefaultColumnModifier(items)}

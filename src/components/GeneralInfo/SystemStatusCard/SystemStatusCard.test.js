@@ -5,6 +5,15 @@ import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 //import userEvent from '@testing-library/user-event';
 import { TestWrapper } from '../../../Utilities/TestingUtilities';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/I18nProvider';
+
+const renderWithIntl = (ui) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -46,20 +55,22 @@ describe('SystemStatusCard', () => {
 
   it('should render correctly - no data', () => {
     const store = mockStore({ systemProfileStore: {}, entityDetails: {} });
-    const view = render(<SystemStatusCard store={store} />);
+    const view = renderWithIntl(<SystemStatusCard store={store} />);
     expect(view.asFragment()).toMatchSnapshot();
   });
 
   it('should render correctly with data', () => {
     const store = mockStore(initialState);
-    const view = render(<SystemStatusCard entity={entity} store={store} />);
+    const view = renderWithIntl(
+      <SystemStatusCard entity={entity} store={store} />,
+    );
     expect(view.asFragment()).toMatchSnapshot();
   });
 
   ['hasState', 'hasLastCheckIn', 'hasRegistered', 'hasRHC'].map((item) =>
     it(`should not render ${item}`, () => {
       const store = mockStore(initialState);
-      const view = render(
+      const view = renderWithIntl(
         <SystemStatusCard
           entity={entity}
           store={store}
@@ -72,7 +83,7 @@ describe('SystemStatusCard', () => {
 
   it('should display most recent date from reporters', () => {
     const store = mockStore(initialState);
-    render(<SystemStatusCard entity={entity} store={store} />);
+    renderWithIntl(<SystemStatusCard entity={entity} store={store} />);
 
     expect(screen.getByLabelText('Last seen value')).toHaveTextContent(
       '06 Mar 2025 00:00 UTC',

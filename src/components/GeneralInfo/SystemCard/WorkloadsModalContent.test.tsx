@@ -1,7 +1,8 @@
 import React from 'react';
 import '@testing-library/jest-dom';
-import { render, screen, within } from '@testing-library/react';
+import { render as rtlRender, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { IntlProvider } from 'react-intl';
 import type {
   SystemProfileAnsible,
   SystemProfileWorkloadsSatellite,
@@ -11,6 +12,14 @@ import {
   SatelliteWorkloadsContent,
   type WorkloadsEntity,
 } from './WorkloadsModalContent';
+import { englishMessages } from '../../../i18n/I18nProvider';
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 const ansible: SystemProfileAnsible = {
   controller_version: '2.40',

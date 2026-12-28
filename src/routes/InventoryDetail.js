@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector, useStore } from 'react-redux';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -19,15 +20,63 @@ import ApplicationTab from '../ApplicationTab';
 import { useLightspeedFeatureFlag } from '../Utilities/hooks/useLightspeedFeatureFlag';
 import { getEntities as defaultGetEntities } from '../api';
 
+const messages = defineMessages({
+  overview: {
+    id: 'inventory.system-details.tabs.overview',
+    defaultMessage: 'Overview',
+  },
+  details: {
+    id: 'inventory.system-details.tabs.details',
+    defaultMessage: 'Details',
+  },
+  content: {
+    id: 'inventory.system-details.tabs.content',
+    defaultMessage: 'Content',
+  },
+  advisor: {
+    id: 'inventory.system-details.tabs.advisor',
+    defaultMessage: 'Advisor',
+  },
+  vulnerability: {
+    id: 'inventory.system-details.tabs.vulnerability',
+    defaultMessage: 'Vulnerability',
+  },
+  compliance: {
+    id: 'inventory.system-details.tabs.compliance',
+    defaultMessage: 'Compliance',
+  },
+  loadingSystem: {
+    id: 'inventory.system-details.loading-system',
+    defaultMessage: 'Loading system',
+  },
+  loadingPermissions: {
+    id: 'inventory.system-details.loading-permissions',
+    defaultMessage: 'Loading permissions',
+  },
+  accessDeniedTitle: {
+    id: 'inventory.system-details.access-denied.title',
+    defaultMessage: 'You do not have access to this system',
+  },
+  accessDeniedDescription: {
+    id: 'inventory.system-details.access-denied.description',
+    defaultMessage:
+      'You do not have permission to view this system in inventory.',
+  },
+  pageTitle: {
+    id: 'inventory.system-details.page-title',
+    defaultMessage: '{displayName} | Systems | Red Hat {platformName}',
+  },
+});
+
 const centosApps = [
   {
-    title: 'Overview',
+    title: messages.overview,
     name: 'overview',
     component: OverviewTab,
     systemProfilePrefetched: true,
   },
   {
-    title: 'Details',
+    title: messages.details,
     name: 'details',
     component: DetailsTab,
     systemProfilePrefetched: true,
@@ -39,49 +88,39 @@ const appList = {
   CENTOS: centosApps,
   RHEL: [
     {
-      title: 'Overview',
+      title: messages.overview,
       name: 'overview',
       component: OverviewTab,
       systemProfilePrefetched: true,
     },
     {
-      title: 'Details',
+      title: messages.details,
       name: 'details',
       component: DetailsTab,
       systemProfilePrefetched: true,
     },
     {
-      title: 'Content',
+      title: messages.content,
       name: 'patch',
-      component: (props) => (
-        <ApplicationTab appName="patch" title="Content" {...props} />
-      ),
+      component: (props) => <ApplicationTab appName="patch" {...props} />,
       nonEdge: true,
     },
     {
-      title: 'Advisor',
+      title: messages.advisor,
       name: 'advisor',
-      component: (props) => (
-        <ApplicationTab appName="advisor" title="Advisor" {...props} />
-      ),
+      component: (props) => <ApplicationTab appName="advisor" {...props} />,
     },
     {
-      title: 'Vulnerability',
+      title: messages.vulnerability,
       name: 'vulnerabilities',
       component: (props) => (
-        <ApplicationTab
-          appName="vulnerability"
-          title="Vulnerability"
-          {...props}
-        />
+        <ApplicationTab appName="vulnerability" {...props} />
       ),
     },
     {
-      title: 'Compliance',
+      title: messages.compliance,
       name: 'compliance',
-      component: (props) => (
-        <ApplicationTab appName="compliance" title="Compliance" {...props} />
-      ),
+      component: (props) => <ApplicationTab appName="compliance" {...props} />,
       nonEdge: true,
       nonImage: true,
     },
@@ -95,6 +134,7 @@ const getEntityErrorStatus = (error) => {
 };
 
 const Inventory = () => {
+  const intl = useIntl();
   const platformName = useLightspeedFeatureFlag();
   const chrome = useChrome();
   const { inventoryId } = useParams();
@@ -185,17 +225,17 @@ const Inventory = () => {
     let imageModeSystem = !!entity?.system_profile?.bootc_status;
     let newApps =
       entity &&
-      appList[osSlug]?.map((app) => {
-        app.isDisabled =
+      appList[osSlug]?.map((app) => ({
+        ...app,
+        title: intl.formatMessage(app.title),
+        isDisabled:
           (app.nonEdge && hostType === 'edge') ||
-          (app.nonImage && imageModeSystem === true);
-        app['data-cy'] = `${app.name}-tab`;
-
-        return app;
-      });
+          (app.nonImage && imageModeSystem === true),
+        'data-cy': `${app.name}-tab`,
+      }));
 
     setAvailableApps(newApps);
-  }, [entity, cloudProvider, hostType]);
+  }, [entity, cloudProvider, hostType, intl]);
 
   const { hasAccess: canModifyHostByRbac } = useConditionalRBAC([
     REQUIRED_PERMISSION_TO_MODIFY_HOST_IN_GROUP(
@@ -238,7 +278,10 @@ const Inventory = () => {
   };
 
   if (entity) {
-    document.title = `${entity.display_name} | Systems | Red Hat ${platformName}`;
+    document.title = intl.formatMessage(messages.pageTitle, {
+      displayName: entity.display_name,
+      platformName,
+    });
   }
 
   useEffect(() => {
@@ -287,7 +330,7 @@ const Inventory = () => {
   if (!hasCurrentEntityLookup || entityLoading) {
     return (
       <Bullseye className="pf-v6-u-p-xl">
-        <Spinner aria-label="Loading system" />
+        <Spinner aria-label={intl.formatMessage(messages.loadingSystem)} />
       </Bullseye>
     );
   }
@@ -297,7 +340,9 @@ const Inventory = () => {
       if (kesselPermissionsLoading) {
         return (
           <Bullseye className="pf-v6-u-p-xl">
-            <Spinner aria-label="Loading permissions" />
+            <Spinner
+              aria-label={intl.formatMessage(messages.loadingPermissions)}
+            />
           </Bullseye>
         );
       }
@@ -312,11 +357,9 @@ const Inventory = () => {
 
       return (
         <AccessDenied
-          title="You do not have access to this system"
+          title={intl.formatMessage(messages.accessDeniedTitle)}
           description={
-            <div>
-              You do not have permission to view this system in inventory.
-            </div>
+            <div>{intl.formatMessage(messages.accessDeniedDescription)}</div>
           }
         />
       );
@@ -325,7 +368,9 @@ const Inventory = () => {
     if (kesselPermissionsLoading) {
       return (
         <Bullseye className="pf-v6-u-p-xl">
-          <Spinner aria-label="Loading permissions" />
+          <Spinner
+            aria-label={intl.formatMessage(messages.loadingPermissions)}
+          />
         </Bullseye>
       );
     }
@@ -333,11 +378,9 @@ const Inventory = () => {
     if (kesselCanView === false) {
       return (
         <AccessDenied
-          title="You do not have access to this system"
+          title={intl.formatMessage(messages.accessDeniedTitle)}
           description={
-            <div>
-              You do not have permission to view this system in inventory.
-            </div>
+            <div>{intl.formatMessage(messages.accessDeniedDescription)}</div>
           }
         />
       );

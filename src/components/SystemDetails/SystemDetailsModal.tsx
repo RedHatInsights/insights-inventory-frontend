@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import {
   Button,
   Modal,
@@ -7,6 +8,17 @@ import {
   ModalFooter,
 } from '@patternfly/react-core';
 import InfoTable from '../GeneralInfo/InfoTable';
+
+const messages = defineMessages({
+  title: {
+    id: 'inventory.system-details.modal.title',
+    defaultMessage: 'System details',
+  },
+  close: {
+    id: 'inventory.system-details.modal.close',
+    defaultMessage: 'Close',
+  },
+});
 
 export interface ModalData {
   cells: Array<{ title: string }>;
@@ -43,6 +55,7 @@ const SystemDetailsModal = ({
   onSort,
   handleModalToggle,
 }: SystemDetailsModalProps) => {
+  const intl = useIntl();
   return (
     <Modal
       aria-labelledby="system-details-modal-title"
@@ -54,7 +67,7 @@ const SystemDetailsModal = ({
       <ModalHeader
         title={
           <span id="system-details-modal-title">
-            {modalTitle || 'System details'}
+            {modalTitle || intl.formatMessage(messages.title)}
           </span>
         }
       />
@@ -75,7 +88,7 @@ const SystemDetailsModal = ({
           onClick={() => handleModalToggle()}
           data-testid="primary-close"
         >
-          Close
+          {intl.formatMessage(messages.close)}
         </Button>
       </ModalFooter>
     </Modal>

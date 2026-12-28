@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { defineMessages, useIntl } from 'react-intl';
 
 import {
   Button,
@@ -14,25 +15,53 @@ import {
   ValidatedOptions,
 } from '@patternfly/react-core';
 
+const messages = defineMessages({
+  inputText: {
+    id: 'inventory.system-details.text-input-modal.input-label',
+    defaultMessage: 'input text',
+  },
+  modalLabel: {
+    id: 'inventory.system-details.text-input-modal.modal-label-with-name',
+    defaultMessage: '{label} - modal',
+  },
+  nameCannotBeBlank: {
+    id: 'inventory.system-details.text-input-modal.name-required',
+    defaultMessage: 'Name cannot be blank',
+  },
+  save: {
+    id: 'inventory.system-details.text-input-modal.save',
+    defaultMessage: 'Save',
+  },
+  cancel: {
+    id: 'inventory.system-details.text-input-modal.cancel',
+    defaultMessage: 'Cancel',
+  },
+});
+
 const TextInputModal = ({
   title = '',
   isOpen = false,
   onCancel = () => {},
   onSubmit,
-  ariaLabel = 'input text',
+  ariaLabel,
   modalOuiaId,
   cancelOuiaId,
   confirmOuiaId,
   inputOuiaId,
   value: initialValue,
 }) => {
+  const intl = useIntl();
   const [value, setValue] = useState(initialValue || '');
+  const resolvedAriaLabel = ariaLabel || intl.formatMessage(messages.inputText);
+  const modalAriaLabel = intl.formatMessage(messages.modalLabel, {
+    label: resolvedAriaLabel,
+  });
 
   return (
     <Modal
       variant="small"
       className="ins-c-inventory__detail--edit"
-      aria-label={ariaLabel ? `${ariaLabel} - modal` : 'input modal'}
+      aria-label={modalAriaLabel}
       ouiaId={modalOuiaId}
       isOpen={isOpen}
       onClose={(event) => onCancel(event)}
@@ -44,14 +73,14 @@ const TextInputModal = ({
           type="text"
           ouiaId={inputOuiaId}
           onChange={(_event, value) => setValue(value)}
-          aria-label={ariaLabel}
+          aria-label={resolvedAriaLabel}
           validated={value?.trim().length === 0 && ValidatedOptions.error}
         />
         <FormHelperText>
           <HelperText id="helper-text2" aria-live="polite">
             {value?.trim().length === 0 && (
               <HelperTextItem variant="error">
-                Name cannot be blank
+                {intl.formatMessage(messages.nameCannotBeBlank)}
               </HelperTextItem>
             )}
           </HelperText>
@@ -66,7 +95,7 @@ const TextInputModal = ({
           ouiaId={confirmOuiaId}
           isDisabled={value === initialValue || value?.trim().length === 0}
         >
-          Save
+          {intl.formatMessage(messages.save)}
         </Button>
         <Button
           key="cancel"
@@ -75,7 +104,7 @@ const TextInputModal = ({
           onClick={onCancel}
           ouiaId={cancelOuiaId}
         >
-          Cancel
+          {intl.formatMessage(messages.cancel)}
         </Button>
       </ModalFooter>
     </Modal>
