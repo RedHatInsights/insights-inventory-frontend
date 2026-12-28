@@ -3,10 +3,11 @@ import {
   VIEW_NAME_PATTERN,
   VIEW_NAME_ALPHANUMERIC_PATTERN,
   MAX_VIEW_NAME_LENGTH,
-  VIEW_NAME_VALIDATION_ERRORS,
 } from '../constants';
 
-export type ViewNameValidationError = keyof typeof VIEW_NAME_VALIDATION_ERRORS;
+import type { viewNameValidationMessages } from '../messages';
+
+export type ViewNameValidationError = keyof typeof viewNameValidationMessages;
 
 export const validateViewName = (
   viewsList: ViewOut[],

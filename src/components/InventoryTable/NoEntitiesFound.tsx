@@ -8,9 +8,10 @@ import {
   EmptyStateFooter,
 } from '@patternfly/react-core';
 import { SearchIcon } from '@patternfly/react-icons';
+import { FormattedMessage } from 'react-intl';
 
 interface NoEntitiesFoundProps {
-  entities?: string;
+  entities?: 'systems' | 'workspaces' | 'tags' | 'images';
   onClearAll?: () => void;
   showIcon?: boolean;
 }
@@ -22,7 +23,13 @@ const NoEntitiesFound = ({
 }: NoEntitiesFoundProps) => (
   <EmptyState
     headingLevel="h5"
-    titleText={<>{`No matching ${entities} found`}</>}
+    titleText={
+      <FormattedMessage
+        id="inventory.table.empty.title"
+        defaultMessage="No matching {entities, select, systems {systems} workspaces {workspaces} tags {tags} images {images} other {items}} found"
+        values={{ entities }}
+      />
+    }
     variant={EmptyStateVariant.full}
     data-ouia-component-id="empty-state"
     data-ouia-component-type="PF6/EmptyState"
@@ -30,13 +37,19 @@ const NoEntitiesFound = ({
     icon={showIcon ? SearchIcon : undefined}
   >
     <EmptyStateBody>
-      To continue, edit your filter settings and try again
+      <FormattedMessage
+        id="inventory.table.empty.instructions"
+        defaultMessage="To continue, edit your filter settings and try again"
+      />
     </EmptyStateBody>
     <EmptyStateFooter>
       {onClearAll !== undefined && (
         <EmptyStateActions>
           <Button variant="link" onClick={onClearAll}>
-            Clear all filters
+            <FormattedMessage
+              id="inventory.table.empty.clear-filters"
+              defaultMessage="Clear all filters"
+            />
           </Button>
         </EmptyStateActions>
       )}

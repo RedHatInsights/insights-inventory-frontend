@@ -1,4 +1,5 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import { CullingInformation } from '@redhat-cloud-services/frontend-components/CullingInfo';
 import { DateFormat } from '@redhat-cloud-services/frontend-components/DateFormat';
 import { verifyCulledReporter } from '../../../../../Utilities/sharedFunctions';
@@ -23,13 +24,17 @@ interface LastSeenProps {
 }
 
 const LastSeen = ({ value }: LastSeenProps) => {
+  const intl = useIntl();
   const { lastSeen, culled, staleWarning, stale, perReporterStaleness } = value;
 
   if (lastSeen === undefined || lastSeen === null) {
     return (
       <CellValue
         type="notAvailable"
-        reason="Last seen date is not available for this system"
+        reason={intl.formatMessage({
+          id: 'inventory.systems.cells.last-seen.not-available',
+          defaultMessage: 'Last seen date is not available for this system',
+        })}
       />
     );
   }
@@ -49,7 +54,10 @@ const LastSeen = ({ value }: LastSeenProps) => {
             extraTitle={
               <React.Fragment>
                 <div>{msg}</div>
-                Last seen:{` `}
+                {intl.formatMessage({
+                  id: 'inventory.systems.cells.last-seen.tooltip-prefix',
+                  defaultMessage: 'Last seen:',
+                })}{' '}
               </React.Fragment>
             }
           />

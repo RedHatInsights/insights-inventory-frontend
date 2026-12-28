@@ -1,11 +1,16 @@
 /* eslint-disable react/prop-types -- test file; no PropTypes */
 
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, { useState } from 'react';
+import { IntlProvider } from 'react-intl';
 import { OperatingSystemsFilter } from './OperatingSystemsFilter';
 import { useOperatingSystemsQuery } from '../../../hooks/useOperatingSystemsQuery';
+
+function render(ui, options) {
+  return rtlRender(<IntlProvider locale="en">{ui}</IntlProvider>, options);
+}
 
 jest.mock('../../../hooks/useOperatingSystemsQuery', () => ({
   useOperatingSystemsQuery: jest.fn(),
@@ -125,7 +130,7 @@ describe('OperatingSystemsFilter', () => {
     render(<OperatingSystemsFilter />);
     await openOperatingSystemsMenu(user);
     expect(
-      screen.getByRole('option', { name: /unable to load operating systems/i }),
+      screen.getByRole('option', { name: 'Unable to load operating systems' }),
     ).toBeInTheDocument();
   });
 
@@ -264,7 +269,7 @@ describe('OperatingSystemsFilter', () => {
     await typeIntoFilter(user, 'Ubuntu');
 
     expect(
-      screen.getByText(/no matching operating systems/i),
+      screen.getByText('No matching operating systems'),
     ).toBeInTheDocument();
   });
 

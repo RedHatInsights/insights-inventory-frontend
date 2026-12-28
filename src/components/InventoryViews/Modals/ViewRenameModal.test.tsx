@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ViewRenameModal from './ViewRenameModal';
 
@@ -40,27 +42,6 @@ let mockValidation: {
 
 jest.mock('../hooks/useViewNameValidation', () => ({
   validateViewName: () => mockValidation,
-  VIEW_NAME_VALIDATION_ERRORS: {
-    INVALID_CHARACTERS:
-      'View name must contain only letters, numbers, spaces, hyphens, underscores, periods, and apostrophes.',
-    NO_ALPHANUMERIC: 'View name must contain at least one letter or number.',
-    TOO_LONG: 'View name must be 255 characters or less.',
-    DUPLICATE: 'A view with this name already exists.',
-  },
-}));
-
-jest.mock('./ValidationErrorText', () => ({
-  ValidationErrorText: ({ error }: { error: string | null }) => {
-    if (!error) return null;
-    const messages = {
-      INVALID_CHARACTERS:
-        'View name must contain only letters, numbers, spaces, hyphens, underscores, periods, and apostrophes.',
-      NO_ALPHANUMERIC: 'View name must contain at least one letter or number.',
-      TOO_LONG: 'View name must be 255 characters or less.',
-      DUPLICATE: 'A view with this name already exists.',
-    };
-    return <div>{messages[error as keyof typeof messages]}</div>;
-  },
 }));
 
 const createTestQueryClient = () =>
@@ -87,6 +68,13 @@ function renderRenameModal(props = {}) {
     <QueryClientProvider client={queryClient}>
       <ViewRenameModal {...defaultProps} {...props} />
     </QueryClientProvider>,
+    {
+      wrapper: ({ children }: React.PropsWithChildren) => (
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          {children}
+        </IntlProvider>
+      ),
+    },
   );
 }
 

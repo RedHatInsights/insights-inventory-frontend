@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React, { useState } from 'react';
 import {
   Dropdown,
@@ -24,7 +26,7 @@ export interface ManageViewButtonProps {
 }
 
 export interface PrimaryAction {
-  label: string;
+  label: typeof savedViewMessages.save | typeof savedViewMessages.saveAs;
   onClick?: () => void;
 }
 
@@ -36,8 +38,9 @@ export const getPrimaryAction = (
   onSaveAs?: () => void,
 ): PrimaryAction | null => {
   if (!isViewDirty) return null;
-  if (isSystemView || !isOwner) return { label: 'Save as', onClick: onSaveAs };
-  return { label: 'Save', onClick: onSave };
+  if (isSystemView || !isOwner)
+    return { label: savedViewMessages.saveAs, onClick: onSaveAs };
+  return { label: savedViewMessages.save, onClick: onSave };
 };
 
 export const ManageViewButton = ({
@@ -54,6 +57,7 @@ export const ManageViewButton = ({
   onSave,
   onSetDefault,
 }: ManageViewButtonProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
 
   const onToggle = () => {
@@ -85,7 +89,7 @@ export const ManageViewButton = ({
             onClick={onToggle}
             isExpanded={isOpen}
             isDisabled={isSaving}
-            aria-label="Manage view actions"
+            aria-label={intl.formatMessage(savedViewMessages.manageActions)}
             data-testid="manage-view-toggle"
             splitButtonItems={[
               <MenuToggleAction
@@ -98,7 +102,7 @@ export const ManageViewButton = ({
                   primaryAction.onClick?.();
                 }}
               >
-                {primaryAction.label}
+                {intl.formatMessage(primaryAction.label)}
               </MenuToggleAction>,
             ]}
           />
@@ -108,11 +112,11 @@ export const ManageViewButton = ({
             ref={toggleRef}
             onClick={onToggle}
             isExpanded={isOpen}
-            aria-label="Manage view actions"
+            aria-label={intl.formatMessage(savedViewMessages.manageActions)}
             data-testid="manage-view-toggle"
             splitButtonItems={[
               <MenuToggleAction key="manage-view" onClick={onToggle}>
-                Manage view
+                {intl.formatMessage(savedViewMessages.manage)}
               </MenuToggleAction>,
             ]}
           />
@@ -121,14 +125,14 @@ export const ManageViewButton = ({
     >
       <DropdownList>
         <DropdownItem key="save-as" onClick={onSaveAs}>
-          Save as
+          {intl.formatMessage(savedViewMessages.saveAs)}
         </DropdownItem>
         <DropdownItem
           key="save"
           onClick={onSave}
           isDisabled={!isViewDirty || isSystemView || !isOwner || isSaving}
         >
-          Save
+          {intl.formatMessage(savedViewMessages.save)}
         </DropdownItem>
         <DropdownItem
           key="set-default"
@@ -136,17 +140,17 @@ export const ManageViewButton = ({
           isDisabled={isDefaultView || isSettingDefault}
           {...(isDefaultView && {
             tooltipProps: {
-              content: 'This is already your default view.',
+              content: intl.formatMessage(savedViewMessages.alreadyDefault),
             },
           })}
         >
-          Set as default
+          {intl.formatMessage(savedViewMessages.setDefault)}
         </DropdownItem>
         <DropdownItem key="rename" onClick={onRename} isDisabled={isSystemView}>
-          Rename
+          {intl.formatMessage(savedViewMessages.rename)}
         </DropdownItem>
         <DropdownItem key="delete" onClick={onDelete} isDisabled={isSystemView}>
-          Delete
+          {intl.formatMessage(savedViewMessages.delete)}
         </DropdownItem>
       </DropdownList>
     </Dropdown>

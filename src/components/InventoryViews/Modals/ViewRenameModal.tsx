@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React, { useEffect, useState } from 'react';
 import {
   Button,
@@ -31,6 +33,7 @@ const ViewRenameModal = ({
   viewsList,
   onSuccess,
 }: ViewRenameModalProps) => {
+  const intl = useIntl();
   const [viewName, setViewName] = useState(currentName);
   const updateView = useUpdateViewMutation();
   const trimmedName = viewName.trim();
@@ -78,12 +81,18 @@ const ViewRenameModal = ({
       aria-labelledby="rename-modal-title"
       ouiaId="inventory-rename-modal"
     >
-      <ModalHeader title="Rename view" labelId="rename-modal-title" />
+      <ModalHeader
+        title={intl.formatMessage(savedViewMessages.renameTitle)}
+        labelId="rename-modal-title"
+      />
       <ModalBody>
-        <p>Enter a new name for this view.</p>
+        <p>{intl.formatMessage(savedViewMessages.renameBody)}</p>
         <br />
         <Form>
-          <FormGroup label="View name" fieldId="view-name-input">
+          <FormGroup
+            label={intl.formatMessage(savedViewMessages.viewName)}
+            fieldId="view-name-input"
+          >
             <TextInput
               id="view-name-input"
               type="text"
@@ -105,10 +114,10 @@ const ViewRenameModal = ({
           isDisabled={!canSave}
           isLoading={isLoading}
         >
-          Save
+          {intl.formatMessage(savedViewMessages.save)}
         </Button>
         <Button key="cancel" variant="link" onClick={handleClose}>
-          Cancel
+          {intl.formatMessage(savedViewMessages.cancel)}
         </Button>
       </ModalFooter>
     </Modal>

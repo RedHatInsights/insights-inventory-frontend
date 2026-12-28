@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import ViewSelector from './ViewSelector';
 import { ALL_SYSTEMS_VIEW_ID } from '../../../api/inventoryViewsApi';
 import { MOCK_VIEWS } from './__mocks__/views';
@@ -13,7 +15,13 @@ const defaultProps = {
 };
 
 function renderViewSelector(props = {}) {
-  return render(<ViewSelector {...defaultProps} {...props} />);
+  return render(<ViewSelector {...defaultProps} {...props} />, {
+    wrapper: ({ children }: React.PropsWithChildren) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        {children}
+      </IntlProvider>
+    ),
+  });
 }
 
 describe('ViewSelector', () => {

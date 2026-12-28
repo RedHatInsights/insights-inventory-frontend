@@ -20,6 +20,10 @@ import type { ColumnSelector } from './columns/resolveColumnSelector';
 import type { FilterSelector } from './filters/resolveFilterSelector';
 import { bindInventoryViewColumns } from './columns/inventoryViewColumns';
 import { selectLegacyInventoryFilters } from '../InventoryViews/selectLegacyInventoryFilters';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 import type { System } from '../InventoryViews/hostsQueryOptions';
 import {
   createTestQueryClient,
@@ -105,11 +109,13 @@ const renderSystemsView = <TFilterParams = unknown,>(
     bulkActions?: readonly ActionSpec<System>[];
     rowActions?: readonly RowAction<System>[];
     exportConfig?: SystemsViewExportConfig<System>;
+    messages?: Record<string, string>;
   },
 ) =>
   render(
     <TestWrapper
       client={client}
+      messages={extra?.messages ?? englishMessages}
       routerProps={{ initialEntries: [extra?.initialRoute ?? '/'] }}
     >
       <RoutePage />
@@ -154,12 +160,30 @@ describe('SystemsView', () => {
     routePage = null;
   });
 
+  it('decorates per-page options with the active i18n messages', async () => {
+    const user = userEvent.setup();
+    renderSystemsView(() => Promise.resolve(successData), undefined, {
+      messages: decorateEnglishMessages(englishMessages),
+    });
+
+    const toggles = await screen.findAllByRole('button', {
+      name: '@@@ Items per page @@@',
+    });
+    await user.click(toggles[0]);
+
+    expect(
+      await screen.findByRole('menuitem', { name: '10 @@@ per page @@@' }),
+    ).toBeInTheDocument();
+    expect(document.body).toHaveTextContent('@@@ of @@@');
+  });
+
   it('renders a column when the columns selector includes it', async () => {
     renderSystemsView(() => Promise.resolve(successData));
 
     expect(
       await screen.findByRole('columnheader', { name: 'Name' }),
     ).toBeInTheDocument();
+    expect(await screen.findByLabelText('Systems table')).toBeInTheDocument();
   });
 
   it('passes folded query in fetch params', async () => {

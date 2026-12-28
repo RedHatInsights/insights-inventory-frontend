@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React, { useState } from 'react';
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
 import {
@@ -33,6 +35,7 @@ const ViewSaveAsModal = ({
   viewsList,
   onSuccess,
 }: ViewSaveAsModalProps) => {
+  const intl = useIntl();
   const { analytics } = useChrome();
   const [viewName, setViewName] = useState('');
   const createView = useCreateViewMutation();
@@ -79,12 +82,18 @@ const ViewSaveAsModal = ({
       aria-labelledby="save-as-modal-title"
       ouiaId="inventory-save-as-modal"
     >
-      <ModalHeader title="Save as" labelId="save-as-modal-title" />
+      <ModalHeader
+        title={intl.formatMessage(savedViewMessages.saveAs)}
+        labelId="save-as-modal-title"
+      />
       <ModalBody>
-        <p>Create a new saved view with your current table configuration.</p>
+        <p>{intl.formatMessage(savedViewMessages.saveAsBody)}</p>
         <br />
         <Form>
-          <FormGroup label="View name" fieldId="view-name-input">
+          <FormGroup
+            label={intl.formatMessage(savedViewMessages.viewName)}
+            fieldId="view-name-input"
+          >
             <TextInput
               id="view-name-input"
               type="text"
@@ -106,10 +115,10 @@ const ViewSaveAsModal = ({
           isDisabled={isSaveDisabled}
           isLoading={isLoading}
         >
-          Save
+          {intl.formatMessage(savedViewMessages.save)}
         </Button>
         <Button key="cancel" variant="link" onClick={handleClose}>
-          Cancel
+          {intl.formatMessage(savedViewMessages.cancel)}
         </Button>
       </ModalFooter>
     </Modal>

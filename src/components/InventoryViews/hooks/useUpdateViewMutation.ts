@@ -1,9 +1,12 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import type { UpdateViewRequest } from '../../../api/inventoryViewsApi';
 import { updateViewApi } from '../../../api/inventoryViewsApi';
 
 export const useUpdateViewMutation = () => {
+  const intl = useIntl();
   const queryClient = useQueryClient();
   const addNotification = useAddNotification();
 
@@ -13,7 +16,9 @@ export const useUpdateViewMutation = () => {
     onSuccess: async (updatedView) => {
       addNotification({
         variant: 'success',
-        title: `View "${updatedView.name}" updated successfully`,
+        title: intl.formatMessage(savedViewMessages.updateSuccess, {
+          viewName: updatedView.name,
+        }),
         dismissable: true,
       });
       await Promise.all([
@@ -25,11 +30,11 @@ export const useUpdateViewMutation = () => {
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'Failed to update view',
+        title: intl.formatMessage(savedViewMessages.updateError),
         description:
           error instanceof Error
             ? error.message
-            : 'An unexpected error occurred.',
+            : intl.formatMessage(savedViewMessages.unexpectedError),
         dismissable: true,
       });
     },
