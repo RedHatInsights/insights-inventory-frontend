@@ -1,3 +1,5 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../../i18n/catalog';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -8,12 +10,14 @@ import { mockFetchedKeys } from './content.fixtures';
 describe('CentosLinuxRegContent', () => {
   it('should display activation key', async () => {
     render(
-      <Router>
-        <CentosLinuxRegContent
-          orgId="98765432"
-          selectedKey={mockFetchedKeys[0]}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <CentosLinuxRegContent
+            orgId="98765432"
+            selectedKey={mockFetchedKeys[0]}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     expect(

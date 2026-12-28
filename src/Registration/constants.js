@@ -3,55 +3,6 @@ import {
   Skeleton,
   SkeletonSize,
 } from '@redhat-cloud-services/frontend-components/Skeleton';
-import {
-  EmptyState,
-  EmptyStateBody,
-  EmptyStateVariant,
-} from '@patternfly/react-core';
-import { PlusCircleIcon } from '@patternfly/react-icons';
-
-export const regAssistantDescriptionInsights =
-  'The Insights for RHEL registration assistant will guide you through the setup process for the Red Hat Insights client.';
-
-export const regAssistantDescriptionLightspeed =
-  'The Red Hat Lightspeed registration assistant will guide you through the setup process.';
-
-export const dataCollectionInsights =
-  "Learn more about Red Hat Insights' data collection and controls";
-
-export const dataCollectionLightspeed =
-  "Learn more about Red Hat Lightspeed's data collection and controls";
-
-export const usingProxyInsights =
-  'Red Hat Insights proxy - learn how to connect to Red Hat Insights using a proxy';
-
-export const usingProxyLightspeed =
-  'Red Hat Lightspeed proxy - learn how to connect to Red Hat Lightspeed using a proxy';
-
-export const usingSatelliteInsights =
-  'Red Hat Satellite - learn how to connect systems to Red Hat Insights at scale with Red Hat Satellite';
-
-export const usingSatelliteLightspeed =
-  'Red Hat Satellite - learn how to connect systems to Red Hat Lightspeed at scale with Red Hat Satellite';
-
-export const automateWithSatelliteInsights =
-  'Looking for ways to automate Insights registration with Satellite? Read the following article:';
-
-export const automateWithSatelliteLightspeed =
-  'Looking for ways to automate Red Hat Lightspeed registration with Satellite? Read the following article:';
-
-export const contentRunCommands =
-  'Run the following commands in the terminal of your RHEL system with root privileges';
-
-export const centosRegisterInsights =
-  'Registering CentOS Linux 7 to Insights is only supported for the conversion of CentOS Linux 7 to Red Hat Enterprise Linux using Red Hat Insights.';
-
-export const centosRegisterLightspeed =
-  'Registering CentOS Linux 7 to Red Hat Lightspeed is only supported for the conversion of CentOS Linux 7 to Red Hat Enterprise Linux using Red Hat Lightspeed.';
-
-export const connectToInsights = 'Connect to Insights.';
-
-export const connectToLightspeed = 'Connect to Red Hat Lightspeed.';
 
 export const dataCollectionLink =
   'https://www.redhat.com/en/technologies/management/insights/data-application-security#section-data-collection';
@@ -127,17 +78,6 @@ export const loadingActivationKeys = [
   },
   {
     name: <Skeleton size={SkeletonSize.sm} />,
-  },
-];
-
-export const emptyActivationKeys = [
-  {
-    name: (
-      <EmptyState icon={PlusCircleIcon} variant={EmptyStateVariant.xs}>
-        <EmptyStateBody>No activation keys yet</EmptyStateBody>
-      </EmptyState>
-    ),
-    isDisabled: true,
   },
 ];
 

@@ -1,3 +1,5 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../../i18n/catalog';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -12,13 +14,15 @@ describe('Second Step', () => {
 
   it('should display rhel 7 selected', async () => {
     render(
-      <Router>
-        <SecondStep
-          operatingSystem={operatingSystemList[1]}
-          setOperatingSystem={setOperatingSystem}
-          setStep={setStep}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <SecondStep
+            operatingSystem={operatingSystemList[1]}
+            setOperatingSystem={setOperatingSystem}
+            setStep={setStep}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     expect(
@@ -36,13 +40,15 @@ describe('Second Step', () => {
 
   it('should update OS and set step', async () => {
     render(
-      <Router>
-        <SecondStep
-          operatingSystem={operatingSystemList[1]}
-          setOperatingSystem={setOperatingSystem}
-          setStep={setStep}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <SecondStep
+            operatingSystem={operatingSystemList[1]}
+            setOperatingSystem={setOperatingSystem}
+            setStep={setStep}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     await userEvent.click(

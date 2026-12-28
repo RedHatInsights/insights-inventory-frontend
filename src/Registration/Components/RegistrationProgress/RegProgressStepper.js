@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../messages';
 import React, { useEffect, useState } from 'react';
 import { ProgressStep, ProgressStepper } from '@patternfly/react-core';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
@@ -8,14 +10,14 @@ import RegAssistantFooter from './RegAssistantFooter';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import { fetchActivationKeys } from '../../api';
 import { dispatchNotification } from '../../Utilities/Dispatcher';
-import { emptyActivationKeys } from '../../constants';
 import CreateActivationKeyModal from './CreateActivationKeyModal';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 
 const RegProgessStepper = () => {
+  const intl = useIntl();
   const chrome = useChrome();
   const [step, setStep] = useState(0);
-  const [selectedKey, setSelectedKey] = useState('Select activation key');
+  const [selectedKey, setSelectedKey] = useState(null);
   const [operatingSystem, setOperatingSystem] = useState();
   const [orgId, setOrgId] = useState();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,16 +30,12 @@ const RegProgessStepper = () => {
     const fetchedKeys = await fetchActivationKeys(axios);
 
     if (fetchedKeys.body) {
-      const keysList = fetchedKeys.body.length
-        ? fetchedKeys.body
-        : emptyActivationKeys;
-
-      setKeys(keysList);
+      setKeys(fetchedKeys.body);
     } else if (fetchedKeys.error) {
       dispatchNotification(
         {
           variant: 'danger',
-          title: 'Error',
+          title: intl.formatMessage(messages.error),
           description: fetchedKeys.error.message,
           dismissable: true,
           autoDismiss: false,
@@ -93,7 +91,7 @@ const RegProgessStepper = () => {
           }
           variant={setVariant(0)}
         >
-          Select activation key
+          {intl.formatMessage(messages.selectActivationKey)}
         </ProgressStep>
         <ProgressStep
           className="progress-step-font-weight"
@@ -109,7 +107,7 @@ const RegProgessStepper = () => {
             )
           }
         >
-          {step >= 1 && 'Select operating system'}
+          {step >= 1 && intl.formatMessage(messages.selectOperatingSystem)}
         </ProgressStep>
         <ProgressStep
           className="progress-step-font-weight"
@@ -126,7 +124,10 @@ const RegProgessStepper = () => {
             )
           }
         >
-          {step >= 2 && `Register ${operatingSystem.name}`}
+          {step >= 2 &&
+            intl.formatMessage(messages.registerOperatingSystem, {
+              os: intl.formatMessage(operatingSystem.label),
+            })}
         </ProgressStep>
       </ProgressStepper>
       {step >= 2 && <RegAssistantFooter operatingSystem={operatingSystem} />}

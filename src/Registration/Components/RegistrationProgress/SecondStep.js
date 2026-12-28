@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../messages';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
@@ -10,6 +12,7 @@ import {
 import { operatingSystemList } from './operatingSystemConstants';
 
 const SecondStep = ({ operatingSystem, setOperatingSystem, setStep }) => {
+  const intl = useIntl();
   const handleOperatingSystemSelect = (os) => {
     setOperatingSystem(os);
     setStep(2);
@@ -19,16 +22,16 @@ const SecondStep = ({ operatingSystem, setOperatingSystem, setStep }) => {
     <React.Fragment>
       <Content>
         <Content component={ContentVariants.p}>
-          Select the OS your system is running.
+          {intl.formatMessage(messages.selectOperatingSystemHelp)}
         </Content>
         <Flex>
           {operatingSystemList.map((os) => (
-            <FlexItem spacer={{ default: 'spacerMd' }} key={`${os.name}-radio`}>
+            <FlexItem spacer={{ default: 'spacerMd' }} key={os.id}>
               <Radio
-                isChecked={operatingSystem?.name === os.name}
-                name={os.name}
+                isChecked={operatingSystem?.id === os.id}
+                name={os.id}
                 onChange={() => handleOperatingSystemSelect(os)}
-                label={os.name}
+                label={intl.formatMessage(os.label)}
                 id={os.id}
               />
             </FlexItem>

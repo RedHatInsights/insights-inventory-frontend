@@ -197,6 +197,207 @@
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
   },
+  "inventory.registration.activation-key": {
+    "defaultMessage": "Activation key"
+  },
+  "inventory.registration.analytics": {
+    "defaultMessage": "This allows {platform} to provide analytics."
+  },
+  "inventory.registration.auto-generate-key": {
+    "defaultMessage": "Auto-generate activation key"
+  },
+  "inventory.registration.automate-with-satellite-insights": {
+    "defaultMessage": "Looking for ways to automate Insights registration with Satellite? Read the following article:"
+  },
+  "inventory.registration.automate-with-satellite-lightspeed": {
+    "defaultMessage": "Looking for ways to automate Red Hat Lightspeed registration with Satellite? Read the following article:"
+  },
+  "inventory.registration.centos": {
+    "defaultMessage": "CentOS Linux 7"
+  },
+  "inventory.registration.centos-register-insights": {
+    "defaultMessage": "Registering CentOS Linux 7 to Insights is only supported for the conversion of CentOS Linux 7 to Red Hat Enterprise Linux using Red Hat Insights."
+  },
+  "inventory.registration.centos-register-lightspeed": {
+    "defaultMessage": "Registering CentOS Linux 7 to Red Hat Lightspeed is only supported for the conversion of CentOS Linux 7 to Red Hat Enterprise Linux using Red Hat Lightspeed."
+  },
+  "inventory.registration.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.registration.connect-to-insights": {
+    "defaultMessage": "Connect to Insights."
+  },
+  "inventory.registration.connect-to-lightspeed": {
+    "defaultMessage": "Connect to Red Hat Lightspeed."
+  },
+  "inventory.registration.connectivity": {
+    "defaultMessage": "This provides a basic level of connectivity in {platform}."
+  },
+  "inventory.registration.content-run-commands": {
+    "defaultMessage": "Run the following commands in the terminal of your RHEL system with root privileges"
+  },
+  "inventory.registration.converting-insights": {
+    "defaultMessage": "Converting using Insights"
+  },
+  "inventory.registration.converting-lightspeed": {
+    "defaultMessage": "Converting using Red Hat Lightspeed"
+  },
+  "inventory.registration.copied": {
+    "defaultMessage": "Successfully copied to clipboard!"
+  },
+  "inventory.registration.copy": {
+    "defaultMessage": "Copy to clipboard"
+  },
+  "inventory.registration.create-key": {
+    "defaultMessage": "Create activation key"
+  },
+  "inventory.registration.created": {
+    "defaultMessage": "Activation key created"
+  },
+  "inventory.registration.created-body": {
+    "defaultMessage": "<strong>{name}</strong> is now available for use. Close to continue with registration assistant."
+  },
+  "inventory.registration.created-toast": {
+    "defaultMessage": "Activation key created successfully"
+  },
+  "inventory.registration.data-collection-insights": {
+    "defaultMessage": "Learn more about Red Hat Insights' data collection and controls"
+  },
+  "inventory.registration.data-collection-lightspeed": {
+    "defaultMessage": "Learn more about Red Hat Lightspeed's data collection and controls"
+  },
+  "inventory.registration.description": {
+    "defaultMessage": "Description"
+  },
+  "inventory.registration.document-title": {
+    "defaultMessage": "Registration Assistant - Inventory"
+  },
+  "inventory.registration.error": {
+    "defaultMessage": "Error"
+  },
+  "inventory.registration.install-insights-client": {
+    "defaultMessage": "Install the insights-client tool."
+  },
+  "inventory.registration.install-remote-host": {
+    "defaultMessage": "Install <link>Remote host configuration</link>"
+  },
+  "inventory.registration.inventory-link": {
+    "defaultMessage": "Navigate to the <link>Systems Inventory page</link>"
+  },
+  "inventory.registration.inventory-wait": {
+    "defaultMessage": "It can take a couple of minutes for your system to appear."
+  },
+  "inventory.registration.key-available": {
+    "defaultMessage": "{name} is now available for use."
+  },
+  "inventory.registration.key-intro": {
+    "defaultMessage": "You need an <link>activation key</link> to register. An activation key is a pre-shared token that enables authorized users to register and auto-configure systems."
+  },
+  "inventory.registration.loading": {
+    "defaultMessage": "Loading"
+  },
+  "inventory.registration.manage-keys": {
+    "defaultMessage": "You can manage activation keys on the <link>Activation keys page.</link>"
+  },
+  "inventory.registration.monitoring-hosts": {
+    "defaultMessage": "Monitoring Hosts Using {platform}"
+  },
+  "inventory.registration.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.registration.no-access": {
+    "defaultMessage": "You do not have access to view activation keys"
+  },
+  "inventory.registration.no-access-help": {
+    "defaultMessage": "To select an activation key, you must be granted a minimum of activation key permissions from your Organization Administrator."
+  },
+  "inventory.registration.no-keys": {
+    "defaultMessage": "No activation keys yet"
+  },
+  "inventory.registration.not-defined": {
+    "defaultMessage": "Not defined"
+  },
+  "inventory.registration.recommendations": {
+    "defaultMessage": "This allows {platform} to provide recommendations."
+  },
+  "inventory.registration.reg-assistant-description-insights": {
+    "defaultMessage": "The Insights for RHEL registration assistant will guide you through the setup process for the Red Hat Insights client."
+  },
+  "inventory.registration.reg-assistant-description-lightspeed": {
+    "defaultMessage": "The Red Hat Lightspeed registration assistant will guide you through the setup process."
+  },
+  "inventory.registration.register-operating-system": {
+    "defaultMessage": "Register {os}"
+  },
+  "inventory.registration.remote-host-docs": {
+    "defaultMessage": "Remote Host Configuration and Management | Red Hat Product Documentation"
+  },
+  "inventory.registration.remote-host-options": {
+    "defaultMessage": "Read more about Remote host configuration (RHC) options and levels of connectivity:"
+  },
+  "inventory.registration.rhel7": {
+    "defaultMessage": "RHEL 7"
+  },
+  "inventory.registration.rhel7-support-ended": {
+    "defaultMessage": "RHEL 7's maintenance support phase has ended."
+  },
+  "inventory.registration.rhel7-support-link": {
+    "defaultMessage": "Red Hat Enterprise Linux 7 Extended Lifecycle Support Maintenance Policy"
+  },
+  "inventory.registration.rhel8": {
+    "defaultMessage": "RHEL 8"
+  },
+  "inventory.registration.rhel9": {
+    "defaultMessage": "RHEL 9 or later"
+  },
+  "inventory.registration.rhel9-remediations": {
+    "defaultMessage": "To register the system with the default feature level and ensure the system executes the remediations and tasks from {platform}:"
+  },
+  "inventory.registration.role": {
+    "defaultMessage": "Role"
+  },
+  "inventory.registration.select-activation-key": {
+    "defaultMessage": "Select activation key"
+  },
+  "inventory.registration.select-operating-system": {
+    "defaultMessage": "Select operating system"
+  },
+  "inventory.registration.select-operating-system-help": {
+    "defaultMessage": "Select the OS your system is running."
+  },
+  "inventory.registration.show-selected-key": {
+    "defaultMessage": "Show selected activation key"
+  },
+  "inventory.registration.sla": {
+    "defaultMessage": "Service level agreement(SLA)"
+  },
+  "inventory.registration.subscription-manager": {
+    "defaultMessage": "Connect your system to the subscription manager"
+  },
+  "inventory.registration.subscription-manager-full": {
+    "defaultMessage": "Connect your system to the subscription manager."
+  },
+  "inventory.registration.title": {
+    "defaultMessage": "Registration Assistant"
+  },
+  "inventory.registration.usage": {
+    "defaultMessage": "Usage"
+  },
+  "inventory.registration.using-proxy-insights": {
+    "defaultMessage": "Red Hat Insights proxy - learn how to connect to Red Hat Insights using a proxy"
+  },
+  "inventory.registration.using-proxy-lightspeed": {
+    "defaultMessage": "Red Hat Lightspeed proxy - learn how to connect to Red Hat Lightspeed using a proxy"
+  },
+  "inventory.registration.using-satellite-insights": {
+    "defaultMessage": "Red Hat Satellite - learn how to connect systems to Red Hat Insights at scale with Red Hat Satellite"
+  },
+  "inventory.registration.using-satellite-lightspeed": {
+    "defaultMessage": "Red Hat Satellite - learn how to connect systems to Red Hat Lightspeed at scale with Red Hat Satellite"
+  },
+  "inventory.registration.workload": {
+    "defaultMessage": "Workload"
+  },
   "inventory.staleness.description.deletion": {
     "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
   },
