@@ -236,6 +236,123 @@
   "inventory.staleness.popover.title": {
     "defaultMessage": "About system staleness and deletion"
   },
+  "inventory.staleness.settings.action.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.staleness.settings.action.edit": {
+    "defaultMessage": "Edit"
+  },
+  "inventory.staleness.settings.action.reset": {
+    "defaultMessage": "Reset to default setting"
+  },
+  "inventory.staleness.settings.action.save": {
+    "defaultMessage": "Save"
+  },
+  "inventory.staleness.settings.action.update": {
+    "defaultMessage": "Update"
+  },
+  "inventory.staleness.settings.card-help": {
+    "defaultMessage": "Keep or customize your organization's default settings using the options below."
+  },
+  "inventory.staleness.settings.card-title": {
+    "defaultMessage": "Organization level system staleness and deletion"
+  },
+  "inventory.staleness.settings.confirm.body": {
+    "defaultMessage": "Changing the organization level setting for system staleness and deletion may impact your systems. Some systems may be deleted as a result."
+  },
+  "inventory.staleness.settings.confirm.title": {
+    "defaultMessage": "Update organization level setting"
+  },
+  "inventory.staleness.settings.document-title": {
+    "defaultMessage": "Staleness and Deletion - System Configuration"
+  },
+  "inventory.staleness.settings.duration.days": {
+    "defaultMessage": "{count, plural, one {# day} other {# days}}"
+  },
+  "inventory.staleness.settings.duration.max-days": {
+    "defaultMessage": "Maximum: {count, plural, one {# day} other {# days}}"
+  },
+  "inventory.staleness.settings.duration.max-years": {
+    "defaultMessage": "Maximum: {count, plural, one {# year} other {# years}}"
+  },
+  "inventory.staleness.settings.duration.years": {
+    "defaultMessage": "{count, plural, one {# year} other {# years}}"
+  },
+  "inventory.staleness.settings.fields.deletion": {
+    "defaultMessage": "System deletion"
+  },
+  "inventory.staleness.settings.fields.help": {
+    "defaultMessage": "{title} help"
+  },
+  "inventory.staleness.settings.fields.popover": {
+    "defaultMessage": "{title} popover"
+  },
+  "inventory.staleness.settings.fields.stale": {
+    "defaultMessage": "System staleness"
+  },
+  "inventory.staleness.settings.fields.stale-warning": {
+    "defaultMessage": "System stale warning"
+  },
+  "inventory.staleness.settings.loading": {
+    "defaultMessage": "Loading staleness and deletion settings"
+  },
+  "inventory.staleness.settings.loading-permissions": {
+    "defaultMessage": "Loading permissions"
+  },
+  "inventory.staleness.settings.notification.error": {
+    "defaultMessage": "Error saving organization level settings"
+  },
+  "inventory.staleness.settings.notification.saved": {
+    "defaultMessage": "Organization level settings saved"
+  },
+  "inventory.staleness.settings.page-title": {
+    "defaultMessage": "Staleness and Deletion"
+  },
+  "inventory.staleness.settings.permissions.kessel-edit-disabled": {
+    "defaultMessage": "You can view these settings, but editing requires staleness update and inventory host update permissions on the Root workspace."
+  },
+  "inventory.staleness.settings.permissions.learn-more": {
+    "defaultMessage": "Learn more about managing user access"
+  },
+  "inventory.staleness.settings.permissions.no-access-body": {
+    "defaultMessage": "You do not have the necessary Staleness and Deletion viewer role required to view this page."
+  },
+  "inventory.staleness.settings.permissions.no-access-title": {
+    "defaultMessage": "Access permissions needed"
+  },
+  "inventory.staleness.settings.permissions.rbac-edit-disabled": {
+    "defaultMessage": "You do not have the Staleness and deletion admin role and/or Inventory Hosts Administrator role required to perform this action. Contact your org admin for access."
+  },
+  "inventory.staleness.settings.reset-popover.aria-label": {
+    "defaultMessage": "Organization level popover"
+  },
+  "inventory.staleness.settings.reset-popover.help": {
+    "defaultMessage": "Reset to system default"
+  },
+  "inventory.staleness.settings.reset-popover.title": {
+    "defaultMessage": "Default settings"
+  },
+  "inventory.staleness.settings.system-configuration": {
+    "defaultMessage": "System configuration"
+  },
+  "inventory.staleness.settings.validation.deletion-after-stale": {
+    "defaultMessage": "Error: Deletion must be after staleness"
+  },
+  "inventory.staleness.settings.validation.deletion-after-warning": {
+    "defaultMessage": "Error: Deletion must be after stale warning"
+  },
+  "inventory.staleness.settings.validation.stale-before-deletion": {
+    "defaultMessage": "Error: Staleness must be before deletion"
+  },
+  "inventory.staleness.settings.validation.stale-before-warning": {
+    "defaultMessage": "Error: Staleness must be before stale warning"
+  },
+  "inventory.staleness.settings.validation.warning-after-stale": {
+    "defaultMessage": "Error: Stale warning must be after staleness"
+  },
+  "inventory.staleness.settings.validation.warning-before-deletion": {
+    "defaultMessage": "Error: Stale warning must be before deletion"
+  },
   "inventory.staleness.status.fresh": {
     "defaultMessage": "Fresh"
   },

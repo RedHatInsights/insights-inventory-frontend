@@ -2,13 +2,24 @@
  * @jest-environment jsdom
  */
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../i18n/catalog';
 import React from 'react';
 import HostStaleness from './InventoryHostStaleness';
 import { useConditionalRBAC } from '../Utilities/hooks/useConditionalRBAC';
 import { useHostStalenessKesselAccess } from '../Utilities/hooks/useHostStalenessKesselAccess';
 import { GENERAL_HOST_STALENESS_READ_PERMISSION } from '../components/InventoryHostStaleness/constants';
 import { asPermissionList, GENERAL_HOSTS_READ_PERMISSIONS } from '../constants';
+
+const render = (ui) =>
+  rtlRender(ui, {
+    wrapper: ({ children }) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        {children}
+      </IntlProvider>
+    ),
+  });
 
 jest.mock('../Utilities/hooks/useConditionalRBAC', () => ({
   useConditionalRBAC: jest.fn(() => ({ hasAccess: false, isOrgAdmin: false })),

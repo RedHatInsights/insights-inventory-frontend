@@ -127,7 +127,9 @@ describe('useHostStalenessKesselAccess', () => {
           isLoading: false,
           canViewPage: true,
           canEditStaleness: false,
-          editDisabledTooltip: expect.stringContaining('staleness update'),
+          editDisabledTooltip: expect.objectContaining({
+            defaultMessage: expect.stringContaining('staleness update'),
+          }),
         }),
       );
     });
@@ -228,7 +230,9 @@ describe('useHostStalenessKesselAccess', () => {
           mode: 'kessel',
           canViewPage: true,
           canEditStaleness: false,
-          editDisabledTooltip: expect.stringContaining('host update'),
+          editDisabledTooltip: expect.objectContaining({
+            defaultMessage: expect.stringContaining('host update'),
+          }),
         }),
       );
     });

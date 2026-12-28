@@ -1,3 +1,4 @@
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import React from 'react';
 import { useIntl } from 'react-intl';
 import { Button, Flex, Popover, Title } from '@patternfly/react-core';
@@ -76,25 +77,13 @@ export const HostStalenessPopover = () => {
               })}
             </span>
             <span className="pf-v6-u-font-size-sm">
-              {intl.formatMessage({
-                id: 'inventory.staleness.popover.default-stale',
-                defaultMessage:
-                  '- Systems are marked as stale after 1 day since last check-in.',
-              })}
+              {intl.formatMessage(messages.defaultStale)}
             </span>
             <span className="pf-v6-u-font-size-sm">
-              {intl.formatMessage({
-                id: 'inventory.staleness.popover.default-stale-warning',
-                defaultMessage:
-                  '- Systems are marked as stale warning after 7 days since last check-in.',
-              })}
+              {intl.formatMessage(messages.defaultStaleWarning)}
             </span>
             <span className="pf-v6-u-font-size-sm">
-              {intl.formatMessage({
-                id: 'inventory.staleness.popover.default-deletion',
-                defaultMessage:
-                  '- Systems are deleted after 30 days since last check-in.',
-              })}
+              {intl.formatMessage(messages.defaultDeletion)}
             </span>
           </Flex>
           <span>

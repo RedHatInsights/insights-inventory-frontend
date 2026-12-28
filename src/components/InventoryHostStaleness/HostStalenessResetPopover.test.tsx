@@ -1,8 +1,19 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/catalog';
 import React from 'react';
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import HostStalenessResetPopover from './HostStalenessResetPopover';
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(ui, {
+    wrapper: ({ children }: React.PropsWithChildren) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        {children}
+      </IntlProvider>
+    ),
+  });
 
 const user = userEvent.setup();
 

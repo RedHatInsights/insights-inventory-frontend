@@ -1,9 +1,20 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/catalog';
 import React from 'react';
 import { jest, expect } from '@jest/globals';
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import BaseDropdown from './BaseDropdown';
 import userEvent from '@testing-library/user-event';
+
+const render = (ui: React.ReactElement) =>
+  rtlRender(ui, {
+    wrapper: ({ children }: React.PropsWithChildren) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        {children}
+      </IntlProvider>
+    ),
+  });
 
 const user = userEvent.setup();
 

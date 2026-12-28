@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from 'react-intl';
+import { stalenessSettingsMessages } from '../../components/InventoryHostStaleness/settingsMessages';
 import { useEffect, useMemo, useState } from 'react';
 import {
   fetchRootWorkspace,
@@ -29,7 +31,7 @@ export type HostStalenessKesselAccess =
       canViewPage: boolean;
       /** `staleness_staleness_update` + `inventory_host_update` on the Root workspace. */
       canEditStaleness: boolean;
-      editDisabledTooltip?: string;
+      editDisabledTooltip?: MessageDescriptor;
     };
 
 /**
@@ -156,7 +158,7 @@ export const useHostStalenessKesselAccess = (): HostStalenessKesselAccess => {
     const canEditStaleness = stalenessWriteAllowed && hostsWriteAllowed;
     const editDisabledTooltip =
       canViewPage && !canEditStaleness
-        ? 'You can view these settings, but editing requires staleness update and inventory host update permissions on the Root workspace.'
+        ? stalenessSettingsMessages.kesselEditDisabled
         : undefined;
 
     return {
