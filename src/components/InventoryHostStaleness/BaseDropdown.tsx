@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import React, { useState, Ref } from 'react';
 import {
   Button,
@@ -51,6 +53,7 @@ const BaseDropdown = ({
   setIsStalenessValid,
   ouiaId,
 }: BaseDropdownProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState(currentItem);
 
@@ -111,12 +114,14 @@ const BaseDropdown = ({
             </FlexItem>
             <FlexItem>
               <Popover
-                aria-label={`${title} popover`}
+                aria-label={intl.formatMessage(messages.fieldPopover, {
+                  title,
+                })}
                 headerContent={<div>{title}</div>}
                 bodyContent={<div>{modalMessage}</div>}
               >
                 <Button
-                  aria-label={`${title} help`}
+                  aria-label={intl.formatMessage(messages.fieldHelp, { title })}
                   icon={<OutlinedQuestionCircleIcon />}
                   className="pf-v6-u-ml-xs"
                   variant="plain"
@@ -140,7 +145,7 @@ const BaseDropdown = ({
               {items.map((item) => (
                 <SelectOption
                   isDisabled={isDisabled}
-                  key={item.name}
+                  key={item.value}
                   value={item.value}
                   onClick={() => updateFilter(item)}
                 >
@@ -149,7 +154,7 @@ const BaseDropdown = ({
               ))}
             </SelectList>
           </Select>
-          {conditionalDropdownError(staleness, apiKey)}
+          {conditionalDropdownError(staleness, apiKey, intl)}
         </FlexItem>
       </Flex>
     </React.Fragment>

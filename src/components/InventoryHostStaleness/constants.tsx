@@ -1,6 +1,8 @@
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import React from 'react';
+import type { IntlShape } from 'react-intl';
 import { Staleness } from './HostStalenessCard';
-import { STALENESS_DESCRIPTIONS } from '../../Utilities/staleness';
+import { STALENESS_MESSAGES } from '../../Utilities/staleness';
 
 export const GENERAL_HOST_STALENESS_WRITE_PERMISSION =
   'staleness:staleness:write';
@@ -41,8 +43,9 @@ export type HostStalenessApiKey = (typeof hostStalenessApiKeys)[number];
 export const conditionalDropdownError = (
   staleness: Staleness,
   apiKey: HostStalenessApiKey,
+  intl: IntlShape,
 ) => {
-  let formValue = staleness[apiKey];
+  const formValue = staleness[apiKey];
 
   if (apiKey === 'conventional_time_to_stale') {
     //@ts-expect-error FIXME factor out undefined values
@@ -52,7 +55,7 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Staleness must be before stale warning
+          {intl.formatMessage(messages.staleBeforeWarning)}
         </p>
       );
       //@ts-expect-error FIXME factor out undefined values
@@ -62,11 +65,15 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Staleness must be before deletion
+          {intl.formatMessage(messages.staleBeforeDeletion)}
         </p>
       );
     } else {
-      return <p className="pf-v6-u-font-size-sm ">Maximum: 7 days</p>;
+      return (
+        <p className="pf-v6-u-font-size-sm ">
+          {intl.formatMessage(messages.maxDays, { count: 7 })}
+        </p>
+      );
     }
   }
   if (apiKey === 'conventional_time_to_stale_warning') {
@@ -77,7 +84,7 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Stale warning must be before deletion
+          {intl.formatMessage(messages.warningBeforeDeletion)}
         </p>
       );
       //@ts-expect-error FIXME factor out undefined values
@@ -87,13 +94,13 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Stale warning must be after staleness
+          {intl.formatMessage(messages.warningAfterStale)}
         </p>
       );
     } else {
       return (
         <p className="pf-v6-u-font-size-sm " style={{ width: '200px' }}>
-          Maximum: 180 days
+          {intl.formatMessage(messages.maxDays, { count: 180 })}
         </p>
       );
     }
@@ -106,7 +113,7 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Deletion must be after staleness
+          {intl.formatMessage(messages.deletionAfterStale)}
         </p>
       );
       //@ts-expect-error FIXME factor out undefined values
@@ -116,13 +123,13 @@ export const conditionalDropdownError = (
           className="pf-v6-u-font-size-sm pf-v6-u-text-color-status-danger"
           style={{ width: '200px' }}
         >
-          Error: Deletion must be after stale warning
+          {intl.formatMessage(messages.deletionAfterWarning)}
         </p>
       );
     } else {
       return (
         <p className="pf-v6-u-font-size-sm " style={{ width: '200px' }}>
-          Maximum: 2 years
+          {intl.formatMessage(messages.maxYears, { count: 2 })}
         </p>
       );
     }
@@ -131,48 +138,25 @@ export const conditionalDropdownError = (
 
 export const fields = [
   {
-    title: 'System staleness',
+    title: messages.staleTitle,
+    ouiaId: 'SystemStalenessDropdown',
     apiKey: 'conventional_time_to_stale',
-    items: () => {
-      const allDays = [1, 2, 3, 4, 5, 6, 7];
-      return allDays.map((value) => ({
-        name: value === 1 ? '1 day' : `${value} days`,
-        value,
-      }));
-    },
-    modalMessage: STALENESS_DESCRIPTIONS.stale,
+    days: [1, 2, 3, 4, 5, 6, 7],
+    modalMessage: STALENESS_MESSAGES.stale.description,
   },
   {
-    title: 'System stale warning',
+    title: messages.warningTitle,
+    ouiaId: 'SystemStaleWarningDropdown',
     apiKey: 'conventional_time_to_stale_warning',
-    items: () => {
-      const allDays = [2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 150, 180];
-      return allDays.map((value) => ({
-        name: `${value} days`,
-        value,
-      }));
-    },
-    modalMessage: STALENESS_DESCRIPTIONS.stale_warning,
+    days: [2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 150, 180],
+    modalMessage: STALENESS_MESSAGES.staleWarning.description,
   },
   {
-    title: 'System deletion',
+    title: messages.deletionTitle,
+    ouiaId: 'SystemDeletionDropdown',
     apiKey: 'conventional_time_to_delete',
-    items: () => {
-      const allDays = [
-        3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 150, 180, 365, 730,
-      ];
-      return allDays.map((value) => ({
-        name:
-          value < 365
-            ? `${value} days`
-            : value === 365
-              ? `1 year`
-              : `${Math.floor(value / 365)} years`,
-        value,
-      }));
-    },
-    modalMessage:
-      'This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory.',
+    days: [3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 150, 180, 365, 730],
+    modalMessage: STALENESS_MESSAGES.deletion.description,
   },
 ] as const;
 

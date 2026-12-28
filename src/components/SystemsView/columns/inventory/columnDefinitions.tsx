@@ -1,4 +1,5 @@
 import React from 'react';
+import { FormattedMessage } from 'react-intl';
 import { ApiHostViewsGetHostViewsOrderByEnum as ApiOrderByEnum } from '@redhat-cloud-services/host-inventory-client/ApiHostViewsGetHostViews';
 import type {
   HostViewHost,
@@ -53,7 +54,12 @@ const APP_NAME = 'inventory' as const;
 
 export const nameSpec: ColumnSpec<DisplayNameValue> = {
   appName: APP_NAME,
-  title: 'Name',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.name"
+      defaultMessage="Name"
+    />
+  ),
   key: ApiOrderByEnum.DisplayName,
   minWidth: DEFAULT_NAME_COLUMN_MIN_WIDTH,
   isUntoggleable: true,
@@ -63,7 +69,12 @@ export const nameSpec: ColumnSpec<DisplayNameValue> = {
 
 export const workspaceSpec: ColumnSpec<WorkspaceValue | undefined> = {
   appName: APP_NAME,
-  title: 'Workspace',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.workspace"
+      defaultMessage="Workspace"
+    />
+  ),
   key: ApiOrderByEnum.GroupName,
   minWidth: '10rem',
   sortBy: ApiOrderByEnum.GroupName,
@@ -72,7 +83,12 @@ export const workspaceSpec: ColumnSpec<WorkspaceValue | undefined> = {
 
 export const tagsSpec: ColumnSpec<TagsValue> = {
   appName: APP_NAME,
-  title: 'Tags',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.tags"
+      defaultMessage="Tags"
+    />
+  ),
   key: 'tags',
   minWidth: '7rem',
   renderCell: (value) => <Tags value={value} />,
@@ -80,7 +96,9 @@ export const tagsSpec: ColumnSpec<TagsValue> = {
 
 export const osSpec: ColumnSpec<OperatingSystemValue | undefined> = {
   appName: APP_NAME,
-  title: 'OS',
+  title: (
+    <FormattedMessage id="inventory.systems.columns.os" defaultMessage="OS" />
+  ),
   key: ApiOrderByEnum.OperatingSystem,
   minWidth: '11rem',
   sortBy: ApiOrderByEnum.OperatingSystem,
@@ -98,7 +116,12 @@ export const lastSeenSpec: ColumnSpec<LastSeenValue> = {
 
 export const statusSpec: ColumnSpec<StatusTimestamps> = {
   appName: APP_NAME,
-  title: 'Status',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.status"
+      defaultMessage="Status"
+    />
+  ),
   key: 'status',
   minWidth: '9rem',
   sortBy: 'status',
@@ -107,7 +130,12 @@ export const statusSpec: ColumnSpec<StatusTimestamps> = {
 
 export const infrastructureSpec: ColumnSpec<string | undefined> = {
   appName: APP_NAME,
-  title: 'Infrastructure',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.infrastructure"
+      defaultMessage="Infrastructure"
+    />
+  ),
   key: 'infrastructure',
   minWidth: '9rem',
   renderCell: (value) => <Infrastructure value={value} />,
@@ -115,7 +143,12 @@ export const infrastructureSpec: ColumnSpec<string | undefined> = {
 
 export const vendorSpec: ColumnSpec<string | undefined> = {
   appName: APP_NAME,
-  title: 'Vendor',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.vendor"
+      defaultMessage="Vendor"
+    />
+  ),
   key: 'vendor',
   minWidth: '9rem',
   renderCell: (value) => <Vendor value={value} />,
@@ -123,7 +156,12 @@ export const vendorSpec: ColumnSpec<string | undefined> = {
 
 export const workloadSpec: ColumnSpec<SystemProfileWorkloads | undefined> = {
   appName: APP_NAME,
-  title: 'Workload',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.workload"
+      defaultMessage="Workload"
+    />
+  ),
   key: 'workload',
   minWidth: '9rem',
   renderCell: (value) => <Workload value={value} />,
@@ -131,7 +169,12 @@ export const workloadSpec: ColumnSpec<SystemProfileWorkloads | undefined> = {
 
 export const createdSpec: ColumnSpec<CreatedValue> = {
   appName: APP_NAME,
-  title: 'Created',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.created"
+      defaultMessage="Created"
+    />
+  ),
   key: 'created',
   minWidth: '9rem',
   renderCell: (value) => <Created value={value} />,
@@ -141,7 +184,12 @@ export const dataCollectorSpec: ColumnSpec<
   Record<string, PerReporterStaleness> | undefined
 > = {
   appName: APP_NAME,
-  title: 'Data collector',
+  title: (
+    <FormattedMessage
+      id="inventory.systems.columns.data-collector"
+      defaultMessage="Data collector"
+    />
+  ),
   key: 'per_reporter_staleness',
   minWidth: '9rem',
   renderCell: (value) => <DataCollector value={value} />,

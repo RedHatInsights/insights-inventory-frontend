@@ -8,9 +8,12 @@ import { DEFAULT_DELETE_ERROR_MESSAGE } from '../../../constants';
  *  @param errorOrResponse - The thrown error, API response object, or array of responses
  *  @returns               User-facing error message string, or default message if none found
  */
-export function getDeleteErrorDescription(errorOrResponse: unknown): string {
+export function getDeleteErrorDescription(
+  errorOrResponse: unknown,
+  fallbackMessage = DEFAULT_DELETE_ERROR_MESSAGE,
+): string {
   if (errorOrResponse == null) {
-    return DEFAULT_DELETE_ERROR_MESSAGE;
+    return fallbackMessage;
   }
 
   const err = Array.isArray(errorOrResponse)
@@ -24,7 +27,7 @@ export function getDeleteErrorDescription(errorOrResponse: unknown): string {
     (err as { detail?: unknown })?.detail;
 
   if (detail == null) {
-    return DEFAULT_DELETE_ERROR_MESSAGE;
+    return fallbackMessage;
   }
 
   if (typeof detail === 'string') {
@@ -35,7 +38,7 @@ export function getDeleteErrorDescription(errorOrResponse: unknown): string {
     try {
       return JSON.stringify(detail);
     } catch {
-      return DEFAULT_DELETE_ERROR_MESSAGE;
+      return fallbackMessage;
     }
   }
 

@@ -1,8 +1,9 @@
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import { Button, Flex, FlexItem } from '@patternfly/react-core';
 import React from 'react';
+import { useIntl } from 'react-intl';
 import BaseDropdown from './BaseDropdown';
 import { fields } from './constants';
-import capitalize from 'lodash/capitalize';
 import type { Staleness } from './HostStalenessCard';
 import { HostStalenessResetPopover } from './HostStalenessResetPopover';
 
@@ -25,6 +26,7 @@ const HostStalenessSettings = ({
   isStalenessDefault,
   defaultStaleness,
 }: StalenessSettingsProps) => {
+  const intl = useIntl();
   const resetToDefault = () => {
     setStaleness({ ...staleness, ...defaultStaleness });
   };
@@ -33,17 +35,23 @@ const HostStalenessSettings = ({
     <React.Fragment>
       <Flex spaceItems={{ default: 'spaceItems2xl' }} className="pf-v6-u-mb-xl">
         {fields.map((field) => (
-          <FlexItem key={field.title}>
+          <FlexItem key={field.apiKey}>
             <BaseDropdown
-              ouiaId={`${field.title.split(' ').map(capitalize).join('')}Dropdown`}
-              items={field.items()}
+              ouiaId={field.ouiaId}
+              items={field.days.map((value) => ({
+                name: intl.formatMessage(
+                  value < 365 ? messages.days : messages.years,
+                  { count: value < 365 ? value : Math.floor(value / 365) },
+                ),
+                value,
+              }))}
               apiKey={field.apiKey}
               currentItem={staleness[field.apiKey]}
               isDisabled={!isEditing}
-              title={field.title}
+              title={intl.formatMessage(field.title)}
               staleness={staleness}
               setStaleness={setStaleness}
-              modalMessage={field.modalMessage}
+              modalMessage={intl.formatMessage(field.modalMessage)}
               isStalenessValid={isStalenessValid}
               setIsStalenessValid={setIsStalenessValid}
             />
@@ -60,7 +68,7 @@ const HostStalenessSettings = ({
                 ouiaId="reset-to-default"
                 isDisabled={isStalenessDefault}
               >
-                Reset to default setting
+                {intl.formatMessage(messages.reset)}
               </Button>
               <HostStalenessResetPopover />
             </FlexItem>

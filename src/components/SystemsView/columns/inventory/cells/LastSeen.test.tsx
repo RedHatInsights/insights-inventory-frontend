@@ -4,6 +4,11 @@ import React from 'react';
 import LastSeen, { type LastSeenValue } from './LastSeen';
 import { TestWrapper } from '../../../../../Utilities/TestingUtilities';
 import { NOT_AVAILABLE } from '../../CellValue';
+import userEvent from '@testing-library/user-event';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../../../../i18n/I18nProvider';
 
 const LONG_AGO_LAST_SEEN = '2020-01-01T00:00:00.000Z';
 
@@ -24,6 +29,23 @@ const lastSeenValue: LastSeenValue = {
 };
 
 describe('LastSeen cell', () => {
+  it('keeps the relative value and decorates the tooltip label in i18n QA mode', async () => {
+    const user = userEvent.setup();
+    render(
+      <TestWrapper messages={decorateEnglishMessages(englishMessages)}>
+        <LastSeen value={lastSeenValue} />
+      </TestWrapper>,
+    );
+
+    const relativeValue = screen.getAllByText(/\d+ years ago/)[0];
+    await user.hover(relativeValue);
+
+    expect(relativeValue).toBeInTheDocument();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      '@@@ Last seen: @@@',
+    );
+  });
+
   it('should render a relative last seen label for lastSeen', () => {
     renderLastSeen(lastSeenValue);
 

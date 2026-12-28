@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Button,
@@ -43,13 +45,11 @@ export type Staleness = {
   id?: string;
 } & Partial<Record<HostStalenessApiKey, number>>;
 
-const DEFAULT_EDIT_DISABLED_TOOLTIP =
-  'You do not have the Staleness and deletion admin role and/or Inventory Hosts Administrator role required to perform this action. Contact your org admin for access.';
-
 const HostStalenessCard = ({
   canModifyHostStaleness,
   editDisabledTooltip,
 }: HostStalenessCardProps) => {
+  const intl = useIntl();
   const [lastSavedStaleness, setLastSavedStaleness] = useState<Staleness>({});
   const [staleness, setStaleness] = useState<Staleness>({});
   const [isEditing, setIsEditing] = useState(false);
@@ -91,8 +91,8 @@ const HostStalenessCard = ({
         .then(() => {
           addNotification({
             variant: 'success',
-            title: 'Organization level settings saved',
-            description: `Organization level settings saved`,
+            title: intl.formatMessage(messages.saved),
+            description: intl.formatMessage(messages.saved),
             dismissable: true,
           });
           void fetchApiStalenessData();
@@ -102,8 +102,8 @@ const HostStalenessCard = ({
         .catch(() => {
           addNotification({
             variant: 'danger',
-            title: 'Error saving organization level settings',
-            description: `Error saving organization level settings`,
+            title: intl.formatMessage(messages.saveError),
+            description: intl.formatMessage(messages.saveError),
             dismissable: true,
           });
         });
@@ -112,8 +112,8 @@ const HostStalenessCard = ({
         .then(() => {
           addNotification({
             variant: 'success',
-            title: 'Organization level settings saved',
-            description: `Organization level settings saved`,
+            title: intl.formatMessage(messages.saved),
+            description: intl.formatMessage(messages.saved),
             dismissable: true,
           });
           void fetchApiStalenessData();
@@ -123,8 +123,8 @@ const HostStalenessCard = ({
         .catch(() => {
           addNotification({
             variant: 'danger',
-            title: 'Error saving organization level settings',
-            description: `Error saving organization level settings`,
+            title: intl.formatMessage(messages.saveError),
+            description: intl.formatMessage(messages.saveError),
             dismissable: true,
           });
         });
@@ -133,7 +133,7 @@ const HostStalenessCard = ({
         .then(() => {
           addNotification({
             variant: 'success',
-            title: 'Organization level settings saved',
+            title: intl.formatMessage(messages.saved),
             dismissable: true,
           });
           void fetchApiStalenessData();
@@ -143,7 +143,7 @@ const HostStalenessCard = ({
         .catch(() => {
           addNotification({
             variant: 'danger',
-            title: 'Error saving organization level settings',
+            title: intl.formatMessage(messages.saveError),
             dismissable: true,
           });
         });
@@ -198,18 +198,16 @@ const HostStalenessCard = ({
         <Card id={'HostStalenessCard'}>
           <CardHeader>
             <Title headingLevel="h4" size="xl" id="HostTitle">
-              Organization level system staleness and deletion
+              {intl.formatMessage(messages.cardTitle)}
               <HostStalenessPopover />
             </Title>
           </CardHeader>
           <CardBody>
-            <p>
-              {
-                "Keep or customize your organization's default settings using the options below."
-              }
-            </p>
+            <p>{intl.formatMessage(messages.cardHelp)}</p>
             <Flex className="pf-v6-u-mt-md">
-              <Title headingLevel="h6">System configuration</Title>
+              <Title headingLevel="h6">
+                {intl.formatMessage(messages.systemConfiguration)}
+              </Title>
               {canModifyHostStaleness ? (
                 <Button
                   variant="link"
@@ -218,15 +216,18 @@ const HostStalenessCard = ({
                   ouiaId="edit-staleness-setting"
                   style={isEditing ? { visibility: 'hidden' } : {}}
                 >
-                  Edit
+                  {intl.formatMessage(messages.edit)}
                 </Button>
               ) : (
                 <Tooltip
-                  content={editDisabledTooltip ?? DEFAULT_EDIT_DISABLED_TOOLTIP}
+                  content={
+                    editDisabledTooltip ??
+                    intl.formatMessage(messages.rbacEditDisabled)
+                  }
                 >
                   <div>
                     <Button variant="link" isDisabled={true}>
-                      Edit
+                      {intl.formatMessage(messages.edit)}
                     </Button>
                   </div>
                 </Tooltip>
@@ -249,7 +250,7 @@ const HostStalenessCard = ({
                   onClick={onModalToggle}
                   isDisabled={!isStalenessModified || !isStalenessValid}
                 >
-                  Save
+                  {intl.formatMessage(messages.save)}
                 </Button>
                 <Button
                   className="pf-v6-u-mt-md"
@@ -257,7 +258,7 @@ const HostStalenessCard = ({
                   variant="link"
                   onClick={onCancel}
                 >
-                  Cancel
+                  {intl.formatMessage(messages.cancel)}
                 </Button>
                 <Modal
                   variant="small"
@@ -266,20 +267,18 @@ const HostStalenessCard = ({
                   ouiaId="BasicModal"
                 >
                   <ModalHeader
-                    title="Update organization level setting"
+                    title={intl.formatMessage(messages.confirmTitle)}
                     titleIconVariant="warning"
                   />
                   <ModalBody>
-                    Changing the organization level setting for system staleness
-                    and deletion may impact your systems. Some systems may be
-                    deleted as a result.
+                    {intl.formatMessage(messages.confirmBody)}
                   </ModalBody>
                   <ModalFooter>
                     <Button key="confirm" variant="primary" onClick={onSave}>
-                      Update
+                      {intl.formatMessage(messages.update)}
                     </Button>
                     <Button key="cancel" variant="link" onClick={onModalToggle}>
-                      Cancel
+                      {intl.formatMessage(messages.cancel)}
                     </Button>
                   </ModalFooter>
                 </Modal>
@@ -288,7 +287,7 @@ const HostStalenessCard = ({
           </CardBody>
         </Card>
       ) : (
-        <Spinner />
+        <Spinner aria-label={intl.formatMessage(messages.loadingSettings)} />
       )}
     </React.Fragment>
   );

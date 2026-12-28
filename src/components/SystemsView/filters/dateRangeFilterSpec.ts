@@ -1,6 +1,6 @@
 import type { DateRangeOption } from '../constants';
 import type { ConsumerAppName } from '../types';
-import type { DateRangeFilterSpec } from './types';
+import type { DateRangeFilterSpec, FilterMessages } from './types';
 
 export interface DateRangeFilterSpecOptions<TKey extends string> {
   filterId: string;
@@ -8,6 +8,7 @@ export interface DateRangeFilterSpecOptions<TKey extends string> {
   placeholder: string;
   ouiaId: string;
   appName?: ConsumerAppName;
+  messages?: FilterMessages;
   options: DateRangeOption<TKey>[];
 }
 
@@ -30,6 +31,7 @@ export const dateRangeFilterSpec = <TKey extends string>({
   placeholder,
   ouiaId,
   appName,
+  messages,
   options,
 }: DateRangeFilterSpecOptions<TKey>): DateRangeFilterSpec<TKey> => ({
   type: 'date-range',
@@ -39,6 +41,7 @@ export const dateRangeFilterSpec = <TKey extends string>({
   defaultValue: '',
   placeholder,
   ouiaId,
+  messages,
   options,
   getValue: (filters, ctx) => ({
     key: typeof filters[filterId] === 'string' ? filters[filterId] : '',

@@ -1,12 +1,19 @@
+import { useIntl } from 'react-intl';
+import { stalenessSettingsMessages as messages } from './settingsMessages';
 import React from 'react';
 import { Button, Flex, Popover, Title } from '@patternfly/react-core';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
 
 export const HostStalenessResetPopover = () => {
+  const intl = useIntl();
   return (
     <Popover
-      aria-label="Organization level popover"
-      headerContent={<Title headingLevel="h4">Default settings</Title>}
+      aria-label={intl.formatMessage(messages.resetPopoverLabel)}
+      headerContent={
+        <Title headingLevel="h4">
+          {intl.formatMessage(messages.resetPopoverTitle)}
+        </Title>
+      }
       hasAutoWidth
       position="left"
       bodyContent={
@@ -15,14 +22,13 @@ export const HostStalenessResetPopover = () => {
           spaceItems={{ default: 'spaceItemsNone' }}
         >
           <span className="pf-v6-u-font-size-sm">
-            - Systems are marked as stale after 1 day since last check-in.
+            {intl.formatMessage(messages.defaultStale)}
           </span>
           <span className="pf-v6-u-font-size-sm">
-            - Systems are marked as stale warning after 7 days since last
-            check-in.
+            {intl.formatMessage(messages.defaultStaleWarning)}
           </span>
           <span className="pf-v6-u-font-size-sm">
-            - Systems are deleted after 30 days since last check-in.
+            {intl.formatMessage(messages.defaultDeletion)}
           </span>
         </Flex>
       }
@@ -31,7 +37,7 @@ export const HostStalenessResetPopover = () => {
         icon={<OutlinedQuestionCircleIcon />}
         className="pf-v6-u-ml-sm"
         variant="plain"
-        aria-label="Reset to system default"
+        aria-label={intl.formatMessage(messages.resetPopoverHelp)}
         style={{ padding: 0 }}
       />
     </Popover>

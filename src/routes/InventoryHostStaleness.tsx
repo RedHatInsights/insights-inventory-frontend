@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { stalenessSettingsMessages as messages } from '../components/InventoryHostStaleness/settingsMessages';
 import React, { useEffect } from 'react';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import {
@@ -19,6 +21,7 @@ const REQUIRED_READ_PERMISSIONS = [
 ];
 
 const HostStaleness = () => {
+  const intl = useIntl();
   const chrome = useChrome();
   const { hasAccess: hasStalenessAndHostsReadRbac } = useConditionalRBAC(
     REQUIRED_READ_PERMISSIONS,
@@ -27,11 +30,9 @@ const HostStaleness = () => {
   const kesselAccess = useHostStalenessKesselAccess();
 
   useEffect(() => {
-    chrome?.updateDocumentTitle?.(
-      'Staleness and Deletion - System Configuration',
-    );
+    chrome?.updateDocumentTitle?.(intl.formatMessage(messages.documentTitle));
     chrome.hideGlobalFilter(true);
-  }, [chrome]);
+  }, [chrome, intl]);
 
   const canViewStalenessPage =
     kesselAccess.mode === 'kessel'
@@ -42,20 +43,22 @@ const HostStaleness = () => {
     kesselAccess.mode === 'kessel' ? kesselAccess.canEditStaleness : undefined;
 
   const editDisabledTooltip =
-    kesselAccess.mode === 'kessel'
-      ? kesselAccess.editDisabledTooltip
+    kesselAccess.mode === 'kessel' && kesselAccess.editDisabledTooltip
+      ? intl.formatMessage(kesselAccess.editDisabledTooltip)
       : undefined;
 
   return (
     <PageSection>
       <PageHeader>
-        <PageHeaderTitle title={'Staleness and Deletion'} />
+        <PageHeaderTitle title={intl.formatMessage(messages.pageTitle)} />
         <OutageAlert />
       </PageHeader>
       <PageSection hasBodyWrapper={false} variant="default">
         {kesselAccess.mode === 'kessel' && kesselAccess.isLoading ? (
           <Bullseye>
-            <Spinner aria-label="Loading permissions" />
+            <Spinner
+              aria-label={intl.formatMessage(messages.loadingPermissions)}
+            />
           </Bullseye>
         ) : canViewStalenessPage ? (
           <InventoryHostStaleness
