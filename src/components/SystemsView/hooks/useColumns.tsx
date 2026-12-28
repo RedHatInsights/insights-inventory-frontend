@@ -7,6 +7,8 @@ import {
 } from '../utils/columnMinWidths';
 import { STICKY_ACTIONS_HEADER_PROPS } from '../utils/stickyActionsColumn';
 import { getStickyNameHeaderProps } from '../utils/stickyNameColumn';
+import { moveColumnsFirst } from '../../ListManager/moveColumnsFirst';
+import { NAME_COLUMN_MIN_WIDTH_PX } from './useNameColumnWidth';
 import { type Column } from '../columns/types';
 import CellValue from '../columns/CellValue';
 
@@ -17,6 +19,20 @@ export const INITIAL_SORT: {
   sortBy: 'last_check_in',
   direction: 'desc',
 };
+
+/**
+ * Column keys locked to the leading positions of the Systems table.
+ *
+ * The Name column is first by design: its header/body cells are sticky at a
+ * fixed left offset, and the user-resizable width feature (RHINENG-34467)
+ * stores PatternFly's measured width on that header slot — a column reordered
+ * into its position would inherit that stale width, and the Name column moved
+ * elsewhere would break the sticky layout. Pinning is therefore enforced at
+ * two levels: every column order (including anything a consumer restores
+ * from persistence) is normalized here, and the manage-columns modal re-pins
+ * drag drops via `ListManager`'s `pinnedColumnKeys`.
+ */
+export const SYSTEMS_VIEW_PINNED_COLUMN_KEYS = ['display_name'] as const;
 
 const FALLBACK_SORT: {
   sortBy: Column['sortBy'];
@@ -34,6 +50,8 @@ interface UseColumnParams<TItem> {
   isInventoryViewsEnabled: boolean;
   deniedServices: string[];
   hasRowActions: boolean;
+  nameColumnWidth: number | undefined;
+  onNameColumnResize: (width: number) => void;
 }
 
 export const useColumns = <TItem,>({
@@ -44,6 +62,8 @@ export const useColumns = <TItem,>({
   isInventoryViewsEnabled,
   deniedServices,
   hasRowActions,
+  nameColumnWidth,
+  onNameColumnResize,
 }: UseColumnParams<TItem>) => {
   const [rawColumns, setColumns] =
     useState<readonly Column<TItem>[]>(defaultColumns);
@@ -65,7 +85,12 @@ export const useColumns = <TItem,>({
   );
 
   const columns: readonly Column<TItem>[] = useMemo(
-    () => annotatePermissions(rawColumns),
+    // Always evaluate through moveColumnsFirst so the pinned columns keep
+    // their leading positions no matter what order the state was set in.
+    () =>
+      annotatePermissions(
+        moveColumnsFirst(rawColumns, SYSTEMS_VIEW_PINNED_COLUMN_KEYS),
+      ),
     [rawColumns, annotatePermissions],
   );
 
@@ -119,6 +144,25 @@ export const useColumns = <TItem,>({
                 },
               }),
           },
+          ...(col.key === 'display_name' &&
+            isInventoryViewsEnabled && {
+              resizableProps: {
+                isResizable: true,
+                width: nameColumnWidth,
+                minWidth: NAME_COLUMN_MIN_WIDTH_PX,
+                resizeButtonAriaLabel: 'Resize name column',
+                onResize: (
+                  _event:
+                    | React.MouseEvent
+                    | React.KeyboardEvent
+                    | MouseEvent
+                    | KeyboardEvent
+                    | TouchEvent,
+                  _id: string | number | undefined,
+                  width: number,
+                ) => onNameColumnResize(width),
+              },
+            }),
         };
       });
 
@@ -143,6 +187,8 @@ export const useColumns = <TItem,>({
     onSort,
     isInventoryViewsEnabled,
     hasRowActions,
+    nameColumnWidth,
+    onNameColumnResize,
   ]);
 
   useEffect(() => {

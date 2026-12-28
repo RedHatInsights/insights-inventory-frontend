@@ -32,11 +32,14 @@ export const getStickyNameHeaderProps = (
 
 /**
  * Forwarded through DataView body cell `{ props }` → composable `Td`.
- *  @param minWidth - CSS min-width for the sticky Name column (from column `minWidth`).
- *  @returns        Sticky body cell props for the Name column.
+ *  @param minWidth     - CSS min-width for the sticky Name column (from column `minWidth`).
+ *  @param resizedWidth - User-resized width in px (from `useNameColumnWidth`) or
+ *                      `undefined` while the column has never been resized.
+ *  @returns            Sticky body cell props for the Name column; wraps once resized.
  */
 export const getStickyNameBodyProps = (
   minWidth: string,
+  resizedWidth?: number,
 ): Pick<
   TdProps,
   | 'isStickyColumn'
@@ -44,7 +47,13 @@ export const getStickyNameBodyProps = (
   | 'stickyMinWidth'
   | 'stickyLeftOffset'
   | 'modifier'
+  | 'style'
 > => ({
   ...getStickyNameShared(minWidth),
-  modifier: 'nowrap',
+  ...(resizedWidth === undefined
+    ? { modifier: 'nowrap' as const }
+    : {
+        modifier: 'breakWord' as const,
+        style: { width: resizedWidth },
+      }),
 });

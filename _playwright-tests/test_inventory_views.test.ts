@@ -236,9 +236,17 @@ test.describe('Inventory Views application columns', () => {
 
       // Locators for sticky columns - declared once and reused throughout the test
       const checkboxHeader = page.locator('th').first();
+      // The Name header now also contains the user-resize handle and its
+      // screen-reader announcements (RHINENG-34467), so its text is no longer
+      // exactly "Name". Anchor on the resize handle's stable aria-label, with
+      // the exact-text match as a fallback for whenever the resize feature is
+      // not rendered (same .or() pattern as the sort-by-name test).
       const nameHeader = page
         .locator('th')
-        .filter({ hasText: new RegExp('^Name$') });
+        .filter({
+          has: page.getByRole('button', { name: 'Resize name column' }),
+        })
+        .or(page.locator('th').filter({ hasText: new RegExp('^Name$') }));
       const actionsHeader = page
         .locator('th')
         .filter({ hasText: /Actions/ })

@@ -2,6 +2,7 @@ import React, { useCallback, useContext, useMemo, useState } from 'react';
 import { ColumnManagementModal } from '../ColumnManagementModal';
 import useTagKeyColumnsFeatureFlag from '../../Utilities/useTagKeyColumnsFeatureFlag';
 import { AddTagColumn } from './AddTagColumn';
+import { SYSTEMS_VIEW_PINNED_COLUMN_KEYS } from './hooks/useColumns';
 import type { Column } from './columns/types';
 
 interface SystemsViewColumnManagementContextValue {
@@ -58,8 +59,9 @@ export const ColumnManagementModalProvider = <TItem,>({
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           enableDragDrop={true}
+          pinnedColumnKeys={[...SYSTEMS_VIEW_PINNED_COLUMN_KEYS]}
           title="Manage columns"
-          description="Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
+          description="Select which columns you would like to see in your Systems table using the checkboxes and re-order them using the drag and drop. The Name column is fixed in the first position and cannot be dragged."
           listFooter={
             isTagKeyColumnsEnabled
               ? ({ columns: draftColumns, addColumn }) => (

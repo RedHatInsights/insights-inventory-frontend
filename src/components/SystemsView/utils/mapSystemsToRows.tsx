@@ -24,6 +24,7 @@ interface MapSystemsToRowsParams<TItem extends SystemsViewItem> {
    * When true (inventory views feature): sticky Name/actions cells and column min-widths.
    */
   isInventoryViewsEnabled: boolean;
+  nameColumnWidth?: number;
   rowActions: readonly RowAction<TItem>[];
   actionHelpers: ActionHelpers;
 }
@@ -32,6 +33,7 @@ export const mapSystemsToRows = <TItem extends SystemsViewItem>({
   data,
   columns,
   isInventoryViewsEnabled,
+  nameColumnWidth,
   rowActions,
   actionHelpers,
 }: MapSystemsToRowsParams<TItem>): SystemsViewTableRow<TItem>[] => {
@@ -46,7 +48,10 @@ export const mapSystemsToRows = <TItem extends SystemsViewItem>({
           if (isInventoryViewsEnabled) {
             return {
               cell,
-              props: getStickyNameBodyProps(getNameColumnMinWidth(col)),
+              props: getStickyNameBodyProps(
+                getNameColumnMinWidth(col),
+                nameColumnWidth,
+              ),
             };
           }
           return cell;
