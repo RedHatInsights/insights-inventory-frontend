@@ -5,6 +5,8 @@ import SystemsViewToggle from './SystemsViewToggle';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { View } from '../../routes/SystemsPage';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 
 const setView = jest.fn();
 
@@ -18,7 +20,11 @@ const getImagesButton = () =>
   screen.getByRole('button', { name: 'View by images' });
 
 const renderToggle = (view: View) => {
-  render(<SystemsViewToggle view={view} setView={setView} />);
+  render(
+    <IntlProvider locale="en" messages={englishMessages}>
+      <SystemsViewToggle view={view} setView={setView} />
+    </IntlProvider>,
+  );
 };
 
 describe('SystemsViewToggle', () => {

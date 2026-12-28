@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../messages';
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Icon, Content, ContentVariants } from '@patternfly/react-core';
@@ -8,21 +10,20 @@ import ViewInventoryStep from './ViewInventoryStep';
 import { useLightspeedFeatureFlag } from '../../Utilities/Hooks';
 
 const CentosLinuxRegContent = ({ orgId, selectedKey, setStep }) => {
+  const intl = useIntl();
   const platformName = useLightspeedFeatureFlag();
 
   return (
     <Content>
       <Content component={ContentVariants.p}>
-        {constants[`centosRegister${platformName}`]}{' '}
+        {intl.formatMessage(messages[`centosRegister${platformName}`])}{' '}
         <Content
           component={ContentVariants.a}
           href={constants.convertLinuxToRHEL}
           rel="noopener noreferrer"
           target="_blank"
         >
-          {platformName === 'Lightspeed'
-            ? 'Converting using Red Hat Lightspeed'
-            : 'Converting using Insights'}
+          {intl.formatMessage(messages[`converting${platformName}`])}
           <Icon className="pf-v6-u-ml-xs">
             <ExternalLinkAltIcon color="var(--pf-t--global--text--color--link--default)" />
           </Icon>
@@ -30,30 +31,33 @@ const CentosLinuxRegContent = ({ orgId, selectedKey, setStep }) => {
       </Content>
       <Content component="ul" isPlainList>
         <Content component="li">
-          <span>{constants.contentRunCommands}</span>
+          <span>{intl.formatMessage(messages.contentRunCommands)}</span>
         </Content>
       </Content>
       <Content component={ContentVariants.ol}>
         <Content component="li">
-          Install{' '}
-          <Content
-            component={ContentVariants.a}
-            href={constants.remoteHostConfigLink}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Remote host configuration
-            <Icon className="pf-v6-u-ml-xs">
-              <ExternalLinkAltIcon color="var(--pf-t--global--text--color--link--default)" />
-            </Icon>
-          </Content>
+          {intl.formatMessage(messages.installRemoteHost, {
+            link: (chunks) => (
+              <Content
+                component={ContentVariants.a}
+                href={constants.remoteHostConfigLink}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {chunks}
+                <Icon className="pf-v6-u-ml-xs">
+                  <ExternalLinkAltIcon color="var(--pf-t--global--text--color--link--default)" />
+                </Icon>
+              </Content>
+            ),
+          })}
           <RegAssistCodeBlock
             code={constants.centosInstallRHC}
             setStep={setStep}
           />
         </Content>
         <Content component="li">
-          {constants[`connectTo${platformName}`]}.
+          {intl.formatMessage(messages[`connectTo${platformName}`])}
           <RegAssistCodeBlock
             code={constants.rhcConnect(selectedKey, orgId)}
             setStep={setStep}

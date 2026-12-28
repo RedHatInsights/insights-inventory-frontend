@@ -8,6 +8,7 @@ import App from './App';
 import Fallback from './components/SpinnerFallback';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import I18nProvider from './i18n/I18nProvider';
 
 const queryClient = new QueryClient();
 
@@ -21,21 +22,25 @@ const InventoryApp = ({ logger }) => {
     };
   }, [logger]);
 
-  return registry ? (
-    <RegistryContext.Provider
-      value={{
-        getRegistry: () => registry,
-      }}
-    >
-      <Provider store={registry.getStore()}>
-        <QueryClientProvider client={queryClient}>
-          <App />
-          <ReactQueryDevtools initialIsOpen={false} />
-        </QueryClientProvider>
-      </Provider>
-    </RegistryContext.Provider>
-  ) : (
-    <Fallback />
+  return (
+    <I18nProvider>
+      {registry ? (
+        <RegistryContext.Provider
+          value={{
+            getRegistry: () => registry,
+          }}
+        >
+          <Provider store={registry.getStore()}>
+            <QueryClientProvider client={queryClient}>
+              <App />
+              <ReactQueryDevtools initialIsOpen={false} />
+            </QueryClientProvider>
+          </Provider>
+        </RegistryContext.Provider>
+      ) : (
+        <Fallback />
+      )}
+    </I18nProvider>
   );
 };
 

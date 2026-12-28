@@ -1,3 +1,5 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
@@ -32,7 +34,11 @@ describe('Register route component', () => {
   it('updates document title to "Registration Assistant - Inventory" on mount', () => {
     useLightspeedFeatureFlag.mockReturnValue('Insights');
 
-    render(<Register />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Register />
+      </IntlProvider>,
+    );
 
     expect(mockUpdateDocumentTitle).toHaveBeenCalledTimes(1);
     expect(mockUpdateDocumentTitle).toHaveBeenCalledWith(
@@ -43,7 +49,11 @@ describe('Register route component', () => {
   it('renders page header title as "Registration Assistant"', () => {
     useLightspeedFeatureFlag.mockReturnValue('Insights');
 
-    render(<Register />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Register />
+      </IntlProvider>,
+    );
 
     expect(
       screen.getByRole('heading', { name: 'Registration Assistant' }),
@@ -53,7 +63,11 @@ describe('Register route component', () => {
   it('renders Insights copy and stepper when Lightspeed feature flag is inactive', () => {
     useLightspeedFeatureFlag.mockReturnValue('Insights');
 
-    render(<Register />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Register />
+      </IntlProvider>,
+    );
 
     expect(
       screen.getByText(
@@ -66,7 +80,11 @@ describe('Register route component', () => {
   it('renders Lightspeed copy and stepper when Lightspeed feature flag is active', () => {
     useLightspeedFeatureFlag.mockReturnValue('Lightspeed');
 
-    render(<Register />);
+    render(
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Register />
+      </IntlProvider>,
+    );
 
     expect(
       screen.getByText(

@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../../messages';
 import React from 'react';
 import {
   Bullseye,
@@ -18,6 +20,7 @@ const SuccessPage = ({
   onClose,
   setKeyName,
 }) => {
+  const intl = useIntl();
   const handleOnClose = async () => {
     await handleFetchKeys();
     setKeyName(name);
@@ -25,21 +28,23 @@ const SuccessPage = ({
   };
 
   const content = isLoading ? (
-    <Spinner />
+    <Spinner aria-label={intl.formatMessage(messages.loading)} />
   ) : (
     <EmptyState
       headingLevel="h4"
       icon={CheckCircleIcon}
-      titleText="Activation key created"
+      titleText={intl.formatMessage(messages.created)}
     >
       <EmptyStateBody>
-        <b>{name}</b> is now available for use. Close to continue with
-        registration assistant.
+        {intl.formatMessage(messages.createdBody, {
+          name,
+          strong: (chunks) => <b>{chunks}</b>,
+        })}
       </EmptyStateBody>
       <EmptyStateFooter>
         <EmptyStateActions>
           <Button variant="link" onClick={() => handleOnClose()}>
-            Close
+            {intl.formatMessage(messages.close)}
           </Button>
         </EmptyStateActions>
       </EmptyStateFooter>

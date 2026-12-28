@@ -1,5 +1,6 @@
 import { Button, Flex, FlexItem } from '@patternfly/react-core';
 import React from 'react';
+import { useIntl } from 'react-intl';
 import BaseDropdown from './BaseDropdown';
 import { fields } from './constants';
 import capitalize from 'lodash/capitalize';
@@ -25,6 +26,7 @@ const HostStalenessSettings = ({
   isStalenessDefault,
   defaultStaleness,
 }: StalenessSettingsProps) => {
+  const intl = useIntl();
   const resetToDefault = () => {
     setStaleness({ ...staleness, ...defaultStaleness });
   };
@@ -43,7 +45,7 @@ const HostStalenessSettings = ({
               title={field.title}
               staleness={staleness}
               setStaleness={setStaleness}
-              modalMessage={field.modalMessage}
+              modalMessage={intl.formatMessage(field.modalMessage)}
               isStalenessValid={isStalenessValid}
               setIsStalenessValid={setIsStalenessValid}
             />

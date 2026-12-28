@@ -1,3 +1,5 @@
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../../../i18n/catalog';
 import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -44,17 +46,19 @@ describe('FirstStep', () => {
 
   it('should display activation key', async () => {
     render(
-      <Router>
-        <FirstStep
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     expect(
@@ -86,17 +90,19 @@ describe('FirstStep', () => {
 
   it('should render activation key dropdown', async () => {
     render(
-      <Router>
-        <FirstStep
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     expect(screen.queryAllByText(/activation-key-2/i)).toHaveLength(0);
@@ -122,17 +128,19 @@ describe('FirstStep', () => {
 
   it('should handle activation key select', async () => {
     render(
-      <Router>
-        <FirstStep
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     await userEvent.click(
@@ -153,18 +161,20 @@ describe('FirstStep', () => {
 
   it('should handle activation key select with newly created key', async () => {
     render(
-      <Router>
-        <FirstStep
-          createdKeyName={mockFetchedKeys[1].name}
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            createdKeyName={mockFetchedKeys[1].name}
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     expect(setSelectedKey).toHaveBeenCalledWith(mockFetchedKeys[1]);
@@ -173,17 +183,19 @@ describe('FirstStep', () => {
 
   it('should handle create activation key', async () => {
     render(
-      <Router>
-        <FirstStep
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     await userEvent.click(
@@ -207,17 +219,19 @@ describe('FirstStep', () => {
     });
 
     render(
-      <Router>
-        <FirstStep
-          handleFetchKeys={handleFetchKeys}
-          keys={mockFetchedKeys}
-          selectedKey={mockFetchedKeys[0]}
-          setIsModalOpen={setIsModalOpen}
-          setSelectedKey={setSelectedKey}
-          setStep={setStep}
-          step={0}
-        />
-      </Router>,
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        <Router>
+          <FirstStep
+            handleFetchKeys={handleFetchKeys}
+            keys={mockFetchedKeys}
+            selectedKey={mockFetchedKeys[0]}
+            setIsModalOpen={setIsModalOpen}
+            setSelectedKey={setSelectedKey}
+            setStep={setStep}
+            step={0}
+          />
+        </Router>
+      </IntlProvider>,
     );
 
     await userEvent.click(
@@ -247,17 +261,19 @@ describe('FirstStep', () => {
       });
 
       render(
-        <Router>
-          <FirstStep
-            handleFetchKeys={handleFetchKeys}
-            keys={mockFetchedKeys}
-            selectedKey="Select activation key"
-            setIsModalOpen={setIsModalOpen}
-            setSelectedKey={setSelectedKey}
-            setStep={setStep}
-            step={0}
-          />
-        </Router>,
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          <Router>
+            <FirstStep
+              handleFetchKeys={handleFetchKeys}
+              keys={mockFetchedKeys}
+              selectedKey={null}
+              setIsModalOpen={setIsModalOpen}
+              setSelectedKey={setSelectedKey}
+              setStep={setStep}
+              step={0}
+            />
+          </Router>
+        </IntlProvider>,
       );
 
       // Click to open dropdown
@@ -290,17 +306,19 @@ describe('FirstStep', () => {
       });
 
       render(
-        <Router>
-          <FirstStep
-            handleFetchKeys={handleFetchKeys}
-            keys={mockFetchedKeys}
-            selectedKey={mockFetchedKeys[0]}
-            setIsModalOpen={setIsModalOpen}
-            setSelectedKey={setSelectedKey}
-            setStep={setStep}
-            step={0}
-          />
-        </Router>,
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          <Router>
+            <FirstStep
+              handleFetchKeys={handleFetchKeys}
+              keys={mockFetchedKeys}
+              selectedKey={mockFetchedKeys[0]}
+              setIsModalOpen={setIsModalOpen}
+              setSelectedKey={setSelectedKey}
+              setStep={setStep}
+              step={0}
+            />
+          </Router>
+        </IntlProvider>,
       );
 
       // Click to open dropdown
@@ -336,17 +354,19 @@ describe('FirstStep', () => {
       });
 
       render(
-        <Router>
-          <FirstStep
-            handleFetchKeys={handleFetchKeys}
-            keys={undefined}
-            selectedKey="Select activation key"
-            setIsModalOpen={setIsModalOpen}
-            setSelectedKey={setSelectedKey}
-            setStep={setStep}
-            step={0}
-          />
-        </Router>,
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          <Router>
+            <FirstStep
+              handleFetchKeys={handleFetchKeys}
+              keys={undefined}
+              selectedKey={null}
+              setIsModalOpen={setIsModalOpen}
+              setSelectedKey={setSelectedKey}
+              setStep={setStep}
+              step={0}
+            />
+          </Router>
+        </IntlProvider>,
       );
 
       // Click to open dropdown

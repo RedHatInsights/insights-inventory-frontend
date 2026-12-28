@@ -1,23 +1,27 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../messages';
 import React from 'react';
 import { Content } from '@patternfly/react-core';
 import InsightsLink from '@redhat-cloud-services/frontend-components/InsightsLink';
 
 const ViewInventoryStep = () => {
+  const intl = useIntl();
   return (
     <React.Fragment>
       <Content>
         <Content component="ul" isPlainList>
           <Content component="li">
             <span>
-              Navigate to the{' '}
-              <InsightsLink to="/" app="inventory">
-                Systems Inventory page
-              </InsightsLink>
+              {intl.formatMessage(messages.inventoryLink, {
+                link: (chunks) => (
+                  <InsightsLink to="/" app="inventory">
+                    {chunks}
+                  </InsightsLink>
+                ),
+              })}
             </span>
             <br />
-            <span>
-              It can take a couple of minutes for your system to appear.
-            </span>
+            <span>{intl.formatMessage(messages.inventoryWait)}</span>
           </Content>
         </Content>
       </Content>

@@ -1,4 +1,3 @@
-/* eslint-disable rulesdir/disallow-fec-relative-imports */
 // ***********************************************
 // This example commands.js shows you how to
 // create various custom commands and overwrite
@@ -26,6 +25,7 @@
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import FlagProvider from '@unleash/proxy-client-react';
 import { Provider } from 'react-redux';
 import { getStore } from '../../src/store';
@@ -35,6 +35,7 @@ import { RBACProvider } from '@redhat-cloud-services/frontend-components/RBACPro
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AccessCheck } from '@project-kessel/react-kessel-access-check';
 import { KESSEL_API_PATH } from '../../src/constants';
+import { englishMessages } from '../../src/i18n/catalog';
 
 Cypress.Commands.add('mountWithContext', (Component, options = {}, props) => {
   const { path, routerProps = { initialEntries: ['/'] } } = options;
@@ -42,34 +43,41 @@ Cypress.Commands.add('mountWithContext', (Component, options = {}, props) => {
   const queryClient = new QueryClient();
 
   return mount(
-    <FlagProvider
-      config={{
-        url: 'http://localhost:8002/feature_flags',
-        clientKey: 'abc',
-        appName: 'abc',
-      }}
-    >
-      <QueryClientProvider client={queryClient}>
-        <Provider store={getStore()}>
-          <AccessCheck.Provider
-            baseUrl={typeof window !== 'undefined' ? window.location.origin : ''}
-            apiPath={KESSEL_API_PATH}
-          >
-            <MemoryRouter {...routerProps}>
-              <RBACProvider appName="inventory" checkResourceDefinitions>
-                {path ? (
-                  <Routes>
-                    <Route path={options.path} element={<Component {...props} />} />
-                  </Routes>
-                ) : (
-                  <Component {...props} />
-                )}
-              </RBACProvider>
-            </MemoryRouter>
-          </AccessCheck.Provider>
-        </Provider>
-      </QueryClientProvider>
-    </FlagProvider>,
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <FlagProvider
+        config={{
+          url: 'http://localhost:8002/feature_flags',
+          clientKey: 'abc',
+          appName: 'abc',
+        }}
+      >
+        <QueryClientProvider client={queryClient}>
+          <Provider store={getStore()}>
+            <AccessCheck.Provider
+              baseUrl={
+                typeof window !== 'undefined' ? window.location.origin : ''
+              }
+              apiPath={KESSEL_API_PATH}
+            >
+              <MemoryRouter {...routerProps}>
+                <RBACProvider appName="inventory" checkResourceDefinitions>
+                  {path ? (
+                    <Routes>
+                      <Route
+                        path={options.path}
+                        element={<Component {...props} />}
+                      />
+                    </Routes>
+                  ) : (
+                    <Component {...props} />
+                  )}
+                </RBACProvider>
+              </MemoryRouter>
+            </AccessCheck.Provider>
+          </Provider>
+        </QueryClientProvider>
+      </FlagProvider>
+    </IntlProvider>,
   );
 });
 

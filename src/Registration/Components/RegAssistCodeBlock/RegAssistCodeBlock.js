@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../messages';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
@@ -8,6 +10,7 @@ import {
 } from '@patternfly/react-core';
 
 const RegAssistCodeBlock = ({ code = [], classname, setStep }) => {
+  const intl = useIntl();
   const [copied, setCopied] = React.useState(false);
 
   const clipboardCopyFunc = (event, text) => {
@@ -25,14 +28,14 @@ const RegAssistCodeBlock = ({ code = [], classname, setStep }) => {
         <ClipboardCopyButton
           id="activation-keys-copy-button"
           textId="code-content"
-          aria-label="Copy to clipboard"
+          aria-label={intl.formatMessage(messages.copy)}
           onClick={(e) => onClick(e, code)}
           exitDelay={copied ? 1500 : 600}
           maxWidth="110px"
           variant="plain"
           onTooltipHidden={() => setCopied(false)}
         >
-          {copied ? 'Successfully copied to clipboard!' : 'Copy to clipboard'}
+          {intl.formatMessage(copied ? messages.copied : messages.copy)}
         </ClipboardCopyButton>
       </CodeBlockAction>
     </>

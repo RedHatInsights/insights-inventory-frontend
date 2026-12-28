@@ -1,3 +1,4 @@
+import { registrationMessages as messages } from '../../messages';
 import CentosLinuxRegContent from './CentosLinuxRegContent';
 import RHEL8RegContent from './RHEL8RegContent';
 import RHEL7RegContent from './RHEL7RegContent';
@@ -12,22 +13,22 @@ import {
 export const operatingSystemList = [
   {
     id: centosRadio,
-    name: 'CentOS Linux 7',
+    label: messages.centos,
     content: CentosLinuxRegContent,
   },
   {
     id: rhel7Radio,
-    name: 'RHEL 7',
+    label: messages.rhel7,
     content: RHEL7RegContent,
   },
   {
     id: rhel8Radio,
-    name: 'RHEL 8',
+    label: messages.rhel8,
     content: RHEL8RegContent,
   },
   {
     id: rhel9Radio,
-    name: 'RHEL 9 or later',
+    label: messages.rhel9,
     content: RHEL9RegContent,
   },
 ];

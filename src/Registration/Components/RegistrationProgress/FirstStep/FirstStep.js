@@ -1,7 +1,12 @@
+import { useIntl } from 'react-intl';
+import { registrationMessages as messages } from '../../../messages';
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
   Button,
+  EmptyState,
+  EmptyStateBody,
+  EmptyStateVariant,
   Icon,
   MenuFooter,
   MenuToggle,
@@ -50,6 +55,7 @@ const FirstStep = ({
   setStep,
   step,
 }) => {
+  const intl = useIntl();
   const [isOpen, setOpen] = useState(false);
   const axios = useAxiosWithPlatformInterceptors();
   const addNotification = useAddNotification();
@@ -103,7 +109,7 @@ const FirstStep = ({
         marginBottom: '8px',
       }}
     >
-      {selectedKey.name || selectedKey}
+      {selectedKey?.name ?? intl.formatMessage(messages.selectActivationKey)}
     </MenuToggle>
   );
 
@@ -121,8 +127,10 @@ const FirstStep = ({
       dispatchNotification(
         {
           variant: 'success',
-          title: 'Activation key created successfully',
-          description: `${postResponse.body.name} is now available for use.`,
+          title: intl.formatMessage(messages.createdToast),
+          description: intl.formatMessage(messages.keyAvailable, {
+            name: postResponse.body.name,
+          }),
         },
         addNotification,
       );
@@ -132,7 +140,7 @@ const FirstStep = ({
       dispatchNotification(
         {
           variant: 'danger',
-          title: 'Error',
+          title: intl.formatMessage(messages.error),
           description: postResponse.error.message,
           dismissable: true,
           autoDismiss: false,
@@ -148,20 +156,21 @@ const FirstStep = ({
     <React.Fragment>
       <Content>
         <Content component={ContentVariants.p}>
-          You need an{' '}
-          <Content
-            component={ContentVariants.a}
-            href="https://docs.redhat.com/en/documentation/subscription_central/1-latest/html/getting_started_with_activation_keys_on_the_hybrid_cloud_console/index"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            activation key
-            <Icon className="pf-v6-u-ml-xs">
-              <ExternalLinkAltIcon color="var(--pf-t--global--text--color--link--default)" />
-            </Icon>
-          </Content>{' '}
-          to register. An activation key is a pre-shared token that enables
-          authorized users to register and auto-configure systems.
+          {intl.formatMessage(messages.keyIntro, {
+            link: (chunks) => (
+              <Content
+                component={ContentVariants.a}
+                href="https://docs.redhat.com/en/documentation/subscription_central/1-latest/html/getting_started_with_activation_keys_on_the_hybrid_cloud_console/index"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {chunks}
+                <Icon className="pf-v6-u-ml-xs">
+                  <ExternalLinkAltIcon color="var(--pf-t--global--text--color--link--default)" />
+                </Icon>
+              </Content>
+            ),
+          })}
         </Content>
       </Content>
       <div
@@ -171,7 +180,8 @@ const FirstStep = ({
         }}
         data-testid="select-activation-key"
       >
-        Activation key <span style={{ color: '#C9190B' }}>*</span>
+        {intl.formatMessage(messages.activationKey)}{' '}
+        <span style={{ color: '#C9190B' }}>*</span>
       </div>
       <Select
         isOpen={isOpen}
@@ -219,7 +229,7 @@ const FirstStep = ({
                   color: 'var(--pf-t--global--text--color--regular)',
                 }}
               >
-                You do not have access to view activation keys
+                {intl.formatMessage(messages.noAccess)}
               </div>
               <div
                 style={{
@@ -228,12 +238,19 @@ const FirstStep = ({
                   lineHeight: '1.5',
                 }}
               >
-                To select an activation key, you must be granted a minimum of
-                activation key permissions from your Organization Administrator.
+                {intl.formatMessage(messages.noAccessHelp)}
               </div>
             </li>
           ) : keys === undefined || permissionsLoading ? (
             <ActivationKeysList keys={loadingActivationKeys} />
+          ) : keys.length === 0 ? (
+            <li role="presentation">
+              <EmptyState icon={PlusCircleIcon} variant={EmptyStateVariant.xs}>
+                <EmptyStateBody>
+                  {intl.formatMessage(messages.noKeys)}
+                </EmptyStateBody>
+              </EmptyState>
+            </li>
           ) : (
             <ActivationKeysList keys={keys} />
           )}
@@ -248,7 +265,7 @@ const FirstStep = ({
                 onClick={() => handleCreateActivationKey()}
                 isDisabled={!hasWritePermission || permissionsLoading}
               >
-                Create activation key
+                {intl.formatMessage(messages.createKey)}
               </Button>
               <br />
               <Button
@@ -259,20 +276,23 @@ const FirstStep = ({
                 onClick={() => autoGenerateKey()}
                 isDisabled={!hasWritePermission || permissionsLoading}
               >
-                Auto-generate activation key
+                {intl.formatMessage(messages.autoGenerateKey)}
               </Button>
             </MenuFooter>
           )}
       </Select>
       <Content>
         <Content component={ContentVariants.p}>
-          You can manage activation keys on the{' '}
-          <InsightsLink to="/activation-keys" app="connector">
-            Activation keys page.
-          </InsightsLink>
+          {intl.formatMessage(messages.manageKeys, {
+            link: (chunks) => (
+              <InsightsLink to="/activation-keys" app="connector">
+                {chunks}
+              </InsightsLink>
+            ),
+          })}
         </Content>
       </Content>
-      {selectedKey.id && (
+      {selectedKey?.id && (
         <ShowSelectedActivationKey selectedKey={selectedKey} />
       )}
     </React.Fragment>
