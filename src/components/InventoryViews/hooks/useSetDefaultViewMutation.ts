@@ -1,8 +1,11 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { setDefaultViewApi } from '../../../api/inventoryViewsApi';
 
 export const useSetDefaultViewMutation = () => {
+  const intl = useIntl();
   const queryClient = useQueryClient();
   const addNotification = useAddNotification();
 
@@ -11,7 +14,9 @@ export const useSetDefaultViewMutation = () => {
     onSuccess: async (view) => {
       addNotification({
         variant: 'success',
-        title: `"${view.name}" is now your default view`,
+        title: intl.formatMessage(savedViewMessages.setDefaultSuccess, {
+          viewName: view.name,
+        }),
         dismissable: true,
       });
       await queryClient.invalidateQueries({ queryKey: ['views'] });
@@ -20,11 +25,11 @@ export const useSetDefaultViewMutation = () => {
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'Failed to set default view',
+        title: intl.formatMessage(savedViewMessages.setDefaultError),
         description:
           error instanceof Error
             ? error.message
-            : 'An unexpected error occurred.',
+            : intl.formatMessage(savedViewMessages.unexpectedError),
         dismissable: true,
       });
     },

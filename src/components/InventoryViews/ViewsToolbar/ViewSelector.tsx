@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React, { Ref, useState, useMemo } from 'react';
 import {
   Divider,
@@ -8,7 +10,10 @@ import {
   SelectOption,
   Spinner,
 } from '@patternfly/react-core';
-import type { ViewOut } from '../../../api/inventoryViewsApi';
+import {
+  ALL_SYSTEMS_VIEW_NAME,
+  type ViewOut,
+} from '../../../api/inventoryViewsApi';
 import { DEFAULT_PAGE_SIZE } from '../hooks/useViewsQuery';
 import { TypeaheadMenuToggle } from '../../SystemsView/filters/TypeaheadMenuToggle';
 import { useDebouncedValue } from '../../../Utilities/hooks/useDebouncedValue';
@@ -26,6 +31,8 @@ export interface ViewSelectorProps {
 
 const PAGE_SIZE = DEFAULT_PAGE_SIZE;
 const LOADER_ID = '__view-selector-show-more__';
+const isSeededAllSystemsView = (view: ViewOut) =>
+  view.is_system_view && view.name === ALL_SYSTEMS_VIEW_NAME;
 
 const ViewOptionContent = ({
   name,
@@ -33,16 +40,19 @@ const ViewOptionContent = ({
 }: {
   name: string;
   isDefault: boolean;
-}) => (
-  <span style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-    {name}
-    {isDefault && (
-      <Label isCompact color="grey" style={{ marginInlineStart: 'auto' }}>
-        Default
-      </Label>
-    )}
-  </span>
-);
+}) => {
+  const intl = useIntl();
+  return (
+    <span style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+      {name}
+      {isDefault && (
+        <Label isCompact color="grey" style={{ marginInlineStart: 'auto' }}>
+          {intl.formatMessage(savedViewMessages.defaultBadge)}
+        </Label>
+      )}
+    </span>
+  );
+};
 
 const ViewSelector = ({
   views,
@@ -53,13 +63,18 @@ const ViewSelector = ({
   hasNextPage,
   isFetchingNextPage,
 }: ViewSelectorProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [visibleSize, setVisibleSize] = useState(PAGE_SIZE);
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search, DEBOUNCE_TIMEOUT_MS);
 
   const activeView = views.find((v) => v.id === activeViewId);
-  const toggleLabel = activeView?.name ?? 'All systems';
+  const allSystemsLabel = intl.formatMessage(savedViewMessages.allSystems);
+  const toggleLabel =
+    !activeView || isSeededAllSystemsView(activeView)
+      ? allSystemsLabel
+      : activeView.name;
 
   // Group and filter views based on search
   const { allSystemsView, userViews, systemViews } = useMemo(() => {
@@ -72,7 +87,7 @@ const ViewSelector = ({
     }>(
       (acc, view) => {
         // Identify "All systems" view by name before filtering
-        const isAllSystemsView = view.name === 'All systems';
+        const isAllSystemsView = isSeededAllSystemsView(view);
 
         // Filter by search term
         const matchesSearch =
@@ -134,7 +149,8 @@ const ViewSelector = ({
       onToggleClick={onToggleClick}
       searchValue={isOpen ? search : toggleLabel}
       onSearchChange={setSearch}
-      placeholder={isOpen ? 'Search views...' : ''}
+      placeholder={isOpen ? intl.formatMessage(savedViewMessages.search) : ''}
+      inputAriaLabel={intl.formatMessage(savedViewMessages.view)}
       inputId="view-selector-typeahead-input"
       data-testid="manage-view-select-view"
     />
@@ -162,12 +178,14 @@ const ViewSelector = ({
           userViews.length === 0 &&
           systemViews.length === 0 &&
           debouncedSearch && (
-            <SelectOption isDisabled>No matching views</SelectOption>
+            <SelectOption isDisabled>
+              {intl.formatMessage(savedViewMessages.noMatches)}
+            </SelectOption>
           )}
         {allSystemsView && (
           <SelectOption key={allSystemsView.id} value={allSystemsView.id}>
             <ViewOptionContent
-              name={allSystemsView.name}
+              name={allSystemsLabel}
               isDefault={allSystemsView.id === defaultViewId}
             />
           </SelectOption>
@@ -194,7 +212,14 @@ const ViewSelector = ({
             style={{ overflow: 'visible' }}
             onClick={onShowMoreClick}
           >
-            {isFetchingNextPage ? <Spinner size="lg" /> : 'Show more'}
+            {isFetchingNextPage ? (
+              <Spinner
+                size="lg"
+                aria-label={intl.formatMessage(savedViewMessages.loadingMore)}
+              />
+            ) : (
+              intl.formatMessage(savedViewMessages.showMore)
+            )}
           </SelectOption>
         )}
         {systemViews.length > 0 && (
@@ -206,7 +231,7 @@ const ViewSelector = ({
                 value={view.id}
                 description={
                   <Label isCompact color="blue">
-                    System
+                    {intl.formatMessage(savedViewMessages.systemBadge)}
                   </Label>
                 }
               >

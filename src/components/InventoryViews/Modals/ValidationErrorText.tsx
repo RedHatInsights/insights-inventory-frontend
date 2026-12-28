@@ -4,7 +4,9 @@ import {
   HelperText,
   HelperTextItem,
 } from '@patternfly/react-core';
-import { VIEW_NAME_VALIDATION_ERRORS } from '../constants';
+import { useIntl } from 'react-intl';
+import { MAX_VIEW_NAME_LENGTH } from '../constants';
+import { viewNameValidationMessages } from '../messages';
 import type { ViewNameValidationError } from '../hooks/useViewNameValidation';
 
 interface ValidationErrorTextProps {
@@ -12,16 +14,20 @@ interface ValidationErrorTextProps {
 }
 
 export const ValidationErrorText = ({ error }: ValidationErrorTextProps) => {
-  const errorMessage = error ? VIEW_NAME_VALIDATION_ERRORS[error] : null;
+  const intl = useIntl();
 
-  if (!errorMessage) {
+  if (!error) {
     return null;
   }
 
   return (
     <FormHelperText>
       <HelperText>
-        <HelperTextItem variant="error">{errorMessage}</HelperTextItem>
+        <HelperTextItem variant="error">
+          {intl.formatMessage(viewNameValidationMessages[error], {
+            maxLength: MAX_VIEW_NAME_LENGTH,
+          })}
+        </HelperTextItem>
       </HelperText>
     </FormHelperText>
   );

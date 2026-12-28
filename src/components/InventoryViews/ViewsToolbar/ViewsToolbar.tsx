@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React from 'react';
 import {
   Button,
@@ -59,6 +61,7 @@ export const ViewsToolbar = ({
   isFetchingNextViewsPage,
   onSave,
 }: ViewsToolbarProps) => {
+  const intl = useIntl();
   return (
     <PageSection
       className={css('ins-c-views-toolbar', className)}
@@ -71,12 +74,12 @@ export const ViewsToolbar = ({
             alignSelf="center"
             gap={{ default: 'gapNone' }}
           >
-            View
-            <Tooltip content="Select a Systems View">
+            {intl.formatMessage(savedViewMessages.view)}
+            <Tooltip content={intl.formatMessage(savedViewMessages.selectHint)}>
               <Button
                 variant="plain"
                 icon={<OutlinedQuestionCircleIcon />}
-                aria-label="View"
+                aria-label={intl.formatMessage(savedViewMessages.view)}
               />
             </Tooltip>
           </ToolbarItem>

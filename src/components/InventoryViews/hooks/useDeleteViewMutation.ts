@@ -1,8 +1,11 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { deleteViewApi } from '../../../api/inventoryViewsApi';
 
 export const useDeleteViewMutation = () => {
+  const intl = useIntl();
   const queryClient = useQueryClient();
   const addNotification = useAddNotification();
 
@@ -11,7 +14,7 @@ export const useDeleteViewMutation = () => {
     onSuccess: () => {
       addNotification({
         variant: 'success',
-        title: 'View deleted successfully',
+        title: intl.formatMessage(savedViewMessages.deleteSuccess),
         dismissable: true,
       });
 
@@ -21,11 +24,11 @@ export const useDeleteViewMutation = () => {
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'Failed to delete view',
+        title: intl.formatMessage(savedViewMessages.deleteError),
         description:
           error instanceof Error
             ? error.message
-            : 'An unexpected error occurred.',
+            : intl.formatMessage(savedViewMessages.unexpectedError),
         dismissable: true,
       });
     },

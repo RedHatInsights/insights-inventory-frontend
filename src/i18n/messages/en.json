@@ -197,6 +197,117 @@
   "inventory.outage.title": {
     "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
   },
+  "inventory.saved-views.action.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.saved-views.action.delete": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.saved-views.action.rename": {
+    "defaultMessage": "Rename"
+  },
+  "inventory.saved-views.action.save": {
+    "defaultMessage": "Save"
+  },
+  "inventory.saved-views.action.save-as": {
+    "defaultMessage": "Save as"
+  },
+  "inventory.saved-views.action.set-default": {
+    "defaultMessage": "Set as default"
+  },
+  "inventory.saved-views.delete.body": {
+    "defaultMessage": "“{viewName}” will be permanently deleted."
+  },
+  "inventory.saved-views.delete.title": {
+    "defaultMessage": "Delete view"
+  },
+  "inventory.saved-views.dialog.view-name": {
+    "defaultMessage": "View name"
+  },
+  "inventory.saved-views.notification.create-error": {
+    "defaultMessage": "Failed to create view"
+  },
+  "inventory.saved-views.notification.create-success": {
+    "defaultMessage": "View \"{viewName}\" created successfully"
+  },
+  "inventory.saved-views.notification.default-error": {
+    "defaultMessage": "Failed to set default view"
+  },
+  "inventory.saved-views.notification.default-success": {
+    "defaultMessage": "\"{viewName}\" is now your default view"
+  },
+  "inventory.saved-views.notification.delete-error": {
+    "defaultMessage": "Failed to delete view"
+  },
+  "inventory.saved-views.notification.delete-success": {
+    "defaultMessage": "View deleted successfully"
+  },
+  "inventory.saved-views.notification.unexpected-error": {
+    "defaultMessage": "An unexpected error occurred."
+  },
+  "inventory.saved-views.notification.update-error": {
+    "defaultMessage": "Failed to update view"
+  },
+  "inventory.saved-views.notification.update-success": {
+    "defaultMessage": "View \"{viewName}\" updated successfully"
+  },
+  "inventory.saved-views.rename.body": {
+    "defaultMessage": "Enter a new name for this view."
+  },
+  "inventory.saved-views.rename.title": {
+    "defaultMessage": "Rename view"
+  },
+  "inventory.saved-views.save-as.body": {
+    "defaultMessage": "Create a new saved view with your current table configuration."
+  },
+  "inventory.saved-views.selector.all-systems": {
+    "defaultMessage": "All systems"
+  },
+  "inventory.saved-views.selector.default-badge": {
+    "defaultMessage": "Default"
+  },
+  "inventory.saved-views.selector.loading-more": {
+    "defaultMessage": "Loading more views"
+  },
+  "inventory.saved-views.selector.no-matches": {
+    "defaultMessage": "No matching views"
+  },
+  "inventory.saved-views.selector.search": {
+    "defaultMessage": "Search views..."
+  },
+  "inventory.saved-views.selector.show-more": {
+    "defaultMessage": "Show more"
+  },
+  "inventory.saved-views.selector.system-badge": {
+    "defaultMessage": "System"
+  },
+  "inventory.saved-views.toolbar.already-default": {
+    "defaultMessage": "This is already your default view."
+  },
+  "inventory.saved-views.toolbar.manage": {
+    "defaultMessage": "Manage view"
+  },
+  "inventory.saved-views.toolbar.manage-actions": {
+    "defaultMessage": "Manage view actions"
+  },
+  "inventory.saved-views.toolbar.select-hint": {
+    "defaultMessage": "Select a Systems View"
+  },
+  "inventory.saved-views.toolbar.view": {
+    "defaultMessage": "View"
+  },
+  "inventory.saved-views.validation.duplicate": {
+    "defaultMessage": "A view with this name already exists."
+  },
+  "inventory.saved-views.validation.invalid-characters": {
+    "defaultMessage": "View name must contain only letters, numbers, spaces, hyphens, underscores, periods, and apostrophes."
+  },
+  "inventory.saved-views.validation.no-alphanumeric": {
+    "defaultMessage": "View name must contain at least one letter or number."
+  },
+  "inventory.saved-views.validation.too-long": {
+    "defaultMessage": "View name must be {maxLength, number} characters or less."
+  },
   "inventory.staleness.description.deletion": {
     "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
   },

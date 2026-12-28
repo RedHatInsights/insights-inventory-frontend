@@ -1,8 +1,11 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
 import { createViewApi } from '../../../api/inventoryViewsApi';
 
 export const useCreateViewMutation = () => {
+  const intl = useIntl();
   const queryClient = useQueryClient();
   const addNotification = useAddNotification();
 
@@ -11,7 +14,9 @@ export const useCreateViewMutation = () => {
     onSuccess: (newView) => {
       addNotification({
         variant: 'success',
-        title: `View "${newView.name}" created successfully`,
+        title: intl.formatMessage(savedViewMessages.createSuccess, {
+          viewName: newView.name,
+        }),
         dismissable: true,
       });
 
@@ -21,11 +26,11 @@ export const useCreateViewMutation = () => {
       console.error(error);
       addNotification({
         variant: 'danger',
-        title: 'Failed to create view',
+        title: intl.formatMessage(savedViewMessages.createError),
         description:
           error instanceof Error
             ? error.message
-            : 'An unexpected error occurred.',
+            : intl.formatMessage(savedViewMessages.unexpectedError),
         dismissable: true,
       });
     },

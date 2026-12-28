@@ -1,3 +1,5 @@
+import { useIntl } from 'react-intl';
+import { savedViewMessages } from '../messages';
 import React from 'react';
 import {
   Button,
@@ -23,6 +25,7 @@ const ViewDeleteModal = ({
   viewName,
   onSuccess,
 }: ViewDeleteModalProps) => {
+  const intl = useIntl();
   const deleteView = useDeleteViewMutation();
 
   const handleDelete = () => {
@@ -45,12 +48,12 @@ const ViewDeleteModal = ({
       ouiaId="inventory-delete-view-modal"
     >
       <ModalHeader
-        title="Delete view"
+        title={intl.formatMessage(savedViewMessages.deleteTitle)}
         labelId="delete-view-modal-title"
         titleIconVariant="warning"
       />
       <ModalBody>
-        <p>&ldquo;{viewName}&rdquo; will be permanently deleted.</p>
+        <p>{intl.formatMessage(savedViewMessages.deleteBody, { viewName })}</p>
       </ModalBody>
       <ModalFooter>
         <Button
@@ -60,10 +63,10 @@ const ViewDeleteModal = ({
           isDisabled={isLoading}
           isLoading={isLoading}
         >
-          Delete
+          {intl.formatMessage(savedViewMessages.delete)}
         </Button>
         <Button key="cancel" variant="link" onClick={onClose}>
-          Cancel
+          {intl.formatMessage(savedViewMessages.cancel)}
         </Button>
       </ModalFooter>
     </Modal>

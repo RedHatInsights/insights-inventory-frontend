@@ -2,6 +2,8 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ViewDeleteModal from './ViewDeleteModal';
 
@@ -39,6 +41,13 @@ function renderDeleteModal(props = {}) {
     <QueryClientProvider client={queryClient}>
       <ViewDeleteModal {...defaultProps} {...props} />
     </QueryClientProvider>,
+    {
+      wrapper: ({ children }: React.PropsWithChildren) => (
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          {children}
+        </IntlProvider>
+      ),
+    },
   );
 }
 

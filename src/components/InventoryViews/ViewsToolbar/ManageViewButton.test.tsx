@@ -2,7 +2,10 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 import { ManageViewButton, getPrimaryAction } from './ManageViewButton';
+import { savedViewMessages } from '../messages';
 
 const defaultProps = {
   isSystemView: false,
@@ -15,7 +18,13 @@ const defaultProps = {
 };
 
 function renderManageViewButton(props = {}) {
-  return render(<ManageViewButton {...defaultProps} {...props} />);
+  return render(<ManageViewButton {...defaultProps} {...props} />, {
+    wrapper: ({ children }: React.PropsWithChildren) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+        {children}
+      </IntlProvider>
+    ),
+  });
 }
 
 async function openMenu() {
@@ -30,10 +39,15 @@ describe('getPrimaryAction', () => {
 
   it.each([
     [false, false, true, null],
-    [true, false, true, { label: 'Save', onClick: onSave }],
-    [true, true, false, { label: 'Save as', onClick: onSaveAs }],
-    [true, true, true, { label: 'Save as', onClick: onSaveAs }],
-    [true, false, false, { label: 'Save as', onClick: onSaveAs }],
+    [true, false, true, { label: savedViewMessages.save, onClick: onSave }],
+    [true, true, false, { label: savedViewMessages.saveAs, onClick: onSaveAs }],
+    [true, true, true, { label: savedViewMessages.saveAs, onClick: onSaveAs }],
+    [
+      true,
+      false,
+      false,
+      { label: savedViewMessages.saveAs, onClick: onSaveAs },
+    ],
   ])(
     'given dirty=%s systemView=%s owner=%s, returns %p',
     (isViewDirty, isSystemView, isOwner, expected) => {
