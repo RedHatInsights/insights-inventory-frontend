@@ -1,7 +1,10 @@
 import { useAddNotification } from '@redhat-cloud-services/frontend-components-notifications/hooks';
+import { useIntl } from 'react-intl';
+import { workspaceMessages } from '../messages';
 
 const useApiWithToast = () => {
   const addNotification = useAddNotification();
+  const intl = useIntl();
 
   return (api, statusMessages) => {
     const hasSuccess = statusMessages?.onSuccess;
@@ -9,12 +12,16 @@ const useApiWithToast = () => {
     if (!statusMessages) {
       statusMessages = {
         onSuccess: {
-          title: 'Success',
-          description: 'The request has been made successfully',
+          title: intl.formatMessage(workspaceMessages.success),
+          description: intl.formatMessage(
+            workspaceMessages.genericSuccessDescription,
+          ),
         },
         onError: {
-          title: 'Error',
-          description: 'An error occurred making the request',
+          title: intl.formatMessage(workspaceMessages.error),
+          description: intl.formatMessage(
+            workspaceMessages.genericErrorDescription,
+          ),
         },
       };
     }

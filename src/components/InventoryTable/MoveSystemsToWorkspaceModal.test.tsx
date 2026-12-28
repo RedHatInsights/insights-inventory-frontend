@@ -2,10 +2,12 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
 import MoveSystemsToWorkspaceModal, {
   type SystemForWorkspace,
 } from './MoveSystemsToWorkspaceModal';
+import { englishMessages } from '../../i18n/catalog';
 
 const mockAddNotification = jest.fn();
 const mockSetIsModalOpen = jest.fn();
@@ -52,12 +54,14 @@ function renderModal(
     reloadData = mockReloadData as () => void | Promise<void>,
   } = props;
   return render(
-    <MoveSystemsToWorkspaceModal
-      isModalOpen={isModalOpen}
-      setIsModalOpen={setIsModalOpen}
-      modalState={modalState}
-      reloadData={reloadData}
-    />,
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <MoveSystemsToWorkspaceModal
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+        modalState={modalState}
+        reloadData={reloadData}
+      />
+    </IntlProvider>,
   );
 }
 
@@ -87,12 +91,14 @@ describe('MoveSystemsToWorkspaceModal', () => {
       document.body.appendChild(inventoryRoot);
 
       const { unmount } = render(
-        <MoveSystemsToWorkspaceModal
-          isModalOpen
-          setIsModalOpen={mockSetIsModalOpen}
-          modalState={singleSystem}
-          reloadData={mockReloadData as () => void | Promise<void>}
-        />,
+        <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+          <MoveSystemsToWorkspaceModal
+            isModalOpen
+            setIsModalOpen={mockSetIsModalOpen}
+            modalState={singleSystem}
+            reloadData={mockReloadData as () => void | Promise<void>}
+          />
+        </IntlProvider>,
         { container: inventoryRoot },
       );
 

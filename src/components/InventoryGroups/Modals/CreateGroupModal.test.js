@@ -5,9 +5,18 @@ import CreateGroupModal, { validate } from './CreateGroupModal';
 import { ignoreStaleValidationResults } from './utils/ignoreStaleValidationResults';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/catalog';
 
 jest.mock('../utils/api');
 jest.mock('react-redux');
+
+const renderWithIntl = (element) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {element}
+    </IntlProvider>,
+  );
 
 describe('validate function', () => {
   afterEach(() => {
@@ -183,7 +192,7 @@ describe('create group modal', () => {
   const reloadData = jest.fn();
 
   it('create button is initially disabled', () => {
-    render(
+    renderWithIntl(
       <CreateGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -201,7 +210,7 @@ describe('create group modal', () => {
   it('can create a group with new name', async () => {
     validateGroupName.mockResolvedValue(false);
 
-    render(
+    renderWithIntl(
       <CreateGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -228,7 +237,7 @@ describe('create group modal', () => {
   it('shows the duplicate-name validation before the field is blurred', async () => {
     validateGroupName.mockResolvedValue(true);
 
-    render(
+    renderWithIntl(
       <CreateGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -250,7 +259,7 @@ describe('create group modal', () => {
   it('cannot create a group with incorrect name', async () => {
     validateGroupName.mockResolvedValue(false);
 
-    render(
+    renderWithIntl(
       <CreateGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}

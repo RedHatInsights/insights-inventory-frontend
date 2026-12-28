@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 import componentTypes from '@data-driven-forms/react-form-renderer/component-types';
 import RepoModal from './Modal';
 import { deleteGroupsById, getGroupsByIds } from '../utils/api';
@@ -16,31 +17,38 @@ import {
 } from '@patternfly/react-core';
 import useApiWithToast from '../utils/apiWithToast';
 import useFetchBatched from '../../../Utilities/hooks/useFetchBatched';
+import { workspaceMessages } from '../messages';
 
-const generateSchema = (groups) => ({
+const generateSchema = (groups, intl) => ({
   fields: [
     {
       component: componentTypes.PLAIN_TEXT,
       name: 'warning-message',
-      label:
-        groups.length > 1 ? (
-          <Content component="p">
-            <strong>{groups.length}</strong> workspaces will be deleted.
-          </Content>
-        ) : (
-          <Content component="p">
-            <strong>{groups[0]?.name}</strong> will be deleted.
-          </Content>
-        ),
+      label: (
+        <Content component="p">
+          {intl.formatMessage(
+            groups.length > 1
+              ? workspaceMessages.deleteManyDescription
+              : workspaceMessages.deleteOneDescription,
+            groups.length > 1
+              ? { count: <strong>{groups.length}</strong> }
+              : { name: <strong>{groups[0]?.name}</strong> },
+          )}
+        </Content>
+      ),
     },
   ],
 });
 
-const generateContent = (groups = []) => ({
-  title: groups.length > 1 ? 'Delete workspaces?' : 'Delete workspace?',
+const generateContent = (groups = [], intl) => ({
+  title: intl.formatMessage(
+    groups.length > 1
+      ? workspaceMessages.deleteConfirmMany
+      : workspaceMessages.deleteConfirmOne,
+  ),
   titleIconVariant: 'warning',
-  submitLabel: 'Delete',
-  schema: generateSchema(groups),
+  submitLabel: intl.formatMessage(workspaceMessages.deleteSubmit),
+  schema: generateSchema(groups, intl),
 });
 
 const DeleteGroupModal = ({
@@ -49,6 +57,7 @@ const DeleteGroupModal = ({
   reloadData,
   groupIds,
 }) => {
+  const intl = useIntl();
   const apiWithToast = useApiWithToast();
   const [fetchedGroups, setFetchedGroups] = useState(undefined);
   const groupsAreEmpty = (fetchedGroups || []).every(
@@ -82,18 +91,28 @@ const DeleteGroupModal = ({
   const handleDeleteGroup = () => {
     const statusMessages = {
       onSuccess: {
-        title: 'Success',
-        description:
+        title: intl.formatMessage(workspaceMessages.success),
+        description: intl.formatMessage(
           groupIds.length > 1
-            ? `${groupIds.length} workspaces deleted`
-            : `${fetchedGroups?.[0]?.name} has been removed successfully`,
+            ? workspaceMessages.deleteManySuccess
+            : workspaceMessages.deleteOneSuccess,
+          {
+            count: groupIds.length,
+            name: fetchedGroups?.[0]?.name,
+          },
+        ),
       },
       onError: {
-        title: 'Error',
-        description:
+        title: intl.formatMessage(workspaceMessages.error),
+        description: intl.formatMessage(
           groupIds.length > 1
-            ? `Failed to delete ${groupIds.length} workspaces`
-            : `Failed to delete workspace ${fetchedGroups?.[0]?.name}`,
+            ? workspaceMessages.deleteErrorMany
+            : workspaceMessages.deleteErrorOne,
+          {
+            count: groupIds.length,
+            name: fetchedGroups?.[0]?.name,
+          },
+        ),
       },
     };
     apiWithToast(() => deleteGroupsById(groupIds), statusMessages);
@@ -103,8 +122,12 @@ const DeleteGroupModal = ({
     <Backdrop>
       <Bullseye>
         <Spinner
-          aria-label="Loading the modal spinner"
-          aria-valueText="Loading..."
+          aria-label={intl.formatMessage(
+            workspaceMessages.deleteSpinnerAriaLabel,
+          )}
+          aria-valueText={intl.formatMessage(
+            workspaceMessages.deleteSpinnerValueText,
+          )}
         />
       </Bullseye>
     </Backdrop>
@@ -117,28 +140,27 @@ const DeleteGroupModal = ({
       <ModalHeader
         title={
           fetchedGroups.length > 1
-            ? 'Cannot delete workspaces'
-            : 'Cannot delete workspace'
+            ? intl.formatMessage(workspaceMessages.deleteBlockedHeadingMany)
+            : intl.formatMessage(workspaceMessages.deleteBlockedHeadingOne)
         }
         titleIconVariant="danger"
       />
       <ModalBody>
         {fetchedGroups.length > 1 ? (
           <Content component="p">
-            Workspaces containing systems cannot be deleted. To delete
-            workspaces, first remove all of the systems from them.
+            {intl.formatMessage(workspaceMessages.deleteBlockedMany)}
           </Content>
         ) : (
           <Content component="p">
-            Workspaces containing systems cannot be deleted. To delete{' '}
-            <strong>{fetchedGroups[0].name}</strong>, first remove all of the
-            systems from it.
+            {intl.formatMessage(workspaceMessages.deleteBlockedOne, {
+              name: <strong>{fetchedGroups[0].name}</strong>,
+            })}
           </Content>
         )}
       </ModalBody>
       <ModalFooter>
         <Button variant="primary" onClick={() => setIsModalOpen(false)}>
-          Close
+          {intl.formatMessage(workspaceMessages.deleteClose)}
         </Button>
       </ModalFooter>
     </Modal>
@@ -148,7 +170,7 @@ const DeleteGroupModal = ({
       closeModal={() => setIsModalOpen(false)}
       onSubmit={handleDeleteGroup}
       reloadData={reloadData}
-      {...generateContent(fetchedGroups)}
+      {...generateContent(fetchedGroups, intl)}
     />
   );
 };

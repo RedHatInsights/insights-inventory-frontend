@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
+import { useIntl } from 'react-intl';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   DataView,
@@ -194,6 +195,21 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
   events,
   exportConfig,
 }: SystemsViewInnerProps<TItem, TFilterParams>) {
+  const intl = useIntl();
+  const paginationTitles = {
+    optionsToggleAriaLabel: intl.formatMessage({
+      id: 'inventory.table.pagination.items-per-page',
+      defaultMessage: 'Items per page',
+    }),
+    perPageSuffix: intl.formatMessage({
+      id: 'inventory.table.pagination.per-page-suffix',
+      defaultMessage: 'per page',
+    }),
+    ofWord: intl.formatMessage({
+      id: 'inventory.table.pagination.of',
+      defaultMessage: 'of',
+    }),
+  };
   const queryClient = useQueryClient();
   const {
     filters,
@@ -216,7 +232,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
         onClick={clearAllFilters}
         isInline
       >
-        Reset filters
+        {intl.formatMessage({
+          id: 'inventory.systems.table.reset-filters',
+          defaultMessage: 'Reset filters',
+        })}
       </Button>
     </ToolbarItem>
   ) : null;
@@ -421,7 +440,10 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
 
   const systemsTable = (
     <DataViewTable
-      aria-label="Systems table"
+      aria-label={intl.formatMessage({
+        id: 'inventory.systems.table.aria-label',
+        defaultMessage: 'Systems table',
+      })}
       variant="compact"
       ouiaId="systems-view-table"
       columns={tableHeaderNodes}
@@ -502,7 +524,12 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
                 />
               }
               pagination={
-                <Pagination isCompact itemCount={total} {...pagination} />
+                <Pagination
+                  isCompact
+                  itemCount={total}
+                  {...pagination}
+                  titles={paginationTitles}
+                />
               }
             />
             {/* PF hides the chip row at 0 chips; this row matches that chip-row layout. */}
@@ -527,7 +554,13 @@ function SystemsViewInner<TItem extends SystemsViewItem, TFilterParams>({
             )}
             <DataViewToolbar
               ouiaId="systems-view-footer"
-              pagination={<Pagination itemCount={total} {...pagination} />}
+              pagination={
+                <Pagination
+                  itemCount={total}
+                  {...pagination}
+                  titles={paginationTitles}
+                />
+              }
             />
           </PageSection>
         </DataView>

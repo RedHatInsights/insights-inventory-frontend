@@ -1,7 +1,7 @@
 import React from 'react';
 import validatorTypes from '@data-driven-forms/react-form-renderer/validator-types';
 import componentTypes from '@data-driven-forms/react-form-renderer/component-types';
-import { nameValidator } from '../../helpers/validate';
+import { createNameValidator } from '../../helpers/validate';
 import {
   FormGroup,
   FormHelperText,
@@ -14,15 +14,15 @@ import awesomeDebouncePromise from 'awesome-debounce-promise';
 import { getWritableGroups } from '../../utils/api';
 import { useFieldApi } from '@data-driven-forms/react-form-renderer';
 import { showError } from '@data-driven-forms/pf4-component-mapper';
+import { workspaceMessages } from '../../messages';
 
-export const createGroupSchema = (namePresenceValidator) => ({
+export const createGroupSchema = (namePresenceValidator, intl) => ({
   fields: [
     {
       component: componentTypes.TEXT_FIELD,
       name: 'name',
-      label: 'Workspace name',
-      helperText:
-        'Can only contain letters, numbers, spaces, hyphens ( - ), and underscores ( _ ).',
+      label: intl.formatMessage(workspaceMessages.nameFieldLabel),
+      helperText: intl.formatMessage(workspaceMessages.nameHelper),
       isRequired: true,
       autoFocus: true,
       validate: [
@@ -30,7 +30,7 @@ export const createGroupSchema = (namePresenceValidator) => ({
         namePresenceValidator,
         { type: validatorTypes.REQUIRED },
         { type: validatorTypes.MAX_LENGTH, threshold: 50 },
-        nameValidator,
+        createNameValidator(intl.formatMessage(workspaceMessages.invalidName)),
       ],
     },
   ],
@@ -94,14 +94,19 @@ export const WorkspaceNameTextField = (props) => {
   );
 };
 
-const createDescription = (hosts) => {
+const createDescription = (hosts, intl) => {
+  const isMultipleHosts = hosts.length > 1;
+
   return (
     <Content component="p">
-      Select a workspace to add{' '}
-      <strong>
-        {hosts.length > 1 ? `${hosts.length} systems` : hosts[0].display_name}
-      </strong>{' '}
-      to, or create a new one.
+      {intl.formatMessage(
+        isMultipleHosts
+          ? workspaceMessages.addDescriptionMany
+          : workspaceMessages.addDescriptionOne,
+        isMultipleHosts
+          ? { count: <strong>{hosts.length}</strong> }
+          : { systemName: <strong>{hosts[0].display_name}</strong> },
+      )}
     </Content>
   );
 };
@@ -128,28 +133,34 @@ const loadOptions = awesomeDebouncePromise(
   { onlyResolvesLast: false },
 );
 
-export const addHostSchema = (hosts, chrome, isKesselEnabled = false) => ({
+export const addHostSchema = (hosts, chrome, isKesselEnabled, intl) => ({
   fields: [
     {
       component: componentTypes.PLAIN_TEXT,
       name: 'description',
-      label: createDescription(hosts),
+      label: createDescription(hosts, intl),
     },
     {
       component: 'select',
       name: 'group',
-      label: 'Select workspace',
+      label: intl.formatMessage(workspaceMessages.selectWorkspace),
       simpleValue: true,
       isSearchable: true, // enables typeahead
       isRequired: true,
       isClearable: true,
-      placeholder: 'Type or click to select a workspace',
+      placeholder: intl.formatMessage(
+        workspaceMessages.workspaceSelectorPlaceholder,
+      ),
       loadOptions: (searchValue) =>
         loadOptions(searchValue, chrome, isKesselEnabled),
       options: [],
       validate: [{ type: validatorTypes.REQUIRED }],
-      updatingMessage: 'Loading workspaces...',
-      loadingMessage: 'Loading workspaces...',
+      updatingMessage: intl.formatMessage(
+        workspaceMessages.workspaceSelectorLoading,
+      ),
+      loadingMessage: intl.formatMessage(
+        workspaceMessages.workspaceSelectorLoading,
+      ),
     },
     {
       component: 'create-group-btn',

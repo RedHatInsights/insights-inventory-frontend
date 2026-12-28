@@ -9,9 +9,22 @@ import type {
 import type { Resolve } from '../../../types/utility-types';
 import type { DataViewCustomFilterProps } from './DataViewCustomFilter';
 
+export type FilterMessageDescriptor = {
+  id: string;
+  defaultMessage: string;
+};
+
+export type FilterMessages = {
+  title?: FilterMessageDescriptor;
+  chipTitle?: FilterMessageDescriptor;
+  placeholder?: FilterMessageDescriptor;
+};
+
 export type FilterOption = {
   /** Filter option label */
   label: React.ReactNode;
+  /** Catalog-backed label for this option, when supplied. */
+  message?: FilterMessageDescriptor;
   /** Filter option value */
   value: string;
 };
@@ -38,7 +51,8 @@ export type LastSeenSelectValue = {
 
 type FilterIdentity = {
   filterId: string;
-  title: string;
+  title?: string;
+  messages?: FilterMessages;
   /**
    * Service this filter comes from. Heads the filter's group in the attribute
    * dropdown when `showFilterGroups` is enabled; carries no weight in the
@@ -123,7 +137,7 @@ export type DateRangeFilterSpec<TKey extends string = DateRangeKey> =
     type: 'date-range';
     /** Starting value and clear target; the preset key, never dates. */
     defaultValue: TKey | '';
-    placeholder: string;
+    placeholder?: string;
     ouiaId: string;
     /** Preset options for the dropdown and chip label. Set by `dateRangeFilterSpec`. */
     options: DateRangeOption<TKey>[];

@@ -1,28 +1,29 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 import validatorTypes from '@data-driven-forms/react-form-renderer/validator-types';
 import componentTypes from '@data-driven-forms/react-form-renderer/component-types';
 import Modal from './Modal';
 import { updateGroupById } from '../utils/api';
-import { nameValidator } from '../helpers/validate';
+import { createNameValidator } from '../helpers/validate';
 import useApiWithToast from '../utils/apiWithToast';
 import { WorkspaceNameTextField } from './ModalSchemas/schemes';
 import { createWorkspaceNameValidator } from './utils/workspaceNameValidator';
+import { workspaceMessages } from '../messages';
 
-const renameGroupSchema = (namePresenceValidator) => ({
+const renameGroupSchema = (namePresenceValidator, intl) => ({
   fields: [
     {
       component: componentTypes.TEXT_FIELD,
       name: 'name',
-      label: 'Name',
-      helperText:
-        'Can only contain letters, numbers, spaces, hyphens ( - ), and underscores( _ ).',
+      label: intl.formatMessage(workspaceMessages.name),
+      helperText: intl.formatMessage(workspaceMessages.nameHelper),
       isRequired: true,
       validate: [
         namePresenceValidator,
         { type: validatorTypes.REQUIRED },
         { type: validatorTypes.MAX_LENGTH, threshold: 50 },
-        nameValidator,
+        createNameValidator(intl.formatMessage(workspaceMessages.invalidName)),
       ],
     },
   ],
@@ -34,18 +35,24 @@ const RenameGroupModal = ({
   modalState,
   reloadData,
 }) => {
+  const intl = useIntl();
   const { id, name } = modalState;
   const apiWithToast = useApiWithToast();
 
   const handleRenameModal = (values) => {
     const statusMessages = {
       onSuccess: {
-        title: 'Success',
-        description: `${name} has been renamed to ${values.name} successfully`,
+        title: intl.formatMessage(workspaceMessages.success),
+        description: intl.formatMessage(
+          workspaceMessages.renameSuccessDescription,
+          { name, newName: values.name },
+        ),
       },
       onError: {
-        title: 'Error',
-        description: 'Failed to rename workspace',
+        title: intl.formatMessage(workspaceMessages.error),
+        description: intl.formatMessage(
+          workspaceMessages.renameErrorDescription,
+        ),
       },
     };
     apiWithToast(
@@ -55,15 +62,22 @@ const RenameGroupModal = ({
   };
 
   const schema = useMemo(() => {
-    return renameGroupSchema(createWorkspaceNameValidator());
-  }, []);
+    return renameGroupSchema(
+      createWorkspaceNameValidator({
+        duplicateNameMessage: intl.formatMessage(
+          workspaceMessages.nameAlreadyExists,
+        ),
+      }),
+      intl,
+    );
+  }, [intl]);
 
   return (
     <Modal
       isModalOpen={isModalOpen}
       closeModal={() => setIsModalOpen(false)}
-      title="Rename workspace"
-      submitLabel="Save"
+      title={intl.formatMessage(workspaceMessages.renameHeading)}
+      submitLabel={intl.formatMessage(workspaceMessages.renameSubmit)}
       schema={schema}
       validateOnBlur={false}
       initialValues={modalState}

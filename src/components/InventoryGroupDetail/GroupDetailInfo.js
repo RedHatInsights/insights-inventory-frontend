@@ -1,15 +1,15 @@
 import { Card, CardBody, CardHeader, CardTitle } from '@patternfly/react-core';
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 import ChromeLoader from '../../Utilities/ChromeLoader';
-import {
-  NO_MANAGE_USER_ACCESS_TOOLTIP_MESSAGE,
-  USER_ACCESS_ADMIN_PERMISSIONS,
-} from '../../constants';
+import { USER_ACCESS_ADMIN_PERMISSIONS } from '../../constants';
 import { ActionButton } from '../InventoryTable/ActionWithRBAC';
 import { usePermissions } from '@redhat-cloud-services/frontend-components-utilities/RBACHook';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const GroupDetailInfo = () => {
+  const intl = useIntl();
   const path = '/iam/user-access';
   const { hasAccess: isUserAccessAdministrator, isLoading } = usePermissions(
     'rbac',
@@ -27,11 +27,13 @@ const GroupDetailInfo = () => {
                 href={path}
                 variant="secondary"
                 override={isUserAccessAdministrator}
-                noAccessTooltip={NO_MANAGE_USER_ACCESS_TOOLTIP_MESSAGE}
+                noAccessTooltip={intl.formatMessage(
+                  workspaceMessages.detailManageAccessTooltip,
+                )}
                 ouiaId="manage-access-button"
                 isLoading={isLoading}
               >
-                Manage access
+                {intl.formatMessage(workspaceMessages.detailManageAccess)}
               </ActionButton>
             </>
           ),
@@ -40,21 +42,21 @@ const GroupDetailInfo = () => {
         }}
       >
         <CardTitle className="pf-v6-c-title pf-m-lg card-title">
-          User access configuration
+          {intl.formatMessage(workspaceMessages.detailUserAccessTitle)}
         </CardTitle>
       </CardHeader>
       <CardBody>
-        {isUserAccessAdministrator ? (
-          <span>
-            Manage your workspace user access configuration under{' '}
-            <a href={path}>Identity & Access Management &gt; User Access</a>.
-          </span>
-        ) : (
-          <span>
-            Manage your workspace user access configuration under Identity &
-            Access Management &gt; User Access.
-          </span>
-        )}
+        <span>
+          {intl.formatMessage(workspaceMessages.detailUserAccessBody, {
+            link: isUserAccessAdministrator ? (
+              <a href={path}>
+                {intl.formatMessage(workspaceMessages.detailUserAccessLink)}
+              </a>
+            ) : (
+              intl.formatMessage(workspaceMessages.detailUserAccessLink)
+            ),
+          })}
+        </span>
       </CardBody>
     </Card>
   );

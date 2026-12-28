@@ -1,0 +1,1058 @@
+{
+  "inventory.about.client-guide-link": {
+    "defaultMessage": "Client configuration guide for Red Hat {platformName}"
+  },
+  "inventory.about.introduction": {
+    "defaultMessage": "Inventory offers a centralized, detailed overview of all systems within your organization, enabling tracking and management of your infrastructure."
+  },
+  "inventory.about.notifications": {
+    "defaultMessage": "To stay informed about changes in your inventory, you can configure notifications for inventory events."
+  },
+  "inventory.about.notifications-guide-link": {
+    "defaultMessage": "Configuring notifications for inventory events"
+  },
+  "inventory.about.open-button-label": {
+    "defaultMessage": "Open Inventory systems popover"
+  },
+  "inventory.about.popover-label": {
+    "defaultMessage": "Inventory popover"
+  },
+  "inventory.about.registration": {
+    "defaultMessage": "To appear in Inventory, systems must first be registered with Red Hat. You can register systems using several methods, including the Red Hat Insights client, Red Hat Satellite, or Red Hat Subscription Manager (RHSM)."
+  },
+  "inventory.about.staleness": {
+    "defaultMessage": "As a systems administrator, you have the flexibility to define when systems are marked as stale, and set the duration for system inactivity before they are automatically removed from the inventory."
+  },
+  "inventory.about.staleness-guide-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.about.title": {
+    "defaultMessage": "About inventory"
+  },
+  "inventory.about.viewing-guide-link": {
+    "defaultMessage": "Viewing and managing system inventory"
+  },
+  "inventory.access-denied.systems-description": {
+    "defaultMessage": "To view the content of this page, you must be granted a minimum of inventory permissions from your Organization Administrator."
+  },
+  "inventory.access-denied.title": {
+    "defaultMessage": "This application requires Inventory permissions"
+  },
+  "inventory.filters.data-collector.options.discovery": {
+    "defaultMessage": "Discovery"
+  },
+  "inventory.filters.data-collector.options.insights-client": {
+    "defaultMessage": "insights-client"
+  },
+  "inventory.filters.data-collector.options.insights-client-not-connected": {
+    "defaultMessage": "insights-client not connected"
+  },
+  "inventory.filters.data-collector.options.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.filters.data-collector.options.subscription-manager": {
+    "defaultMessage": "subscription-manager"
+  },
+  "inventory.filters.data-collector.placeholder": {
+    "defaultMessage": "Filter by data collector"
+  },
+  "inventory.filters.data-collector.title": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.filters.last-seen.options.custom": {
+    "defaultMessage": "Custom"
+  },
+  "inventory.filters.last-seen.options.more-than-1-day-ago": {
+    "defaultMessage": "More than 1 day ago"
+  },
+  "inventory.filters.last-seen.options.more-than-15-days-ago": {
+    "defaultMessage": "More than 15 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-30-days-ago": {
+    "defaultMessage": "More than 30 days ago"
+  },
+  "inventory.filters.last-seen.options.more-than-7-days-ago": {
+    "defaultMessage": "More than 7 days ago"
+  },
+  "inventory.filters.last-seen.options.within-last-24-hours": {
+    "defaultMessage": "Within the last 24 hours"
+  },
+  "inventory.filters.last-seen.placeholder": {
+    "defaultMessage": "Filter by last seen"
+  },
+  "inventory.filters.last-seen.title": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.filters.name.chip-title": {
+    "defaultMessage": "Display name"
+  },
+  "inventory.filters.name.placeholder": {
+    "defaultMessage": "Filter by name"
+  },
+  "inventory.filters.name.title": {
+    "defaultMessage": "Name"
+  },
+  "inventory.filters.operating-system.placeholder": {
+    "defaultMessage": "Filter by operating system"
+  },
+  "inventory.filters.operating-system.title": {
+    "defaultMessage": "Operating system"
+  },
+  "inventory.filters.operating-systems.empty": {
+    "defaultMessage": "No versions available"
+  },
+  "inventory.filters.operating-systems.error": {
+    "defaultMessage": "Unable to load operating systems"
+  },
+  "inventory.filters.operating-systems.no-results": {
+    "defaultMessage": "No matching operating systems"
+  },
+  "inventory.filters.status.label": {
+    "defaultMessage": "Status"
+  },
+  "inventory.filters.status.options.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.filters.status.options.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.filters.status.options.stale-warning": {
+    "defaultMessage": "Stale warning"
+  },
+  "inventory.filters.status.placeholder": {
+    "defaultMessage": "Filter by status"
+  },
+  "inventory.filters.system-type.options.image-based": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.filters.system-type.options.package-based": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.filters.system-type.placeholder": {
+    "defaultMessage": "Filter by system type"
+  },
+  "inventory.filters.system-type.title": {
+    "defaultMessage": "System type"
+  },
+  "inventory.filters.tags.applicable-count": {
+    "defaultMessage": "Applicable to {count} {count, plural, one {system} other {systems}}."
+  },
+  "inventory.filters.tags.empty": {
+    "defaultMessage": "No tags available"
+  },
+  "inventory.filters.tags.more-available": {
+    "defaultMessage": "{count} more {count, plural, one {tag} other {tags}} available"
+  },
+  "inventory.filters.tags.placeholder": {
+    "defaultMessage": "Filter by tags"
+  },
+  "inventory.filters.tags.title": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.filters.workload.options.ansible-automation-platform": {
+    "defaultMessage": "Ansible Automation Platform"
+  },
+  "inventory.filters.workload.options.crowdstrike": {
+    "defaultMessage": "CrowdStrike"
+  },
+  "inventory.filters.workload.options.ibm-db2": {
+    "defaultMessage": "IBM DB2"
+  },
+  "inventory.filters.workload.options.intersystems": {
+    "defaultMessage": "InterSystems"
+  },
+  "inventory.filters.workload.options.microsoft-sql": {
+    "defaultMessage": "Microsoft SQL"
+  },
+  "inventory.filters.workload.options.oracle-db": {
+    "defaultMessage": "Oracle DB"
+  },
+  "inventory.filters.workload.options.rhel-ai": {
+    "defaultMessage": "RHEL AI"
+  },
+  "inventory.filters.workload.options.sap": {
+    "defaultMessage": "SAP"
+  },
+  "inventory.filters.workload.options.satellite": {
+    "defaultMessage": "Satellite"
+  },
+  "inventory.filters.workload.placeholder": {
+    "defaultMessage": "Filter by workload"
+  },
+  "inventory.filters.workload.title": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.filters.workspace.placeholder": {
+    "defaultMessage": "Filter by workspace"
+  },
+  "inventory.filters.workspace.title": {
+    "defaultMessage": "Workspace"
+  },
+  "inventory.filters.workspaces.empty": {
+    "defaultMessage": "No workspaces available"
+  },
+  "inventory.filters.workspaces.show-more": {
+    "defaultMessage": "Show more"
+  },
+  "inventory.outage.title": {
+    "defaultMessage": "The Inventory service is currently unavailable. Please check back later."
+  },
+  "inventory.staleness.description.deletion": {
+    "defaultMessage": "This is the time at which your system will be deleted from your inventory. Once your system is deleted, it will have to be re-registered to be added back to your inventory."
+  },
+  "inventory.staleness.description.fresh": {
+    "defaultMessage": "The system is active and regularly reported to the inventory application. Most systems are in this state during typical operations."
+  },
+  "inventory.staleness.description.stale": {
+    "defaultMessage": "The system has not been reported to the inventory application for some time. This can occur due to inactivity, lack of updates, disconnection, or decommissioning without proper retirement."
+  },
+  "inventory.staleness.description.stale-warning": {
+    "defaultMessage": "The system has not been reported to the inventory application and is flagged for automatic deletion. Once deleted, the system will no longer appear in inventory and analysis results will no longer be available."
+  },
+  "inventory.staleness.popover.aria-label": {
+    "defaultMessage": "Organization level popover"
+  },
+  "inventory.staleness.popover.default-deletion": {
+    "defaultMessage": "- Systems are deleted after 30 days since last check-in."
+  },
+  "inventory.staleness.popover.default-settings": {
+    "defaultMessage": "Default settings:"
+  },
+  "inventory.staleness.popover.default-stale": {
+    "defaultMessage": "- Systems are marked as stale after 1 day since last check-in."
+  },
+  "inventory.staleness.popover.default-stale-warning": {
+    "defaultMessage": "- Systems are marked as stale warning after 7 days since last check-in."
+  },
+  "inventory.staleness.popover.documentation-link": {
+    "defaultMessage": "Managing system staleness and deletion"
+  },
+  "inventory.staleness.popover.introduction": {
+    "defaultMessage": "Configure how long systems can go without checking in before they are flagged or removed from your inventory. These settings apply to all systems in your organization."
+  },
+  "inventory.staleness.popover.lifecycle-states": {
+    "defaultMessage": "System lifecycle states"
+  },
+  "inventory.staleness.popover.title": {
+    "defaultMessage": "About system staleness and deletion"
+  },
+  "inventory.staleness.status.fresh": {
+    "defaultMessage": "Fresh"
+  },
+  "inventory.staleness.status.stale": {
+    "defaultMessage": "Stale"
+  },
+  "inventory.staleness.status.stale-warning": {
+    "defaultMessage": "Stale warning"
+  },
+  "inventory.systems.actions.delete.failed.title": {
+    "defaultMessage": "System(s) failed to be removed from Inventory"
+  },
+  "inventory.systems.actions.delete.finished.description": {
+    "defaultMessage": "{displayName} has been successfully removed."
+  },
+  "inventory.systems.actions.delete.finished.plural-description": {
+    "defaultMessage": "{count, plural, one {# system has been successfully removed.} other {# systems have been successfully removed.}}"
+  },
+  "inventory.systems.actions.delete.finished.title": {
+    "defaultMessage": "Delete operation finished"
+  },
+  "inventory.systems.actions.delete.initiated.description": {
+    "defaultMessage": "Removal of {displayName} started."
+  },
+  "inventory.systems.actions.delete.initiated.plural-description": {
+    "defaultMessage": "Removal of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.delete.initiated.title": {
+    "defaultMessage": "Delete operation initiated"
+  },
+  "inventory.systems.actions.delete.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to delete."
+  },
+  "inventory.systems.actions.generic-system": {
+    "defaultMessage": "system"
+  },
+  "inventory.systems.actions.manage-columns": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.actions.no-systems-selected.title": {
+    "defaultMessage": "No systems selected"
+  },
+  "inventory.systems.actions.overflow.aria-label": {
+    "defaultMessage": "Actions overflow menu"
+  },
+  "inventory.systems.actions.patch.failed.title": {
+    "defaultMessage": "Display name failed to be changed"
+  },
+  "inventory.systems.actions.patch.finished.description": {
+    "defaultMessage": "Display name has been changed to {displayName}"
+  },
+  "inventory.systems.actions.patch.finished.title": {
+    "defaultMessage": "Edit display name operation finished"
+  },
+  "inventory.systems.actions.patch.initiated.description": {
+    "defaultMessage": "Edit of {displayName} started."
+  },
+  "inventory.systems.actions.patch.initiated.plural-description": {
+    "defaultMessage": "Edit of {count, plural, one {# system} other {# systems}} started."
+  },
+  "inventory.systems.actions.patch.initiated.title": {
+    "defaultMessage": "Edit display name operation initiated"
+  },
+  "inventory.systems.actions.patch.no-systems-selected.description": {
+    "defaultMessage": "Please select at least one system to patch."
+  },
+  "inventory.systems.actions.request-failed.description": {
+    "defaultMessage": "There was an error processing the request. Please try again."
+  },
+  "inventory.systems.cells.data-collector.aria-label": {
+    "defaultMessage": "Data collectors"
+  },
+  "inventory.systems.cells.data-collector.not-available": {
+    "defaultMessage": "Data collector information is not available for this system"
+  },
+  "inventory.systems.cells.display-name.image-mode.aria-label": {
+    "defaultMessage": "Image mode icon"
+  },
+  "inventory.systems.cells.display-name.image-mode.description": {
+    "defaultMessage": "Image mode for Red Hat Enterprise Linux is a container-native approach that uses the same bits but delivers them as a container image. Updates are immutable and the experience is very close to running a containerized application."
+  },
+  "inventory.systems.cells.display-name.image-mode.title": {
+    "defaultMessage": "Image-based system"
+  },
+  "inventory.systems.cells.display-name.not-available": {
+    "defaultMessage": "Display name data is not available for this system"
+  },
+  "inventory.systems.cells.display-name.package-mode.aria-label": {
+    "defaultMessage": "Package mode icon"
+  },
+  "inventory.systems.cells.display-name.package-mode.description": {
+    "defaultMessage": "Package mode is a familiar RHEL experience across any footprint where the OS is assembled and updated from rpm packages. This is traditionally how RHEL is deployed and will remain the preferred method for many."
+  },
+  "inventory.systems.cells.display-name.package-mode.title": {
+    "defaultMessage": "Package-based system"
+  },
+  "inventory.systems.cells.last-seen.not-available": {
+    "defaultMessage": "Last seen date is not available for this system"
+  },
+  "inventory.systems.cells.last-seen.tooltip-prefix": {
+    "defaultMessage": "Last seen:"
+  },
+  "inventory.systems.cells.operating-system.aria-label": {
+    "defaultMessage": "Formatted OS version"
+  },
+  "inventory.systems.cells.operating-system.not-available": {
+    "defaultMessage": "Operating system data is not available for this system"
+  },
+  "inventory.systems.cells.workload.aria-label": {
+    "defaultMessage": "Workloads"
+  },
+  "inventory.systems.cells.workload.empty": {
+    "defaultMessage": "No workloads are present for this system"
+  },
+  "inventory.systems.cells.workload.not-available": {
+    "defaultMessage": "Workload data is not available for this system"
+  },
+  "inventory.systems.columns.add-tag": {
+    "defaultMessage": "Add column"
+  },
+  "inventory.systems.columns.created": {
+    "defaultMessage": "Created"
+  },
+  "inventory.systems.columns.data-collector": {
+    "defaultMessage": "Data collector"
+  },
+  "inventory.systems.columns.infrastructure": {
+    "defaultMessage": "Infrastructure"
+  },
+  "inventory.systems.columns.last-seen": {
+    "defaultMessage": "Last seen"
+  },
+  "inventory.systems.columns.last-seen.tooltip": {
+    "defaultMessage": "Last seen represents the most recent time a system checked in and uploaded sufficient data for Red Hat Lightspeed analysis. The timestamps may vary between applications as they rely on different data collectors."
+  },
+  "inventory.systems.columns.manage.description": {
+    "defaultMessage": "Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
+  },
+  "inventory.systems.columns.manage.title": {
+    "defaultMessage": "Manage columns"
+  },
+  "inventory.systems.columns.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.columns.os": {
+    "defaultMessage": "OS"
+  },
+  "inventory.systems.columns.status": {
+    "defaultMessage": "Status"
+  },
+  "inventory.systems.columns.tags": {
+    "defaultMessage": "Tags"
+  },
+  "inventory.systems.columns.vendor": {
+    "defaultMessage": "Vendor"
+  },
+  "inventory.systems.columns.workload": {
+    "defaultMessage": "Workload"
+  },
+  "inventory.systems.columns.workspace": {
+    "defaultMessage": "Workspace"
+  },
+  "inventory.systems.export.all.csv": {
+    "defaultMessage": "Export all systems to CSV"
+  },
+  "inventory.systems.export.all.json": {
+    "defaultMessage": "Export all systems to JSON"
+  },
+  "inventory.systems.export.aria-label": {
+    "defaultMessage": "Export"
+  },
+  "inventory.systems.export.csv": {
+    "defaultMessage": "Export to CSV"
+  },
+  "inventory.systems.export.downloading.title": {
+    "defaultMessage": "Downloading export"
+  },
+  "inventory.systems.export.failure.description": {
+    "defaultMessage": "Reinitiate this export to try again."
+  },
+  "inventory.systems.export.failure.title": {
+    "defaultMessage": "Couldn’t download export"
+  },
+  "inventory.systems.export.json": {
+    "defaultMessage": "Export to JSON"
+  },
+  "inventory.systems.export.preparing.description": {
+    "defaultMessage": "Once complete, your download will start automatically."
+  },
+  "inventory.systems.export.preparing.title": {
+    "defaultMessage": "Preparing export"
+  },
+  "inventory.systems.page-title": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.systems.status.unavailable": {
+    "defaultMessage": "Status data is not available for this system"
+  },
+  "inventory.systems.table.aria-label": {
+    "defaultMessage": "Systems table"
+  },
+  "inventory.systems.table.reset-filters": {
+    "defaultMessage": "Reset filters"
+  },
+  "inventory.systems.tags-modal.apply": {
+    "defaultMessage": "Apply"
+  },
+  "inventory.systems.tags-modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.systems.tags-modal.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.systems.tags-modal.column.name": {
+    "defaultMessage": "Name"
+  },
+  "inventory.systems.tags-modal.column.source": {
+    "defaultMessage": "Tag source"
+  },
+  "inventory.systems.tags-modal.column.value": {
+    "defaultMessage": "Value"
+  },
+  "inventory.systems.tags-modal.load-error.body": {
+    "defaultMessage": "There was an error retrieving tags. Check your connection and try again."
+  },
+  "inventory.systems.tags-modal.load-error.title": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags-modal.search.aria-label": {
+    "defaultMessage": "Tags search input"
+  },
+  "inventory.systems.tags-modal.search.placeholder": {
+    "defaultMessage": "Filter tags"
+  },
+  "inventory.systems.tags-modal.table.aria-label": {
+    "defaultMessage": "Tags table"
+  },
+  "inventory.systems.tags-modal.title": {
+    "defaultMessage": "All tags in inventory"
+  },
+  "inventory.systems.tags.add-column.aria-label": {
+    "defaultMessage": "Add tag as a column"
+  },
+  "inventory.systems.tags.add-column.placeholder": {
+    "defaultMessage": "Add tag as a column..."
+  },
+  "inventory.systems.tags.load-error": {
+    "defaultMessage": "Unable to load tags"
+  },
+  "inventory.systems.tags.no-matches": {
+    "defaultMessage": "No matching tags"
+  },
+  "inventory.systems.toggle.aria-label": {
+    "defaultMessage": "Inventory content toggle"
+  },
+  "inventory.systems.toggle.images": {
+    "defaultMessage": "View by images"
+  },
+  "inventory.systems.toggle.systems": {
+    "defaultMessage": "View by systems"
+  },
+  "inventory.systems.toggle.view-by": {
+    "defaultMessage": "View by"
+  },
+  "inventory.table.empty.clear-filters": {
+    "defaultMessage": "Clear all filters"
+  },
+  "inventory.table.empty.instructions": {
+    "defaultMessage": "To continue, edit your filter settings and try again"
+  },
+  "inventory.table.empty.title": {
+    "defaultMessage": "No matching {entities, select, systems {systems} workspaces {workspaces} tags {tags} images {images} other {items}} found"
+  },
+  "inventory.table.pagination.items-per-page": {
+    "defaultMessage": "Items per page"
+  },
+  "inventory.table.pagination.of": {
+    "defaultMessage": "of"
+  },
+  "inventory.table.pagination.per-page-suffix": {
+    "defaultMessage": "per page"
+  },
+  "inventory.workspaces.action.create": {
+    "defaultMessage": "Create workspace"
+  },
+  "inventory.workspaces.action.delete": {
+    "defaultMessage": "Delete workspace"
+  },
+  "inventory.workspaces.action.delete-plural": {
+    "defaultMessage": "Delete workspaces"
+  },
+  "inventory.workspaces.action.refresh": {
+    "defaultMessage": "Refresh"
+  },
+  "inventory.workspaces.action.rename": {
+    "defaultMessage": "Rename workspace"
+  },
+  "inventory.workspaces.add-selected.description.many": {
+    "defaultMessage": "Select a workspace to add {count} systems to, or create a new one."
+  },
+  "inventory.workspaces.add-selected.description.one": {
+    "defaultMessage": "Select a workspace to add {systemName} to, or create a new one."
+  },
+  "inventory.workspaces.add-selected.error.many": {
+    "defaultMessage": "Failed to add {count} systems to {workspaceName}"
+  },
+  "inventory.workspaces.add-selected.error.one": {
+    "defaultMessage": "Failed to add {systemName} to {workspaceName}"
+  },
+  "inventory.workspaces.add-selected.heading": {
+    "defaultMessage": "Add to workspace"
+  },
+  "inventory.workspaces.add-selected.select-label": {
+    "defaultMessage": "Select workspace"
+  },
+  "inventory.workspaces.add-selected.select-loading": {
+    "defaultMessage": "Loading workspaces..."
+  },
+  "inventory.workspaces.add-selected.select-placeholder": {
+    "defaultMessage": "Type or click to select a workspace"
+  },
+  "inventory.workspaces.add-selected.submit": {
+    "defaultMessage": "Add"
+  },
+  "inventory.workspaces.add-selected.success": {
+    "defaultMessage": "{count, plural, one {System has} other {Systems have}} been added to {workspaceName} successfully"
+  },
+  "inventory.workspaces.add-systems.action": {
+    "defaultMessage": "Add systems"
+  },
+  "inventory.workspaces.add-systems.error": {
+    "defaultMessage": "Failed to add {count, plural, one {system} other {systems}} to {workspaceName}"
+  },
+  "inventory.workspaces.add-systems.success": {
+    "defaultMessage": "{count, plural, one {System} other {Systems}} added to {workspaceName}"
+  },
+  "inventory.workspaces.create.error-description": {
+    "defaultMessage": "Failed to create workspace"
+  },
+  "inventory.workspaces.create.heading": {
+    "defaultMessage": "Create workspace"
+  },
+  "inventory.workspaces.create.or": {
+    "defaultMessage": "Or"
+  },
+  "inventory.workspaces.create.submit": {
+    "defaultMessage": "Create"
+  },
+  "inventory.workspaces.create.success-description": {
+    "defaultMessage": "{name} has been created successfully"
+  },
+  "inventory.workspaces.delete.blocked-heading-many": {
+    "defaultMessage": "Cannot delete workspaces"
+  },
+  "inventory.workspaces.delete.blocked-heading-one": {
+    "defaultMessage": "Cannot delete workspace"
+  },
+  "inventory.workspaces.delete.blocked-many": {
+    "defaultMessage": "Workspaces containing systems cannot be deleted. To delete workspaces, first remove all of the systems from them."
+  },
+  "inventory.workspaces.delete.blocked-one": {
+    "defaultMessage": "Workspaces containing systems cannot be deleted. To delete {name}, first remove all of the systems from it."
+  },
+  "inventory.workspaces.delete.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.workspaces.delete.confirm-many": {
+    "defaultMessage": "Delete workspaces?"
+  },
+  "inventory.workspaces.delete.confirm-one": {
+    "defaultMessage": "Delete workspace?"
+  },
+  "inventory.workspaces.delete.description-many": {
+    "defaultMessage": "{count} workspaces will be deleted."
+  },
+  "inventory.workspaces.delete.description-one": {
+    "defaultMessage": "{name} will be deleted."
+  },
+  "inventory.workspaces.delete.error-many": {
+    "defaultMessage": "Failed to delete {count} workspaces"
+  },
+  "inventory.workspaces.delete.error-one": {
+    "defaultMessage": "Failed to delete workspace {name}"
+  },
+  "inventory.workspaces.delete.spinner-aria-label": {
+    "defaultMessage": "Loading the delete workspace dialog"
+  },
+  "inventory.workspaces.delete.spinner-value-text": {
+    "defaultMessage": "Loading..."
+  },
+  "inventory.workspaces.delete.submit": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.workspaces.delete.success-many": {
+    "defaultMessage": "{count} workspaces deleted"
+  },
+  "inventory.workspaces.delete.success-one": {
+    "defaultMessage": "{name} has been removed successfully"
+  },
+  "inventory.workspaces.detail.access-denied.description": {
+    "defaultMessage": "You do not have permission to view this workspace in inventory."
+  },
+  "inventory.workspaces.detail.access-denied.title": {
+    "defaultMessage": "You do not have access to this workspace"
+  },
+  "inventory.workspaces.detail.actions": {
+    "defaultMessage": "Actions"
+  },
+  "inventory.workspaces.detail.document-title": {
+    "defaultMessage": "{workspaceName} - Workspaces"
+  },
+  "inventory.workspaces.detail.empty.no-systems.body": {
+    "defaultMessage": "To manage systems more effectively, add systems to the workspace."
+  },
+  "inventory.workspaces.detail.empty.no-systems.title": {
+    "defaultMessage": "No systems added"
+  },
+  "inventory.workspaces.detail.empty.systems-access.description": {
+    "defaultMessage": "You do not have the necessary inventory host permissions to see the systems in this workspace. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.systems-access.title": {
+    "defaultMessage": "Access needed for systems in this workspace"
+  },
+  "inventory.workspaces.detail.empty.workspace-access.multiple": {
+    "defaultMessage": "You do not have the necessary workspace permissions to see workspaces. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.workspace-access.single": {
+    "defaultMessage": "You do not have the necessary workspace permissions to see this workspace. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.workspace-access.title": {
+    "defaultMessage": "Workspace access permissions needed"
+  },
+  "inventory.workspaces.detail.loading": {
+    "defaultMessage": "Loading workspace details"
+  },
+  "inventory.workspaces.detail.loading-permissions": {
+    "defaultMessage": "Loading workspace permissions"
+  },
+  "inventory.workspaces.detail.permissions.kessel-edit-tooltip": {
+    "defaultMessage": "You do not have permission to edit this workspace. Contact your organization administrator."
+  },
+  "inventory.workspaces.detail.permissions.loading-tooltip": {
+    "defaultMessage": "Checking your workspace permissions. Try again in a moment."
+  },
+  "inventory.workspaces.detail.permissions.modify-tooltip": {
+    "defaultMessage": "You do not have the necessary permissions to modify this workspace. Contact your organization administrator."
+  },
+  "inventory.workspaces.detail.tabs.aria-label": {
+    "defaultMessage": "Group tabs"
+  },
+  "inventory.workspaces.detail.tabs.info": {
+    "defaultMessage": "Workspace info"
+  },
+  "inventory.workspaces.detail.tabs.info.aria-label": {
+    "defaultMessage": "Workspace info tab"
+  },
+  "inventory.workspaces.detail.tabs.systems": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.workspaces.detail.tabs.systems.aria-label": {
+    "defaultMessage": "Group systems tab"
+  },
+  "inventory.workspaces.detail.user-access.body": {
+    "defaultMessage": "Manage your workspace user access configuration under {link}."
+  },
+  "inventory.workspaces.detail.user-access.link": {
+    "defaultMessage": "Identity & Access Management > User Access"
+  },
+  "inventory.workspaces.detail.user-access.manage": {
+    "defaultMessage": "Manage access"
+  },
+  "inventory.workspaces.detail.user-access.manage-tooltip": {
+    "defaultMessage": "You must be an organization administrator to modify User Access configuration."
+  },
+  "inventory.workspaces.detail.user-access.title": {
+    "defaultMessage": "User access configuration"
+  },
+  "inventory.workspaces.document-title": {
+    "defaultMessage": "Workspaces - Inventory"
+  },
+  "inventory.workspaces.empty.body": {
+    "defaultMessage": "Manage device operations efficiently by creating workspaces"
+  },
+  "inventory.workspaces.empty.heading": {
+    "defaultMessage": "No workspaces"
+  },
+  "inventory.workspaces.empty.no-access-tooltip": {
+    "defaultMessage": "You do not have the necessary permissions to modify workspaces. Contact your organization administrator."
+  },
+  "inventory.workspaces.filter.name.placeholder": {
+    "defaultMessage": "Filter by name"
+  },
+  "inventory.workspaces.filter.reset": {
+    "defaultMessage": "Reset filters"
+  },
+  "inventory.workspaces.get-started.access": {
+    "defaultMessage": "Configure User Access for your workspaces"
+  },
+  "inventory.workspaces.get-started.create": {
+    "defaultMessage": "Create a workspace"
+  },
+  "inventory.workspaces.get-started.heading": {
+    "defaultMessage": "Help get started with new features"
+  },
+  "inventory.workspaces.modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.workspaces.move.action": {
+    "defaultMessage": "Move"
+  },
+  "inventory.workspaces.move.alert.many": {
+    "defaultMessage": "This action will move the listed systems from {currentWorkspace} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.alert.single-with-workspace": {
+    "defaultMessage": "This action will move {systemName} from {currentWorkspace} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.alert.single-without-workspace": {
+    "defaultMessage": "This action will move {systemName} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.create-link": {
+    "defaultMessage": "Create one here"
+  },
+  "inventory.workspaces.move.current-workspace": {
+    "defaultMessage": "Current workspace"
+  },
+  "inventory.workspaces.move.destination-workspace": {
+    "defaultMessage": "Destination workspace"
+  },
+  "inventory.workspaces.move.error.many": {
+    "defaultMessage": "Failed to move systems to {workspaceName}"
+  },
+  "inventory.workspaces.move.error.one": {
+    "defaultMessage": "Failed to move {systemName} to {workspaceName}"
+  },
+  "inventory.workspaces.move.multiple-workspaces": {
+    "defaultMessage": "multiple workspaces"
+  },
+  "inventory.workspaces.move.no-workspace-prompt": {
+    "defaultMessage": "Don’t see your workspace? {createLink}"
+  },
+  "inventory.workspaces.move.selector-info": {
+    "defaultMessage": "Moving systems will update their permissions to match access controls of the destination workspace you select here."
+  },
+  "inventory.workspaces.move.selector-info-aria-label": {
+    "defaultMessage": "More info for workspace selector"
+  },
+  "inventory.workspaces.move.success.many": {
+    "defaultMessage": "Multiple systems have been moved successfully."
+  },
+  "inventory.workspaces.move.success.one": {
+    "defaultMessage": "{systemName} has been moved successfully."
+  },
+  "inventory.workspaces.move.system-name": {
+    "defaultMessage": "System name"
+  },
+  "inventory.workspaces.move.title.many": {
+    "defaultMessage": "Move systems"
+  },
+  "inventory.workspaces.move.title.one": {
+    "defaultMessage": "Move system"
+  },
+  "inventory.workspaces.move.view-workspace": {
+    "defaultMessage": "View workspace"
+  },
+  "inventory.workspaces.move.warning": {
+    "defaultMessage": "Moving a system to a different workspace may change who is able to access it and their permissions. Make sure you review the differences between each workspace’s user groups and roles before you click Move."
+  },
+  "inventory.workspaces.name.already-exists": {
+    "defaultMessage": "Workspace name already exists"
+  },
+  "inventory.workspaces.name.field-label": {
+    "defaultMessage": "Workspace name"
+  },
+  "inventory.workspaces.name.helper-text": {
+    "defaultMessage": "Can only contain letters, numbers, spaces, hyphens ( - ), and underscores ( _ )."
+  },
+  "inventory.workspaces.name.invalid": {
+    "defaultMessage": "Valid characters include letters, numbers, spaces, hyphens ( - ), and underscores ( _ )."
+  },
+  "inventory.workspaces.name.label": {
+    "defaultMessage": "Name"
+  },
+  "inventory.workspaces.page-title": {
+    "defaultMessage": "Workspaces"
+  },
+  "inventory.workspaces.pagination.aria-label": {
+    "defaultMessage": "Pagination"
+  },
+  "inventory.workspaces.pagination.current-page-aria-label": {
+    "defaultMessage": "Current page"
+  },
+  "inventory.workspaces.pagination.first-page-aria-label": {
+    "defaultMessage": "Go to first page"
+  },
+  "inventory.workspaces.pagination.last-page-aria-label": {
+    "defaultMessage": "Go to last page"
+  },
+  "inventory.workspaces.pagination.next-page-aria-label": {
+    "defaultMessage": "Go to next page"
+  },
+  "inventory.workspaces.pagination.previous-page-aria-label": {
+    "defaultMessage": "Go to previous page"
+  },
+  "inventory.workspaces.popover.aria-label": {
+    "defaultMessage": "Workspaces information popover"
+  },
+  "inventory.workspaces.popover.body-access": {
+    "defaultMessage": "You can also manage user access to specific workspaces to enhance security within your organization."
+  },
+  "inventory.workspaces.popover.body-intro": {
+    "defaultMessage": "Workspaces allow you to select specific systems and group them together to better organize your inventory."
+  },
+  "inventory.workspaces.popover.heading": {
+    "defaultMessage": "About workspaces"
+  },
+  "inventory.workspaces.popover.learn-more": {
+    "defaultMessage": "Learn more about managing workspaces and user access"
+  },
+  "inventory.workspaces.popover.open-aria-label": {
+    "defaultMessage": "Open workspaces information"
+  },
+  "inventory.workspaces.remove.description.many": {
+    "defaultMessage": "{count} systems will no longer be part of {workspaceName} and their configuration will be impacted."
+  },
+  "inventory.workspaces.remove.description.one": {
+    "defaultMessage": "{systemName} will no longer be part of {workspaceName} and its configuration will be impacted."
+  },
+  "inventory.workspaces.remove.error.many": {
+    "defaultMessage": "Failed to remove {count} systems from {workspaceName}"
+  },
+  "inventory.workspaces.remove.error.one": {
+    "defaultMessage": "Failed to remove 1 system from {workspaceName}"
+  },
+  "inventory.workspaces.remove.submit": {
+    "defaultMessage": "Remove"
+  },
+  "inventory.workspaces.remove.success.many": {
+    "defaultMessage": "{count} systems removed from {workspaceName}"
+  },
+  "inventory.workspaces.remove.success.one": {
+    "defaultMessage": "1 system removed from {workspaceName}"
+  },
+  "inventory.workspaces.remove.title": {
+    "defaultMessage": "Remove from workspace"
+  },
+  "inventory.workspaces.rename.error-description": {
+    "defaultMessage": "Failed to rename workspace"
+  },
+  "inventory.workspaces.rename.heading": {
+    "defaultMessage": "Rename workspace"
+  },
+  "inventory.workspaces.rename.submit": {
+    "defaultMessage": "Save"
+  },
+  "inventory.workspaces.rename.success-description": {
+    "defaultMessage": "{name} has been renamed to {newName} successfully"
+  },
+  "inventory.workspaces.selection.deselect-all": {
+    "defaultMessage": "Deselect all ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.deselect-page": {
+    "defaultMessage": "Deselect page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.select-all": {
+    "defaultMessage": "Select all ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.select-none": {
+    "defaultMessage": "Select none"
+  },
+  "inventory.workspaces.selection.select-page": {
+    "defaultMessage": "Select page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.table.aria-label": {
+    "defaultMessage": "Workspaces table"
+  },
+  "inventory.workspaces.table.last-modified": {
+    "defaultMessage": "Last modified"
+  },
+  "inventory.workspaces.table.not-available": {
+    "defaultMessage": "N/A"
+  },
+  "inventory.workspaces.table.total-systems": {
+    "defaultMessage": "Total systems"
+  },
+  "inventory.workspaces.toast.error": {
+    "defaultMessage": "Error"
+  },
+  "inventory.workspaces.toast.generic-error-description": {
+    "defaultMessage": "An error occurred making the request"
+  },
+  "inventory.workspaces.toast.generic-success-description": {
+    "defaultMessage": "The request has been made successfully"
+  },
+  "inventory.workspaces.toast.success": {
+    "defaultMessage": "Success"
+  },
+  "systems.filters.advisor.incident-status.placeholder": {
+    "defaultMessage": "Filter by incidents"
+  },
+  "systems.filters.advisor.incident-status.title": {
+    "defaultMessage": "Incidents"
+  },
+  "systems.filters.advisor.recommendation-severity.placeholder": {
+    "defaultMessage": "Filter by recommendation severity"
+  },
+  "systems.filters.advisor.recommendation-severity.title": {
+    "defaultMessage": "Recommendation severity"
+  },
+  "systems.filters.content.installable-advisory-type.placeholder": {
+    "defaultMessage": "Filter by installable advisory type"
+  },
+  "systems.filters.content.installable-advisory-type.title": {
+    "defaultMessage": "Installable advisory type"
+  },
+  "systems.filters.content.options.bug-fixes": {
+    "defaultMessage": "Bug fixes"
+  },
+  "systems.filters.content.options.enhancements": {
+    "defaultMessage": "Enhancements"
+  },
+  "systems.filters.content.options.other": {
+    "defaultMessage": "Other"
+  },
+  "systems.filters.content.options.security-advisories": {
+    "defaultMessage": "Security advisories"
+  },
+  "systems.filters.content.template.placeholder": {
+    "defaultMessage": "Filter by template"
+  },
+  "systems.filters.content.template.title": {
+    "defaultMessage": "Template"
+  },
+  "systems.filters.groups.advisor": {
+    "defaultMessage": "Advisor"
+  },
+  "systems.filters.groups.compliance": {
+    "defaultMessage": "Compliance"
+  },
+  "systems.filters.groups.content": {
+    "defaultMessage": "Content"
+  },
+  "systems.filters.groups.inventory": {
+    "defaultMessage": "Inventory"
+  },
+  "systems.filters.groups.malware": {
+    "defaultMessage": "Malware"
+  },
+  "systems.filters.groups.remediations": {
+    "defaultMessage": "Remediations"
+  },
+  "systems.filters.groups.tags": {
+    "defaultMessage": "Tags"
+  },
+  "systems.filters.groups.vulnerability": {
+    "defaultMessage": "Vulnerability"
+  },
+  "systems.filters.malware.last-scan-result.placeholder": {
+    "defaultMessage": "Filter by last scan result"
+  },
+  "systems.filters.malware.last-scan-result.title": {
+    "defaultMessage": "Last scan result"
+  },
+  "systems.filters.malware.last-scan.placeholder": {
+    "defaultMessage": "Filter by last scan"
+  },
+  "systems.filters.malware.last-scan.title": {
+    "defaultMessage": "Last scan"
+  },
+  "systems.filters.malware.options.matches-found": {
+    "defaultMessage": "Matches found"
+  },
+  "systems.filters.malware.options.no-matches-found": {
+    "defaultMessage": "No matches found"
+  },
+  "systems.filters.malware.options.not-scanned": {
+    "defaultMessage": "Not scanned"
+  },
+  "systems.filters.options.critical": {
+    "defaultMessage": "Critical"
+  },
+  "systems.filters.options.important": {
+    "defaultMessage": "Important"
+  },
+  "systems.filters.options.low": {
+    "defaultMessage": "Low"
+  },
+  "systems.filters.options.moderate": {
+    "defaultMessage": "Moderate"
+  },
+  "systems.filters.options.not-analyzed": {
+    "defaultMessage": "Not analyzed"
+  },
+  "systems.filters.options.not-evaluated": {
+    "defaultMessage": "Not evaluated"
+  },
+  "systems.filters.options.not-present": {
+    "defaultMessage": "Not present"
+  },
+  "systems.filters.options.present": {
+    "defaultMessage": "Present"
+  },
+  "systems.filters.vulnerability.cve-severity.placeholder": {
+    "defaultMessage": "Filter by CVE severity"
+  },
+  "systems.filters.vulnerability.cve-severity.title": {
+    "defaultMessage": "CVE severity"
+  },
+  "systems.filters.vulnerability.known-exploit.placeholder": {
+    "defaultMessage": "Filter by known exploit"
+  },
+  "systems.filters.vulnerability.known-exploit.title": {
+    "defaultMessage": "Known exploit"
+  },
+  "systems.filters.vulnerability.security-rule.placeholder": {
+    "defaultMessage": "Filter by CVEs with security rules"
+  },
+  "systems.filters.vulnerability.security-rule.title": {
+    "defaultMessage": "CVEs with security rules"
+  }
+}

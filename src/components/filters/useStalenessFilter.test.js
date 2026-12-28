@@ -1,10 +1,19 @@
+import React from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { staleness } from '../../Utilities';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../i18n/I18nProvider';
 import { useStalenessFilter } from './useStalenessFilter';
+
+const wrapper = ({ children }) =>
+  React.createElement(
+    IntlProvider,
+    { locale: 'en', messages: englishMessages },
+    children,
+  );
 
 describe('useStalenessFilter', () => {
   it('should create filter', () => {
-    const { result } = renderHook(() => useStalenessFilter());
+    const { result } = renderHook(() => useStalenessFilter(), { wrapper });
     const [filter] = result.current;
 
     expect(filter).toMatchObject({
@@ -13,11 +22,15 @@ describe('useStalenessFilter', () => {
       type: 'checkbox',
     });
     expect(filter.filterValues.value.length).toBe(0);
-    expect(filter.filterValues.items).toMatchObject(staleness);
+    expect(filter.filterValues.items).toEqual([
+      { label: 'Fresh', value: 'fresh' },
+      { label: 'Stale', value: 'stale' },
+      { label: 'Stale warning', value: 'stale_warning' },
+    ]);
   });
 
   it('should create chip', () => {
-    const { result } = renderHook(() => useStalenessFilter());
+    const { result } = renderHook(() => useStalenessFilter(), { wrapper });
     const [, , , setValue] = result.current;
 
     act(() => {

@@ -9,6 +9,7 @@ import {
 import { TableVariant } from '@patternfly/react-table';
 import PropTypes from 'prop-types';
 import React, { useCallback } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchGroupDetail } from '../../../store/inventory-actions';
 import InventoryTable from '../../InventoryTable/InventoryTable';
@@ -18,6 +19,7 @@ import { useBulkSelectConfig } from '../../../Utilities/hooks/useBulkSelectConfi
 import difference from 'lodash/difference';
 import map from 'lodash/map';
 import { prepareColumns } from '../../GroupSystems/helpers';
+import { workspaceMessages } from '../messages';
 
 const AddSystemsToGroupModal = ({
   isModalOpen,
@@ -25,6 +27,7 @@ const AddSystemsToGroupModal = ({
   groupId,
   groupName,
 }) => {
+  const intl = useIntl();
   const apiWithToast = useApiWithToast();
   const dispatch = useDispatch();
 
@@ -50,26 +53,28 @@ const AddSystemsToGroupModal = ({
     (hostIds) => {
       const statusMessages = {
         onSuccess: {
-          title: 'Success',
-          description: `${hostIds.length > 1 ? 'Systems' : 'System'} added to ${
-            groupName || groupId
-          }`,
+          title: intl.formatMessage(workspaceMessages.success),
+          description: intl.formatMessage(workspaceMessages.addSystemsSuccess, {
+            count: hostIds.length,
+            workspaceName: groupName || groupId,
+          }),
           actionLinks: (
             <AlertActionLink onClick={() => window.location.reload()}>
-              Refresh
+              {intl.formatMessage(workspaceMessages.refresh)}
             </AlertActionLink>
           ),
         },
         onError: {
-          title: 'Error',
-          description: `Failed to add ${
-            hostIds.length > 1 ? 'systems' : 'system'
-          } to ${groupName || groupId}`,
+          title: intl.formatMessage(workspaceMessages.error),
+          description: intl.formatMessage(workspaceMessages.addSystemsError, {
+            count: hostIds.length,
+            workspaceName: groupName || groupId,
+          }),
         },
       };
       apiWithToast(() => addHostsToGroupById(groupId, hostIds), statusMessages);
     },
-    [isModalOpen],
+    [apiWithToast, groupId, groupName, intl],
   );
 
   const defaultInventorySystemsGetEntities = (
@@ -125,7 +130,9 @@ const AddSystemsToGroupModal = ({
           onClose={() => setIsModalOpen(false)}
           variant="large" // required to accomodate the systems table
         >
-          <ModalHeader title="Add systems" />
+          <ModalHeader
+            title={intl.formatMessage(workspaceMessages.addSystems)}
+          />
           <ModalBody>{ConventionalInventoryTable}</ModalBody>
           <ModalFooter>
             <Button
@@ -134,14 +141,14 @@ const AddSystemsToGroupModal = ({
               onClick={handleAddSystemsButton}
               isDisabled={noneSelected}
             >
-              Add systems
+              {intl.formatMessage(workspaceMessages.addSystems)}
             </Button>
             <Button
               key="cancel"
               variant="link"
               onClick={() => setIsModalOpen(false)}
             >
-              Cancel
+              {intl.formatMessage(workspaceMessages.cancel)}
             </Button>
           </ModalFooter>
         </Modal>

@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { expect, jest } from '@jest/globals';
 import type {
   ExportFormat,
@@ -9,6 +10,10 @@ import type {
   SystemsViewExportState,
 } from './export/types';
 import type { SystemsViewItem } from './types';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 
 const mockAddNotification = jest.fn();
 const mockRemoveNotification = jest.fn();
@@ -40,8 +45,22 @@ const exportState: SystemsViewExportState<SystemsViewItem> = {
   total: 42,
 };
 
-const openMenu = async () => {
-  await userEvent.click(screen.getByRole('button', { name: 'Export' }));
+const exportElement = (
+  exportConfig: SystemsViewExportConfig<SystemsViewItem>,
+  messages = englishMessages,
+) => (
+  <IntlProvider locale="en" defaultLocale="en" messages={messages}>
+    <SystemsViewExport exportConfig={exportConfig} exportState={exportState} />
+  </IntlProvider>
+);
+
+const renderExport = (
+  exportConfig: SystemsViewExportConfig<SystemsViewItem>,
+  messages = englishMessages,
+) => render(exportElement(exportConfig, messages));
+
+const openMenu = async (label = 'Export') => {
+  await userEvent.click(screen.getByRole('button', { name: label }));
 };
 
 describe('SystemsViewExport', () => {
@@ -53,12 +72,7 @@ describe('SystemsViewExport', () => {
 
   it('renders the default menu item labels', async () => {
     const onExport = jest.fn(async () => {});
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
 
@@ -66,17 +80,57 @@ describe('SystemsViewExport', () => {
     expect(screen.getByText('Export to JSON')).toBeInTheDocument();
   });
 
+  it('decorates export menu labels and toast copy in i18n QA mode', async () => {
+    const onExport = jest.fn(async () => {});
+    renderExport({ onExport }, decorateEnglishMessages(englishMessages));
+
+    await openMenu('@@@ Export @@@');
+    expect(screen.getByText('@@@ Export to CSV @@@')).toBeInTheDocument();
+    expect(screen.getByText('@@@ Export to JSON @@@')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('@@@ Export to CSV @@@'));
+
+    await waitFor(() =>
+      expect(mockAddNotification).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: '@@@ Preparing export @@@',
+          description:
+            '@@@ Once complete, your download will start automatically. @@@',
+        }),
+      ),
+    );
+    await waitFor(() =>
+      expect(mockAddNotification).toHaveBeenCalledWith(
+        expect.objectContaining({ title: '@@@ Downloading export @@@' }),
+      ),
+    );
+  });
+
+  it('decorates export failure feedback in i18n QA mode', async () => {
+    const onExport = jest.fn(async () => {
+      throw new Error('export failed');
+    });
+    renderExport({ onExport }, decorateEnglishMessages(englishMessages));
+
+    await openMenu('@@@ Export @@@');
+    await userEvent.click(screen.getByText('@@@ Export to CSV @@@'));
+
+    await waitFor(() =>
+      expect(mockAddNotification).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: '@@@ Couldn’t download export @@@',
+          description: '@@@ Reinitiate this export to try again. @@@',
+        }),
+      ),
+    );
+  });
+
   it('honors custom menu item labels', async () => {
     const onExport = jest.fn(async () => {});
-    render(
-      <SystemsViewExport
-        exportConfig={{
-          onExport,
-          itemTexts: { csv: 'Download CSV' },
-        }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({
+      onExport,
+      itemTexts: { csv: 'Download CSV' },
+    });
 
     await openMenu();
 
@@ -91,12 +145,7 @@ describe('SystemsViewExport', () => {
         _state: SystemsViewExportState<SystemsViewItem>,
       ) => {},
     );
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to CSV'));
@@ -107,12 +156,7 @@ describe('SystemsViewExport', () => {
 
   it('shows the preparing and success toasts around onExport', async () => {
     const onExport = jest.fn(async () => {});
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to JSON'));
@@ -141,12 +185,7 @@ describe('SystemsViewExport', () => {
       { id: 'unrelated-toast', title: 'Something else' },
     ];
     const onExport = jest.fn(async () => {});
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to JSON'));
@@ -167,12 +206,7 @@ describe('SystemsViewExport', () => {
           resolveExport = resolve;
         }),
     );
-    const { rerender, unmount } = render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    const { rerender, unmount } = renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to CSV'));
@@ -189,12 +223,7 @@ describe('SystemsViewExport', () => {
     // The toast now exists in the (global) notification store; the user
     // navigates away, unmounting the table.
     mockNotifications = [{ id: 'preparing-toast', title: 'Preparing export' }];
-    rerender(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    rerender(exportElement({ onExport }));
     unmount();
 
     // The pending toast promising an automatic download is swept…
@@ -216,12 +245,7 @@ describe('SystemsViewExport', () => {
     const onExport = jest.fn(async () => {
       throw new Error('export failed');
     });
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to CSV'));
@@ -244,12 +268,7 @@ describe('SystemsViewExport', () => {
           resolveExport = resolve;
         }),
     );
-    render(
-      <SystemsViewExport
-        exportConfig={{ onExport }}
-        exportState={exportState}
-      />,
-    );
+    renderExport({ onExport });
 
     await openMenu();
     await userEvent.click(screen.getByText('Export to CSV'));

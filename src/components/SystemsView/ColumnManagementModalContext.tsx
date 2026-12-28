@@ -1,4 +1,5 @@
 import React, { useCallback, useContext, useMemo, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { ColumnManagementModal } from '../ColumnManagementModal';
 import useTagKeyColumnsFeatureFlag from '../../Utilities/useTagKeyColumnsFeatureFlag';
 import { AddTagColumn } from './AddTagColumn';
@@ -34,6 +35,7 @@ export const ColumnManagementModalProvider = <TItem,>({
   defaultColumns,
   setColumns,
 }: ColumnManagementModalProviderProps<TItem>) => {
+  const intl = useIntl();
   const isTagKeyColumnsEnabled = useTagKeyColumnsFeatureFlag();
   const [isOpen, setIsOpen] = useState(false);
   const openColumnManagementModal = useCallback(() => {
@@ -58,8 +60,15 @@ export const ColumnManagementModalProvider = <TItem,>({
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
           enableDragDrop={true}
-          title="Manage columns"
-          description="Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop."
+          title={intl.formatMessage({
+            id: 'inventory.systems.columns.manage.title',
+            defaultMessage: 'Manage columns',
+          })}
+          description={intl.formatMessage({
+            id: 'inventory.systems.columns.manage.description',
+            defaultMessage:
+              'Select which columns you would like to see in your Systems table using the checkboxes. Re-order them using the drag and drop.',
+          })}
           listFooter={
             isTagKeyColumnsEnabled
               ? ({ columns: draftColumns, addColumn }) => (

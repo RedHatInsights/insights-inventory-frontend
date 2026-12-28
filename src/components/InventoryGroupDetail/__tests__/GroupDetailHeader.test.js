@@ -2,11 +2,13 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { IntlProvider } from 'react-intl';
 import GroupDetailHeader from '../GroupDetailHeader';
 import { usePermissionsWithContext } from '@redhat-cloud-services/frontend-components-utilities/RBACHook';
 import userEvent from '@testing-library/user-event';
 import { useKesselMigrationFeatureFlag } from '../../../Utilities/hooks/useKesselMigrationFeatureFlag';
 import { NO_EDIT_WORKSPACE_KESSEL_TOOLTIP_MESSAGE } from '../../../constants';
+import { englishMessages } from '../../../i18n/catalog';
 
 jest.mock('../../../Utilities/useFeatureFlag');
 jest.mock('../../../Utilities/hooks/useKesselMigrationFeatureFlag', () => ({
@@ -37,9 +39,11 @@ const defaultGroupDetailState = {
 
 const renderHeader = (props = {}) =>
   render(
-    <MemoryRouter>
-      <GroupDetailHeader groupId="group-id-2" {...props} />
-    </MemoryRouter>,
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      <MemoryRouter>
+        <GroupDetailHeader groupId="group-id-2" {...props} />
+      </MemoryRouter>
+    </IntlProvider>,
   );
 
 describe('group detail header', () => {

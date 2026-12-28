@@ -1,12 +1,14 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import Modal from './Modal';
 import useApiWithToast from '../utils/apiWithToast';
 import { removeHostsFromGroup } from '../utils/api';
 import componentTypes from '@data-driven-forms/react-form-renderer/component-types';
 import { AlertActionLink, Content } from '@patternfly/react-core';
+import { workspaceMessages } from '../messages';
 
-const schema = (hosts) => {
+const schema = (hosts, intl) => {
   const hostsInGroup = hosts.filter(({ groups }) => groups.length > 0); // selection can contain ungroupped hosts
   const groupName = hostsInGroup[0].groups[0].name;
 
@@ -18,15 +20,17 @@ const schema = (hosts) => {
         label:
           hostsInGroup.length === 1 ? (
             <Content component="p" data-testid="desc">
-              <strong>{hostsInGroup[0].display_name}</strong> will no longer be
-              part of <strong>{groupName}</strong> and its configuration will be
-              impacted.
+              {intl.formatMessage(workspaceMessages.removeDescriptionOne, {
+                systemName: <strong>{hostsInGroup[0].display_name}</strong>,
+                workspaceName: <strong>{groupName}</strong>,
+              })}
             </Content>
           ) : (
             <Content component="p" data-testid="desc">
-              <strong>{hostsInGroup.length}</strong> systems will no longer be
-              part of <strong>{groupName}</strong> and their configuration will
-              be impacted.
+              {intl.formatMessage(workspaceMessages.removeDescriptionMany, {
+                count: <strong>{hostsInGroup.length}</strong>,
+                workspaceName: <strong>{groupName}</strong>,
+              })}
             </Content>
           ),
       },
@@ -34,35 +38,45 @@ const schema = (hosts) => {
   };
 };
 
-const statusMessages = (hosts) => {
+const statusMessages = (hosts, intl) => {
   const hostsInGroup = hosts.filter(({ groups }) => groups.length > 0);
   const groupName = hostsInGroup[0].groups[0].name;
 
   return hostsInGroup.length === 1
     ? {
         onSuccess: {
-          title: `1 system removed from ${groupName}`,
+          title: intl.formatMessage(workspaceMessages.removeSuccessOne, {
+            workspaceName: groupName,
+          }),
           actionLinks: (
             <AlertActionLink onClick={() => window.location.reload()}>
-              Refresh
+              {intl.formatMessage(workspaceMessages.refresh)}
             </AlertActionLink>
           ),
         },
         onError: {
-          title: `Failed to remove 1 system from ${groupName}`,
+          title: intl.formatMessage(workspaceMessages.removeErrorOne, {
+            workspaceName: groupName,
+          }),
         },
       }
     : {
         onSuccess: {
-          title: `${hostsInGroup.length} systems removed from ${groupName}`,
+          title: intl.formatMessage(workspaceMessages.removeSuccessMany, {
+            count: hostsInGroup.length,
+            workspaceName: groupName,
+          }),
           actionLinks: (
             <AlertActionLink onClick={() => window.location.reload()}>
-              Refresh
+              {intl.formatMessage(workspaceMessages.refresh)}
             </AlertActionLink>
           ),
         },
         onError: {
-          title: `Failed to remove ${hostsInGroup.length} systems from ${groupName}`,
+          title: intl.formatMessage(workspaceMessages.removeErrorMany, {
+            count: hostsInGroup.length,
+            workspaceName: groupName,
+          }),
         },
       };
 };
@@ -74,6 +88,7 @@ const RemoveHostsFromGroupModal = ({
   reloadData,
   reloadTimeout,
 }) => {
+  const intl = useIntl();
   const apiWithToast = useApiWithToast();
   const groupId = hosts.find(({ groups }) => groups.length > 0).groups[0].id;
 
@@ -84,17 +99,17 @@ const RemoveHostsFromGroupModal = ({
           groupId,
           hosts.map(({ id }) => id),
         ),
-      statusMessages(hosts),
+      statusMessages(hosts, intl),
     );
 
   return (
     <Modal
       isModalOpen={isModalOpen}
       closeModal={() => setIsModalOpen(false)}
-      title="Remove from workspace"
+      title={intl.formatMessage(workspaceMessages.removeFromWorkspace)}
       variant="primary"
-      submitLabel="Remove"
-      schema={schema(hosts)}
+      submitLabel={intl.formatMessage(workspaceMessages.removeSubmit)}
+      schema={schema(hosts, intl)}
       onSubmit={handleRemoveHosts}
       reloadData={reloadData}
       reloadTimeout={reloadTimeout}

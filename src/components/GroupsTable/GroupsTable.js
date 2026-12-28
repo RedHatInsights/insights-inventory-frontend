@@ -19,6 +19,7 @@ import map from 'lodash/map';
 import union from 'lodash/union';
 import upperCase from 'lodash/upperCase';
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import {
@@ -45,6 +46,7 @@ import {
 } from '../InventoryTable/ActionWithRBAC';
 import PropTypes from 'prop-types';
 import { useGroupsTableWorkspaceActionPermissions } from './useGroupsTableWorkspaceActionPermissions';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const GROUPS_TABLE_INITIAL_STATE = {
   perPage: TABLE_DEFAULT_PAGINATION,
@@ -54,15 +56,15 @@ const GROUPS_TABLE_INITIAL_STATE = {
 
 const GROUPS_TABLE_COLUMNS = [
   {
-    title: 'Name',
+    message: workspaceMessages.name,
     transforms: [sortable, cellWidth(40)],
   },
   {
-    title: 'Total systems',
+    message: workspaceMessages.totalSystems,
     transforms: [sortable, cellWidth(20)],
   },
   {
-    title: 'Last modified',
+    message: workspaceMessages.lastModified,
     transforms: [sortable, cellWidth(20)],
   },
 ];
@@ -107,6 +109,36 @@ const groupsTableFiltersConfig = {
 };
 
 const GroupsTable = ({ onCreateGroupClick }) => {
+  const intl = useIntl();
+  const paginationTitles = {
+    items: '',
+    itemsPerPage: intl.formatMessage(workspaceMessages.paginationItemsPerPage),
+    ofWord: intl.formatMessage(workspaceMessages.paginationOf),
+    optionsToggleAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationItemsPerPage,
+    ),
+    perPageSuffix: intl.formatMessage(
+      workspaceMessages.paginationPerPageSuffix,
+    ),
+    toFirstPageAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationFirstPageAriaLabel,
+    ),
+    toLastPageAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationLastPageAriaLabel,
+    ),
+    toNextPageAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationNextPageAriaLabel,
+    ),
+    toPreviousPageAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationPreviousPageAriaLabel,
+    ),
+    currPageAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationCurrentPageAriaLabel,
+    ),
+    paginationAriaLabel: intl.formatMessage(
+      workspaceMessages.paginationAriaLabel,
+    ),
+  };
   const dispatch = useDispatch();
   const { rejected, uninitialized, loading, fulfilled, data } = useSelector(
     (state) => state.groups,
@@ -122,6 +154,14 @@ const GroupsTable = ({ onCreateGroupClick }) => {
   const [selectedGroup, setSelectedGroup] = useState(undefined); // for per-row actions
   const [renameModalOpen, setRenameModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const columns = useMemo(
+    () =>
+      GROUPS_TABLE_COLUMNS.map(({ message, ...column }) => ({
+        ...column,
+        title: intl.formatMessage(message),
+      })),
+    [intl],
+  );
   const groups = useMemo(() => data?.results || [], [data]);
   const { fetchBatched } = useFetchBatched();
   const loadingState = uninitialized || loading;
@@ -161,10 +201,16 @@ const GroupsTable = ({ onCreateGroupClick }) => {
           <Link to={group.id}>{group.name || group.id}</Link>
         </span>,
         <span key={index}>
-          {isNil(group.host_count) ? 'N/A' : group.host_count.toString()}
+          {isNil(group.host_count)
+            ? intl.formatMessage(workspaceMessages.notAvailable)
+            : group.host_count.toString()}
         </span>,
         <span key={index}>
-          {isNil(group.updated) ? 'N/A' : <DateFormat date={group.updated} />}
+          {isNil(group.updated) ? (
+            intl.formatMessage(workspaceMessages.notAvailable)
+          ) : (
+            <DateFormat date={group.updated} />
+          )}
         </span>,
       ],
       groupId: group.id,
@@ -183,7 +229,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
     } else {
       setSelectedGroup(undefined);
     }
-  }, [loading, selectedIds]);
+  }, [groups, intl, loading, selectedIds, uninitialized]);
 
   // TODO: convert initial URL params to filters
 
@@ -195,13 +241,13 @@ const GroupsTable = ({ onCreateGroupClick }) => {
     () => [
       {
         type: 'custom',
-        label: 'Name',
+        label: intl.formatMessage(workspaceMessages.name),
         filterValues: {
           children: (
             <SearchInput
               data-ouia-component-type="PF6/TextInput"
               data-ouia-component-id="name-filter"
-              placeholder="Filter by name"
+              placeholder={intl.formatMessage(workspaceMessages.filterByName)}
               value={filters.name || ''}
               onChange={(event, value) => {
                 const { name, ...fs } = filters;
@@ -220,18 +266,18 @@ const GroupsTable = ({ onCreateGroupClick }) => {
         },
       },
     ],
-    [filters.name, rejected],
+    [filters.name, rejected, intl],
   );
 
   const onResetFilters = () => setFilters(GROUPS_TABLE_INITIAL_STATE);
 
   const activeFiltersConfig = {
     showDeleteButton: !!filters.name,
-    deleteTitle: 'Reset filters',
+    deleteTitle: intl.formatMessage(workspaceMessages.resetFilters),
     filters: filters.name
       ? [
           {
-            category: 'Name',
+            category: intl.formatMessage(workspaceMessages.name),
             chips: [{ name: filters.name, value: filters.name }],
           },
         ]
@@ -247,7 +293,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
 
   const tableRows = useMemo(() => {
     if (uninitialized || loading || !rowsGenerated) {
-      return generateLoadingRows(GROUPS_TABLE_COLUMNS.length, filters.perPage);
+      return generateLoadingRows(columns.length, filters.perPage);
     }
 
     if (fulfilled) {
@@ -264,7 +310,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
                   />
                 ),
                 props: {
-                  colSpan: GROUPS_TABLE_COLUMNS.length + 1,
+                  colSpan: columns.length + 1,
                 },
               },
             ],
@@ -282,13 +328,13 @@ const GroupsTable = ({ onCreateGroupClick }) => {
           {
             title: <ErrorState />, // TODO: don't render the primary button (requires change in FF)
             props: {
-              colSpan: GROUPS_TABLE_COLUMNS.length + 1,
+              colSpan: columns.length + 1,
             },
           },
         ],
       },
     ];
-  }, [uninitialized, loading, rejected, rows, filters.perPage]);
+  }, [uninitialized, loading, rejected, rows, filters.perPage, columns]);
 
   // TODO: use ouiaSafe to indicate the loading state for e2e tests
 
@@ -345,13 +391,13 @@ const GroupsTable = ({ onCreateGroupClick }) => {
 
   const renameWorkspaceAction = buildWorkspaceAction(
     'rename',
-    'Rename workspace',
+    intl.formatMessage(workspaceMessages.renameAction),
     setRenameModalOpen,
   );
 
   const deleteWorkspaceAction = buildWorkspaceAction(
     'delete',
-    'Delete workspace',
+    intl.formatMessage(workspaceMessages.deleteAction),
     setDeleteModalOpen,
   );
 
@@ -414,6 +460,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
           onPerPageSelect,
           isCompact: true,
           ouiaId: 'pager',
+          titles: paginationTitles,
           isDisabled: rejected,
         }}
         filterConfig={{ items: filterConfigItems }}
@@ -421,14 +468,17 @@ const GroupsTable = ({ onCreateGroupClick }) => {
         bulkSelect={{
           items: [
             {
-              title: 'Select none',
+              title: intl.formatMessage(workspaceMessages.bulkSelectNone),
               onClick: () => setSelectedIds([]),
               props: { isDisabled: noneSelected },
             },
             {
-              title: `${pageSelected ? 'Deselect' : 'Select'} page (${
-                data?.count || 0
-              } items)`,
+              title: intl.formatMessage(
+                pageSelected
+                  ? workspaceMessages.bulkDeselectPage
+                  : workspaceMessages.bulkSelectPage,
+                { count: data?.count || 0 },
+              ),
               onClick: () => {
                 if (pageSelected) {
                   // exclude groups on the page from the selected ids
@@ -440,9 +490,12 @@ const GroupsTable = ({ onCreateGroupClick }) => {
               },
             },
             {
-              title: `${allSelected ? 'Deselect' : 'Select'} all (${
-                data?.total || 0
-              } items)`,
+              title: intl.formatMessage(
+                allSelected
+                  ? workspaceMessages.bulkDeselectAll
+                  : workspaceMessages.bulkSelectAll,
+                { count: data?.total || 0 },
+              ),
               onClick: async () => {
                 if (allSelected) {
                   setSelectedIds([]);
@@ -475,7 +528,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
               onClick={onCreateGroupClick}
               ouiaId="CreateGroupButton"
             >
-              Create workspace
+              {intl.formatMessage(workspaceMessages.createButton)}
             </ActionButton>,
             {
               label: (
@@ -493,9 +546,11 @@ const GroupsTable = ({ onCreateGroupClick }) => {
                   }
                   checkAll
                 >
-                  {selectedIds.length > 1
-                    ? 'Delete workspaces'
-                    : 'Delete workspace'}
+                  {intl.formatMessage(
+                    selectedIds.length > 1
+                      ? workspaceMessages.deleteActions
+                      : workspaceMessages.deleteAction,
+                  )}
                 </ActionDropdownItem>
               ),
             },
@@ -503,11 +558,11 @@ const GroupsTable = ({ onCreateGroupClick }) => {
         }}
       />
       <Table
-        aria-label="Groups table"
+        aria-label={intl.formatMessage(workspaceMessages.tableAriaLabel)}
         ouiaId="groups-table"
         ouiaSafe={!loadingState}
         variant={TableVariant.compact}
-        cells={GROUPS_TABLE_COLUMNS}
+        cells={columns}
         rows={tableRows}
         sortBy={{
           index: filters.sortIndex,
@@ -532,6 +587,7 @@ const GroupsTable = ({ onCreateGroupClick }) => {
         widgetId={`pagination-options-menu-bottom`}
         ouiaId="pager"
         isDisabled={rejected}
+        titles={paginationTitles}
       />
     </div>
   );

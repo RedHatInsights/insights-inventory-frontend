@@ -14,6 +14,7 @@ import {
   PageHeaderTitle,
 } from '@redhat-cloud-services/frontend-components';
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import DeleteGroupModal from '../InventoryGroups/Modals/DeleteGroupModal';
@@ -28,6 +29,7 @@ import {
 import useInsightsNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate/useInsightsNavigate';
 import NoAccessTooltipWrap from '../NoAccessTooltipWrap';
 import './GroupDetailHeader.scss';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const defaultWorkspaceAccess = {
   canEdit: undefined,
@@ -46,6 +48,7 @@ const GroupDetailHeader = ({
   } = workspaceAccess;
   const dispatch = useDispatch();
   const navigate = useInsightsNavigate();
+  const intl = useIntl();
   const { uninitialized, loading, data } = useSelector(
     (state) => state.groupDetail,
   );
@@ -79,7 +82,9 @@ const GroupDetailHeader = ({
         return (
           <Skeleton
             width="250px"
-            screenreaderText="Loading workspace details"
+            screenreaderText={intl.formatMessage(
+              workspaceMessages.detailLoading,
+            )}
           />
         );
       } else {
@@ -156,7 +161,7 @@ const GroupDetailHeader = ({
                     })}
                   ouiaId="group-actions-dropdown-toggle"
                 >
-                  Actions
+                  {intl.formatMessage(workspaceMessages.detailActions)}
                 </MenuToggle>
               );
 
@@ -186,7 +191,7 @@ const GroupDetailHeader = ({
                   tooltipProps: { content: noAccessEditTooltip },
                 })}
               >
-                Rename workspace
+                {intl.formatMessage(workspaceMessages.renameAction)}
               </DropdownItem>
               <DropdownItem
                 key="delete-group"
@@ -196,7 +201,7 @@ const GroupDetailHeader = ({
                   tooltipProps: { content: noAccessEditTooltip },
                 })}
               >
-                Delete workspace
+                {intl.formatMessage(workspaceMessages.deleteAction)}
               </DropdownItem>
             </DropdownList>
           </Dropdown>

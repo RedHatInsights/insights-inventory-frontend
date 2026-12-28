@@ -2,8 +2,17 @@ import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/I18nProvider';
 import { TAGS_SAMPLE } from './__fixtures__/tags';
 import TagsModalTable from './TagsModalTable';
+
+const renderWithIntl = (ui) =>
+  render(
+    <IntlProvider locale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 describe('TagsModalTable', () => {
   beforeEach(() => {
@@ -11,7 +20,7 @@ describe('TagsModalTable', () => {
   });
 
   it('shows error state when isError is true', () => {
-    render(<TagsModalTable tags={[]} isError />);
+    renderWithIntl(<TagsModalTable tags={[]} isError />);
     expect(
       screen.getByText('Unable to load tags', { exact: false }),
     ).toBeInTheDocument();
@@ -21,17 +30,17 @@ describe('TagsModalTable', () => {
   });
 
   it('shows loading state when isLoading', () => {
-    render(<TagsModalTable tags={[]} isLoading />);
+    renderWithIntl(<TagsModalTable tags={[]} isLoading />);
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
   it('shows empty state when there are no tags', () => {
-    render(<TagsModalTable tags={[]} />);
+    renderWithIntl(<TagsModalTable tags={[]} />);
     expect(screen.getByText(/No matching tags found/i)).toBeInTheDocument();
   });
 
   it('renders tag rows with column headers', () => {
-    render(<TagsModalTable tags={TAGS_SAMPLE} />);
+    renderWithIntl(<TagsModalTable tags={TAGS_SAMPLE} />);
     expect(
       screen.getByRole('columnheader', { name: 'Name' }),
     ).toBeInTheDocument();
@@ -55,7 +64,7 @@ describe('TagsModalTable', () => {
 
   it('filters rows client-side by search (case-insensitive)', async () => {
     const user = userEvent.setup();
-    render(<TagsModalTable tags={TAGS_SAMPLE} />);
+    renderWithIntl(<TagsModalTable tags={TAGS_SAMPLE} />);
     const search = screen.getByRole('textbox', { name: /tags search input/i });
     await user.type(search, 'VALUE-1');
     expect(screen.getByRole('cell', { name: 'key-1' })).toBeInTheDocument();
@@ -66,7 +75,7 @@ describe('TagsModalTable', () => {
 
   it('clears client search via Reset', async () => {
     const user = userEvent.setup();
-    render(<TagsModalTable tags={TAGS_SAMPLE} />);
+    renderWithIntl(<TagsModalTable tags={TAGS_SAMPLE} />);
     const search = screen.getByRole('textbox', { name: /tags search input/i });
     await user.type(search, 'nomatch');
     expect(screen.getByText(/No matching tags found/i)).toBeInTheDocument();
@@ -77,7 +86,7 @@ describe('TagsModalTable', () => {
   it('delegates search to serverSearch.onChange when provided', async () => {
     const user = userEvent.setup();
     const onChange = jest.fn();
-    render(
+    renderWithIntl(
       <TagsModalTable
         tags={TAGS_SAMPLE}
         serverSearch={{ value: '', onChange }}
@@ -97,7 +106,7 @@ describe('TagsModalTable', () => {
       onSelect: jest.fn(),
       isSelected: () => false,
     };
-    render(<TagsModalTable tags={TAGS_SAMPLE} selection={selection} />);
+    renderWithIntl(<TagsModalTable tags={TAGS_SAMPLE} selection={selection} />);
     const toolbar = screen.getByTestId('tags-table-header-toolbar');
     expect(
       within(toolbar).getByRole('button', { name: /select/i }),

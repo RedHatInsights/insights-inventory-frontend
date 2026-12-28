@@ -4,6 +4,8 @@ import FormRenderer from '@data-driven-forms/react-form-renderer/form-renderer';
 import FormTemplate from '@data-driven-forms/pf4-component-mapper/form-template';
 import componentMapper from '@data-driven-forms/pf4-component-mapper/component-mapper';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
+import { workspaceMessages } from '../messages';
 
 const RepoModal = ({
   isModalOpen,
@@ -23,6 +25,8 @@ const RepoModal = ({
   validateOnBlur,
   appendTo,
 }) => {
+  const intl = useIntl();
+
   return (
     <Modal
       ouiaId="group-modal"
@@ -43,6 +47,7 @@ const RepoModal = ({
                   <FormTemplate
                     {...props}
                     submitLabel={submitLabel}
+                    cancelLabel={intl.formatMessage(workspaceMessages.cancel)}
                     disableSubmit={['invalid']}
                   />
                 )

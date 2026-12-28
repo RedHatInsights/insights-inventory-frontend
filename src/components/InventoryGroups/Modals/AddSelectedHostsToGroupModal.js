@@ -1,6 +1,7 @@
 import './AddSelectedHostsToGroupModal.scss';
 
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import Modal from './Modal';
 import { addHostsToGroupById } from '../utils/api';
@@ -10,6 +11,7 @@ import { addHostSchema } from './ModalSchemas/schemes';
 import CreateGroupModal from './CreateGroupModal';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import { useKesselMigrationFeatureFlag } from '../../../Utilities/hooks/useKesselMigrationFeatureFlag';
+import { workspaceMessages } from '../messages';
 
 const AddSelectedHostsToGroupModal = ({
   isModalOpen,
@@ -17,6 +19,7 @@ const AddSelectedHostsToGroupModal = ({
   modalState: hosts,
   reloadData,
 }) => {
+  const intl = useIntl();
   const chrome = useChrome();
   const apiWithToast = useApiWithToast();
   const isKesselEnabled = useKesselMigrationFeatureFlag();
@@ -25,14 +28,25 @@ const AddSelectedHostsToGroupModal = ({
     const group = JSON.parse(values.group); // parse is a workaround for https://github.com/data-driven-forms/react-forms/issues/1401
     const statusMessages = {
       onSuccess: {
-        title: 'Success',
-        description: `System(s) have been added to ${group.name} successfully`,
+        title: intl.formatMessage(workspaceMessages.success),
+        description: intl.formatMessage(workspaceMessages.addHostsSuccess, {
+          count: hosts.length,
+          workspaceName: group.name,
+        }),
       },
       onError: {
-        title: 'Error',
-        description: `Failed to add ${
-          hosts.length > 1 ? `${hosts.length} systems` : hosts[0].display_name
-        } to ${group.name}`,
+        title: intl.formatMessage(workspaceMessages.error),
+        description: intl.formatMessage(
+          hosts.length > 1
+            ? workspaceMessages.addHostErrorMany
+            : workspaceMessages.addHostErrorOne,
+          hosts.length > 1
+            ? { count: hosts.length, workspaceName: group.name }
+            : {
+                systemName: hosts[0].display_name,
+                workspaceName: group.name,
+              },
+        ),
       },
     };
 
@@ -52,9 +66,11 @@ const AddSelectedHostsToGroupModal = ({
         <Modal
           isModalOpen={isModalOpen}
           closeModal={() => setIsModalOpen(false)}
-          title="Add to workspace"
-          submitLabel="Add"
-          schema={addHostSchema(hosts, chrome, isKesselEnabled)}
+          title={intl.formatMessage(workspaceMessages.addToWorkspaceHeading)}
+          submitLabel={intl.formatMessage(
+            workspaceMessages.addToWorkspaceSubmit,
+          )}
+          schema={addHostSchema(hosts, chrome, isKesselEnabled, intl)}
           additionalMappers={{
             'create-group-btn': {
               component: CreateGroupButton,

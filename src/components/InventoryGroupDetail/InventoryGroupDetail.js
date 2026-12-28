@@ -9,6 +9,7 @@ import AccessDenied from '../../Utilities/AccessDenied';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import PropTypes from 'prop-types';
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchGroupDetail } from '../../store/inventory-actions';
 import GroupSystems from '../GroupSystems';
@@ -25,6 +26,7 @@ import {
   EmptyStateNoAccessToSystems,
 } from './EmptyStateNoAccess';
 import useInsightsNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const GroupDetailInfo = lazy(() => import('./GroupDetailInfo'));
 
@@ -38,6 +40,7 @@ const InventoryGroupDetail = ({ groupId }) => {
   const navigate = useInsightsNavigate();
 
   const chrome = useChrome();
+  const intl = useIntl();
   const groupName = data?.results?.[0]?.name;
   const ungrouped = data?.results?.[0]?.ungrouped;
   const isUngroupedHostsWorkspace =
@@ -94,8 +97,12 @@ const InventoryGroupDetail = ({ groupId }) => {
 
   useEffect(() => {
     // if available, change ID to the group's name in the window title
-    chrome?.updateDocumentTitle?.(`${groupName || groupId} - Workspaces`);
-  }, [groupName, groupId, chrome]);
+    chrome?.updateDocumentTitle?.(
+      intl.formatMessage(workspaceMessages.detailDocumentTitle, {
+        workspaceName: groupName || groupId,
+      }),
+    );
+  }, [groupName, groupId, chrome, intl]);
 
   if (
     (fulfilled && data.total === 0) || // group does not exist
@@ -109,10 +116,14 @@ const InventoryGroupDetail = ({ groupId }) => {
       return (
         <PageSection hasBodyWrapper={false}>
           <AccessDenied
-            title="You do not have access to this workspace"
+            title={intl.formatMessage(
+              workspaceMessages.detailAccessDeniedTitle,
+            )}
             description={
               <div>
-                You do not have permission to view this workspace in inventory.
+                {intl.formatMessage(
+                  workspaceMessages.detailAccessDeniedDescription,
+                )}
               </div>
             }
           />
@@ -124,7 +135,11 @@ const InventoryGroupDetail = ({ groupId }) => {
       return (
         <PageSection hasBodyWrapper={false}>
           <Bullseye className="pf-v6-u-p-xl">
-            <Spinner aria-label="Loading workspace permissions" />
+            <Spinner
+              aria-label={intl.formatMessage(
+                workspaceMessages.detailLoadingPermissions,
+              )}
+            />
           </Bullseye>
         </PageSection>
       );
@@ -135,11 +150,17 @@ const InventoryGroupDetail = ({ groupId }) => {
         <Tabs
           activeKey={activeTabKey}
           onSelect={(_event, value) => setActiveTabKey(value)}
-          aria-label="Group tabs"
+          aria-label={intl.formatMessage(workspaceMessages.detailTabsAriaLabel)}
           role="region"
           inset={{ default: 'insetMd' }} // add extra space before the first tab (according to mocks)
         >
-          <Tab eventKey={0} title="Systems" aria-label="Group systems tab">
+          <Tab
+            eventKey={0}
+            title={intl.formatMessage(workspaceMessages.detailSystemsTab)}
+            aria-label={intl.formatMessage(
+              workspaceMessages.detailSystemsTabAriaLabel,
+            )}
+          >
             <PageSection hasBodyWrapper={false}>
               {canViewHosts ? (
                 <GroupSystems
@@ -156,15 +177,21 @@ const InventoryGroupDetail = ({ groupId }) => {
           </Tab>
           <Tab
             eventKey={1}
-            title="Workspace info"
-            aria-label="Workspace info tab"
+            title={intl.formatMessage(workspaceMessages.detailInfoTab)}
+            aria-label={intl.formatMessage(
+              workspaceMessages.detailInfoTabAriaLabel,
+            )}
           >
             {activeTabKey === 1 && ( // helps to lazy load the component
               <PageSection hasBodyWrapper={false}>
                 <Suspense
                   fallback={
                     <Bullseye>
-                      <Spinner />
+                      <Spinner
+                        aria-label={intl.formatMessage(
+                          workspaceMessages.detailLoading,
+                        )}
+                      />
                     </Bullseye>
                   }
                 >
