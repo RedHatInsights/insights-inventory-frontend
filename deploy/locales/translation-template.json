@@ -1,0 +1,234 @@
+{
+  "bundleSegments.ansible.inventory-ansible.navItems.inventory.product": {
+    "defaultMessage": "Red Hat Insights",
+    "description": "product of bundleSegments.ansible.inventory-ansible.navItems.inventory"
+  },
+  "bundleSegments.ansible.inventory-ansible.navItems.inventory.title": {
+    "defaultMessage": "Inventory",
+    "description": "title of bundleSegments.ansible.inventory-ansible.navItems.inventory"
+  },
+  "bundleSegments.ansible.registration-assistant-ansible.navItems.registration.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of bundleSegments.ansible.registration-assistant-ansible.navItems.registration"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.activation-keys.product": {
+    "defaultMessage": "Red Hat Insights",
+    "description": "product of bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.activation-keys"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.activation-keys.title": {
+    "defaultMessage": "Activation Keys",
+    "description": "title of bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.activation-keys"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.staleness-and-deletion.product": {
+    "defaultMessage": "Red Hat Insights",
+    "description": "product of bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.staleness-and-deletion"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.staleness-and-deletion.title": {
+    "defaultMessage": "Staleness and Deletion",
+    "description": "title of bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.routes.staleness-and-deletion"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration.title": {
+    "defaultMessage": "System Configuration",
+    "description": "title of bundleSegments.insights.inventory-insights.navItems.inventory.routes.system-configuration"
+  },
+  "bundleSegments.insights.inventory-insights.navItems.inventory.title": {
+    "defaultMessage": "Inventory",
+    "description": "title of bundleSegments.insights.inventory-insights.navItems.inventory"
+  },
+  "bundleSegments.insights.registration-assistant-insights.navItems.registration.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of bundleSegments.insights.registration-assistant-insights.navItems.registration"
+  },
+  "navigationSegments.systems-nav.navItems.systems.product": {
+    "defaultMessage": "Red Hat Insights",
+    "description": "product of navigationSegments.systems-nav.navItems.systems"
+  },
+  "navigationSegments.systems-nav.navItems.systems.title": {
+    "defaultMessage": "Systems",
+    "description": "title of navigationSegments.systems-nav.navItems.systems"
+  },
+  "navigationSegments.workspaces-nav.navItems.workspaces.product": {
+    "defaultMessage": "Red Hat Insights",
+    "description": "product of navigationSegments.workspaces-nav.navItems.workspaces"
+  },
+  "navigationSegments.workspaces-nav.navItems.workspaces.title": {
+    "defaultMessage": "Workspaces",
+    "description": "title of navigationSegments.workspaces-nav.navItems.workspaces"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.boxes": {
+    "defaultMessage": "boxes",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.hostname-s": {
+    "defaultMessage": "hostname(s)",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.hosts": {
+    "defaultMessage": "hosts",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence; also shared by aliases \"hosts\""
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.insights": {
+    "defaultMessage": "insights",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.inventory": {
+    "defaultMessage": "inventory",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.linux": {
+    "defaultMessage": "linux",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.machine-s": {
+    "defaultMessage": "machine(s)",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.my-systems": {
+    "defaultMessage": "my systems",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.rhel": {
+    "defaultMessage": "rhel",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence; also shared by aliases \"rhel\""
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.rhel-systems": {
+    "defaultMessage": "rhel systems",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.server-s": {
+    "defaultMessage": "server(s)",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.alt_title.systems": {
+    "defaultMessage": "systems",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-systems-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-systems-rhel.description": {
+    "defaultMessage": "View details about your Red Hat Enterprise Linux systems.",
+    "description": "description of searchEntries.inventory-systems-rhel"
+  },
+  "searchEntries.inventory-systems-rhel.title": {
+    "defaultMessage": "Systems - Inventory",
+    "description": "title of searchEntries.inventory-systems-rhel"
+  },
+  "searchEntries.inventory-workspaces-rhel.alt_title.group": {
+    "defaultMessage": "group",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-workspaces-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-workspaces-rhel.alt_title.groups": {
+    "defaultMessage": "groups",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-workspaces-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-workspaces-rhel.alt_title.workspace": {
+    "defaultMessage": "workspace",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-workspaces-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-workspaces-rhel.alt_title.workspaces": {
+    "defaultMessage": "workspaces",
+    "description": "search alias (keyword/synonym) of searchEntries.inventory-workspaces-rhel; short search term, not a sentence"
+  },
+  "searchEntries.inventory-workspaces-rhel.description": {
+    "defaultMessage": "Organize your Red Hat Enterprise Linux systems with workspaces for more granular User Access.",
+    "description": "description of searchEntries.inventory-workspaces-rhel"
+  },
+  "searchEntries.inventory-workspaces-rhel.title": {
+    "defaultMessage": "Workspaces - Inventory",
+    "description": "title of searchEntries.inventory-workspaces-rhel"
+  },
+  "searchEntries.registration-assistant-ansible.alt_title.register-rhel": {
+    "defaultMessage": "register rhel",
+    "description": "search alias (keyword/synonym) of searchEntries.registration-assistant-ansible; short search term, not a sentence; also shared by aliases \"Register RHEL\""
+  },
+  "searchEntries.registration-assistant-ansible.alt_title.rhel": {
+    "defaultMessage": "rhel",
+    "description": "search alias (keyword/synonym) of searchEntries.registration-assistant-ansible; short search term, not a sentence; also shared by aliases \"RHEL\""
+  },
+  "searchEntries.registration-assistant-ansible.description": {
+    "defaultMessage": "Register your systems with the Red Hat Insights Client to view them on the Red Hat Hybrid Cloud Console.",
+    "description": "description of searchEntries.registration-assistant-ansible"
+  },
+  "searchEntries.registration-assistant-ansible.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of searchEntries.registration-assistant-ansible"
+  },
+  "searchEntries.registration-assistant-insights.alt_title.register-rhel": {
+    "defaultMessage": "register rhel",
+    "description": "search alias (keyword/synonym) of searchEntries.registration-assistant-insights; short search term, not a sentence; also shared by aliases \"Register RHEL\""
+  },
+  "searchEntries.registration-assistant-insights.alt_title.rhel": {
+    "defaultMessage": "rhel",
+    "description": "search alias (keyword/synonym) of searchEntries.registration-assistant-insights; short search term, not a sentence; also shared by aliases \"RHEL\""
+  },
+  "searchEntries.registration-assistant-insights.description": {
+    "defaultMessage": "Register your systems with the Red Hat Insights Client to view them on the Red Hat Hybrid Cloud Console.",
+    "description": "description of searchEntries.registration-assistant-insights"
+  },
+  "searchEntries.registration-assistant-insights.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of searchEntries.registration-assistant-insights"
+  },
+  "serviceTiles.automation.ansible.inventory-ansible-automation.description": {
+    "defaultMessage": "View details about your Ansible Automation Platform systems.",
+    "description": "description of serviceTiles.automation.ansible.inventory-ansible-automation"
+  },
+  "serviceTiles.automation.ansible.inventory-ansible-automation.title": {
+    "defaultMessage": "Inventory",
+    "description": "title of serviceTiles.automation.ansible.inventory-ansible-automation"
+  },
+  "serviceTiles.automation.ansible.registration-assistant-automation.description": {
+    "defaultMessage": "Register your Ansible Automation Platform systems with the Red Hat Insights Client to view them on the Red Hat Hybrid Cloud Console.",
+    "description": "description of serviceTiles.automation.ansible.registration-assistant-automation"
+  },
+  "serviceTiles.automation.ansible.registration-assistant-automation.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of serviceTiles.automation.ansible.registration-assistant-automation"
+  },
+  "serviceTiles.inventories.ansible.inventory-ansible-inventories.description": {
+    "defaultMessage": "View details about your Ansible Automation Platform systems.",
+    "description": "description of serviceTiles.inventories.ansible.inventory-ansible-inventories"
+  },
+  "serviceTiles.inventories.ansible.inventory-ansible-inventories.title": {
+    "defaultMessage": "Inventory",
+    "description": "title of serviceTiles.inventories.ansible.inventory-ansible-inventories"
+  },
+  "serviceTiles.inventories.rhel.inventory-rhel-inventories.description": {
+    "defaultMessage": "View details about your Red Hat Enterprise Linux systems.",
+    "description": "description of serviceTiles.inventories.rhel.inventory-rhel-inventories"
+  },
+  "serviceTiles.inventories.rhel.inventory-rhel-inventories.title": {
+    "defaultMessage": "Inventory",
+    "description": "title of serviceTiles.inventories.rhel.inventory-rhel-inventories"
+  },
+  "serviceTiles.inventories.rhel.inventory-workspaces-rhel-inventories.description": {
+    "defaultMessage": "Group your Red Hat Enterprise Linux systems for more granular User Access.",
+    "description": "description of serviceTiles.inventories.rhel.inventory-workspaces-rhel-inventories"
+  },
+  "serviceTiles.inventories.rhel.inventory-workspaces-rhel-inventories.title": {
+    "defaultMessage": "Workspaces",
+    "description": "title of serviceTiles.inventories.rhel.inventory-workspaces-rhel-inventories"
+  },
+  "serviceTiles.systemConfiguration.ansible.registration-assistant-ansible-system-configuration.description": {
+    "defaultMessage": "Register your systems with the Red Hat Insights Client to view them on the Red Hat Hybrid Cloud Console.",
+    "description": "description of serviceTiles.systemConfiguration.ansible.registration-assistant-ansible-system-configuration"
+  },
+  "serviceTiles.systemConfiguration.ansible.registration-assistant-ansible-system-configuration.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of serviceTiles.systemConfiguration.ansible.registration-assistant-ansible-system-configuration"
+  },
+  "serviceTiles.systemConfiguration.rhel.inventory-staleness-and-deletion-rhel-systemConfiguration.description": {
+    "defaultMessage": "Configure when your systems should be marked as stale, marked as stale warning, and be deleted.",
+    "description": "description of serviceTiles.systemConfiguration.rhel.inventory-staleness-and-deletion-rhel-systemConfiguration"
+  },
+  "serviceTiles.systemConfiguration.rhel.inventory-staleness-and-deletion-rhel-systemConfiguration.title": {
+    "defaultMessage": "Staleness and Deletion",
+    "description": "title of serviceTiles.systemConfiguration.rhel.inventory-staleness-and-deletion-rhel-systemConfiguration"
+  },
+  "serviceTiles.systemConfiguration.rhel.registration-assistant-rhel-system-configuration.description": {
+    "defaultMessage": "Register your systems with the Red Hat Insights Client to view them on the Red Hat Hybrid Cloud Console.",
+    "description": "description of serviceTiles.systemConfiguration.rhel.registration-assistant-rhel-system-configuration"
+  },
+  "serviceTiles.systemConfiguration.rhel.registration-assistant-rhel-system-configuration.title": {
+    "defaultMessage": "Registration Assistant",
+    "description": "title of serviceTiles.systemConfiguration.rhel.registration-assistant-rhel-system-configuration"
+  }
+}
