@@ -1,6 +1,11 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import {
+  decorateEnglishMessages,
+  englishMessages,
+} from '../../i18n/I18nProvider';
 import Pagination from './Pagination';
 import configureStore from 'redux-mock-store';
 import { createPromise as promiseMiddleware } from 'redux-promise-middleware';
@@ -43,10 +48,12 @@ describe('Pagination', () => {
       .mockImplementation(() => Promise.resolve({ results: [], total: 0 }));
 
     // eslint-disable-next-line react/display-name
-    WrappedPagination = ({ store, ...props }) => (
-      <Provider store={store}>
-        <Pagination loaded {...props} onRefreshData={onRefreshData} />
-      </Provider>
+    WrappedPagination = ({ store, messages = englishMessages, ...props }) => (
+      <IntlProvider locale="en" defaultLocale="en" messages={messages}>
+        <Provider store={store}>
+          <Pagination loaded {...props} onRefreshData={onRefreshData} />
+        </Provider>
+      </IntlProvider>
     );
   });
 
@@ -140,6 +147,27 @@ describe('Pagination', () => {
   });
 
   describe('API', () => {
+    it('localizes the range and page-size options in i18n QA mode', async () => {
+      const store = mockStore(initialState);
+      render(
+        <WrappedPagination
+          store={store}
+          messages={decorateEnglishMessages(englishMessages)}
+          page={1}
+          perPage={50}
+          total={500}
+        />,
+      );
+
+      expect(document.body).toHaveTextContent('@@@ of @@@');
+      await userEvent.click(
+        screen.getByRole('button', { name: '@@@ Items per page @@@' }),
+      );
+      expect(
+        await screen.findByRole('menuitem', { name: '10 @@@ per page @@@' }),
+      ).toBeInTheDocument();
+    });
+
     it('should call perPage change', async () => {
       const store = mockStore(initialState);
       render(
@@ -148,12 +176,12 @@ describe('Pagination', () => {
 
       await userEvent.click(
         screen.getByRole('button', {
-          name: /items per page/i,
+          name: 'Items per page',
         }),
       );
       await userEvent.click(
         screen.getByRole('menuitem', {
-          name: /10 per page/i,
+          name: '10 per page',
         }),
       );
       expect(onRefreshData).toHaveBeenCalledWith({ page: 1, per_page: 10 });

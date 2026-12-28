@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 
 jest.mock('../../../Utilities/hooks/useDebouncedValue', () => ({
   useDebouncedValue: (value) => value,
@@ -18,6 +19,7 @@ import { DataViewFiltersContext } from '../DataViewFiltersContext';
 import { defaultValuesFrom } from '../filters/defaultValuesFrom';
 import { inventoryFilterSpecs } from '../filters/inventory/filterDefinitions';
 import { getTagList } from '../../../api/hostInventoryApiTyped';
+import { englishMessages } from '../../../i18n/I18nProvider';
 
 const emptyFilters = defaultValuesFrom(inventoryFilterSpecs);
 
@@ -46,21 +48,23 @@ function renderWithFilters(ui, options) {
   return {
     queryClient,
     ...render(
-      <QueryClientProvider client={queryClient}>
-        <DataViewFiltersContext.Provider
-          value={{
-            filters,
-            resolvedFilters: [],
-            onSetFilters,
-            clearAllFilters,
-            customDateRanges,
-            setCustomDateRange,
-            ungroupedWorkspaceId: undefined,
-          }}
-        >
-          {ui}
-        </DataViewFiltersContext.Provider>
-      </QueryClientProvider>,
+      <IntlProvider locale="en" messages={englishMessages}>
+        <QueryClientProvider client={queryClient}>
+          <DataViewFiltersContext.Provider
+            value={{
+              filters,
+              resolvedFilters: [],
+              onSetFilters,
+              clearAllFilters,
+              customDateRanges,
+              setCustomDateRange,
+              ungroupedWorkspaceId: undefined,
+            }}
+          >
+            {ui}
+          </DataViewFiltersContext.Provider>
+        </QueryClientProvider>
+      </IntlProvider>,
     ),
   };
 }

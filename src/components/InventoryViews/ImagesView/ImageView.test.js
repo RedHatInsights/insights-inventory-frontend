@@ -1,7 +1,16 @@
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../i18n/I18nProvider';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ImagesView } from './ImagesView';
+
+const renderWithIntl = (ui) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {ui}
+    </IntlProvider>,
+  );
 
 let mockUseRows = [];
 jest.mock('./hooks/useRows', () => ({
@@ -44,7 +53,7 @@ describe('ImagesView', () => {
       createQueryResult(),
     ];
 
-    render(<ImagesView />);
+    renderWithIntl(<ImagesView />);
 
     expect(
       screen.getByRole('progressbar', { hidden: true }),
@@ -58,7 +67,7 @@ describe('ImagesView', () => {
       createQueryResult(),
     ];
 
-    render(<ImagesView />);
+    renderWithIntl(<ImagesView />);
 
     expect(screen.getByText(/Unable to load data/i)).toBeInTheDocument();
   });
@@ -71,7 +80,7 @@ describe('ImagesView', () => {
     ];
     mockUseRows = [];
 
-    render(<ImagesView />);
+    renderWithIntl(<ImagesView />);
 
     expect(screen.getByText(/No matching/i)).toBeInTheDocument();
   });
@@ -93,7 +102,7 @@ describe('ImagesView', () => {
       { id: 'edge', row: ['Immutable (OSTree) image based systems', '', 2] },
     ];
 
-    render(<ImagesView />);
+    renderWithIntl(<ImagesView />);
 
     expect(screen.getByText('my-image')).toBeInTheDocument();
     expect(screen.getByText('Package based systems')).toBeInTheDocument();

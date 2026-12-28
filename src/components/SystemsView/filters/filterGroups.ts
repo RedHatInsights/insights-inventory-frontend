@@ -1,18 +1,53 @@
+import { defineMessages } from 'react-intl';
 import type { ConsumerAppName } from '../types';
 
 /**
  * Heading shown above each service's filters in the attribute dropdown.
  */
+export const APP_GROUP_MESSAGES = defineMessages({
+  inventory: {
+    id: 'systems.filters.groups.inventory',
+    defaultMessage: 'Inventory',
+  },
+  advisor: {
+    id: 'systems.filters.groups.advisor',
+    defaultMessage: 'Advisor',
+  },
+  vulnerability: {
+    id: 'systems.filters.groups.vulnerability',
+    defaultMessage: 'Vulnerability',
+  },
+  compliance: {
+    id: 'systems.filters.groups.compliance',
+    defaultMessage: 'Compliance',
+  },
+  content: {
+    id: 'systems.filters.groups.content',
+    defaultMessage: 'Content',
+  },
+  malware: {
+    id: 'systems.filters.groups.malware',
+    defaultMessage: 'Malware',
+  },
+  remediations: {
+    id: 'systems.filters.groups.remediations',
+    defaultMessage: 'Remediations',
+  },
+  tag: {
+    id: 'systems.filters.groups.tags',
+    defaultMessage: 'Tags',
+  },
+});
+
 export const APP_GROUP_LABEL: Record<ConsumerAppName, string> = {
-  inventory: 'Inventory',
-  advisor: 'Advisor',
-  vulnerability: 'Vulnerability',
-  compliance: 'Compliance',
-  content: 'Content',
-  malware: 'Malware',
-  // No filter binds these two services, but they are included for completeness.
-  remediations: 'Remediations',
-  tag: 'Tags',
+  inventory: APP_GROUP_MESSAGES.inventory.defaultMessage,
+  advisor: APP_GROUP_MESSAGES.advisor.defaultMessage,
+  vulnerability: APP_GROUP_MESSAGES.vulnerability.defaultMessage,
+  compliance: APP_GROUP_MESSAGES.compliance.defaultMessage,
+  content: APP_GROUP_MESSAGES.content.defaultMessage,
+  malware: APP_GROUP_MESSAGES.malware.defaultMessage,
+  remediations: APP_GROUP_MESSAGES.remediations.defaultMessage,
+  tag: APP_GROUP_MESSAGES.tag.defaultMessage,
 };
 
 /**
@@ -71,9 +106,11 @@ export const toDataViewFilterGroups = <
   T extends { appName?: ConsumerAppName; filterId: string },
 >(
   items: readonly T[],
+  formatGroupLabel: (appName: ConsumerAppName) => string = (appName) =>
+    APP_GROUP_LABEL[appName] ?? appName,
 ): { id: string; label: string; filterIds: string[] }[] =>
   groupFiltersByApp(items).map((g) => ({
     id: g.appName,
-    label: g.label,
+    label: formatGroupLabel(g.appName),
     filterIds: g.items.map((i) => i.filterId),
   }));
