@@ -25,7 +25,7 @@ export type MoveSystemActionDropdownItemProps = Omit<
   MenuItemProps,
   'children'
 > &
-  ActionRBACProps;
+  ActionRBACProps & { label?: React.ReactNode };
 
 /**
  * Row kebab item for moving a host to another workspace (InventoryTable / ActionDropdownItem).
@@ -39,6 +39,7 @@ export const MoveSystemActionDropdownItem = ({
   override,
   ignoreResourceDefinitions,
   checkAll = false,
+  label,
   ...rest
 }: MoveSystemActionDropdownItemProps) => (
   <ActionDropdownItem
@@ -51,6 +52,6 @@ export const MoveSystemActionDropdownItem = ({
     checkAll={checkAll}
     {...rest}
   >
-    {MOVE_SYSTEM_MENU_TEXT}
+    {label ?? MOVE_SYSTEM_MENU_TEXT}
   </ActionDropdownItem>
 );

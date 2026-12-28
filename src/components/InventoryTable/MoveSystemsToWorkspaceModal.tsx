@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
 import {
   Alert,
   Button,
@@ -20,6 +21,7 @@ import { useAddNotification } from '@redhat-cloud-services/frontend-components-n
 import { addHostListToGroup } from '../../api/hostInventoryApi';
 import InfoTable from '../GeneralInfo/InfoTable/InfoTable';
 import './MoveSystemsToWorkspaceModal.scss';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 /** Minimal system shape used when moving systems to a workspace (group) */
 export interface SystemForWorkspace {
@@ -48,6 +50,7 @@ const MoveSystemsToWorkspaceModal = ({
   modalState,
   reloadData,
 }: MoveSystemsToWorkspaceModalProps) => {
+  const intl = useIntl();
   const labelHelpRef = useRef<HTMLDivElement>(null);
   const [selectedWorkspace, setSelectedWorkspace] = useState<{
     workspace?: { id: string; name: string };
@@ -73,11 +76,15 @@ const MoveSystemsToWorkspaceModal = ({
         variant: 'success',
         title:
           systems.length === 1
-            ? `${systems[0].display_name ?? systems[0].id} has been moved successfully.`
-            : 'Multiple systems have been moved successfully.',
+            ? intl.formatMessage(workspaceMessages.moveSuccessOne, {
+                systemName: systems[0].display_name ?? systems[0].id,
+              })
+            : intl.formatMessage(workspaceMessages.moveSuccessMany),
         description: (
           <>
-            <a href={workspaceDetailUrl}>View workspace</a>
+            <a href={workspaceDetailUrl}>
+              {intl.formatMessage(workspaceMessages.moveViewWorkspace)}
+            </a>
           </>
         ),
       });
@@ -88,10 +95,20 @@ const MoveSystemsToWorkspaceModal = ({
       const message =
         err && typeof err === 'object' && 'Title' in err
           ? (err as { Title: string }).Title
-          : `Failed to move system(s) to ${workspaceName}`;
+          : intl.formatMessage(
+              systems.length === 1
+                ? workspaceMessages.moveErrorOne
+                : workspaceMessages.moveErrorMany,
+              systems.length === 1
+                ? {
+                    systemName: systems[0].display_name ?? systems[0].id,
+                    workspaceName,
+                  }
+                : { workspaceName },
+            );
       addNotification({
         variant: 'danger',
-        title: 'Error',
+        title: intl.formatMessage(workspaceMessages.error),
         description: message,
       });
     }
@@ -115,13 +132,16 @@ const MoveSystemsToWorkspaceModal = ({
   const fromWorkspaceText =
     uniqueCurrentWorkspaces.length === 1
       ? uniqueCurrentWorkspaces[0]
-      : 'multiple workspaces';
+      : intl.formatMessage(workspaceMessages.moveMultipleWorkspaces);
 
   const isMultiSystem = systems.length > 1;
 
   const systemsTableCells = useMemo(
-    () => [{ title: 'System name' }, { title: 'Current workspace' }],
-    [],
+    () => [
+      { title: intl.formatMessage(workspaceMessages.moveSystemName) },
+      { title: intl.formatMessage(workspaceMessages.moveCurrentWorkspace) },
+    ],
+    [intl],
   );
   const systemsTableRows = useMemo(() => {
     const sys = Array.isArray(modalState)
@@ -147,15 +167,16 @@ const MoveSystemsToWorkspaceModal = ({
       }
     >
       <ModalHeader
-        title={systems.length === 1 ? 'Move system' : 'Move systems'}
+        title={intl.formatMessage(
+          systems.length === 1
+            ? workspaceMessages.moveTitleOne
+            : workspaceMessages.moveTitleMany,
+        )}
       />
       <ModalBody>
         <div className="move-systems-to-workspace-modal__scroll-content">
           <div style={{ marginBottom: '1rem' }}>
-            Moving a system to a different workspace may change who is able to
-            access it and their permissions. Make sure you review the
-            differences between each workspace&#39;s user groups and roles
-            before you click Move.
+            {intl.formatMessage(workspaceMessages.moveWarning)}
           </div>
           {isMultiSystem ? (
             <div
@@ -176,14 +197,18 @@ const MoveSystemsToWorkspaceModal = ({
             <>
               <DescriptionList columnModifier={{ default: '2Col' }}>
                 <DescriptionListGroup>
-                  <DescriptionListTerm>System name</DescriptionListTerm>
+                  <DescriptionListTerm>
+                    {intl.formatMessage(workspaceMessages.moveSystemName)}
+                  </DescriptionListTerm>
                   <DescriptionListDescription>
                     {systems.length > 0 &&
                       (systems[0].display_name ?? systems[0].id)}
                   </DescriptionListDescription>
                 </DescriptionListGroup>
                 <DescriptionListGroup>
-                  <DescriptionListTerm>Current workspace</DescriptionListTerm>
+                  <DescriptionListTerm>
+                    {intl.formatMessage(workspaceMessages.moveCurrentWorkspace)}
+                  </DescriptionListTerm>
                   <DescriptionListDescription>
                     {systems.length > 0
                       ? (systems[0].groups?.[0]?.name ?? '—')
@@ -197,21 +222,24 @@ const MoveSystemsToWorkspaceModal = ({
         </div>
         <Form>
           <FormGroup
-            label="Destination workspace"
+            label={intl.formatMessage(
+              workspaceMessages.moveDestinationWorkspace,
+            )}
             labelHelp={
               <Popover
                 triggerRef={labelHelpRef}
                 showClose={false}
                 bodyContent={
                   <div>
-                    Moving systems will update their permissions to match access
-                    controls of the destination workspace you select here.
+                    {intl.formatMessage(workspaceMessages.moveSelectorInfo)}
                   </div>
                 }
               >
                 <FormGroupLabelHelp
                   ref={labelHelpRef}
-                  aria-label="More info for workspace selector"
+                  aria-label={intl.formatMessage(
+                    workspaceMessages.moveSelectorInfoAriaLabel,
+                  )}
                 />
               </Popover>
             }
@@ -226,30 +254,53 @@ const MoveSystemsToWorkspaceModal = ({
         <br />
         {!selectedWorkspace?.workspace ? (
           <div>
-            Don&#39;t see your workspace?{' '}
-            <a href="/iam/user-access/workspaces/create-workspace">
-              Create one here
-            </a>
+            {intl.formatMessage(workspaceMessages.moveNoWorkspacePrompt, {
+              createLink: (
+                <a href="/iam/user-access/workspaces/create-workspace">
+                  {intl.formatMessage(workspaceMessages.moveCreateLink)}
+                </a>
+              ),
+            })}
           </div>
         ) : (
           <Alert
             variant="info"
             title={
-              isSingleSystem ? (
-                <>
-                  This action will move{' '}
-                  <strong>{systems[0].display_name ?? systems[0].id}</strong>
-                  {systems[0].groups?.[0]?.name ? ' from ' : ''}{' '}
-                  <strong>{systems[0].groups?.[0]?.name ?? '—'}</strong> to{' '}
-                  <strong>{newWorkspaceName}</strong>.
-                </>
-              ) : (
-                <>
-                  This action will move the listed systems from{' '}
-                  <strong>{fromWorkspaceText}</strong> to{' '}
-                  <strong>{newWorkspaceName}</strong>.
-                </>
-              )
+              isSingleSystem
+                ? systems[0].groups?.[0]?.name
+                  ? intl.formatMessage(
+                      workspaceMessages.moveAlertSingleWithWorkspace,
+                      {
+                        systemName: (
+                          <strong>
+                            {systems[0].display_name ?? systems[0].id}
+                          </strong>
+                        ),
+                        currentWorkspace: (
+                          <strong>{systems[0].groups?.[0]?.name}</strong>
+                        ),
+                        destinationWorkspace: (
+                          <strong>{newWorkspaceName}</strong>
+                        ),
+                      },
+                    )
+                  : intl.formatMessage(
+                      workspaceMessages.moveAlertSingleWithoutWorkspace,
+                      {
+                        systemName: (
+                          <strong>
+                            {systems[0].display_name ?? systems[0].id}
+                          </strong>
+                        ),
+                        destinationWorkspace: (
+                          <strong>{newWorkspaceName}</strong>
+                        ),
+                      },
+                    )
+                : intl.formatMessage(workspaceMessages.moveAlertMany, {
+                    currentWorkspace: <strong>{fromWorkspaceText}</strong>,
+                    destinationWorkspace: <strong>{newWorkspaceName}</strong>,
+                  })
             }
             ouiaId="MoveSystemsAlert"
           />
@@ -261,10 +312,10 @@ const MoveSystemsToWorkspaceModal = ({
           onClick={handleMove}
           isDisabled={!selectedWorkspace?.workspace?.id}
         >
-          Move
+          {intl.formatMessage(workspaceMessages.moveAction)}
         </Button>
         <Button variant="link" onClick={handleClose}>
-          Cancel
+          {intl.formatMessage(workspaceMessages.cancel)}
         </Button>
       </ModalFooter>
     </Modal>

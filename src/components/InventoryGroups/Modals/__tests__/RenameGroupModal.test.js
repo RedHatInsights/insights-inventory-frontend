@@ -2,8 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { getStore } from '../../../../store';
-import { Provider } from 'react-redux';
-import { MemoryRouter } from 'react-router-dom';
+import { TestWrapper } from '../../../../Utilities/TestingUtilities';
 import RenameGroupModal from '../RenameGroupModal';
 import { validateGroupName } from '../../utils/api';
 import userEvent from '@testing-library/user-event';
@@ -13,15 +12,13 @@ jest.mock('../../utils/api');
 describe('CreateGroupModal', () => {
   it('renders correctly', () => {
     render(
-      <MemoryRouter>
-        <Provider store={getStore()}>
-          <RenameGroupModal
-            isModalOpen={true}
-            reloadData={() => console.log('data reloaded')}
-            modalState={{ id: '1', name: 'sre-group' }}
-          />
-        </Provider>
-      </MemoryRouter>,
+      <TestWrapper store={getStore()}>
+        <RenameGroupModal
+          isModalOpen={true}
+          reloadData={() => console.log('data reloaded')}
+          modalState={{ id: '1', name: 'sre-group' }}
+        />
+      </TestWrapper>,
     );
     expect(
       screen.getByRole('heading', { name: /Rename workspace/ }),
@@ -42,15 +39,13 @@ describe('CreateGroupModal', () => {
     );
 
     render(
-      <MemoryRouter>
-        <Provider store={getStore()}>
-          <RenameGroupModal
-            isModalOpen
-            reloadData={jest.fn()}
-            modalState={{ id: '1', name: 'original' }}
-          />
-        </Provider>
-      </MemoryRouter>,
+      <TestWrapper store={getStore()}>
+        <RenameGroupModal
+          isModalOpen
+          reloadData={jest.fn()}
+          modalState={{ id: '1', name: 'original' }}
+        />
+      </TestWrapper>,
     );
 
     const nameInput = screen.getByRole('textbox');
@@ -80,15 +75,13 @@ describe('CreateGroupModal', () => {
     validateGroupName.mockResolvedValue(true);
 
     render(
-      <MemoryRouter>
-        <Provider store={getStore()}>
-          <RenameGroupModal
-            isModalOpen
-            reloadData={jest.fn()}
-            modalState={{ id: '1', name: 'original' }}
-          />
-        </Provider>
-      </MemoryRouter>,
+      <TestWrapper store={getStore()}>
+        <RenameGroupModal
+          isModalOpen
+          reloadData={jest.fn()}
+          modalState={{ id: '1', name: 'original' }}
+        />
+      </TestWrapper>,
     );
 
     const input = screen.getByRole('textbox');

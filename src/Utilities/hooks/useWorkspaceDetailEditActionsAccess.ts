@@ -1,8 +1,5 @@
-import {
-  NO_EDIT_WORKSPACE_KESSEL_TOOLTIP_MESSAGE,
-  NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE,
-  NO_WORKSPACE_PERMISSIONS_LOADING_TOOLTIP_MESSAGE,
-} from '../../constants';
+import { useIntl } from 'react-intl';
+import { workspaceMessages } from '../../components/InventoryGroups/messages';
 
 type Params = {
   workspaceKesselGateActive: boolean;
@@ -28,6 +25,7 @@ export const useWorkspaceDetailEditActionsAccess = ({
   workspaceKesselPermissionsLoading,
   rbacCanModify,
 }: Params) => {
+  const intl = useIntl();
   const isKesselEditGating =
     workspaceKesselGateActive === true &&
     typeof workspaceKesselCanEdit === 'boolean';
@@ -38,9 +36,9 @@ export const useWorkspaceDetailEditActionsAccess = ({
 
   const noAccessEditTooltip = isKesselEditGating
     ? workspaceKesselPermissionsLoading
-      ? NO_WORKSPACE_PERMISSIONS_LOADING_TOOLTIP_MESSAGE
-      : NO_EDIT_WORKSPACE_KESSEL_TOOLTIP_MESSAGE
-    : NO_MODIFY_WORKSPACE_TOOLTIP_MESSAGE;
+      ? intl.formatMessage(workspaceMessages.detailPermissionsLoadingTooltip)
+      : intl.formatMessage(workspaceMessages.detailKesselEditTooltip)
+    : intl.formatMessage(workspaceMessages.detailModifyTooltip);
 
   const kesselActionOverride = isKesselEditGating
     ? !workspaceKesselPermissionsLoading && workspaceKesselCanEdit

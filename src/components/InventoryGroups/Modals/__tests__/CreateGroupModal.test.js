@@ -2,22 +2,19 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { getStore } from '../../../../store';
-import { Provider } from 'react-redux';
-import { MemoryRouter } from 'react-router-dom';
+import { TestWrapper } from '../../../../Utilities/TestingUtilities';
 
 import CreateGroupModal from '../CreateGroupModal';
 
 describe('CreateGroupModal', () => {
   it('renders correctly', () => {
     render(
-      <MemoryRouter>
-        <Provider store={getStore()}>
-          <CreateGroupModal
-            isModalOpen={true}
-            reloadData={() => console.log('data reloaded')}
-          />
-        </Provider>
-      </MemoryRouter>,
+      <TestWrapper store={getStore()}>
+        <CreateGroupModal
+          isModalOpen={true}
+          reloadData={() => console.log('data reloaded')}
+        />
+      </TestWrapper>,
     );
     expect(
       screen.getByRole('heading', { name: /Create workspace/ }),

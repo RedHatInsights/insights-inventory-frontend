@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
+import { useIntl } from 'react-intl';
 import {
   createGroupSchema,
   WorkspaceNameTextField,
@@ -12,6 +13,7 @@ import {
   createWorkspaceNameValidator,
   validateWorkspaceName,
 } from './utils/workspaceNameValidator';
+import { workspaceMessages } from '../messages';
 
 export const validate = (value = '') =>
   validateWorkspaceName(value, { trim: true, skipEmpty: true });
@@ -23,18 +25,23 @@ const CreateGroupModal = ({
   modalBefore = false,
   setterOfModalBefore,
 }) => {
+  const intl = useIntl();
   const apiWithToast = useApiWithToast();
 
   const handleCreateGroup = useCallback(
     (values) => {
       const statusMessages = {
         onSuccess: {
-          title: 'Success',
-          description: `${values.name} has been created successfully`,
+          title: intl.formatMessage(workspaceMessages.success),
+          description: intl.formatMessage(workspaceMessages.createDescription, {
+            name: values.name,
+          }),
         },
         onError: {
-          title: 'Error',
-          description: 'Failed to create workspace',
+          title: intl.formatMessage(workspaceMessages.error),
+          description: intl.formatMessage(
+            workspaceMessages.createErrorDescription,
+          ),
         },
       };
       return apiWithToast(
@@ -42,14 +49,21 @@ const CreateGroupModal = ({
         statusMessages,
       );
     },
-    [isModalOpen],
+    [apiWithToast, intl],
   );
 
   const schema = useMemo(() => {
     return createGroupSchema(
-      createWorkspaceNameValidator({ trim: true, skipEmpty: true }),
+      createWorkspaceNameValidator({
+        trim: true,
+        skipEmpty: true,
+        duplicateNameMessage: intl.formatMessage(
+          workspaceMessages.nameAlreadyExists,
+        ),
+      }),
+      intl,
     );
-  }, []);
+  }, [intl]);
 
   const onClose = () => {
     if (modalBefore) {
@@ -64,8 +78,8 @@ const CreateGroupModal = ({
     <Modal
       isModalOpen={isModalOpen}
       closeModal={onClose}
-      title="Create workspace"
-      submitLabel="Create"
+      title={intl.formatMessage(workspaceMessages.createHeading)}
+      submitLabel={intl.formatMessage(workspaceMessages.createSubmit)}
       schema={schema}
       validateOnBlur={false}
       reloadData={reloadData}

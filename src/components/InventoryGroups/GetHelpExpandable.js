@@ -8,10 +8,12 @@ import {
 } from '@patternfly/react-core';
 import { ArrowRightIcon } from '@patternfly/react-icons';
 import React from 'react';
+import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { USER_ACCESS_ADMIN_PERMISSIONS } from '../../constants';
 import { usePermissionsWithContext } from '@redhat-cloud-services/frontend-components-utilities/RBACHook';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
+import { workspaceMessages } from './messages';
 
 const QuickstartButton = ({ quickStartId, children }) => {
   const { quickStarts } = useChrome();
@@ -36,26 +38,29 @@ QuickstartButton.propTypes = {
 };
 
 const GetHelpExpandable = () => {
+  const intl = useIntl();
   const { hasAccess: isUserAccessAdministrator, isOrgAdmin } =
     usePermissionsWithContext(USER_ACCESS_ADMIN_PERMISSIONS);
 
   return (
     <ExpandableSection
-      toggleText="Help get started with new features"
+      toggleText={intl.formatMessage(workspaceMessages.getStarted)}
       displaySize="lg"
       className="ins-c-groups-help-expandable"
     >
       <List isPlain>
         <ListItem>
           <QuickstartButton quickStartId="insights-inventory-workspace">
-            <span style={{ fontWeight: 'bold' }}>Create a workspace</span>
+            <span style={{ fontWeight: 'bold' }}>
+              {intl.formatMessage(workspaceMessages.createQuickstart)}
+            </span>
           </QuickstartButton>
         </ListItem>
         {isUserAccessAdministrator || isOrgAdmin ? (
           <ListItem>
             <QuickstartButton quickStartId="insights-inventory-workspace-rbac">
               <span style={{ fontWeight: 'bold' }}>
-                Configure User Access for your workspaces
+                {intl.formatMessage(workspaceMessages.accessQuickstart)}
               </span>
             </QuickstartButton>
           </ListItem>

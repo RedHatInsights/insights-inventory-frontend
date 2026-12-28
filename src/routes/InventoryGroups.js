@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useIntl } from 'react-intl';
 import InventoryGroups from '../components/InventoryGroups';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import {
@@ -8,16 +9,18 @@ import {
 import { Flex, FlexItem } from '@patternfly/react-core';
 import InventoryGroupsPopover from '../components/InventoryGroups/SmallComponents/Popover';
 import { OutageAlert } from '../components/OutageAlert';
+import { workspaceMessages } from '../components/InventoryGroups/messages';
 
 const Groups = () => {
   const chrome = useChrome();
+  const intl = useIntl();
 
-  /*eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     chrome?.hideGlobalFilter?.(true);
-    chrome?.updateDocumentTitle?.(`Workspaces - Inventory`);
-  }, []);
-  /*eslint-enable react-hooks/exhaustive-deps */
+    chrome?.updateDocumentTitle?.(
+      intl.formatMessage(workspaceMessages.documentTitle),
+    );
+  }, [chrome, intl]);
 
   return (
     <React.Fragment>
@@ -28,7 +31,7 @@ const Groups = () => {
         >
           <FlexItem>
             <PageHeaderTitle
-              title="Workspaces"
+              title={intl.formatMessage(workspaceMessages.pageTitle)}
               data-ouia-component-id="workspaces-header-title"
             />
           </FlexItem>

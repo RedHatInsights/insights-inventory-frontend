@@ -2,11 +2,20 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { IntlProvider } from 'react-intl';
+import { englishMessages } from '../../../../i18n/catalog';
 import { removeHostsFromGroup } from '../../utils/api';
 import RemoveHostsFromGroupModal from '../RemoveHostsFromGroupModal';
 
 jest.mock('react-redux');
 jest.mock('../../utils/api');
+
+const renderWithIntl = (element) =>
+  render(
+    <IntlProvider locale="en" defaultLocale="en" messages={englishMessages}>
+      {element}
+    </IntlProvider>,
+  );
 
 describe('RemoveHostsFromGroupModal', () => {
   const setIsModalOpen = jest.fn();
@@ -16,7 +25,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('shows correct text, single group', () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -30,7 +39,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('shows correct text, more groups', () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -47,7 +56,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('can close the modal', async () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -65,7 +74,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('can cancel the deletion', async () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -83,7 +92,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('can remove single group', async () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}
@@ -107,7 +116,7 @@ describe('RemoveHostsFromGroupModal', () => {
   });
 
   it('can remove more groups', async () => {
-    render(
+    renderWithIntl(
       <RemoveHostsFromGroupModal
         isModalOpen
         setIsModalOpen={setIsModalOpen}

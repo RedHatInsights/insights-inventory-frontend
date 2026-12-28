@@ -518,6 +518,420 @@
   "inventory.table.pagination.per-page-suffix": {
     "defaultMessage": "per page"
   },
+  "inventory.workspaces.action.create": {
+    "defaultMessage": "Create workspace"
+  },
+  "inventory.workspaces.action.delete": {
+    "defaultMessage": "Delete workspace"
+  },
+  "inventory.workspaces.action.delete-plural": {
+    "defaultMessage": "Delete workspaces"
+  },
+  "inventory.workspaces.action.refresh": {
+    "defaultMessage": "Refresh"
+  },
+  "inventory.workspaces.action.rename": {
+    "defaultMessage": "Rename workspace"
+  },
+  "inventory.workspaces.add-selected.description.many": {
+    "defaultMessage": "Select a workspace to add {count} systems to, or create a new one."
+  },
+  "inventory.workspaces.add-selected.description.one": {
+    "defaultMessage": "Select a workspace to add {systemName} to, or create a new one."
+  },
+  "inventory.workspaces.add-selected.error.many": {
+    "defaultMessage": "Failed to add {count} systems to {workspaceName}"
+  },
+  "inventory.workspaces.add-selected.error.one": {
+    "defaultMessage": "Failed to add {systemName} to {workspaceName}"
+  },
+  "inventory.workspaces.add-selected.heading": {
+    "defaultMessage": "Add to workspace"
+  },
+  "inventory.workspaces.add-selected.select-label": {
+    "defaultMessage": "Select workspace"
+  },
+  "inventory.workspaces.add-selected.select-loading": {
+    "defaultMessage": "Loading workspaces..."
+  },
+  "inventory.workspaces.add-selected.select-placeholder": {
+    "defaultMessage": "Type or click to select a workspace"
+  },
+  "inventory.workspaces.add-selected.submit": {
+    "defaultMessage": "Add"
+  },
+  "inventory.workspaces.add-selected.success": {
+    "defaultMessage": "{count, plural, one {System has} other {Systems have}} been added to {workspaceName} successfully"
+  },
+  "inventory.workspaces.add-systems.action": {
+    "defaultMessage": "Add systems"
+  },
+  "inventory.workspaces.add-systems.error": {
+    "defaultMessage": "Failed to add {count, plural, one {system} other {systems}} to {workspaceName}"
+  },
+  "inventory.workspaces.add-systems.success": {
+    "defaultMessage": "{count, plural, one {System} other {Systems}} added to {workspaceName}"
+  },
+  "inventory.workspaces.create.error-description": {
+    "defaultMessage": "Failed to create workspace"
+  },
+  "inventory.workspaces.create.heading": {
+    "defaultMessage": "Create workspace"
+  },
+  "inventory.workspaces.create.or": {
+    "defaultMessage": "Or"
+  },
+  "inventory.workspaces.create.submit": {
+    "defaultMessage": "Create"
+  },
+  "inventory.workspaces.create.success-description": {
+    "defaultMessage": "{name} has been created successfully"
+  },
+  "inventory.workspaces.delete.blocked-heading-many": {
+    "defaultMessage": "Cannot delete workspaces"
+  },
+  "inventory.workspaces.delete.blocked-heading-one": {
+    "defaultMessage": "Cannot delete workspace"
+  },
+  "inventory.workspaces.delete.blocked-many": {
+    "defaultMessage": "Workspaces containing systems cannot be deleted. To delete workspaces, first remove all of the systems from them."
+  },
+  "inventory.workspaces.delete.blocked-one": {
+    "defaultMessage": "Workspaces containing systems cannot be deleted. To delete {name}, first remove all of the systems from it."
+  },
+  "inventory.workspaces.delete.close": {
+    "defaultMessage": "Close"
+  },
+  "inventory.workspaces.delete.confirm-many": {
+    "defaultMessage": "Delete workspaces?"
+  },
+  "inventory.workspaces.delete.confirm-one": {
+    "defaultMessage": "Delete workspace?"
+  },
+  "inventory.workspaces.delete.description-many": {
+    "defaultMessage": "{count} workspaces will be deleted."
+  },
+  "inventory.workspaces.delete.description-one": {
+    "defaultMessage": "{name} will be deleted."
+  },
+  "inventory.workspaces.delete.error-many": {
+    "defaultMessage": "Failed to delete {count} workspaces"
+  },
+  "inventory.workspaces.delete.error-one": {
+    "defaultMessage": "Failed to delete workspace {name}"
+  },
+  "inventory.workspaces.delete.spinner-aria-label": {
+    "defaultMessage": "Loading the delete workspace dialog"
+  },
+  "inventory.workspaces.delete.spinner-value-text": {
+    "defaultMessage": "Loading..."
+  },
+  "inventory.workspaces.delete.submit": {
+    "defaultMessage": "Delete"
+  },
+  "inventory.workspaces.delete.success-many": {
+    "defaultMessage": "{count} workspaces deleted"
+  },
+  "inventory.workspaces.delete.success-one": {
+    "defaultMessage": "{name} has been removed successfully"
+  },
+  "inventory.workspaces.detail.access-denied.description": {
+    "defaultMessage": "You do not have permission to view this workspace in inventory."
+  },
+  "inventory.workspaces.detail.access-denied.title": {
+    "defaultMessage": "You do not have access to this workspace"
+  },
+  "inventory.workspaces.detail.actions": {
+    "defaultMessage": "Actions"
+  },
+  "inventory.workspaces.detail.document-title": {
+    "defaultMessage": "{workspaceName} - Workspaces"
+  },
+  "inventory.workspaces.detail.empty.no-systems.body": {
+    "defaultMessage": "To manage systems more effectively, add systems to the workspace."
+  },
+  "inventory.workspaces.detail.empty.no-systems.title": {
+    "defaultMessage": "No systems added"
+  },
+  "inventory.workspaces.detail.empty.systems-access.description": {
+    "defaultMessage": "You do not have the necessary inventory host permissions to see the systems in this workspace. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.systems-access.title": {
+    "defaultMessage": "Access needed for systems in this workspace"
+  },
+  "inventory.workspaces.detail.empty.workspace-access.multiple": {
+    "defaultMessage": "You do not have the necessary workspace permissions to see workspaces. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.workspace-access.single": {
+    "defaultMessage": "You do not have the necessary workspace permissions to see this workspace. Contact your organization administrator for access."
+  },
+  "inventory.workspaces.detail.empty.workspace-access.title": {
+    "defaultMessage": "Workspace access permissions needed"
+  },
+  "inventory.workspaces.detail.loading": {
+    "defaultMessage": "Loading workspace details"
+  },
+  "inventory.workspaces.detail.loading-permissions": {
+    "defaultMessage": "Loading workspace permissions"
+  },
+  "inventory.workspaces.detail.permissions.kessel-edit-tooltip": {
+    "defaultMessage": "You do not have permission to edit this workspace. Contact your organization administrator."
+  },
+  "inventory.workspaces.detail.permissions.loading-tooltip": {
+    "defaultMessage": "Checking your workspace permissions. Try again in a moment."
+  },
+  "inventory.workspaces.detail.permissions.modify-tooltip": {
+    "defaultMessage": "You do not have the necessary permissions to modify this workspace. Contact your organization administrator."
+  },
+  "inventory.workspaces.detail.tabs.aria-label": {
+    "defaultMessage": "Group tabs"
+  },
+  "inventory.workspaces.detail.tabs.info": {
+    "defaultMessage": "Workspace info"
+  },
+  "inventory.workspaces.detail.tabs.info.aria-label": {
+    "defaultMessage": "Workspace info tab"
+  },
+  "inventory.workspaces.detail.tabs.systems": {
+    "defaultMessage": "Systems"
+  },
+  "inventory.workspaces.detail.tabs.systems.aria-label": {
+    "defaultMessage": "Group systems tab"
+  },
+  "inventory.workspaces.detail.user-access.body": {
+    "defaultMessage": "Manage your workspace user access configuration under {link}."
+  },
+  "inventory.workspaces.detail.user-access.link": {
+    "defaultMessage": "Identity & Access Management > User Access"
+  },
+  "inventory.workspaces.detail.user-access.manage": {
+    "defaultMessage": "Manage access"
+  },
+  "inventory.workspaces.detail.user-access.manage-tooltip": {
+    "defaultMessage": "You must be an organization administrator to modify User Access configuration."
+  },
+  "inventory.workspaces.detail.user-access.title": {
+    "defaultMessage": "User access configuration"
+  },
+  "inventory.workspaces.document-title": {
+    "defaultMessage": "Workspaces - Inventory"
+  },
+  "inventory.workspaces.empty.body": {
+    "defaultMessage": "Manage device operations efficiently by creating workspaces"
+  },
+  "inventory.workspaces.empty.heading": {
+    "defaultMessage": "No workspaces"
+  },
+  "inventory.workspaces.empty.no-access-tooltip": {
+    "defaultMessage": "You do not have the necessary permissions to modify workspaces. Contact your organization administrator."
+  },
+  "inventory.workspaces.filter.name.placeholder": {
+    "defaultMessage": "Filter by name"
+  },
+  "inventory.workspaces.filter.reset": {
+    "defaultMessage": "Reset filters"
+  },
+  "inventory.workspaces.get-started.access": {
+    "defaultMessage": "Configure User Access for your workspaces"
+  },
+  "inventory.workspaces.get-started.create": {
+    "defaultMessage": "Create a workspace"
+  },
+  "inventory.workspaces.get-started.heading": {
+    "defaultMessage": "Help get started with new features"
+  },
+  "inventory.workspaces.modal.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "inventory.workspaces.move.action": {
+    "defaultMessage": "Move"
+  },
+  "inventory.workspaces.move.alert.many": {
+    "defaultMessage": "This action will move the listed systems from {currentWorkspace} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.alert.single-with-workspace": {
+    "defaultMessage": "This action will move {systemName} from {currentWorkspace} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.alert.single-without-workspace": {
+    "defaultMessage": "This action will move {systemName} to {destinationWorkspace}."
+  },
+  "inventory.workspaces.move.create-link": {
+    "defaultMessage": "Create one here"
+  },
+  "inventory.workspaces.move.current-workspace": {
+    "defaultMessage": "Current workspace"
+  },
+  "inventory.workspaces.move.destination-workspace": {
+    "defaultMessage": "Destination workspace"
+  },
+  "inventory.workspaces.move.error.many": {
+    "defaultMessage": "Failed to move systems to {workspaceName}"
+  },
+  "inventory.workspaces.move.error.one": {
+    "defaultMessage": "Failed to move {systemName} to {workspaceName}"
+  },
+  "inventory.workspaces.move.multiple-workspaces": {
+    "defaultMessage": "multiple workspaces"
+  },
+  "inventory.workspaces.move.no-workspace-prompt": {
+    "defaultMessage": "Don’t see your workspace? {createLink}"
+  },
+  "inventory.workspaces.move.selector-info": {
+    "defaultMessage": "Moving systems will update their permissions to match access controls of the destination workspace you select here."
+  },
+  "inventory.workspaces.move.selector-info-aria-label": {
+    "defaultMessage": "More info for workspace selector"
+  },
+  "inventory.workspaces.move.success.many": {
+    "defaultMessage": "Multiple systems have been moved successfully."
+  },
+  "inventory.workspaces.move.success.one": {
+    "defaultMessage": "{systemName} has been moved successfully."
+  },
+  "inventory.workspaces.move.system-name": {
+    "defaultMessage": "System name"
+  },
+  "inventory.workspaces.move.title.many": {
+    "defaultMessage": "Move systems"
+  },
+  "inventory.workspaces.move.title.one": {
+    "defaultMessage": "Move system"
+  },
+  "inventory.workspaces.move.view-workspace": {
+    "defaultMessage": "View workspace"
+  },
+  "inventory.workspaces.move.warning": {
+    "defaultMessage": "Moving a system to a different workspace may change who is able to access it and their permissions. Make sure you review the differences between each workspace’s user groups and roles before you click Move."
+  },
+  "inventory.workspaces.name.already-exists": {
+    "defaultMessage": "Workspace name already exists"
+  },
+  "inventory.workspaces.name.field-label": {
+    "defaultMessage": "Workspace name"
+  },
+  "inventory.workspaces.name.helper-text": {
+    "defaultMessage": "Can only contain letters, numbers, spaces, hyphens ( - ), and underscores ( _ )."
+  },
+  "inventory.workspaces.name.invalid": {
+    "defaultMessage": "Valid characters include letters, numbers, spaces, hyphens ( - ), and underscores ( _ )."
+  },
+  "inventory.workspaces.name.label": {
+    "defaultMessage": "Name"
+  },
+  "inventory.workspaces.page-title": {
+    "defaultMessage": "Workspaces"
+  },
+  "inventory.workspaces.pagination.aria-label": {
+    "defaultMessage": "Pagination"
+  },
+  "inventory.workspaces.pagination.current-page-aria-label": {
+    "defaultMessage": "Current page"
+  },
+  "inventory.workspaces.pagination.first-page-aria-label": {
+    "defaultMessage": "Go to first page"
+  },
+  "inventory.workspaces.pagination.last-page-aria-label": {
+    "defaultMessage": "Go to last page"
+  },
+  "inventory.workspaces.pagination.next-page-aria-label": {
+    "defaultMessage": "Go to next page"
+  },
+  "inventory.workspaces.pagination.previous-page-aria-label": {
+    "defaultMessage": "Go to previous page"
+  },
+  "inventory.workspaces.popover.aria-label": {
+    "defaultMessage": "Workspaces information popover"
+  },
+  "inventory.workspaces.popover.body-access": {
+    "defaultMessage": "You can also manage user access to specific workspaces to enhance security within your organization."
+  },
+  "inventory.workspaces.popover.body-intro": {
+    "defaultMessage": "Workspaces allow you to select specific systems and group them together to better organize your inventory."
+  },
+  "inventory.workspaces.popover.heading": {
+    "defaultMessage": "About workspaces"
+  },
+  "inventory.workspaces.popover.learn-more": {
+    "defaultMessage": "Learn more about managing workspaces and user access"
+  },
+  "inventory.workspaces.popover.open-aria-label": {
+    "defaultMessage": "Open workspaces information"
+  },
+  "inventory.workspaces.remove.description.many": {
+    "defaultMessage": "{count} systems will no longer be part of {workspaceName} and their configuration will be impacted."
+  },
+  "inventory.workspaces.remove.description.one": {
+    "defaultMessage": "{systemName} will no longer be part of {workspaceName} and its configuration will be impacted."
+  },
+  "inventory.workspaces.remove.error.many": {
+    "defaultMessage": "Failed to remove {count} systems from {workspaceName}"
+  },
+  "inventory.workspaces.remove.error.one": {
+    "defaultMessage": "Failed to remove 1 system from {workspaceName}"
+  },
+  "inventory.workspaces.remove.submit": {
+    "defaultMessage": "Remove"
+  },
+  "inventory.workspaces.remove.success.many": {
+    "defaultMessage": "{count} systems removed from {workspaceName}"
+  },
+  "inventory.workspaces.remove.success.one": {
+    "defaultMessage": "1 system removed from {workspaceName}"
+  },
+  "inventory.workspaces.remove.title": {
+    "defaultMessage": "Remove from workspace"
+  },
+  "inventory.workspaces.rename.error-description": {
+    "defaultMessage": "Failed to rename workspace"
+  },
+  "inventory.workspaces.rename.heading": {
+    "defaultMessage": "Rename workspace"
+  },
+  "inventory.workspaces.rename.submit": {
+    "defaultMessage": "Save"
+  },
+  "inventory.workspaces.rename.success-description": {
+    "defaultMessage": "{name} has been renamed to {newName} successfully"
+  },
+  "inventory.workspaces.selection.deselect-all": {
+    "defaultMessage": "Deselect all ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.deselect-page": {
+    "defaultMessage": "Deselect page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.select-all": {
+    "defaultMessage": "Select all ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.selection.select-none": {
+    "defaultMessage": "Select none"
+  },
+  "inventory.workspaces.selection.select-page": {
+    "defaultMessage": "Select page ({count, plural, one {# item} other {# items}})"
+  },
+  "inventory.workspaces.table.aria-label": {
+    "defaultMessage": "Workspaces table"
+  },
+  "inventory.workspaces.table.last-modified": {
+    "defaultMessage": "Last modified"
+  },
+  "inventory.workspaces.table.not-available": {
+    "defaultMessage": "N/A"
+  },
+  "inventory.workspaces.table.total-systems": {
+    "defaultMessage": "Total systems"
+  },
+  "inventory.workspaces.toast.error": {
+    "defaultMessage": "Error"
+  },
+  "inventory.workspaces.toast.generic-error-description": {
+    "defaultMessage": "An error occurred making the request"
+  },
+  "inventory.workspaces.toast.generic-success-description": {
+    "defaultMessage": "The request has been made successfully"
+  },
+  "inventory.workspaces.toast.success": {
+    "defaultMessage": "Success"
+  },
   "systems.filters.advisor.incident-status.placeholder": {
     "defaultMessage": "Filter by incidents"
   },

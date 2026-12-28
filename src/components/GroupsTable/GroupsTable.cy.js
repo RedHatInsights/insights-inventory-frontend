@@ -67,9 +67,7 @@ before(() => {
 });
 
 const waitTable = () =>
-  cy
-    .get('table[aria-label="Groups table"]')
-    .should('have.attr', 'data-ouia-safe', 'true');
+  cy.get(`${ROOT} table`).should('have.attr', 'data-ouia-safe', 'true');
 
 const checkSorting = (label, order, dataField) => {
   // get appropriate locators

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MOVE_SYSTEMS_MENU_TEXT } from '../../constants';
+import { MOVE_SYSTEM_MENU_TEXT, MOVE_SYSTEMS_MENU_TEXT } from '../../constants';
 import { ActionDropdownItem } from '../InventoryTable/ActionWithRBAC';
 import {
   getGroupSystemsBulkActionDisabled,
@@ -24,6 +24,7 @@ export const getRowActionItem = ({
   noAccessEditTooltip,
   kesselActionOverride,
   removeLabel,
+  moveSystemLabel = MOVE_SYSTEM_MENU_TEXT,
   requiredPermissions,
   setCurrentSystem,
   setMoveSystemsToWorkspaceModalOpen,
@@ -42,6 +43,7 @@ export const getRowActionItem = ({
     return (
       <MoveSystemActionDropdownItem
         key={`${row.id}-move-system`}
+        label={moveSystemLabel}
         isAriaDisabled={isKesselMoveSystemRowDisabled(
           row,
           canModifyWorkspaceForActions,
@@ -83,6 +85,7 @@ export const getBulkActionConfig = ({
   selectedCount,
   selectedSystemsList,
   removeLabel,
+  moveSystemsLabel = MOVE_SYSTEMS_MENU_TEXT,
   setCurrentSystem,
   setMoveSystemsToWorkspaceModalOpen,
   setRemoveHostsFromGroupModalOpen,
@@ -97,7 +100,7 @@ export const getBulkActionConfig = ({
 
   if (isKesselEnabled) {
     return {
-      label: MOVE_SYSTEMS_MENU_TEXT,
+      label: moveSystemsLabel,
       isDisabled,
       onClick: () =>
         openModalForSystems(

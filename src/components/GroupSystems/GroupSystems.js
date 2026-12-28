@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import AddSystemsToGroupModal from '../InventoryGroups/Modals/AddSystemsToGroupModal';
 import InventoryTable from '../InventoryTable/InventoryTable';
@@ -34,6 +35,7 @@ import useOnRefresh from '../filters/useOnRefresh';
 import { generateFilter } from '../../Utilities/constants';
 import { prepareColumns } from './helpers';
 import { useDeepCompareMemo } from 'use-deep-compare';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const defaultWorkspaceAccess = {
   canEdit: undefined,
@@ -48,6 +50,7 @@ const GroupSystems = ({
   workspaceAccess = defaultWorkspaceAccess,
   isKesselEnabled = false,
 }) => {
+  const intl = useIntl();
   const {
     canEdit: workspaceKesselCanEdit,
     isLoading: workspaceKesselPermissionsLoading,
@@ -88,7 +91,7 @@ const GroupSystems = ({
   });
 
   const [searchParams] = useSearchParams();
-  const removeLabel = 'Remove from workspace';
+  const removeLabel = intl.formatMessage(workspaceMessages.removeFromWorkspace);
 
   /*eslint-disable react-hooks/exhaustive-deps*/
   useEffect(() => {
@@ -160,6 +163,7 @@ const GroupSystems = ({
         selectedCount,
         selectedSystemsList,
         removeLabel,
+        moveSystemsLabel: intl.formatMessage(workspaceMessages.moveTitleMany),
         setCurrentSystem,
         setMoveSystemsToWorkspaceModalOpen,
         setRemoveHostsFromGroupModalOpen,
@@ -171,6 +175,7 @@ const GroupSystems = ({
       selectedCount,
       selectedSystemsList,
       removeLabel,
+      intl,
       setCurrentSystem,
       setMoveSystemsToWorkspaceModalOpen,
       setRemoveHostsFromGroupModalOpen,
@@ -183,6 +188,7 @@ const GroupSystems = ({
     noAccessEditTooltip,
     kesselActionOverride,
     removeLabel,
+    moveSystemLabel: intl.formatMessage(workspaceMessages.moveTitleOne),
     requiredPermissions: REQUIRED_PERMISSIONS_TO_MODIFY_GROUP(groupId),
     setCurrentSystem,
     setMoveSystemsToWorkspaceModalOpen,
@@ -262,7 +268,7 @@ const GroupSystems = ({
                 ouiaId="add-systems-button"
                 isAriaDisabled={ungrouped || !canModifyWorkspaceForActions}
               >
-                Add systems
+                {intl.formatMessage(workspaceMessages.addSystems)}
               </ActionButton>,
               {
                 label: bulkAction.label,

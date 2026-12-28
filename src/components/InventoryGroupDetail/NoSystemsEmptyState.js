@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
 import {
   EmptyState,
   EmptyStateBody,
@@ -12,6 +13,7 @@ import { REQUIRED_PERMISSIONS_TO_MODIFY_GROUP } from '../../constants';
 import { useConditionalRBAC } from '../../Utilities/hooks/useConditionalRBAC';
 import { useWorkspaceDetailEditActionsAccess } from '../../Utilities/hooks/useWorkspaceDetailEditActionsAccess';
 import { ActionButton } from '../InventoryTable/ActionWithRBAC';
+import { workspaceMessages } from '../InventoryGroups/messages';
 
 const defaultWorkspaceAccess = {
   canEdit: undefined,
@@ -24,6 +26,7 @@ const NoSystemsEmptyState = ({
   groupName,
   workspaceAccess = defaultWorkspaceAccess,
 }) => {
+  const intl = useIntl();
   const {
     canEdit: workspaceKesselCanEdit,
     isLoading: workspaceKesselPermissionsLoading,
@@ -52,7 +55,7 @@ const NoSystemsEmptyState = ({
     <EmptyState
       headingLevel="h4"
       icon={PlusCircleIcon}
-      titleText="No systems added"
+      titleText={intl.formatMessage(workspaceMessages.detailNoSystemsTitle)}
       data-ouia-component-id="empty-state"
       data-ouia-component-type="PF6/EmptyState"
       data-ouia-safe={true}
@@ -64,7 +67,7 @@ const NoSystemsEmptyState = ({
         groupName={groupName}
       />
       <EmptyStateBody>
-        To manage systems more effectively, add systems to the workspace.
+        {intl.formatMessage(workspaceMessages.detailNoSystemsBody)}
       </EmptyStateBody>
       <EmptyStateFooter>
         <ActionButton
@@ -78,7 +81,7 @@ const NoSystemsEmptyState = ({
             isKesselEditGating === true ? !canModifyWorkspaceForActions : false
           }
         >
-          Add systems
+          {intl.formatMessage(workspaceMessages.addSystems)}
         </ActionButton>
       </EmptyStateFooter>
     </EmptyState>
