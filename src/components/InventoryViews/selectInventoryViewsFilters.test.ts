@@ -51,6 +51,8 @@ describe('selectInventoryViewsFilters', () => {
       'cve_severity',
       'security_rule',
       'known_exploit',
+      'policy_assignment',
+      'compliance_last_scan',
       'installable_advisory_type',
       'template',
       'last_scan_result',

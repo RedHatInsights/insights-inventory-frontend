@@ -1,17 +1,19 @@
 import { inventoryFilterSpecs } from '../SystemsView/filters/inventory/filterDefinitions';
 import { advisorFilterSpecs } from '../SystemsView/filters/advisor/filterDefinitions';
 import { vulnerabilityFilterSpecs } from '../SystemsView/filters/vulnerability/filterDefinitions';
+import { complianceFilterSpecs } from '../SystemsView/filters/compliance/filterDefinitions';
 import { contentFilterSpecs } from '../SystemsView/filters/content/filterDefinitions';
 import { malwareFilterSpecs } from '../SystemsView/filters/malware/filterDefinitions';
 import type { FilterSpec } from '../SystemsView/filters/types';
 
 /**
- * App-data (Advisor + Vulnerability + Content + Malware) toolbar specs, gated
- * behind the `ui.inventory-views-filters` feature flag.
+ * App-data (Advisor + Vulnerability + Compliance + Content + Malware) toolbar
+ * specs, gated behind the `ui.inventory-views-filters` feature flag.
  */
 export const inventoryViewsAppDataFilterSpecs: readonly FilterSpec[] = [
   ...advisorFilterSpecs,
   ...vulnerabilityFilterSpecs,
+  ...complianceFilterSpecs,
   ...contentFilterSpecs,
   ...malwareFilterSpecs,
 ];

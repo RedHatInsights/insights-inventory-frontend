@@ -421,6 +421,28 @@ describe('parseViewConfigFilters', () => {
       last_scan: '15more',
     });
   });
+
+  it('round-trips the Compliance filters through build and parse', () => {
+    const input = {
+      ...EMPTY_FILTERS,
+      policy_assignment: ['assigned', 'not_assigned'],
+      compliance_last_scan: '15more',
+    };
+
+    const built = buildViewConfigFilters(input);
+    expect(built).toEqual({
+      host: {
+        policy_assignment: ['assigned', 'not_assigned'],
+        compliance_last_scan_end: expect.any(String),
+      },
+    });
+
+    const parsed = parseViewConfigFilters(built as never);
+    expect(parsed).toEqual({
+      policy_assignment: ['assigned', 'not_assigned'],
+      compliance_last_scan: '15more',
+    });
+  });
 });
 
 describe('parseViewConfigCustomDateRanges', () => {
@@ -533,6 +555,22 @@ describe('parseViewConfigCustomDateRanges', () => {
     });
     expect(parseViewConfigFilters(built as never)).toEqual({
       last_scan: 'custom',
+    });
+  });
+
+  it('round-trips a custom range built from a custom compliance_last_scan selection', () => {
+    const start = moment('2026-07-29').startOf('day').toISOString();
+    const end = moment('2026-07-30').endOf('day').toISOString();
+    const built = buildViewConfigFilters(
+      { ...EMPTY_FILTERS, compliance_last_scan: 'custom' },
+      { compliance_last_scan: { start, end } },
+    );
+
+    expect(parseViewConfigCustomDateRanges(built as never)).toEqual({
+      compliance_last_scan: { start, end },
+    });
+    expect(parseViewConfigFilters(built as never)).toEqual({
+      compliance_last_scan: 'custom',
     });
   });
 });

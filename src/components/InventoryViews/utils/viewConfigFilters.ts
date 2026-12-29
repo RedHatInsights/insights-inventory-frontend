@@ -39,7 +39,8 @@ const parseHostTypeFilter = (hostType: unknown): string[] | undefined => {
  * (hostname_or_id, staleness, tags, registered_with, workspace_id, system_type,
  * last_check_in dates), and app-specific filters (recommendationSeverity,
  * incidentStatus, cveSeverity, knownExploit, securityRule,
- * installableAdvisoryType, template, lastScanResult, last_scan dates).
+ * installableAdvisoryType, template, lastScanResult, last_scan dates,
+ * policyAssignment, and compliance_last_scan dates).
  *
  *  @param filters          - Toolbar filter state
  *  @param customDateRanges - Every date filter's custom range, keyed by `filterId`.
@@ -190,6 +191,18 @@ export const parseViewConfigFilters = (
     if (lastScanKey) {
       result.last_scan = lastScanKey;
     }
+
+    if (hostFilters.policy_assignment?.length) {
+      result.policy_assignment = hostFilters.policy_assignment;
+    }
+
+    const complianceLastScanKey = resolveDateRangeKeyFromBounds(
+      hostFilters.compliance_last_scan_start,
+      hostFilters.compliance_last_scan_end,
+    );
+    if (complianceLastScanKey) {
+      result.compliance_last_scan = complianceLastScanKey;
+    }
   }
 
   return Object.keys(result).length > 0 ? result : undefined;
@@ -231,6 +244,18 @@ export const parseViewConfigCustomDateRanges = (
     result.last_scan = {
       start: hostFilters.last_scan_start,
       end: hostFilters.last_scan_end,
+    };
+  }
+
+  if (
+    resolveDateRangeKeyFromBounds(
+      hostFilters.compliance_last_scan_start,
+      hostFilters.compliance_last_scan_end,
+    ) === 'custom'
+  ) {
+    result.compliance_last_scan = {
+      start: hostFilters.compliance_last_scan_start,
+      end: hostFilters.compliance_last_scan_end,
     };
   }
 

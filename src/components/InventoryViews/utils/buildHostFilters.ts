@@ -6,6 +6,7 @@ import {
   type HostFiltersInstallableAdvisoryTypeEnum,
   type HostFiltersKnownExploitEnum,
   type HostFiltersLastScanResultEnum,
+  type HostFiltersPolicyAssignmentEnum,
   type HostFiltersRecommendationSeverityEnum,
   type HostFiltersSecurityRuleEnum,
   type HostFiltersTemplateEnum,
@@ -17,6 +18,7 @@ import type {
 } from '../../SystemsView/types';
 import { lastSeenKeysToApiParams } from './lastSeenKeysToApiParams';
 import { lastScanKeysToApiParams } from './lastScanKeysToApiParams';
+import { complianceLastScanKeysToApiParams } from './complianceLastScanKeysToApiParams';
 import { buildSystemType } from './buildSystemType';
 
 const asStringList = (value: unknown): string[] =>
@@ -30,7 +32,8 @@ const asStringList = (value: unknown): string[] =>
  * system_type, the last_check_in date range derived from the Last seen selection,
  * alongside app-specific filters (recommendationSeverity, incidentStatus, cveSeverity,
  * knownExploit, securityRule, installableAdvisoryType, template, lastScanResult,
- * and the last_scan date range derived from the Last scan selection).
+ * the last_scan date range derived from the Last scan selection, policyAssignment,
+ * and the compliance_last_scan date range derived from the Compliance Last scan selection).
  *
  *  @param filters          - Toolbar filter state for host-level filters
  *  @param customDateRanges - Every date filter's custom range, keyed by `filterId`.
@@ -59,6 +62,7 @@ export const buildHostFilters = (
   );
   const template = asStringList(filters.template);
   const lastScanResult = asStringList(filters.last_scan_result);
+  const policyAssignment = asStringList(filters.policy_assignment);
 
   if (hostnameOrId) {
     hostFilters.hostname_or_id = hostnameOrId;
@@ -128,6 +132,24 @@ export const buildHostFilters = (
   if (lastScanResult.length) {
     hostFilters.last_scan_result =
       lastScanResult as HostFiltersLastScanResultEnum[];
+  }
+
+  if (policyAssignment.length) {
+    hostFilters.policy_assignment =
+      policyAssignment as HostFiltersPolicyAssignmentEnum[];
+  }
+
+  const complianceLastScanParams = complianceLastScanKeysToApiParams(
+    normalizeDateRangeFilterValue(filters.compliance_last_scan),
+    customDateRanges?.compliance_last_scan ?? {},
+  );
+  if (complianceLastScanParams?.complianceLastScanStart) {
+    hostFilters.compliance_last_scan_start =
+      complianceLastScanParams.complianceLastScanStart;
+  }
+  if (complianceLastScanParams?.complianceLastScanEnd) {
+    hostFilters.compliance_last_scan_end =
+      complianceLastScanParams.complianceLastScanEnd;
   }
 
   const lastScanParams = lastScanKeysToApiParams(

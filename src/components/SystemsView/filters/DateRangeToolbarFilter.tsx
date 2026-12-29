@@ -8,8 +8,10 @@ import type { DateRangeOption } from '../constants';
 export interface DateRangeToolbarFilterProps<TKey extends string = string> {
   /** Keys this filter's stored range; also what PatternFly lists it under. */
   filterId: string;
-  /** Attribute name, used for the dropdown entry and the chip category. */
+  /** Attribute name, used for the dropdown entry. */
   title: string;
+  /** Chip category text, when it must differ from `title`. Falls back to `title`. */
+  chipTitle?: string;
   placeholder?: string;
   ouiaId?: string;
   /** Injected by `DataViewFilters`: the preset key held on the URL. */
@@ -31,6 +33,7 @@ export interface DateRangeToolbarFilterProps<TKey extends string = string> {
 export const DateRangeToolbarFilter = <TKey extends string = string>({
   filterId,
   title,
+  chipTitle,
   placeholder,
   ouiaId = 'DateRangeToolbarFilter',
   value = '',
@@ -54,8 +57,8 @@ export const DateRangeToolbarFilter = <TKey extends string = string>({
     <ToolbarFilter
       key={ouiaId}
       data-ouia-component-id={ouiaId}
-      categoryName={title}
-      labels={node ? [{ key: title, node }] : []}
+      categoryName={{ key: filterId, name: chipTitle ?? title }}
+      labels={node ? [{ key: filterId, node }] : []}
       deleteLabel={() => onChange?.(undefined, '')}
       showToolbarItem={showToolbarItem}
     >
